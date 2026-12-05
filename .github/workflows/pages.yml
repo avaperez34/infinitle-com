@@ -1,0 +1,43 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode base64 images and image bundles (pushed as text) to binary
+        run: |
+          find . -path ./.git -prune -o -type f -name '*.b64' -print | while read -r f; do
+            base64 -d "$f" > "${f%.b64}" && rm "$f"
+          done
+          for t in $(find . -path ./.git -prune -o -type f -name '*.tar.gz' -print); do
+            tar -xzf "$t" && rm "$t"
+          done
+          ls -la assets/img || true
+      - name: Remove non-site files
+        run: rm -rf .github
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
