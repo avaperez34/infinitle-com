@@ -1,0 +1,100 @@
+{
+ "name": "Infinitle",
+ "url": "https://infinitle.com/",
+ "updated": "2026-12-05",
+ "goal_sites": 30,
+ "total_sitemap_pages": 3008,
+ "sites": [
+  {
+   "id": "internationalschools",
+   "name": "InternationalSchools.ae",
+   "url": "https://internationalschools.ae/",
+   "arabic_url": "https://internationalschools.ae/ar/",
+   "topic": "International schools",
+   "listings": 544,
+   "listing_type": "schools compared",
+   "sitemap_pages": 1094,
+   "sitemap_pages_en": 548,
+   "sitemap_pages_ar": 546,
+   "sitemap": "https://internationalschools.ae/sitemap.xml"
+  },
+  {
+   "id": "gulfproperty",
+   "name": "GulfProperty.ae",
+   "url": "https://gulfproperty.ae/",
+   "arabic_url": "https://gulfproperty.ae/ar/",
+   "topic": "Gulf property",
+   "listings": 164,
+   "listing_type": "developments",
+   "sitemap_pages": 336,
+   "sitemap_pages_en": 169,
+   "sitemap_pages_ar": 167,
+   "sitemap": "https://gulfproperty.ae/sitemap.xml"
+  },
+  {
+   "id": "finedining",
+   "name": "FineDining.ae",
+   "url": "https://finedining.ae/",
+   "arabic_url": "https://finedining.ae/ar/",
+   "topic": "Fine dining",
+   "listings": 288,
+   "listing_type": "venues",
+   "sitemap_pages": 586,
+   "sitemap_pages_en": 294,
+   "sitemap_pages_ar": 292,
+   "sitemap": "https://finedining.ae/sitemap.xml"
+  },
+  {
+   "id": "uaefz",
+   "name": "UAEFZ.ae",
+   "url": "https://uaefz.ae/",
+   "arabic_url": "https://uaefz.ae/ar/",
+   "topic": "Free zones",
+   "listings": 47,
+   "listing_type": "free zones",
+   "sitemap_pages": 120,
+   "sitemap_pages_en": 61,
+   "sitemap_pages_ar": 59,
+   "sitemap": "https://uaefz.ae/sitemap.xml"
+  },
+  {
+   "id": "antiaging",
+   "name": "AntiAging.ae",
+   "url": "https://antiaging.ae/",
+   "arabic_url": "https://antiaging.ae/ar/",
+   "topic": "Aesthetic clinics",
+   "listings": 194,
+   "listing_type": "licensed clinics",
+   "sitemap_pages": 432,
+   "sitemap_pages_en": 217,
+   "sitemap_pages_ar": 215,
+   "sitemap": "https://antiaging.ae/sitemap.xml"
+  },
+  {
+   "id": "surgeons",
+   "name": "Surgeons.ae",
+   "url": "https://surgeons.ae/",
+   "arabic_url": "https://surgeons.ae/ar/",
+   "topic": "Surgery & insurance",
+   "listings": 182,
+   "listing_type": "hospitals & centres",
+   "sitemap_pages": 398,
+   "sitemap_pages_en": 200,
+   "sitemap_pages_ar": 198,
+   "sitemap": "https://surgeons.ae/sitemap.xml"
+  },
+  {
+   "id": "oldmoney",
+   "name": "OldMoney.ae",
+   "url": "https://oldmoney.ae/",
+   "arabic_url": "https://oldmoney.ae/ar/",
+   "topic": "Old money style",
+   "listings": 11,
+   "listing_type": "style guides",
+   "sitemap_pages": 42,
+   "sitemap_pages_en": 22,
+   "sitemap_pages_ar": 20,
+   "sitemap": "https://oldmoney.ae/sitemap.xml"
+  }
+ ]
+}
