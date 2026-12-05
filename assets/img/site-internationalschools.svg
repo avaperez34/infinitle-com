@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 72" role="img" aria-label="InternationalSchools.ae">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E6D3A3"/><stop offset=".5" stop-color="#C6A15B"/><stop offset="1" stop-color="#9C7A3C"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(2,4)">
+    <circle cx="32" cy="34" r="22" fill="#0E1726"/>
+    <g fill="none" stroke="url(#g)" stroke-width="1.6" stroke-linecap="round">
+      <circle cx="32" cy="34" r="22"/><ellipse cx="32" cy="34" rx="9.5" ry="22"/>
+      <path d="M10 34h44M13.5 23h37M13.5 45h37M32 12v44"/>
+    </g>
+    <path d="M32 3 8 13l24 10 24-10z" fill="url(#g)"/>
+    <path d="M18 17.4v6.2c0 2.6 6.3 5.4 14 5.4s14-2.8 14-5.4v-6.2L32 23z" fill="#0E1726" stroke="url(#g)" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M52 14.6v9.6" stroke="url(#g)" stroke-width="1.6" stroke-linecap="round"/><circle cx="52" cy="25.6" r="1.8" fill="url(#g)"/>
+  </g>
+  <text x="80" y="40" font-family="'Playfair Display', Georgia, 'Times New Roman', serif" font-size="30" font-weight="600" fill="#0E1726" letter-spacing=".2">International<tspan fill="#0E1726" font-weight="400" font-style="italic">Schools</tspan><tspan fill="#B08D4C" font-weight="600">.ae</tspan></text>
+  <text x="81" y="60" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="9.6" letter-spacing="2.4" fill="#6B7280">THE UAE INTERNATIONAL SCHOOLS DIRECTORY</text>
+</svg>
