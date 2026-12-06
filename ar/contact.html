@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اتصل بنا — Infinitle</title>
+<meta name="description" content="تواصل مع إنفينتل، ناشر Infinitle، عبر نموذج الاتصال.">
+<link rel="canonical" href="https://infinitle.com/ar/contact.html">
+<link rel="alternate" hreflang="en" href="https://infinitle.com/contact.html"><link rel="alternate" hreflang="ar" href="https://infinitle.com/ar/contact.html"><link rel="alternate" hreflang="x-default" href="https://infinitle.com/contact.html">
+<link rel="alternate" type="application/json" href="/network.json">
+<meta name="theme-color" content="#050914"><meta name="robots" content="index,follow">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Infinitle"><meta property="og:locale" content="ar_AE">
+<meta property="og:title" content="اتصل بنا — Infinitle"><meta property="og:description" content="تواصل مع إنفينتل، ناشر Infinitle، عبر نموذج الاتصال."><meta property="og:url" content="https://infinitle.com/ar/contact.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"خريطة الموقع","url":"https://infinitle.com/ar/contact.html","isPartOf":{"@id":"https://infinitle.com/ar/#website"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://infinitle.com/ar/"},{"@type":"ListItem","position":2,"name":"خريطة الموقع","item":"https://infinitle.com/ar/contact.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="site-header"><div class="container">
+<a class="brand" href="./" aria-label="Infinitle"><img src="../assets/img/logo.svg" alt="Infinitle" width="215" height="48"></a>
+<nav class="nav" aria-label="الأقسام"><a href="./#network">الشبكة</a><a href="./#how">كيف تعمل</a><a href="./#agent">الوكيل الذكي</a><a href="./#partners">الشركاء</a></nav>
+<div class="lang-switch" translate="no"><a href="../contact.html" hreflang="en" lang="en">EN</a><span class="sep">|</span><span lang="ar" aria-current="true">العربية</span></div>
+<a class="hdr-cta" href="./#partners">شراكة</a>
+</div></header><main id="main"><section class="sm legal-page"><div class="container"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">الرئيسية</a> <span>/</span> <span aria-current="page">اتصل بنا</span></nav><h1 class="ptitle">اتصل بنا</h1><p class="lede">تواصل مع إنفينتل، ناشر Infinitle. املأ النموذج أدناه وسنعود إليك عبر عنوان البريد الذي تكتبه.</p><form id="inf-contact" class="inf-contact" method="POST" action="https://formsubmit.co/f742e86f1696e33f5082bdb51683e17e" novalidate>
+  <div class="inf-honey" aria-hidden="true">
+    <label>Website <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
+  </div>
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="_template" value="table">
+  <div class="field">
+    <label for="inf-c-name">الاسم</label>
+    <input id="inf-c-name" type="text" name="name" required autocomplete="name" maxlength="200">
+  </div>
+  <div class="field">
+    <label for="inf-c-email">البريد الإلكتروني</label>
+    <input id="inf-c-email" type="email" name="email" required autocomplete="email" maxlength="200">
+  </div>
+  <div class="field">
+    <label for="inf-c-subject">الموضوع</label>
+    <select id="inf-c-subject" name="subject" required>
+      <option value="General">عام</option>
+<option value="Advertising &amp; sponsorship">إعلان ورعاية</option>
+<option value="Listing correction">تصحيح قائمة</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="inf-c-message">الرسالة</label>
+    <textarea id="inf-c-message" name="message" required maxlength="8000"></textarea>
+  </div>
+  <button class="inf-contact-btn" type="submit">إرسال الرسالة</button>
+</form>
+<div class="inf-contact-thanks" hidden role="status"></div>
+<div class="inf-contact-error" hidden role="alert"></div>
+<script>
+(function(){
+  var form = document.getElementById("inf-contact");
+  if (!form) return;
+  var thanks = document.querySelector(".inf-contact-thanks");
+  var err = document.querySelector(".inf-contact-error");
+  var endpoint = "https://formsubmit.co/ajax/f742e86f1696e33f5082bdb51683e17e";
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var honey = form.querySelector('input[name="_honey"]');
+    if (honey && honey.value) return;
+    if (!form.reportValidity()) return;
+    var name = form.name.value.trim();
+    var email = form.email.value.trim();
+    var subject = form.subject.value;
+    var message = form.message.value.trim();
+    var btn = form.querySelector('button[type="submit"]');
+    if (btn) btn.disabled = true;
+    if (err) { err.hidden = true; err.textContent = ""; }
+    fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        name: name,
+        email: email,
+        subject: subject,
+        message: message,
+        site: "Infinitle",
+        _subject: "Infinitle: " + subject,
+        _template: "table",
+        _captcha: "false",
+        _replyto: email
+      })
+    }).then(function(r){
+      return r.json().then(function(j){ return { ok: r.ok, j: j }; }, function(){ return { ok: r.ok, j: {} }; });
+    }).then(function(res){
+      var j = res.j || {};
+      var text = ((j.success || j.message || j.error || "") + "").toString().toLowerCase();
+      var pending = text.indexOf("confirm") !== -1 || text.indexOf("activat") !== -1 || text.indexOf("first") !== -1;
+      var failed = !res.ok || String(j.success) === "false" || j.error;
+      if (failed && !pending) {
+        if (btn) btn.disabled = false;
+        if (err) { err.hidden = false; err.textContent = "تعذّر إرسال الرسالة. يُرجى المحاولة مرة أخرى بعد قليل."; }
+        return;
+      }
+      form.hidden = true;
+      if (thanks) {
+        thanks.hidden = false;
+        thanks.textContent = pending ? "شكراً لك. إذا كانت هذه أول رسالة يرسلها هذا النموذج، فقد يحتاج ناشر الموقع إلى تأكيد النموذج من البريد الإلكتروني قبل أن تصل الرسائل بالكامل." : "شكراً لك. تم إرسال رسالتك.";
+      }
+    }).catch(function(){
+      if (btn) btn.disabled = false;
+      if (err) { err.hidden = false; err.textContent = "تعذّر إرسال الرسالة. يُرجى المحاولة مرة أخرى بعد قليل."; }
+    });
+  });
+})();
+</script></div></section></main>
+<footer class="site-footer"><div class="container">
+<div class="foot"><div><a class="brand" href="./"><img src="../assets/img/logo.svg" alt="Infinitle" width="215" height="48" loading="lazy"></a><p>قلب شبكة إنفينيتل — أدلة موثوقة ثنائية اللغة للخليج، مترابطة ومحدّثة كل أسبوع.</p></div>
+<nav class="inf-net" aria-label="شبكة إنفينيتل"><span class="inf-net-label">شبكة إنفينيتل</span><ul class="inf-net-list"><li><a href="https://internationalschools.ae/ar/">المدارس الدولية</a></li><li><a href="https://gulfproperty.ae/ar/">عقارات الخليج</a></li><li><a href="https://finedining.ae/ar/">المطاعم الراقية</a></li><li><a href="https://uaefz.ae/ar/">المناطق الحرة</a></li><li><a href="https://antiaging.ae/ar/">عيادات التجميل</a></li><li><a href="https://surgeons.ae/ar/">الجراحة والتأمين</a></li><li><a href="https://oldmoney.ae/ar/">أسلوب المال العريق</a></li></ul></nav><nav class="inf-legal" aria-label="قانوني"><a href="privacy.html">الخصوصية</a><span aria-hidden="true"> · </span><a href="contact.html">اتصل بنا</a></nav></div>
+<div class="fbar"><span>© 2026 إنفينيتل · <a href="https://x.com/infinitleagent" rel="me noopener" class="ltr">@infinitleagent</a></span>
+<span><a href="privacy.html">الخصوصية</a> · <a href="contact.html">تواصل</a> · <a href="sitemap.html">خريطة الموقع</a></span></div>
+</div></footer>
+</body></html>

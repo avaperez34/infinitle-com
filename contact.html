@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact — Infinitle</title>
+<meta name="description" content="Contact Infinitle, the publisher of Infinitle, using the contact form.">
+<link rel="canonical" href="https://infinitle.com/contact.html">
+<link rel="alternate" hreflang="en" href="https://infinitle.com/contact.html"><link rel="alternate" hreflang="ar" href="https://infinitle.com/ar/contact.html"><link rel="alternate" hreflang="x-default" href="https://infinitle.com/contact.html">
+<link rel="alternate" type="application/json" href="/network.json">
+<meta name="theme-color" content="#050914"><meta name="robots" content="index,follow">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Infinitle"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="Contact — Infinitle"><meta property="og:description" content="Contact Infinitle, the publisher of Infinitle, using the contact form."><meta property="og:url" content="https://infinitle.com/contact.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Sitemap","url":"https://infinitle.com/contact.html","isPartOf":{"@id":"https://infinitle.com/#website"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://infinitle.com/"},{"@type":"ListItem","position":2,"name":"Sitemap","item":"https://infinitle.com/contact.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="container">
+<a class="brand" href="./" aria-label="Infinitle"><img src="assets/img/logo.svg" alt="Infinitle" width="215" height="48"></a>
+<nav class="nav" aria-label="Sections"><a href="./#network">Network</a><a href="./#how">How it works</a><a href="./#agent">AI agent</a><a href="./#partners">Partners</a></nav>
+<div class="lang-switch" translate="no"><span lang="en" aria-current="true">EN</span><span class="sep">|</span><a href="ar/contact.html" hreflang="ar" lang="ar">العربية</a></div>
+<a class="hdr-cta" href="./#partners">Partner</a>
+</div></header><main id="main"><section class="sm legal-page"><div class="container"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <span aria-current="page">Contact</span></nav><h1 class="ptitle">Contact</h1><p class="lede">Contact Infinitle, the publisher of Infinitle. Use the form below and we will reply to the email address you enter.</p><form id="inf-contact" class="inf-contact" method="POST" action="https://formsubmit.co/f742e86f1696e33f5082bdb51683e17e" novalidate>
+  <div class="inf-honey" aria-hidden="true">
+    <label>Website <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
+  </div>
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="_template" value="table">
+  <div class="field">
+    <label for="inf-c-name">Name</label>
+    <input id="inf-c-name" type="text" name="name" required autocomplete="name" maxlength="200">
+  </div>
+  <div class="field">
+    <label for="inf-c-email">Email</label>
+    <input id="inf-c-email" type="email" name="email" required autocomplete="email" maxlength="200">
+  </div>
+  <div class="field">
+    <label for="inf-c-subject">Subject</label>
+    <select id="inf-c-subject" name="subject" required>
+      <option value="General">General</option>
+<option value="Advertising &amp; sponsorship">Advertising &amp; sponsorship</option>
+<option value="Listing correction">Listing correction</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="inf-c-message">Message</label>
+    <textarea id="inf-c-message" name="message" required maxlength="8000"></textarea>
+  </div>
+  <button class="inf-contact-btn" type="submit">Send message</button>
+</form>
+<div class="inf-contact-thanks" hidden role="status"></div>
+<div class="inf-contact-error" hidden role="alert"></div>
+<script>
+(function(){
+  var form = document.getElementById("inf-contact");
+  if (!form) return;
+  var thanks = document.querySelector(".inf-contact-thanks");
+  var err = document.querySelector(".inf-contact-error");
+  var endpoint = "https://formsubmit.co/ajax/f742e86f1696e33f5082bdb51683e17e";
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var honey = form.querySelector('input[name="_honey"]');
+    if (honey && honey.value) return;
+    if (!form.reportValidity()) return;
+    var name = form.name.value.trim();
+    var email = form.email.value.trim();
+    var subject = form.subject.value;
+    var message = form.message.value.trim();
+    var btn = form.querySelector('button[type="submit"]');
+    if (btn) btn.disabled = true;
+    if (err) { err.hidden = true; err.textContent = ""; }
+    fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        name: name,
+        email: email,
+        subject: subject,
+        message: message,
+        site: "Infinitle",
+        _subject: "Infinitle: " + subject,
+        _template: "table",
+        _captcha: "false",
+        _replyto: email
+      })
+    }).then(function(r){
+      return r.json().then(function(j){ return { ok: r.ok, j: j }; }, function(){ return { ok: r.ok, j: {} }; });
+    }).then(function(res){
+      var j = res.j || {};
+      var text = ((j.success || j.message || j.error || "") + "").toString().toLowerCase();
+      var pending = text.indexOf("confirm") !== -1 || text.indexOf("activat") !== -1 || text.indexOf("first") !== -1;
+      var failed = !res.ok || String(j.success) === "false" || j.error;
+      if (failed && !pending) {
+        if (btn) btn.disabled = false;
+        if (err) { err.hidden = false; err.textContent = "Sorry, the message could not be sent. Please try again in a moment."; }
+        return;
+      }
+      form.hidden = true;
+      if (thanks) {
+        thanks.hidden = false;
+        thanks.textContent = pending ? "Thank you. If this is the first message sent through this form, the site publisher may need to confirm the form from email before messages are fully delivered." : "Thank you. Your message has been sent.";
+      }
+    }).catch(function(){
+      if (btn) btn.disabled = false;
+      if (err) { err.hidden = false; err.textContent = "Sorry, the message could not be sent. Please try again in a moment."; }
+    });
+  });
+})();
+</script></div></section></main>
+<footer class="site-footer"><div class="container">
+<div class="foot"><div><a class="brand" href="./"><img src="assets/img/logo.svg" alt="Infinitle" width="215" height="48" loading="lazy"></a><p>The core of the Infinitle network — trusted, bilingual guides for the Gulf, connected and updated every week.</p></div>
+<nav class="inf-net" aria-label="Infinitle network"><span class="inf-net-label">Infinitle network</span><ul class="inf-net-list"><li><a href="https://internationalschools.ae/">International schools</a></li><li><a href="https://gulfproperty.ae/">Gulf property</a></li><li><a href="https://finedining.ae/">Fine dining</a></li><li><a href="https://uaefz.ae/">Free zones</a></li><li><a href="https://antiaging.ae/">Aesthetic clinics</a></li><li><a href="https://surgeons.ae/">Surgery &amp; insurance</a></li><li><a href="https://oldmoney.ae/">Old money style</a></li></ul></nav><nav class="inf-legal" aria-label="Legal"><a href="privacy.html">Privacy</a><span aria-hidden="true"> · </span><a href="contact.html">Contact</a></nav></div>
+<div class="fbar"><span>© 2026 Infinitle · <a href="https://x.com/infinitleagent" rel="me noopener" class="ltr">@infinitleagent</a></span>
+<span><a href="privacy.html">Privacy</a> · <a href="contact.html">Contact</a> · <a href="sitemap.html">Sitemap</a></span></div>
+</div></footer>
+</body></html>
