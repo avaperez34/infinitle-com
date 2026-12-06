@@ -128,3 +128,27 @@ html[lang=ar] h2{line-height:1.35}
 .crumbs{font-size:13px;margin:0 0 16px;color:var(--mut)}
 .crumbs a{color:inherit}
 .crumbs span[aria-hidden]{margin:0 6px;opacity:.6}
+
+/* Infinitle legal pages */
+.site-footer .inf-legal{margin:10px 0 0;padding:0;font-size:13.5px;line-height:1.4;opacity:.92}
+.site-footer .inf-legal a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.35)}
+.site-footer .inf-legal a:hover{text-decoration-color:currentColor}
+.site-footer .fbar + .inf-legal,.site-footer .legal + .inf-legal{margin-top:10px}
+.inf-contact{position:relative;max-width:36rem;margin:1.5rem 0 2.5rem}
+.inf-contact .field{margin:0 0 1rem}
+.inf-contact label{display:block;font-weight:600;margin:0 0 .35rem}
+.inf-contact input[type=text],
+.inf-contact input[type=email],
+.inf-contact select,
+.inf-contact textarea{width:100%;max-width:100%;box-sizing:border-box;padding:.65rem .75rem;font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:6px;opacity:.95}
+.inf-contact textarea{min-height:10rem;resize:vertical}
+.inf-contact-btn{appearance:none;cursor:pointer;font:inherit;font-weight:600;padding:.7rem 1.2rem;border:0;border-radius:6px;background:#111;color:#fff}
+.inf-contact-btn:disabled{opacity:.6;cursor:wait}
+.inf-contact-thanks,.inf-contact-error{margin:1.5rem 0;padding:1rem 1.1rem;border-radius:8px}
+.inf-contact-thanks{border:1px solid currentColor}
+.inf-contact-error{border:1px solid currentColor}
+.inf-contact .inf-honey{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.inf-prose .updated{opacity:.75;font-size:.92em;margin-top:2rem}
+@media (max-width:640px){
+  .site-footer .inf-legal{margin-top:8px}
+}
