@@ -1,5 +1,5 @@
 /* Infinitle hero: "bricks in motion". Canvas 2D, no libraries.
-   Bricks fly in and assemble an infinity (lemniscate) ring of 30 slots; the 7 live sites are lit nodes,
+   Bricks fly in and assemble an infinity (lemniscate) ring of up to 15 Infinitle-owned slots; live sites are lit nodes,
    the rest are "coming" outlines. A core brick sits at the crossing; data packets run along the ring and spokes. */
 (function () {
   'use strict';
@@ -10,7 +10,7 @@
   var RTL = document.documentElement.dir === 'rtl';
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var FONT = RTL ? "'IBM Plex Sans Arabic',system-ui,sans-serif" : "Sora,system-ui,sans-serif";
-  var SLOTS = D.slots || 30, nodes = D.nodes, TAU = Math.PI * 2;
+  var SLOTS = D.slots || 15, nodes = D.nodes, TAU = Math.PI * 2;
   var W = 0, H = 0, dpr = 1, R = 1, SZ = 1, small = false, cx = 0, cy = 0;
 
   // ---- geometry: lemniscate sampled by arc length ----
