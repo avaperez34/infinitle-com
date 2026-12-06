@@ -2,7 +2,9 @@
  "name": "Infinitle",
  "url": "https://infinitle.com/",
  "updated": "2026-12-06",
- "goal_sites": 30,
+ "owned_site_cap": 15,
+ "goal_sites": 15,
+ "partners_may_join": true,
  "total_sitemap_pages": 3066,
  "sites": [
   {
@@ -108,14 +110,6 @@
    "sitemap_pages_en": 29,
    "sitemap_pages_ar": 29,
    "sitemap": "https://elites.ae/sitemap.xml"
-  },
-  {
-   "id": "polybeing",
-   "name": "PolyBeing.com",
-   "url": "https://polybeing.com/",
-   "topic": "AI safety",
-   "status": "coming_soon",
-   "description": "Solutions for AI and superintelligence safety and governance. Coming soon."
   }
  ]
 }
