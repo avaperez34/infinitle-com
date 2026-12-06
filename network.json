@@ -97,14 +97,6 @@
    "sitemap": "https://oldmoney.ae/sitemap.xml"
   },
   {
-   "id": "polybeing",
-   "name": "PolyBeing.com",
-   "url": "https://polybeing.com/",
-   "topic": "AI safety",
-   "status": "coming_soon",
-   "description": "Solutions for AI and superintelligence safety and governance."
-  },
-  {
    "id": "elites",
    "name": "Elites.ae",
    "url": "https://elites.ae/",
@@ -116,6 +108,14 @@
    "sitemap_pages_en": 29,
    "sitemap_pages_ar": 29,
    "sitemap": "https://elites.ae/sitemap.xml"
+  },
+  {
+   "id": "polybeing",
+   "name": "PolyBeing.com",
+   "url": "https://polybeing.com/",
+   "topic": "AI safety",
+   "status": "coming_soon",
+   "description": "Solutions for AI and superintelligence safety and governance. Coming soon."
   }
  ]
 }
