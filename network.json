@@ -1,9 +1,9 @@
 {
  "name": "Infinitle",
  "url": "https://infinitle.com/",
- "updated": "2026-12-05",
+ "updated": "2026-12-06",
  "goal_sites": 30,
- "total_sitemap_pages": 3008,
+ "total_sitemap_pages": 3066,
  "sites": [
   {
    "id": "internationalschools",
@@ -103,6 +103,19 @@
    "topic": "AI safety",
    "status": "coming_soon",
    "description": "Solutions for AI and superintelligence safety and governance."
+  },
+  {
+   "id": "elites",
+   "name": "Elites.ae",
+   "url": "https://elites.ae/",
+   "arabic_url": "https://elites.ae/ar/",
+   "topic": "Luxury services",
+   "listings": 60,
+   "listing_type": "luxury service providers",
+   "sitemap_pages": 58,
+   "sitemap_pages_en": 29,
+   "sitemap_pages_ar": 29,
+   "sitemap": "https://elites.ae/sitemap.xml"
   }
  ]
 }
