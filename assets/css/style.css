@@ -115,3 +115,16 @@ html[lang=ar] h2{line-height:1.35}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 .no-js .rv{opacity:1;transform:none}
+
+/* Human-readable sitemap */
+.sm{padding:48px 0 72px}
+.sm .lede{max-width:62ch;color:var(--mut,#8aa0b5);margin:0 0 28px}
+.sm .ptitle{font-size:clamp(28px,4vw,40px);margin:0 0 12px}
+.sm-sec{margin:8px 0 36px}
+.sm-sec h2{font-size:22px;margin:0 0 12px}
+.sm-count{opacity:.6;font-weight:500;font-size:0.85em}
+.sm-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 28px;margin:0;padding:0;list-style:none}
+.sm-list li{margin:0;padding:0;line-height:1.5}
+.crumbs{font-size:13px;margin:0 0 16px;color:var(--mut)}
+.crumbs a{color:inherit}
+.crumbs span[aria-hidden]{margin:0 6px;opacity:.6}
