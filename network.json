@@ -95,6 +95,14 @@
    "sitemap_pages_en": 22,
    "sitemap_pages_ar": 20,
    "sitemap": "https://oldmoney.ae/sitemap.xml"
+  },
+  {
+   "id": "polybeing",
+   "name": "PolyBeing.com",
+   "url": "https://polybeing.com/",
+   "topic": "AI safety",
+   "status": "coming_soon",
+   "description": "Solutions for AI and superintelligence safety and governance."
   }
  ]
 }
