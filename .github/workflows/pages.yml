@@ -31,6 +31,8 @@ jobs:
             tar -xzf "$t" && rm "$t"
           done
           ls -la assets/img || true
+      - name: Device-level GA opt-out (gtag + /notrack/)
+        run: python3 .github/scripts/patch_ga_notrack.py
       - name: Remove non-site files
         run: rm -rf .github
       - uses: actions/configure-pages@v5
