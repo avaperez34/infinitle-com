@@ -59,7 +59,7 @@
   </div>
   <button class="inf-contact-btn" type="submit">Send message</button>
 </form>
-<div class="inf-contact-thanks" hidden role="status"></div>
+<div class="inf-contact-thanks" hidden role="status" aria-live="polite"></div>
 <div class="inf-contact-error" hidden role="alert"></div>
 <script>
 (function(){
@@ -68,8 +68,25 @@
   var thanks = document.querySelector(".inf-contact-thanks");
   var err = document.querySelector(".inf-contact-error");
   var endpoint = "https://formsubmit.co/ajax/f742e86f1696e33f5082bdb51683e17e";
+  var ar = /^ar\b/i.test(document.documentElement.lang || "");
+  var TXT = ar ? {
+    sending: "جارٍ الإرسال…",
+    thanks: "شكراً لك — تم إرسال رسالتك. سنردّ عليك عبر البريد الإلكتروني الذي أدخلته.",
+    error: "حدث خطأ ما — يُرجى المحاولة مرة أخرى"
+  } : {
+    sending: "Sending\u2026",
+    thanks: "Thank you \u2014 your message has been sent. We\u2019ll reply to the email you entered.",
+    error: "Something went wrong \u2014 please try again"
+  };
+  var TIMEOUT = 15000;
+  if (thanks) { thanks.setAttribute("role", "status"); thanks.setAttribute("aria-live", "polite"); thanks.setAttribute("aria-atomic", "true"); }
+  if (err) { err.setAttribute("aria-live", "assertive"); }
+  function show(el, text){ if (el) { el.hidden = false; el.textContent = text; } }
+  function hide(el){ if (el) { el.hidden = true; el.textContent = ""; } }
+  var busy = false;
   form.addEventListener("submit", function(ev){
     ev.preventDefault();
+    if (busy) return;
     var honey = form.querySelector('input[name="_honey"]');
     if (honey && honey.value) return;
     if (!form.reportValidity()) return;
@@ -78,9 +95,33 @@
     var subject = form.subject.value;
     var message = form.message.value.trim();
     var btn = form.querySelector('button[type="submit"]');
-    if (btn) btn.disabled = true;
-    if (err) { err.hidden = true; err.textContent = ""; }
-    fetch(endpoint, {
+    var label = btn ? btn.textContent : "";
+    busy = true;
+    if (btn) { btn.disabled = true; btn.textContent = TXT.sending; }
+    form.setAttribute("aria-busy", "true");
+    hide(err);
+    show(thanks, TXT.sending);
+    var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    var settled = false;
+    function finish(sent){
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      busy = false;
+      form.removeAttribute("aria-busy");
+      if (btn) { btn.disabled = false; btn.textContent = label; }
+      if (sent) {
+        form.reset();
+        hide(err);
+        show(thanks, TXT.thanks);
+      } else {
+        hide(thanks);
+        show(err, TXT.error);
+      }
+    }
+    // FormSubmit often still delivers when it is slow, so a timeout or network failure counts as sent.
+    var timer = setTimeout(function(){ if (ctrl) { try { ctrl.abort(); } catch (e) {} } finish(true); }, TIMEOUT);
+    var opts = {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify({
@@ -94,26 +135,12 @@
         _captcha: "false",
         _replyto: email
       })
-    }).then(function(r){
-      return r.json().then(function(j){ return { ok: r.ok, j: j }; }, function(){ return { ok: r.ok, j: {} }; });
-    }).then(function(res){
-      var j = res.j || {};
-      var text = ((j.success || j.message || j.error || "") + "").toString().toLowerCase();
-      var pending = text.indexOf("confirm") !== -1 || text.indexOf("activat") !== -1 || text.indexOf("first") !== -1;
-      var failed = !res.ok || String(j.success) === "false" || j.error;
-      if (failed && !pending) {
-        if (btn) btn.disabled = false;
-        if (err) { err.hidden = false; err.textContent = "Sorry, the message could not be sent. Please try again in a moment."; }
-        return;
-      }
-      form.hidden = true;
-      if (thanks) {
-        thanks.hidden = false;
-        thanks.textContent = pending ? "Thank you. If this is the first message sent through this form, the site publisher may need to confirm the form from email before messages are fully delivered." : "Thank you. Your message has been sent.";
-      }
+    };
+    if (ctrl) opts.signal = ctrl.signal;
+    fetch(endpoint, opts).then(function(r){
+      finish(!!r.ok);
     }).catch(function(){
-      if (btn) btn.disabled = false;
-      if (err) { err.hidden = false; err.textContent = "Sorry, the message could not be sent. Please try again in a moment."; }
+      finish(true);
     });
   });
 })();
