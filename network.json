@@ -1,11 +1,11 @@
 {
  "name": "Infinitle",
  "url": "https://infinitle.com/",
- "updated": "2026-12-06",
+ "updated": "2026-12-18",
  "owned_site_cap": 15,
  "goal_sites": 15,
  "partners_may_join": true,
- "total_sitemap_pages": 3066,
+ "total_sitemap_pages": 3114,
  "sites": [
   {
    "id": "internationalschools",
@@ -110,6 +110,19 @@
    "sitemap_pages_en": 29,
    "sitemap_pages_ar": 29,
    "sitemap": "https://elites.ae/sitemap.xml"
+  },
+  {
+   "id": "dubaimesh",
+   "name": "DubaiMesh.com",
+   "url": "https://dubaimesh.com/",
+   "arabic_url": "https://dubaimesh.com/ar/",
+   "topic": "Dubai neighborhoods",
+   "listings": 18,
+   "listing_type": "Dubai neighborhoods",
+   "sitemap_pages": 48,
+   "sitemap_pages_en": 24,
+   "sitemap_pages_ar": 24,
+   "sitemap": "https://dubaimesh.com/sitemap.xml"
   }
  ]
 }
