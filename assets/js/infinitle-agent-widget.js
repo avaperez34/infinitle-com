@@ -1,0 +1,669 @@
+/* Infinitle Agent — Shared Cross-Network Search Widget (static, non-AI, EN + AR) */
+(function () {
+  'use strict';
+
+  if (window.__INFINITLE_AGENT_WIDGET__) return;
+  window.__INFINITLE_AGENT_WIDGET__ = true;
+
+  var HUB_ORIGIN = 'https://infinitle.com';
+  var CSS_URL = HUB_ORIGIN + '/assets/css/infinitle-agent-widget.css';
+  var SEARCH_BASE = HUB_ORIGIN + '/assets/search';
+
+  var scriptEl = document.currentScript || (function () {
+    var list = document.getElementsByTagName('script');
+    for (var i = list.length - 1; i >= 0; i--) {
+      if ((list[i].src || '').indexOf('infinitle-agent-widget.js') !== -1) return list[i];
+    }
+    return null;
+  })();
+
+  function detectLang() {
+    var attr = scriptEl && scriptEl.getAttribute('data-lang');
+    if (attr) return attr.toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en';
+    var docLang = (document.documentElement.lang || '').toLowerCase();
+    if (docLang.indexOf('ar') === 0) return 'ar';
+    if ((document.documentElement.dir || '').toLowerCase() === 'rtl') return 'ar';
+    var p = (location.pathname || '').toLowerCase();
+    if (p === '/ar' || p.indexOf('/ar/') === 0 || p.indexOf('/ar/') !== -1) return 'ar';
+    return 'en';
+  }
+
+  function detectSiteId() {
+    var attr = scriptEl && scriptEl.getAttribute('data-site');
+    if (attr) return attr.trim().toLowerCase();
+    var h = (location.hostname || '').toLowerCase().replace(/^www\./, '');
+    if (!h) return '';
+    return h.split('.')[0];
+  }
+
+  function isHomepage() {
+    var p = (location.pathname || '/').toLowerCase();
+    return p === '/' || p === '/index.html' || p === '/ar' || p === '/ar/' || p === '/ar/index.html';
+  }
+
+  var LANG = detectLang();
+  var SITE_ID = detectSiteId();
+  var IS_HOME = isHomepage();
+
+  var I18N = LANG === 'ar' ? {
+    brandName: 'Infinitle Agent',
+    brandSub: 'بحث الشبكة الكامل · 15 موقعاً',
+    placeholder: 'ابحث في جميع مواقع شبكة إنفينيتل (المدارس، الألماس، اليخوت، العقارات، الروبوتات…)',
+    placeholderCompact: 'ابحث في شبكة إنفينيتل (15 موقعاً)…',
+    searchBtn: 'بحث',
+    clearLabel: 'مسح البحث',
+    closeBtn: 'إغلاق',
+    tryLbl: 'جرّب:',
+    chips: ['ألماس', 'مدارس دولية', 'يخوت', 'المناطق الحرة', 'مطاعم فاخرة', 'روبوتات', 'G42'],
+    loading: 'جارٍ تحميل فهرس شبكة إنفينيتل…',
+    error: 'تعذّر تحميل فهرس الشبكة. حاول مجدداً.',
+    allSites: 'كل المواقع',
+    thisSite: 'هذا الموقع',
+    resultsCount: function (n, s) { return n + ' نتيجة عبر ' + s + (s === 1 ? ' موقع' : ' مواقع'); },
+    resultsInSite: function (n, name) { return n + ' نتيجة في ' + name; },
+    noResults: 'لا توجد نتائج مطابقة في الشبكة. جرّب كلمات أخرى.',
+    showMore: 'عرض المزيد',
+    openHub: 'فتح Infinitle Agent ↗',
+    bridgeTitle: 'نتائج شبكة Infinitle Agent',
+    readyMeta: function (docs, sites) { return 'مفهرس: ' + docs.toLocaleString('ar-EG') + ' صفحة عبر ' + sites + ' موقعاً'; }
+  } : {
+    brandName: 'Infinitle Agent',
+    brandSub: 'Full Network Search · 15 UAE Sites',
+    placeholder: 'Search all 15 Infinitle sites (schools, diamonds, superyachts, free zones, clinics, AI…)',
+    placeholderCompact: 'Search all 15 Infinitle network sites…',
+    searchBtn: 'Search',
+    clearLabel: 'Clear search',
+    closeBtn: 'Close',
+    tryLbl: 'Try:',
+    chips: ['diamonds', 'international schools', 'superyachts', 'free zones', 'fine dining', 'robots', 'G42'],
+    loading: 'Loading Infinitle network index…',
+    error: 'Could not load the network index. Please try again.',
+    allSites: 'All sites',
+    thisSite: 'This site',
+    resultsCount: function (n, s) { return n + (n === 1 ? ' result' : ' results') + ' across ' + s + (s === 1 ? ' site' : ' sites'); },
+    resultsInSite: function (n, name) { return n + (n === 1 ? ' result' : ' results') + ' in ' + name; },
+    noResults: 'No matching pages found across the Infinitle network. Try broader terms.',
+    showMore: 'Show more results',
+    openHub: 'Open Infinitle Agent ↗',
+    bridgeTitle: 'Infinitle Agent · Network results',
+    readyMeta: function (docs, sites) { return 'Indexed: ' + docs.toLocaleString('en-US') + ' pages across ' + sites + ' sites'; }
+  };
+
+  // Exact Infinitle infinity-loop mark from infinitle.com/assets/img/logo.svg
+  var LOGO_SVG =
+    '<svg class="iaw-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 48" aria-hidden="true">' +
+    '<defs><linearGradient id="iawG" x1="0" y1="0" x2="1" y2="0">' +
+    '<stop offset="0" stop-color="#38E1FF"/><stop offset=".55" stop-color="#7FA8FF"/><stop offset="1" stop-color="#E8C26A"/>' +
+    '</linearGradient></defs>' +
+    '<path d="M56 24L55.83 25.69 55.35 27.31 54.57 28.79 53.54 30.09 52.31 31.17 50.95 32.02 49.5 32.63 48.01 33.01 46.52 33.18 45.05 33.16 43.62 32.98 42.26 32.67 40.95 32.23 39.71 31.71 38.54 31.1 37.43 30.43 36.37 29.72 35.37 28.96 34.41 28.17 33.48 27.36 32.59 26.54 31.71 25.7 30.85 24.85 30 24 29.15 23.15 28.29 22.3 27.41 21.46 26.52 20.64 25.59 19.83 24.63 19.04 23.63 18.28 22.57 17.57 21.46 16.9 20.29 16.29 19.05 15.77 17.74 15.33 16.38 15.02 14.95 14.84 13.48 14.82 11.99 14.99 10.5 15.37 9.05 15.98 7.69 16.83 6.46 17.91 5.43 19.21 4.65 20.69 4.17 22.31 4 24 4.17 25.69 4.65 27.31 5.43 28.79 6.46 30.09 7.69 31.17 9.05 32.02 10.5 32.63 11.99 33.01 13.48 33.18 14.95 33.16 16.38 32.98 17.74 32.67 19.05 32.23 20.29 31.71 21.46 31.1 22.57 30.43 23.63 29.72 24.63 28.96 25.59 28.17 26.52 27.36 27.41 26.54 28.29 25.7 29.15 24.85 30 24 30.85 23.15 31.71 22.3 32.59 21.46 33.48 20.64 34.41 19.83 35.37 19.04 36.37 18.28 37.43 17.57 38.54 16.9 39.71 16.29 40.95 15.77 42.26 15.33 43.62 15.02 45.05 14.84 46.52 14.82 48.01 14.99 49.5 15.37 50.95 15.98 52.31 16.83 53.54 17.91 54.57 19.21 55.35 20.69 55.83 22.31 56 24Z" fill="none" stroke="url(#iawG)" stroke-width="3.6" stroke-linejoin="round"/>' +
+    '<rect x="27.4" y="21.4" width="5.2" height="5.2" rx="0.94" transform="rotate(45 30 24)" fill="#F2F6FF"/>' +
+    '<rect x="53.79" y="21.79" width="4.42" height="4.42" rx="0.8" transform="rotate(45 56 24)" fill="#38E1FF"/>' +
+    '<rect x="1.79" y="21.79" width="4.42" height="4.42" rx="0.8" transform="rotate(45 4 24)" fill="#E8C26A"/>' +
+    '</svg>';
+
+  function ensureCss() {
+    var links = document.querySelectorAll('link[rel="stylesheet"]');
+    for (var i = 0; i < links.length; i++) {
+      if ((links[i].href || '').indexOf('infinitle-agent-widget.css') !== -1) return;
+    }
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = CSS_URL;
+    document.head.appendChild(l);
+  }
+
+  var state = {
+    loaded: false,
+    loading: null,
+    sites: [],
+    siteByIdx: Object.create(null),
+    currentSiteIdx: -1,
+    docs: [],
+    tokenMap: Object.create(null),
+    vocab: [],
+    activeSite: 'all',
+    query: '',
+    lastMatches: [],
+    shown: 12
+  };
+
+  var DIACRITICS_AR = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g;
+  var NON_WORD = /[^\p{L}\p{N}]+/gu;
+
+  function normText(s) {
+    if (!s) return '';
+    var out = String(s).toLowerCase();
+    if (out.normalize) out = out.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    out = out.replace(DIACRITICS_AR, '')
+      .replace(/[أإآٱ]/g, 'ا')
+      .replace(/ة/g, 'ه')
+      .replace(/ى/g, 'ي')
+      .replace(/ؤ/g, 'و')
+      .replace(/ئ/g, 'ي');
+    return out;
+  }
+
+  function tokenize(s) {
+    var n = normText(s);
+    if (!n) return [];
+    var parts = n.split(NON_WORD);
+    var out = [];
+    for (var i = 0; i < parts.length; i++) {
+      if (parts[i].length >= 2) out.push(parts[i]);
+    }
+    return out;
+  }
+
+  function editDist(a, b, maxDist) {
+    var la = a.length, lb = b.length;
+    if (Math.abs(la - lb) > maxDist) return maxDist + 1;
+    if (a === b) return 0;
+    var prev = new Array(lb + 1);
+    var curr = new Array(lb + 1);
+    for (var j = 0; j <= lb; j++) prev[j] = j;
+    for (var i = 1; i <= la; i++) {
+      curr[0] = i;
+      var rowMin = i;
+      var ca = a.charCodeAt(i - 1);
+      for (var j2 = 1; j2 <= lb; j2++) {
+        var cost = ca === b.charCodeAt(j2 - 1) ? 0 : 1;
+        var v = prev[j2] + 1;
+        var ins = curr[j2 - 1] + 1;
+        var sub = prev[j2 - 1] + cost;
+        if (ins < v) v = ins;
+        if (sub < v) v = sub;
+        curr[j2] = v;
+        if (v < rowMin) rowMin = v;
+      }
+      if (rowMin > maxDist) return maxDist + 1;
+      var tmp = prev; prev = curr; curr = tmp;
+    }
+    return prev[lb];
+  }
+
+  function ensureIndex() {
+    if (state.loaded) return Promise.resolve();
+    if (state.loading) return state.loading;
+    state.loading = fetch(SEARCH_BASE + '/' + LANG + '/index.json', { mode: 'cors' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (data) {
+        state.sites = data.sites || [];
+        state.siteByIdx = Object.create(null);
+        state.currentSiteIdx = -1;
+        for (var s = 0; s < state.sites.length; s++) {
+          var so = state.sites[s];
+          state.siteByIdx[so.i] = so;
+          if (SITE_ID && so.id === SITE_ID) state.currentSiteIdx = so.i;
+        }
+        var rawDocs = data.docs || [];
+        var tokenMap = Object.create(null);
+        var docs = new Array(rawDocs.length);
+        for (var i = 0; i < rawDocs.length; i++) {
+          var r = rawDocs[i];
+          var nt = normText(r[2]);
+          var nd = normText(r[3]);
+          var nk = normText(r[4]);
+          docs[i] = { i: i, s: r[0], u: r[1], t: r[2], d: r[3], k: r[4], nt: nt, nd: nd, nk: nk };
+          var seen = Object.create(null);
+          var toks = tokenize(nt + ' ' + nk + ' ' + nd);
+          for (var j = 0; j < toks.length; j++) {
+            var tk = toks[j];
+            if (!seen[tk]) {
+              seen[tk] = 1;
+              if (!tokenMap[tk]) tokenMap[tk] = [];
+              tokenMap[tk].push(i);
+            }
+          }
+        }
+        state.docs = docs;
+        state.tokenMap = tokenMap;
+        state.vocab = Object.keys(tokenMap);
+        state.loaded = true;
+      })
+      .catch(function (err) {
+        state.loading = null;
+        throw err;
+      });
+    return state.loading;
+  }
+
+  function expandToken(qTok) {
+    var hits = [];
+    if (state.tokenMap[qTok]) hits.push({ tok: qTok, w: 1.0 });
+    var vocab = state.vocab;
+    var qLen = qTok.length;
+    var maxEd = qLen >= 7 ? 2 : (qLen >= 4 ? 1 : 0);
+    for (var i = 0; i < vocab.length; i++) {
+      var v = vocab[i];
+      if (v === qTok) continue;
+      if (qLen >= 3 && v.indexOf(qTok) === 0) {
+        hits.push({ tok: v, w: 0.78 });
+      } else if (maxEd > 0 && Math.abs(v.length - qLen) <= maxEd && v.charCodeAt(0) === qTok.charCodeAt(0)) {
+        var dist = editDist(qTok, v, maxEd);
+        if (dist <= maxEd) hits.push({ tok: v, w: dist === 1 ? 0.58 : 0.36 });
+      }
+    }
+    return hits;
+  }
+
+  function searchDocs(rawQuery) {
+    var nq = normText(rawQuery).trim();
+    var qTokens = tokenize(nq);
+    if (!qTokens.length) return [];
+
+    var scores = Object.create(null);
+    var matchedTermCount = Object.create(null);
+
+    for (var t = 0; t < qTokens.length; t++) {
+      var expanded = expandToken(qTokens[t]);
+      var bestForDoc = Object.create(null);
+      for (var e = 0; e < expanded.length; e++) {
+        var term = expanded[e].tok;
+        var tw = expanded[e].w;
+        var postings = state.tokenMap[term];
+        if (!postings) continue;
+        var idf = Math.log(1 + state.docs.length / (postings.length + 1));
+        for (var p = 0; p < postings.length; p++) {
+          var docIdx = postings[p];
+          var doc = state.docs[docIdx];
+          var fieldW = 1.0;
+          if (doc.nt.indexOf(term) !== -1) fieldW = 6.0;
+          else if (doc.nk.indexOf(term) !== -1) fieldW = 3.2;
+          else if (doc.nd.indexOf(term) !== -1) fieldW = 2.0;
+          var s = tw * fieldW * idf;
+          if (!bestForDoc[docIdx] || s > bestForDoc[docIdx]) bestForDoc[docIdx] = s;
+        }
+      }
+      for (var k in bestForDoc) {
+        scores[k] = (scores[k] || 0) + bestForDoc[k];
+        matchedTermCount[k] = (matchedTermCount[k] || 0) + 1;
+      }
+    }
+
+    var results = [];
+    var totalTerms = qTokens.length;
+    for (var idxStr in scores) {
+      var docIdx2 = Number(idxStr);
+      var doc2 = state.docs[docIdx2];
+      var cov = matchedTermCount[idxStr] / totalTerms;
+      var score = scores[idxStr] * (0.4 + 0.6 * cov * cov);
+      if (totalTerms > 1) {
+        if (doc2.nt.indexOf(nq) !== -1) score *= 2.1;
+        else if (doc2.nk.indexOf(nq) !== -1 || doc2.nd.indexOf(nq) !== -1) score *= 1.45;
+      }
+      if ((doc2.u.indexOf('privacy') !== -1 || doc2.u.indexOf('sitemap') !== -1) && nq.indexOf('privacy') === -1 && nq.indexOf('خصوصي') === -1) {
+        score *= 0.35;
+      }
+      var isLocal = (state.currentSiteIdx !== -1 && doc2.s === state.currentSiteIdx);
+      results.push({ doc: doc2, score: score, isLocal: isLocal });
+    }
+
+    // Current site results first (when strong match), otherwise ranked by relevance across all sites
+    results.sort(function (a, b) {
+      if (a.isLocal !== b.isLocal) return a.isLocal ? -1 : 1;
+      if (b.score !== a.score) return b.score - a.score;
+      return a.doc.i - b.doc.i;
+    });
+    return results;
+  }
+
+  function esc(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function highlight(text, qTokens) {
+    var safe = esc(text);
+    if (!qTokens.length) return safe;
+    var pats = [];
+    for (var i = 0; i < qTokens.length; i++) {
+      if (qTokens[i].length >= 2) pats.push(qTokens[i].replace(/[.*+?^$()|[\]\\]/g, '\\$&'));
+    }
+    if (!pats.length) return safe;
+    try {
+      return safe.replace(new RegExp('(' + pats.join('|') + ')', 'gi'), '<mark>$1</mark>');
+    } catch (e) {
+      return safe;
+    }
+  }
+
+  function docUrl(doc) {
+    var site = state.siteByIdx[doc.s];
+    if (!site) return doc.u;
+    return site.base.replace(/\/$/, '') + (doc.u.charAt(0) === '/' ? doc.u : '/' + doc.u);
+  }
+
+  function renderCardsHtml(matches, qTokens, limit) {
+    if (!matches.length) {
+      return '<div class="iaw-empty">' + esc(I18N.noResults) + '</div>';
+    }
+    var n = Math.min(matches.length, limit);
+    var out = '';
+    for (var i = 0; i < n; i++) {
+      var m = matches[i];
+      var d = m.doc;
+      var site = state.siteByIdx[d.s] || { name: 'Infinitle', color: '#38E1FF' };
+      var url = docUrl(d);
+      var extAttr = m.isLocal ? '' : ' target="_blank" rel="noopener"';
+      out += '<a class="iaw-card' + (m.isLocal ? ' iaw-local' : '') + '" href="' + esc(url) + '"' + extAttr + '>' +
+        '<div class="iaw-card-meta">' +
+        '<span class="iaw-site-pill"><span class="iaw-flt-dot" style="background:' + esc(site.color || '#38E1FF') + '"></span>' + esc(site.name) + '</span>' +
+        (m.isLocal ? '<span class="iaw-local-tag">' + esc(I18N.thisSite) + '</span>' : '') +
+        '</div>' +
+        '<div class="iaw-card-title">' + highlight(d.t, qTokens) + '</div>' +
+        (d.d ? '<div class="iaw-card-desc">' + highlight(d.d, qTokens) + '</div>' : '') +
+        '</a>';
+    }
+    return out;
+  }
+
+  function buildBar() {
+    var bar = document.createElement('section');
+    bar.className = 'iaw-bar' + (IS_HOME ? ' iaw-home' : ' iaw-inner-page');
+    bar.setAttribute('aria-label', 'Infinitle Agent Network Search');
+    if (LANG === 'ar') bar.setAttribute('dir', 'rtl');
+
+    var hubUrl = HUB_ORIGIN + (LANG === 'ar' ? '/ar/#agent' : '/#agent');
+    var chipsHtml = '';
+    if (IS_HOME) {
+      chipsHtml = '<div class="iaw-chips"><span class="iaw-chips-lbl">' + esc(I18N.tryLbl) + '</span>';
+      for (var i = 0; i < I18N.chips.length; i++) {
+        chipsHtml += '<button type="button" class="iaw-chip" data-q="' + esc(I18N.chips[i]) + '">' + esc(I18N.chips[i]) + '</button>';
+      }
+      chipsHtml += '</div>';
+    }
+
+    bar.innerHTML =
+      '<div class="iaw-inner">' +
+        '<div class="iaw-row">' +
+          '<a class="iaw-brand" href="' + esc(hubUrl) + '" target="_blank" rel="noopener" aria-label="Infinitle Agent">' +
+            LOGO_SVG +
+            '<span class="iaw-brand-text">' +
+              '<span class="iaw-brand-name"><span class="iaw-dot"></span>' + esc(I18N.brandName) + '</span>' +
+              '<span class="iaw-brand-sub">' + esc(I18N.brandSub) + '</span>' +
+            '</span>' +
+          '</a>' +
+          '<form class="iaw-form" role="search" aria-label="' + esc(I18N.brandName) + '">' +
+            '<svg class="iaw-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>' +
+            '<input class="iaw-input" type="search" name="q" autocomplete="off" spellcheck="false" placeholder="' + esc(IS_HOME ? I18N.placeholder : I18N.placeholderCompact) + '" aria-label="' + esc(I18N.placeholder) + '">' +
+            '<button type="button" class="iaw-clear" aria-label="' + esc(I18N.clearLabel) + '" hidden>&times;</button>' +
+            '<button type="submit" class="iaw-submit">' + esc(I18N.searchBtn) + '</button>' +
+          '</form>' +
+        '</div>' +
+        chipsHtml +
+        '<div class="iaw-panel" hidden>' +
+          '<div class="iaw-panel-head">' +
+            '<div class="iaw-status" role="status" aria-live="polite"></div>' +
+            '<div class="iaw-panel-actions">' +
+              '<a class="iaw-hub-link" href="' + esc(hubUrl) + '" target="_blank" rel="noopener">' + esc(I18N.openHub) + '</a>' +
+              '<button type="button" class="iaw-close">' + esc(I18N.closeBtn) + '</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="iaw-filters" hidden></div>' +
+          '<div class="iaw-results"></div>' +
+          '<button type="button" class="iaw-more" hidden>' + esc(I18N.showMore) + '</button>' +
+        '</div>' +
+      '</div>';
+
+    var header = document.querySelector('header.site-header') || document.querySelector('header');
+    if (header && header.parentNode) {
+      header.parentNode.insertBefore(bar, header.nextSibling);
+    } else if (document.body.firstChild) {
+      document.body.insertBefore(bar, document.body.firstChild);
+    } else {
+      document.body.appendChild(bar);
+    }
+
+    var form = bar.querySelector('.iaw-form');
+    var input = bar.querySelector('.iaw-input');
+    var clearBtn = bar.querySelector('.iaw-clear');
+    var panel = bar.querySelector('.iaw-panel');
+    var statusEl = bar.querySelector('.iaw-status');
+    var filtersEl = bar.querySelector('.iaw-filters');
+    var resultsEl = bar.querySelector('.iaw-results');
+    var moreBtn = bar.querySelector('.iaw-more');
+    var closeBtn = bar.querySelector('.iaw-close');
+    var hubLink = bar.querySelector('.iaw-hub-link');
+
+    function renderMainResults() {
+      var qTokens = tokenize(state.query);
+      var all = state.lastMatches;
+      var filtered = state.activeSite === 'all' ? all : all.filter(function (m) {
+        var so = state.siteByIdx[m.doc.s];
+        return so && so.id === state.activeSite;
+      });
+
+      // Site filter pills
+      var counts = Object.create(null);
+      var siteSet = 0;
+      for (var i = 0; i < all.length; i++) {
+        var sIdx = all[i].doc.s;
+        if (!counts[sIdx]) siteSet++;
+        counts[sIdx] = (counts[sIdx] || 0) + 1;
+      }
+
+      if (all.length && siteSet > 1) {
+        var fltHtml = '<button type="button" class="iaw-flt' + (state.activeSite === 'all' ? ' is-active' : '') + '" data-site="all">' +
+          esc(I18N.allSites) + ' (' + all.length + ')</button>';
+        // Put current site pill first if present, then sorted by count desc
+        var sKeys = Object.keys(counts).map(Number).sort(function (a, b) {
+          if (a === state.currentSiteIdx) return -1;
+          if (b === state.currentSiteIdx) return 1;
+          return counts[b] - counts[a];
+        });
+        for (var j = 0; j < sKeys.length; j++) {
+          var so = state.siteByIdx[sKeys[j]];
+          if (!so) continue;
+          var lbl = LANG === 'ar' ? (so.short_ar || so.name) : (so.short || so.name);
+          fltHtml += '<button type="button" class="iaw-flt' + (state.activeSite === so.id ? ' is-active' : '') + '" data-site="' + esc(so.id) + '">' +
+            '<span class="iaw-flt-dot" style="background:' + esc(so.color || '#38E1FF') + '"></span>' +
+            esc(lbl) + ' (' + counts[sKeys[j]] + ')</button>';
+        }
+        filtersEl.innerHTML = fltHtml;
+        filtersEl.hidden = false;
+      } else {
+        filtersEl.innerHTML = '';
+        filtersEl.hidden = true;
+      }
+
+      if (state.activeSite === 'all') {
+        statusEl.textContent = I18N.resultsCount(all.length, siteSet);
+      } else {
+        var activeObj = null;
+        for (var s = 0; s < state.sites.length; s++) {
+          if (state.sites[s].id === state.activeSite) { activeObj = state.sites[s]; break; }
+        }
+        statusEl.textContent = I18N.resultsInSite(filtered.length, activeObj ? activeObj.name : state.activeSite);
+      }
+
+      hubLink.href = HUB_ORIGIN + (LANG === 'ar' ? '/ar/?q=' : '/?q=') + encodeURIComponent(state.query) + '#agent';
+      resultsEl.innerHTML = renderCardsHtml(filtered, qTokens, state.shown);
+      moreBtn.hidden = filtered.length <= state.shown;
+    }
+
+    function runQuery(raw) {
+      var q = String(raw || '').trim();
+      state.query = q;
+      clearBtn.hidden = !q;
+      if (!q) {
+        panel.hidden = true;
+        return;
+      }
+      panel.hidden = false;
+      state.activeSite = 'all';
+      state.shown = 12;
+      if (!state.loaded) {
+        statusEl.textContent = I18N.loading;
+        resultsEl.innerHTML = '';
+        filtersEl.hidden = true;
+        moreBtn.hidden = true;
+      }
+      ensureIndex().then(function () {
+        state.lastMatches = searchDocs(q);
+        renderMainResults();
+      }).catch(function () {
+        statusEl.textContent = I18N.error;
+      });
+    }
+
+    var timer = null;
+    input.addEventListener('focus', function () {
+      ensureIndex().catch(function () {});
+    });
+    input.addEventListener('input', function () {
+      clearBtn.hidden = !input.value.trim();
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        runQuery(input.value);
+      }, 150);
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      clearTimeout(timer);
+      runQuery(input.value);
+    });
+    clearBtn.addEventListener('click', function () {
+      input.value = '';
+      clearBtn.hidden = true;
+      panel.hidden = true;
+      input.focus();
+    });
+    closeBtn.addEventListener('click', function () {
+      panel.hidden = true;
+    });
+    moreBtn.addEventListener('click', function () {
+      state.shown += 12;
+      renderMainResults();
+    });
+    filtersEl.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('.iaw-flt') : null;
+      if (!btn) return;
+      state.activeSite = btn.getAttribute('data-site') || 'all';
+      state.shown = 12;
+      renderMainResults();
+    });
+    bar.addEventListener('click', function (e) {
+      var chip = e.target.closest ? e.target.closest('.iaw-chip') : null;
+      if (!chip) return;
+      var q = chip.getAttribute('data-q') || '';
+      input.value = q;
+      runQuery(q);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !panel.hidden) panel.hidden = true;
+    });
+
+    // Expose for local search bridge & programmatic verification
+    window.InfinitleAgentWidget = {
+      search: function (q) {
+        return ensureIndex().then(function () { return searchDocs(q); });
+      },
+      openQuery: function (q) {
+        input.value = q;
+        runQuery(q);
+      }
+    };
+
+    // Hook existing local site search inputs so typing "diamonds" on internationalschools.ae
+    // shows Synth.ae & full-network results right below that search box too!
+    hookLocalSearchInputs();
+  }
+
+  function hookLocalSearchInputs() {
+    var localInputs = document.querySelectorAll('input[type="search"]');
+    for (var i = 0; i < localInputs.length; i++) {
+      var inp = localInputs[i];
+      if (inp.closest && inp.closest('.iaw-bar')) continue;
+      attachBridge(inp);
+    }
+  }
+
+  function attachBridge(inp) {
+    var anchor = (inp.closest && (inp.closest('form') || inp.closest('.hero-search') || inp.closest('.search-bar') || inp.closest('.filter-bar'))) || inp.parentElement;
+    if (!anchor || !anchor.parentNode) return;
+
+    var bridge = document.createElement('div');
+    bridge.className = 'iaw-bridge';
+    bridge.hidden = true;
+    if (LANG === 'ar') bridge.setAttribute('dir', 'rtl');
+    bridge.innerHTML =
+      '<div class="iaw-bridge-head">' +
+        '<span class="iaw-bridge-title">' + LOGO_SVG + '<span>' + esc(I18N.bridgeTitle) + '</span></span>' +
+        '<span class="iaw-status"></span>' +
+      '</div>' +
+      '<div class="iaw-results"></div>';
+
+    anchor.parentNode.insertBefore(bridge, anchor.nextSibling);
+
+    var bStatus = bridge.querySelector('.iaw-status');
+    var bResults = bridge.querySelector('.iaw-results');
+    var bTimer = null;
+
+    function syncBridge(val) {
+      var q = String(val || '').trim();
+      if (q.length < 2) {
+        bridge.hidden = true;
+        return;
+      }
+      ensureIndex().then(function () {
+        var matches = searchDocs(q);
+        // Prefer cross-network matches if local site has 0, or show top network matches
+        if (!matches.length) {
+          bridge.hidden = true;
+          return;
+        }
+        var crossMatches = matches.filter(function (m) { return !m.isLocal; });
+        var hasLocal = matches.length > crossMatches.length;
+        // If local site has no matches (e.g. "diamonds" on internationalschools.ae), show up to 6 cross-network matches prominently!
+        // If local site has matches AND other sites also match, show up to 4 cross-network matches so local directory stays clean.
+        var toShow = hasLocal ? crossMatches.slice(0, 4) : matches.slice(0, 6);
+        if (!toShow.length) {
+          bridge.hidden = true;
+          return;
+        }
+        var sitesHit = Object.create(null);
+        for (var k = 0; k < matches.length; k++) sitesHit[matches[k].doc.s] = 1;
+        bStatus.textContent = I18N.resultsCount(matches.length, Object.keys(sitesHit).length);
+        bResults.innerHTML = renderCardsHtml(toShow, tokenize(q), toShow.length);
+        bridge.hidden = false;
+      }).catch(function () {
+        bridge.hidden = true;
+      });
+    }
+
+    inp.addEventListener('focus', function () {
+      ensureIndex().catch(function () {});
+    });
+    inp.addEventListener('input', function () {
+      clearTimeout(bTimer);
+      bTimer = setTimeout(function () { syncBridge(inp.value); }, 200);
+    });
+    var frm = inp.closest && inp.closest('form');
+    if (frm) {
+      frm.addEventListener('submit', function () {
+        clearTimeout(bTimer);
+        syncBridge(inp.value);
+      });
+    }
+    if (inp.value && inp.value.trim().length >= 2) {
+      syncBridge(inp.value);
+    }
+  }
+
+  function init() {
+    ensureCss();
+    buildBar();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
