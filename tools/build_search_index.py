@@ -173,6 +173,15 @@ SITES = [
         "color": "#06B6D4",
     },
     {
+        "id": "ai1",
+        "name": "AI1.ae",
+        "short": "UAE AI Index",
+        "short_ar": "مؤشر الذكاء الاصطناعي",
+        "domain": "ai1.ae",
+        "repo": "ai1-ae",
+        "color": "#818CF8",
+    },
+    {
         "id": "infinitle",
         "name": "Infinitle.com",
         "short": "Infinitle",

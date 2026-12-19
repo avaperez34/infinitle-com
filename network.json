@@ -5,7 +5,7 @@
  "owned_site_cap": 15,
  "goal_sites": 15,
  "partners_may_join": true,
- "total_sitemap_pages": 3342,
+ "total_sitemap_pages": 3384,
  "sites": [
   {
    "id": "internationalschools",
@@ -188,6 +188,19 @@
    "sitemap_pages_en": 19,
    "sitemap_pages_ar": 19,
    "sitemap": "https://synth.ae/sitemap.xml"
+  },
+  {
+   "id": "ai1",
+   "name": "AI1.ae",
+   "url": "https://ai1.ae/",
+   "arabic_url": "https://ai1.ae/ar/",
+   "topic": "UAE AI index",
+   "listings": 12,
+   "listing_type": "vetted UAE AI organizations & labs",
+   "sitemap_pages": 42,
+   "sitemap_pages_en": 21,
+   "sitemap_pages_ar": 21,
+   "sitemap": "https://ai1.ae/sitemap.xml"
   }
  ]
 }
