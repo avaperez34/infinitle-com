@@ -2,14 +2,30 @@
 <html lang="ar" dir="rtl">
 <head>
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-VZ3S67BTJV"></script>
 <script>
+(function(){
+  var mid = 'G-VZ3S67BTJV';
+  var k = 'infinitle_notrack';
+  try {
+    var q = new URLSearchParams(location.search).get('notrack');
+    if (q === '1') localStorage.setItem(k, '1');
+    if (q === '0') localStorage.removeItem(k);
+    if (localStorage.getItem(k) === '1') {
+      window['ga-disable-' + mid] = true;
+      return;
+    }
+  } catch (e) {}
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + mid;
+  document.head.appendChild(s);
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  window.gtag = gtag;
   gtag('js', new Date());
-  gtag('config', 'G-VZ3S67BTJV');
+  gtag('config', mid);
+})();
 </script>
-
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>الخصوصية — Infinitle</title>
 <meta name="description" content="كيف تتعامل إنفينتل، الناشر لموقع Infinitle، مع المعلومات الشخصية على هذا الموقع الثابت.">
