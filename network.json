@@ -5,7 +5,7 @@
  "owned_site_cap": 15,
  "goal_sites": 15,
  "partners_may_join": true,
- "total_sitemap_pages": 3246,
+ "total_sitemap_pages": 3292,
  "sites": [
   {
    "id": "internationalschools",
@@ -162,6 +162,19 @@
    "sitemap_pages_en": 25,
    "sitemap_pages_ar": 25,
    "sitemap": "https://robos.ae/sitemap.xml"
+  },
+  {
+   "id": "embodied",
+   "name": "Embodied.ae",
+   "url": "https://embodied.ae/",
+   "arabic_url": "https://embodied.ae/ar/",
+   "topic": "Embodied AI",
+   "listings": 13,
+   "listing_type": "UAE embodied AI & humanoid entities",
+   "sitemap_pages": 46,
+   "sitemap_pages_en": 23,
+   "sitemap_pages_ar": 23,
+   "sitemap": "https://embodied.ae/sitemap.xml"
   }
  ]
 }
