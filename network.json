@@ -5,7 +5,7 @@
  "owned_site_cap": 15,
  "goal_sites": 15,
  "partners_may_join": true,
- "total_sitemap_pages": 3158,
+ "total_sitemap_pages": 3246,
  "sites": [
   {
    "id": "internationalschools",
@@ -149,6 +149,19 @@
    "sitemap_pages_en": 22,
    "sitemap_pages_ar": 22,
    "sitemap": "https://dubaiguidelines.com/sitemap.xml"
+  },
+  {
+   "id": "robos",
+   "name": "Robos.ae",
+   "url": "https://robos.ae/",
+   "arabic_url": "https://robos.ae/ar/",
+   "topic": "UAE robotics",
+   "listings": 15,
+   "listing_type": "UAE robotics companies",
+   "sitemap_pages": 50,
+   "sitemap_pages_en": 25,
+   "sitemap_pages_ar": 25,
+   "sitemap": "https://robos.ae/sitemap.xml"
   }
  ]
 }
