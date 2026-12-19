@@ -241,6 +241,10 @@
       if (v === qTok) continue;
       if (qLen >= 3 && v.indexOf(qTok) === 0) {
         hits.push({ tok: v, w: 0.78 });
+      } else if (qLen >= 3 && (v === 'ال' + qTok || v.indexOf('ال' + qTok) === 0 || v === 'وال' + qTok)) {
+        hits.push({ tok: v, w: 0.88 });
+      } else if (qLen >= 5 && qTok.indexOf('ال') === 0 && (v === qTok.slice(2) || v.indexOf(qTok.slice(2)) === 0)) {
+        hits.push({ tok: v, w: 0.85 });
       } else if (maxEd > 0 && Math.abs(v.length - qLen) <= maxEd && v.charCodeAt(0) === qTok.charCodeAt(0)) {
         var dist = editDist(qTok, v, maxEd);
         if (dist <= maxEd) hits.push({ tok: v, w: dist === 1 ? 0.58 : 0.36 });
