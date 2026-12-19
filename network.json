@@ -5,7 +5,7 @@
  "owned_site_cap": 15,
  "goal_sites": 15,
  "partners_may_join": true,
- "total_sitemap_pages": 3304,
+ "total_sitemap_pages": 3342,
  "sites": [
   {
    "id": "internationalschools",
@@ -175,6 +175,19 @@
    "sitemap_pages_en": 23,
    "sitemap_pages_ar": 23,
    "sitemap": "https://embodied.ae/sitemap.xml"
+  },
+  {
+   "id": "synth",
+   "name": "Synth.ae",
+   "url": "https://synth.ae/",
+   "arabic_url": "https://synth.ae/ar/",
+   "topic": "Lab-grown diamonds",
+   "listings": 10,
+   "listing_type": "vetted UAE jewellers",
+   "sitemap_pages": 38,
+   "sitemap_pages_en": 19,
+   "sitemap_pages_ar": 19,
+   "sitemap": "https://synth.ae/sitemap.xml"
   }
  ]
 }

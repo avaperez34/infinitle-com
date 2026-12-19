@@ -164,6 +164,15 @@ SITES = [
         "color": "#EC4899",
     },
     {
+        "id": "synth",
+        "name": "Synth.ae",
+        "short": "Lab Diamonds",
+        "short_ar": "الألماس المخبري",
+        "domain": "synth.ae",
+        "repo": "synth-ae",
+        "color": "#06B6D4",
+    },
+    {
         "id": "infinitle",
         "name": "Infinitle.com",
         "short": "Infinitle",
