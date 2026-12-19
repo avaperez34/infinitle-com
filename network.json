@@ -5,7 +5,7 @@
  "owned_site_cap": 15,
  "goal_sites": 15,
  "partners_may_join": true,
- "total_sitemap_pages": 3292,
+ "total_sitemap_pages": 3304,
  "sites": [
   {
    "id": "internationalschools",
@@ -15,9 +15,9 @@
    "topic": "International schools",
    "listings": 544,
    "listing_type": "schools compared",
-   "sitemap_pages": 1094,
+   "sitemap_pages": 1096,
    "sitemap_pages_en": 548,
-   "sitemap_pages_ar": 546,
+   "sitemap_pages_ar": 548,
    "sitemap": "https://internationalschools.ae/sitemap.xml"
   },
   {
@@ -28,9 +28,9 @@
    "topic": "Gulf property",
    "listings": 164,
    "listing_type": "developments",
-   "sitemap_pages": 336,
-   "sitemap_pages_en": 169,
-   "sitemap_pages_ar": 167,
+   "sitemap_pages": 342,
+   "sitemap_pages_en": 171,
+   "sitemap_pages_ar": 171,
    "sitemap": "https://gulfproperty.ae/sitemap.xml"
   },
   {
@@ -54,9 +54,9 @@
    "topic": "Free zones",
    "listings": 47,
    "listing_type": "free zones",
-   "sitemap_pages": 120,
-   "sitemap_pages_en": 61,
-   "sitemap_pages_ar": 59,
+   "sitemap_pages": 124,
+   "sitemap_pages_en": 62,
+   "sitemap_pages_ar": 62,
    "sitemap": "https://uaefz.ae/sitemap.xml"
   },
   {
