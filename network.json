@@ -1,11 +1,11 @@
 {
  "name": "Infinitle",
  "url": "https://infinitle.com/",
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "owned_site_cap": 15,
  "goal_sites": 15,
  "partners_may_join": true,
- "total_sitemap_pages": 3114,
+ "total_sitemap_pages": 3158,
  "sites": [
   {
    "id": "internationalschools",
@@ -136,6 +136,19 @@
    "sitemap_pages_en": 19,
    "sitemap_pages_ar": 19,
    "sitemap": "https://dubaiboutiques.com/sitemap.xml"
+  },
+  {
+   "id": "dubaiguidelines",
+   "name": "DubaiGuidelines.com",
+   "url": "https://dubaiguidelines.com/",
+   "arabic_url": "https://dubaiguidelines.com/ar/",
+   "topic": "Dubai guidelines",
+   "listings": 16,
+   "listing_type": "guideline topics",
+   "sitemap_pages": 44,
+   "sitemap_pages_en": 22,
+   "sitemap_pages_ar": 22,
+   "sitemap": "https://dubaiguidelines.com/sitemap.xml"
   }
  ]
 }
