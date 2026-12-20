@@ -660,9 +660,51 @@
     }
   }
 
+
+  var MASK_IMG_URL = HUB_ORIGIN + '/assets/img/infinitle-mask.svg';
+
+  function mountMaskBadge() {
+    if (!document.body) return;
+    if (document.querySelector('.inf-btn') || document.querySelector('.iaw-mask-fab')) return;
+
+    var fab = document.createElement('a');
+    fab.className = 'iaw-mask-fab';
+    fab.href = HUB_ORIGIN + (LANG === 'ar' ? '/ar/' : '/');
+    fab.setAttribute('aria-label', LANG === 'ar' ? 'Infinitle — جزء من شبكة Infinitle' : 'Infinitle — Part of the Infinitle network');
+    fab.setAttribute('title', 'Infinitle');
+    fab.innerHTML =
+      '<span class="iaw-mask-spin"><img src="' + MASK_IMG_URL + '" alt="" width="46" height="32"></span>' +
+      '<span class="iaw-mask-lbl">Infinitle</span>';
+    document.body.appendChild(fab);
+
+    // Avoid duplicate if site-local infinitle.js mounts .inf-btn asynchronously
+    if (window.MutationObserver) {
+      var dedupObs = new MutationObserver(function () {
+        if (document.querySelector('.inf-btn')) {
+          if (fab.parentNode) fab.parentNode.removeChild(fab);
+          dedupObs.disconnect();
+        }
+      });
+      dedupObs.observe(document.body, { childList: true });
+    }
+
+    // Lift badge above fixed compare bar / tray on small screens
+    var tray = document.querySelector('.compare-bar, .tray');
+    if (tray && window.MutationObserver) {
+      var syncTray = function () {
+        var up = tray.classList.contains('show') && window.matchMedia('(max-width: 640px)').matches;
+        fab.style.bottom = up ? (tray.offsetHeight + 28) + 'px' : '';
+      };
+      new MutationObserver(syncTray).observe(tray, { attributes: true, attributeFilter: ['class'] });
+      window.addEventListener('resize', syncTray);
+      syncTray();
+    }
+  }
+
   function init() {
     ensureCss();
     buildBar();
+    mountMaskBadge();
   }
 
   if (document.readyState === 'loading') {
@@ -671,4 +713,3 @@
     init();
   }
 })();
-
