@@ -105,7 +105,7 @@
     ev.preventDefault();
     if (busy) return;
     var honey = form.querySelector('input[name="botcheck"]');
-    if (honey && (honey.checked || honey.value)) return;
+    if (honey && honey.checked) return;
     if (!form.reportValidity()) return;
     var name = form.elements["name"].value.trim();
     var email = form.elements["email"].value.trim();
