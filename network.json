@@ -1,11 +1,11 @@
 {
  "name": "Infinitle",
  "url": "https://infinitle.com/",
- "updated": "2026-12-19",
- "owned_site_cap": 15,
- "goal_sites": 15,
+ "updated": "2026-12-20",
+ "owned_site_cap": null,
+ "goal_sites": 16,
  "partners_may_join": true,
- "total_sitemap_pages": 3384,
+ "total_sitemap_pages": 3430,
  "sites": [
   {
    "id": "internationalschools",
@@ -201,6 +201,19 @@
    "sitemap_pages_en": 21,
    "sitemap_pages_ar": 21,
    "sitemap": "https://ai1.ae/sitemap.xml"
+  },
+  {
+   "id": "arabcamelracing",
+   "name": "ArabCamelRacing.com",
+   "url": "https://arabcamelracing.com/",
+   "arabic_url": "https://arabcamelracing.com/ar/",
+   "topic": "Arab camel racing",
+   "listings": 8,
+   "listing_type": "major Middle East festivals & 10+ tracks",
+   "sitemap_pages": 46,
+   "sitemap_pages_en": 23,
+   "sitemap_pages_ar": 23,
+   "sitemap": "https://arabcamelracing.com/sitemap.xml"
   }
  ]
 }

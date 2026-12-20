@@ -182,6 +182,15 @@ SITES = [
         "color": "#818CF8",
     },
     {
+        "id": "arabcamelracing",
+        "name": "ArabCamelRacing.com",
+        "short": "Camel Racing",
+        "short_ar": "سباقات الهجن",
+        "domain": "arabcamelracing.com",
+        "repo": "arabcamelracing-com",
+        "color": "#E5B95C",
+    },
+    {
         "id": "infinitle",
         "name": "Infinitle.com",
         "short": "Infinitle",
