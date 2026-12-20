@@ -107,10 +107,10 @@
     var honey = form.querySelector('input[name="botcheck"]');
     if (honey && (honey.checked || honey.value)) return;
     if (!form.reportValidity()) return;
-    var name = form.name.value.trim();
-    var email = form.email.value.trim();
-    var subject = form.subject.value;
-    var message = form.message.value.trim();
+    var name = form.elements["name"].value.trim();
+    var email = form.elements["email"].value.trim();
+    var subject = form.elements["subject"].value;
+    var message = form.elements["message"].value.trim();
     var btn = form.querySelector('button[type="submit"]');
     var label = btn ? btn.textContent : "";
     busy = true;
