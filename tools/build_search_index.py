@@ -666,8 +666,12 @@ def index_site(
             return None
 
         lang = detect_lang(path_only)
-        # If this is a data-driven detail page (?id=...), build directly from structured data!
+        # If this is a data-driven detail page (?id=... or /<subdir>/<id>.html), build directly from structured data!
         item_id = qmap.get("id")
+        if not item_id and entities:
+            m_static = re.match(r"^(?:/ar)?/(?:school|venue|clinic|facility|zone|project)/([^/]+)\.html$", path_only)
+            if m_static:
+                item_id = m_static.group(1)
         if item_id and item_id in entities:
             return entity_to_record(site_id, entities[item_id], rel_url, lang)
 
