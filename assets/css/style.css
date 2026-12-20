@@ -233,3 +233,5 @@ html[lang=ar] .ag-form{padding:6px 14px 6px 8px}
   .ag-submit{padding:9px 13px;font-size:13px}
   .ag-grid{grid-template-columns:1fr}
 }
+
+.site-dom{display:block;margin:8px 0 2px;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--c,inherit);direction:ltr;unicode-bidi:isolate;width:fit-content}
