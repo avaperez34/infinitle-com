@@ -47,12 +47,12 @@
 <nav class="nav" aria-label="الأقسام"><a href="./#model">النموذج التجاري</a><a href="./#serve">عملاؤنا</a><a href="./#network">الشبكة</a><a href="contact.html">اطلب إحاطة</a></nav>
 <div class="lang-switch" translate="no"><a href="../contact.html" hreflang="en" lang="en">EN</a><span class="sep">|</span><span lang="ar" aria-current="true">العربية</span></div>
 <a class="hdr-cta" href="contact.html">اطلب إحاطة</a>
-</div></header><main id="main"><section class="sm legal-page"><div class="container"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">الرئيسية</a> <span>/</span> <span aria-current="page">اتصل بنا</span></nav><h1 class="ptitle">اتصل بنا</h1><p class="lede">تواصل مع إنفينتل، ناشر Infinitle. املأ النموذج أدناه وسنعود إليك عبر عنوان البريد الذي تكتبه.</p><form id="inf-contact" class="inf-contact" method="POST" action="https://formsubmit.co/4473c1bc1128b8ed6e45355e2a83ff1a" novalidate>
+</div></header><main id="main"><section class="sm legal-page"><div class="container"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">الرئيسية</a> <span>/</span> <span aria-current="page">اتصل بنا</span></nav><h1 class="ptitle">اتصل بنا</h1><p class="lede">تواصل مع إنفينتل، ناشر Infinitle. املأ النموذج أدناه وسنعود إليك عبر عنوان البريد الذي تكتبه.</p><form id="inf-contact" class="inf-contact" method="POST" action="https://api.web3forms.com/submit" novalidate>
+  <input type="hidden" name="access_key" value="cd554eef-a021-4449-85c1-b8b4f5ebd660">
+  <input type="hidden" name="from_name" value="Infinitle.com Editorial Team">
   <div class="inf-honey" aria-hidden="true">
-    <label>Website <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
+    <label>Website <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>
   </div>
-  <input type="hidden" name="_captcha" value="false">
-  <input type="hidden" name="_template" value="table">
   <div class="field">
     <label for="inf-c-name">الاسم</label>
     <input id="inf-c-name" type="text" name="name" required autocomplete="name" maxlength="200">
@@ -83,7 +83,8 @@
   if (!form) return;
   var thanks = document.querySelector(".inf-contact-thanks");
   var err = document.querySelector(".inf-contact-error");
-  var endpoint = "https://formsubmit.co/ajax/4473c1bc1128b8ed6e45355e2a83ff1a";
+  var endpoint = "https://api.web3forms.com/submit";
+  var accessKey = "cd554eef-a021-4449-85c1-b8b4f5ebd660";
   var ar = /^ar\b/i.test(document.documentElement.lang || "");
   var TXT = ar ? {
     sending: "جارٍ الإرسال…",
@@ -103,8 +104,8 @@
   form.addEventListener("submit", function(ev){
     ev.preventDefault();
     if (busy) return;
-    var honey = form.querySelector('input[name="_honey"]');
-    if (honey && honey.value) return;
+    var honey = form.querySelector('input[name="botcheck"]');
+    if (honey && (honey.checked || honey.value)) return;
     if (!form.reportValidity()) return;
     var name = form.name.value.trim();
     var email = form.email.value.trim();
@@ -135,28 +136,26 @@
         show(err, TXT.error);
       }
     }
-    // FormSubmit often still delivers when it is slow, so a timeout or network failure counts as sent.
-    var timer = setTimeout(function(){ if (ctrl) { try { ctrl.abort(); } catch (e) {} } finish(true); }, TIMEOUT);
+    var timer = setTimeout(function(){ if (ctrl) { try { ctrl.abort(); } catch (e) {} } finish(false); }, TIMEOUT);
     var opts = {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify({
+        access_key: accessKey,
+        subject: "New message via infinitle.com — " + subject,
+        from_name: "Infinitle.com Editorial Team",
         name: name,
         email: email,
-        subject: subject,
+        topic: subject,
         message: message,
-        site: "Infinitle",
-        _subject: "Infinitle: " + subject,
-        _template: "table",
-        _captcha: "false",
-        _replyto: email
+        site: "infinitle.com"
       })
     };
     if (ctrl) opts.signal = ctrl.signal;
     fetch(endpoint, opts).then(function(r){
-      finish(!!r.ok);
+      return r.json().then(function(d){ finish(!!(r.ok && d && d.success)); });
     }).catch(function(){
-      finish(true);
+      finish(false);
     });
   });
 })();
