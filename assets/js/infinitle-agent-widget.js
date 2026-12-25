@@ -47,9 +47,9 @@
 
   var I18N = LANG === 'ar' ? {
     brandName: 'Infinitle Agent',
-    brandSub: 'بحث الشبكة الكامل · 15 موقعاً',
+    brandSub: 'بحث الشبكة الكامل · 16 موقعاً',
     placeholder: 'ابحث في جميع مواقع شبكة إنفينيتل (المدارس، الألماس، اليخوت، العقارات، الروبوتات…)',
-    placeholderCompact: 'ابحث في شبكة إنفينيتل (15 موقعاً)…',
+    placeholderCompact: 'ابحث في شبكة إنفينيتل (16 موقعاً)…',
     searchBtn: 'بحث',
     clearLabel: 'مسح البحث',
     closeBtn: 'إغلاق',
@@ -68,9 +68,9 @@
     readyMeta: function (docs, sites) { return 'مفهرس: ' + docs.toLocaleString('ar-EG') + ' صفحة عبر ' + sites + ' موقعاً'; }
   } : {
     brandName: 'Infinitle Agent',
-    brandSub: 'Full Network Search · 15 UAE Sites',
-    placeholder: 'Search all 15 Infinitle sites (schools, diamonds, superyachts, free zones, clinics, AI…)',
-    placeholderCompact: 'Search all 15 Infinitle network sites…',
+    brandSub: 'Full Network Search · 16 UAE Sites',
+    placeholder: 'Search all 16 Infinitle sites (schools, diamonds, superyachts, free zones, clinics, AI…)',
+    placeholderCompact: 'Search all 16 Infinitle network sites…',
     searchBtn: 'Search',
     clearLabel: 'Clear search',
     closeBtn: 'Close',
