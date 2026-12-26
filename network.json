@@ -1,246 +1,476 @@
 {
- "name": "Infinitle",
- "url": "https://infinitle.com/",
- "updated": "2026-12-26",
- "owned_site_cap": null,
- "goal_sites": 18,
- "partners_may_join": true,
- "total_sitemap_pages": 3488,
- "sites": [
-  {
-   "id": "dubaiite",
-   "name": "dubaiite.com",
-   "url": "https://dubaiite.com/",
-   "arabic_url": "https://dubaiite.com/ar/",
-   "topic": "UAE heritage, identity & future (flagship)",
-   "flagship": true,
-   "listings": 14,
-   "listing_type": "editorial guides",
-   "sitemap_pages": 28,
-   "sitemap_pages_en": 14,
-   "sitemap_pages_ar": 14,
-   "sitemap": "https://dubaiite.com/sitemap.xml"
+  "network": "Infinitle",
+  "hub": "https://infinitle.com/",
+  "measured_date": "2026-12-27",
+  "measured_at_utc": "2026-12-26T23:21:53Z",
+  "counts": {
+    "specialist_guides": 17,
+    "regional_guides": 1,
+    "network_sites": 18,
+    "hub_sites": 1,
+    "total_domains": 19,
+    "languages": 5,
+    "language_codes": [
+      "en",
+      "ar",
+      "fr",
+      "tr",
+      "ckb"
+    ],
+    "language_labels": [
+      "EN",
+      "AR",
+      "FR",
+      "TR",
+      "CKB"
+    ],
+    "middleeast_countries": 12,
+    "middleeast_topics_per_country": 17
   },
-  {
-   "id": "internationalschools",
-   "name": "InternationalSchools.ae",
-   "url": "https://internationalschools.ae/",
-   "arabic_url": "https://internationalschools.ae/ar/",
-   "topic": "International schools",
-   "listings": 544,
-   "listing_type": "schools compared",
-   "sitemap_pages": 1096,
-   "sitemap_pages_en": 548,
-   "sitemap_pages_ar": 548,
-   "sitemap": "https://internationalschools.ae/sitemap.xml"
+  "sitemap_pages_total_18_sites": 10364,
+  "sitemap_pages_total_19_domains": 10397,
+  "search_index": {
+    "built_at_utc": "2026-12-26T19:35:31Z",
+    "sites_indexed": 19,
+    "total_pages_all_languages": 10461,
+    "en": 2050,
+    "ar": 2042,
+    "fr": 2123,
+    "tr": 2123,
+    "ckb": 2123
   },
-  {
-   "id": "gulfproperty",
-   "name": "GulfProperty.ae",
-   "url": "https://gulfproperty.ae/",
-   "arabic_url": "https://gulfproperty.ae/ar/",
-   "topic": "Gulf property",
-   "listings": 164,
-   "listing_type": "developments",
-   "sitemap_pages": 342,
-   "sitemap_pages_en": 171,
-   "sitemap_pages_ar": 171,
-   "sitemap": "https://gulfproperty.ae/sitemap.xml"
-  },
-  {
-   "id": "finedining",
-   "name": "FineDining.ae",
-   "url": "https://finedining.ae/",
-   "arabic_url": "https://finedining.ae/ar/",
-   "topic": "Fine dining",
-   "listings": 288,
-   "listing_type": "venues",
-   "sitemap_pages": 586,
-   "sitemap_pages_en": 294,
-   "sitemap_pages_ar": 292,
-   "sitemap": "https://finedining.ae/sitemap.xml"
-  },
-  {
-   "id": "uaefz",
-   "name": "UAEFZ.ae",
-   "url": "https://uaefz.ae/",
-   "arabic_url": "https://uaefz.ae/ar/",
-   "topic": "Free zones",
-   "listings": 47,
-   "listing_type": "free zones",
-   "sitemap_pages": 124,
-   "sitemap_pages_en": 62,
-   "sitemap_pages_ar": 62,
-   "sitemap": "https://uaefz.ae/sitemap.xml"
-  },
-  {
-   "id": "antiaging",
-   "name": "AntiAging.ae",
-   "url": "https://antiaging.ae/",
-   "arabic_url": "https://antiaging.ae/ar/",
-   "topic": "Aesthetic clinics",
-   "listings": 194,
-   "listing_type": "licensed clinics",
-   "sitemap_pages": 432,
-   "sitemap_pages_en": 217,
-   "sitemap_pages_ar": 215,
-   "sitemap": "https://antiaging.ae/sitemap.xml"
-  },
-  {
-   "id": "surgeons",
-   "name": "Surgeons.ae",
-   "url": "https://surgeons.ae/",
-   "arabic_url": "https://surgeons.ae/ar/",
-   "topic": "Surgery & insurance",
-   "listings": 182,
-   "listing_type": "hospitals & centres",
-   "sitemap_pages": 398,
-   "sitemap_pages_en": 200,
-   "sitemap_pages_ar": 198,
-   "sitemap": "https://surgeons.ae/sitemap.xml"
-  },
-  {
-   "id": "oldmoney",
-   "name": "OldMoney.ae",
-   "url": "https://oldmoney.ae/",
-   "arabic_url": "https://oldmoney.ae/ar/",
-   "topic": "Old money style",
-   "listings": 11,
-   "listing_type": "style guides",
-   "sitemap_pages": 42,
-   "sitemap_pages_en": 22,
-   "sitemap_pages_ar": 20,
-   "sitemap": "https://oldmoney.ae/sitemap.xml"
-  },
-  {
-   "id": "elites",
-   "name": "Elites.ae",
-   "url": "https://elites.ae/",
-   "arabic_url": "https://elites.ae/ar/",
-   "topic": "Luxury services",
-   "listings": 60,
-   "listing_type": "luxury service providers",
-   "sitemap_pages": 58,
-   "sitemap_pages_en": 29,
-   "sitemap_pages_ar": 29,
-   "sitemap": "https://elites.ae/sitemap.xml"
-  },
-  {
-   "id": "dubaimesh",
-   "name": "DubaiMesh.com",
-   "url": "https://dubaimesh.com/",
-   "arabic_url": "https://dubaimesh.com/ar/",
-   "topic": "Dubai neighborhoods",
-   "listings": 18,
-   "listing_type": "Dubai neighborhoods",
-   "sitemap_pages": 48,
-   "sitemap_pages_en": 24,
-   "sitemap_pages_ar": 24,
-   "sitemap": "https://dubaimesh.com/sitemap.xml"
-  },
-  {
-   "id": "dubaiboutiques",
-   "name": "DubaiBoutiques.com",
-   "url": "https://dubaiboutiques.com/",
-   "arabic_url": "https://dubaiboutiques.com/ar/",
-   "topic": "Dubai boutiques",
-   "listings": 139,
-   "listing_type": "Dubai boutiques",
-   "sitemap_pages": 38,
-   "sitemap_pages_en": 19,
-   "sitemap_pages_ar": 19,
-   "sitemap": "https://dubaiboutiques.com/sitemap.xml"
-  },
-  {
-   "id": "dubaiguidelines",
-   "name": "DubaiGuidelines.com",
-   "url": "https://dubaiguidelines.com/",
-   "arabic_url": "https://dubaiguidelines.com/ar/",
-   "topic": "Dubai guidelines",
-   "listings": 16,
-   "listing_type": "guideline topics",
-   "sitemap_pages": 44,
-   "sitemap_pages_en": 22,
-   "sitemap_pages_ar": 22,
-   "sitemap": "https://dubaiguidelines.com/sitemap.xml"
-  },
-  {
-   "id": "robos",
-   "name": "Robos.ae",
-   "url": "https://robos.ae/",
-   "arabic_url": "https://robos.ae/ar/",
-   "topic": "UAE robotics",
-   "listings": 15,
-   "listing_type": "UAE robotics companies",
-   "sitemap_pages": 50,
-   "sitemap_pages_en": 25,
-   "sitemap_pages_ar": 25,
-   "sitemap": "https://robos.ae/sitemap.xml"
-  },
-  {
-   "id": "embodied",
-   "name": "Embodied.ae",
-   "url": "https://embodied.ae/",
-   "arabic_url": "https://embodied.ae/ar/",
-   "topic": "Embodied AI",
-   "listings": 13,
-   "listing_type": "UAE embodied AI & humanoid entities",
-   "sitemap_pages": 46,
-   "sitemap_pages_en": 23,
-   "sitemap_pages_ar": 23,
-   "sitemap": "https://embodied.ae/sitemap.xml"
-  },
-  {
-   "id": "synth",
-   "name": "Synth.ae",
-   "url": "https://synth.ae/",
-   "arabic_url": "https://synth.ae/ar/",
-   "topic": "Lab-grown diamonds",
-   "listings": 10,
-   "listing_type": "vetted UAE jewellers",
-   "sitemap_pages": 38,
-   "sitemap_pages_en": 19,
-   "sitemap_pages_ar": 19,
-   "sitemap": "https://synth.ae/sitemap.xml"
-  },
-  {
-   "id": "ai1",
-   "name": "AI1.ae",
-   "url": "https://ai1.ae/",
-   "arabic_url": "https://ai1.ae/ar/",
-   "topic": "UAE AI index",
-   "listings": 12,
-   "listing_type": "vetted UAE AI organizations & labs",
-   "sitemap_pages": 42,
-   "sitemap_pages_en": 21,
-   "sitemap_pages_ar": 21,
-   "sitemap": "https://ai1.ae/sitemap.xml"
-  },
-  {
-   "id": "arabcamelracing",
-   "name": "ArabCamelRacing.com",
-   "url": "https://arabcamelracing.com/",
-   "arabic_url": "https://arabcamelracing.com/ar/",
-   "topic": "Arab camel racing",
-   "listings": 8,
-   "listing_type": "major Middle East festivals & 10+ tracks",
-   "sitemap_pages": 46,
-   "sitemap_pages_en": 23,
-   "sitemap_pages_ar": 23,
-   "sitemap": "https://arabcamelracing.com/sitemap.xml"
-  },
-  {
-   "id": "middleeastagent",
-   "name": "middleeastagent.com",
-   "url": "https://middleeastagent.com/",
-   "arabic_url": "https://middleeastagent.com/ar/",
-   "topic": "Middle East country guides (12 countries, 17 topics each)",
-   "listings": 12,
-   "listing_type": "countries (17 topics each)",
-   "sitemap_pages": 476,
-   "sitemap_pages_en": 199,
-   "sitemap_pages_ar": 199,
-   "sitemap": "https://middleeastagent.com/sitemap.xml"
-  }
- ]
+  "sites": [
+    {
+      "id": "dubaiite",
+      "name": "dubaiite.com",
+      "url": "https://dubaiite.com/",
+      "arabic_url": "https://dubaiite.com/ar/",
+      "languages": [
+        "en",
+        "ar",
+        "fr",
+        "tr",
+        "ckb"
+      ],
+      "topic": "Flagship UAE & Gulf guide",
+      "sitemap_pages": 75,
+      "sitemap_pages_by_lang": {
+        "total": 75,
+        "en": 15,
+        "ar": 15,
+        "fr": 15,
+        "tr": 15,
+        "ckb": 15
+      },
+      "sitemap": "https://dubaiite.com/sitemap.xml"
+    },
+    {
+      "id": "internationalschools",
+      "name": "internationalschools.ae",
+      "url": "https://internationalschools.ae/",
+      "arabic_url": "https://internationalschools.ae/ar/",
+      "languages": [
+        "en",
+        "ar",
+        "fr",
+        "tr",
+        "ckb"
+      ],
+      "topic": "International schools",
+      "sitemap_pages": 3309,
+      "sitemap_pages_by_lang": {
+        "total": 3309,
+        "en": 660,
+        "ar": 660,
+        "fr": 663,
+        "tr": 663,
+        "ckb": 663
+      },
+      "sitemap": "https://internationalschools.ae/sitemap.xml"
+    },
+    {
+      "id": "finedining",
+      "name": "finedining.ae",
+      "url": "https://finedining.ae/",
+      "arabic_url": "https://finedining.ae/ar/",
+      "languages": [
+        "en",
+        "ar",
+        "fr",
+        "tr",
+        "ckb"
+      ],
+      "topic": "Fine dining",
+      "sitemap_pages": 1482,
+      "sitemap_pages_by_lang": {
+        "total": 1482,
+        "en": 295,
+        "ar": 293,
+        "fr": 298,
+        "tr": 298,
+        "ckb": 298
+      },
+      "sitemap": "https://finedining.ae/sitemap.xml"
+    },
+    {
+      "id": "antiaging",
+      "name": "antiaging.ae",
+      "url": "https://antiaging.ae/",
+      "arabic_url": "https://antiaging.ae/ar/",
+      "languages": [
+        "en",
+        "ar",
+        "fr",
+        "tr",
+        "ckb"
+      ],
+      "topic": "Longevity & clinics",
+      "sitemap_pages": 1097,
+      "sitemap_pages_by_lang": {
+        "total": 1097,
+        "en": 218,
+        "ar": 216,
+        "fr": 221,
+        "tr": 221,
+        "ckb": 221
+      },
+      "sitemap": "https://antiaging.ae/sitemap.xml"
+    },
+    {
+      "id": "surgeons",
+      "name": "surgeons.ae",
+      "url": "https://surgeons.ae/",
+      "arabic_url": "https://surgeons.ae/ar/",
+      "languages": [
+        "en",
+        "ar",
+        "fr",
+        "tr",
+        "ckb"
+      ],
+      "topic": "Specialist surgeons",
+      "sitemap_pages": 1012,
+      "sitemap_pages_by_lang": {
+        "total": 1012,
+        "en": 201,
+        "ar": 199,
+        "fr": 204,
+        "tr": 204,
+        "ckb": 204
+      },
+      "sitemap": "https://surgeons.ae/sitemap.xml"
+    },
+    {
+      "id": "gulfproperty",
+      "name": "gulfproperty.ae",
+      "url": "https://gulfproperty.ae/",
+      "arabic_url": "https://gulfproperty.ae/ar/",
+      "languages": [
+        "en",
+        "ar",
+        "fr",
+        "tr",
+        "ckb"
+      ],
+      "topic": "Gulf property",
+      "sitemap_pages": 869,
+      "sitemap_pages_by_lang": {
+        "total": 869,
+        "en": 172,
+        "ar": 172,
+        "fr": 175,
+        "tr": 175,
+        "ckb": 175
+      },
+      "sitemap": "https://gulfproperty.ae/sitemap.xml"
+    },
+    {
+      "id": "uaefz",
+      "name": "uaefz.ae",
+      "url": "https://uaefz.ae/",
+      "arabic_url": "https://uaefz.ae/ar/",
+      "languages": [
+        "en",
+        "ar",
+        "fr",
+        "tr",
+        "ckb"
+      ],
+      "topic": "UAE free zones",
+      "sitemap_pages": 324,
+      "sitemap_pages_by_lang": {
+        "total": 324,
+        "en": 63,
+        "ar": 63,
+        "fr": 66,
+        "tr": 66,
+        "ckb": 66
+      },
+      "sitemap": "https://uaefz.ae/sitemap.xml"
+    },
+    {
+      "id": "elites",
+      "name": "elites.ae",
+      "url": "https://elites.ae/",
+      "arabic_url": "https://elites.ae/ar/",
+      "languages": [
+        "en",
+        "ar",
+        "fr",
+        "tr",
+        "ckb"
+      ],
+      "topic": "Luxury & superyachts",
+      "sitemap_pages": 150,
+      "sitemap_pages_by_lang": {
+        "total": 150,
+        "en": 30,
+        "ar": 30,
+        "fr": 30,
+        "tr": 30,
+        "ckb": 30
+      },
+      "sitemap": "https://elites.ae/sitemap.xml"
+    },
+    {
+      "id": "oldmoney",
+      "name": "oldmoney.ae",
+      "url": "https://oldmoney.ae/",
+      "arabic_url": "https://oldmoney.ae/ar/",
+      "languages": [
+        "en",
+        "ar",
+        "fr",
+        "tr",
+        "ckb"
+      ],
+      "topic": "Heritage & style",
+      "sitemap_pages": 116,
+      "sitemap_pages_by_lang": {
+        "total": 116,
+        "en": 23,
+        "ar": 21,
+        "fr": 24,
+        "tr": 24,
+        "ckb": 24
+      },
+      "sitemap": "https://oldmoney.ae/sitemap.xml"
+    },
+    {
+      "id": "dubaimesh",
+      "name": "dubaimesh.com",
+      "url": "https://dubaimesh.com/",
+      "arabic_url": "https://dubaimesh.com/ar/",
+      "languages": [
+        "en",
+        "ar",
+        "fr",
+        "tr",
+        "ckb"
+      ],
+      "topic": "Dubai neighbourhoods",
+      "sitemap_pages": 125,
+      "sitemap_pages_by_lang": {
+        "total": 125,
+        "en": 25,
+        "ar": 25,
+        "fr": 25,
+        "tr": 25,
+        "ckb": 25
+      },
+      "sitemap": "https://dubaimesh.com/sitemap.xml"
+    },
+    {
+      "id": "dubaiboutiques",
+      "name": "dubaiboutiques.com",
+      "url": "https://dubaiboutiques.com/",
+      "arabic_url": "https://dubaiboutiques.com/ar/",
+      "languages": [
+        "en",
+        "ar",
+        "fr",
+        "tr",
+        "ckb"
+      ],
+      "topic": "Dubai boutiques",
+      "sitemap_pages": 100,
+      "sitemap_pages_by_lang": {
+        "total": 100,
+        "en": 20,
+        "ar": 20,
+        "fr": 20,
+        "tr": 20,
+        "ckb": 20
+      },
+      "sitemap": "https://dubaiboutiques.com/sitemap.xml"
+    },
+    {
+      "id": "dubaiguidelines",
+      "name": "dubaiguidelines.com",
+      "url": "https://dubaiguidelines.com/",
+      "arabic_url": "https://dubaiguidelines.com/ar/",
+      "languages": [
+        "en",
+        "ar",
+        "fr",
+        "tr",
+        "ckb"
+      ],
+      "topic": "Dubai practical guides",
+      "sitemap_pages": 115,
+      "sitemap_pages_by_lang": {
+        "total": 115,
+        "en": 23,
+        "ar": 23,
+        "fr": 23,
+        "tr": 23,
+        "ckb": 23
+      },
+      "sitemap": "https://dubaiguidelines.com/sitemap.xml"
+    },
+    {
+      "id": "robos",
+      "name": "robos.ae",
+      "url": "https://robos.ae/",
+      "arabic_url": "https://robos.ae/ar/",
+      "languages": [
+        "en",
+        "ar",
+        "fr",
+        "tr",
+        "ckb"
+      ],
+      "topic": "Robotics",
+      "sitemap_pages": 130,
+      "sitemap_pages_by_lang": {
+        "total": 130,
+        "en": 26,
+        "ar": 26,
+        "fr": 26,
+        "tr": 26,
+        "ckb": 26
+      },
+      "sitemap": "https://robos.ae/sitemap.xml"
+    },
+    {
+      "id": "embodied",
+      "name": "embodied.ae",
+      "url": "https://embodied.ae/",
+      "arabic_url": "https://embodied.ae/ar/",
+      "languages": [
+        "en",
+        "ar",
+        "fr",
+        "tr",
+        "ckb"
+      ],
+      "topic": "Embodied intelligence",
+      "sitemap_pages": 120,
+      "sitemap_pages_by_lang": {
+        "total": 120,
+        "en": 24,
+        "ar": 24,
+        "fr": 24,
+        "tr": 24,
+        "ckb": 24
+      },
+      "sitemap": "https://embodied.ae/sitemap.xml"
+    },
+    {
+      "id": "synth",
+      "name": "synth.ae",
+      "url": "https://synth.ae/",
+      "arabic_url": "https://synth.ae/ar/",
+      "languages": [
+        "en",
+        "ar",
+        "fr",
+        "tr",
+        "ckb"
+      ],
+      "topic": "Lab-grown diamonds",
+      "sitemap_pages": 100,
+      "sitemap_pages_by_lang": {
+        "total": 100,
+        "en": 20,
+        "ar": 20,
+        "fr": 20,
+        "tr": 20,
+        "ckb": 20
+      },
+      "sitemap": "https://synth.ae/sitemap.xml"
+    },
+    {
+      "id": "ai1",
+      "name": "ai1.ae",
+      "url": "https://ai1.ae/",
+      "arabic_url": "https://ai1.ae/ar/",
+      "languages": [
+        "en",
+        "ar",
+        "fr",
+        "tr",
+        "ckb"
+      ],
+      "topic": "UAE AI index",
+      "sitemap_pages": 110,
+      "sitemap_pages_by_lang": {
+        "total": 110,
+        "en": 22,
+        "ar": 22,
+        "fr": 22,
+        "tr": 22,
+        "ckb": 22
+      },
+      "sitemap": "https://ai1.ae/sitemap.xml"
+    },
+    {
+      "id": "arabcamelracing",
+      "name": "arabcamelracing.com",
+      "url": "https://arabcamelracing.com/",
+      "arabic_url": "https://arabcamelracing.com/ar/",
+      "languages": [
+        "en",
+        "ar",
+        "fr",
+        "tr",
+        "ckb"
+      ],
+      "topic": "Camel racing",
+      "sitemap_pages": 120,
+      "sitemap_pages_by_lang": {
+        "total": 120,
+        "en": 24,
+        "ar": 24,
+        "fr": 24,
+        "tr": 24,
+        "ckb": 24
+      },
+      "sitemap": "https://arabcamelracing.com/sitemap.xml"
+    },
+    {
+      "id": "middleeastagent",
+      "name": "middleeastagent.com",
+      "url": "https://middleeastagent.com/",
+      "arabic_url": "https://middleeastagent.com/ar/",
+      "languages": [
+        "en",
+        "ar",
+        "fr",
+        "tr",
+        "ckb"
+      ],
+      "topic": "12 Middle East country guides",
+      "sitemap_pages": 1010,
+      "sitemap_pages_by_lang": {
+        "total": 1010,
+        "en": 202,
+        "ar": 202,
+        "fr": 202,
+        "tr": 202,
+        "ckb": 202
+      },
+      "sitemap": "https://middleeastagent.com/sitemap.xml"
+    }
+  ]
 }
