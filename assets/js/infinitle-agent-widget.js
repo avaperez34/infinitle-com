@@ -1,4 +1,4 @@
-/* Infinitle Agent — Shared Cross-Network Search Widget (static, non-AI, EN + AR) */
+/* Infinitle Agent — Shared Cross-Network Search Widget (static, non-AI, EN + AR + FR + TR + CKB) */
 (function () {
   'use strict';
 
@@ -17,14 +17,22 @@
     return null;
   })();
 
+  var SUPPORTED_LANGS = ['en', 'ar', 'fr', 'tr', 'ckb'];
+
+  function normalizeLang(value) {
+    var code = String(value || '').toLowerCase().replace(/_/g, '-').split('-')[0];
+    return SUPPORTED_LANGS.indexOf(code) !== -1 ? code : 'en';
+  }
+
   function detectLang() {
+    var docLang = (document.documentElement.lang || '').trim();
+    if (docLang) return normalizeLang(docLang);
     var attr = scriptEl && scriptEl.getAttribute('data-lang');
-    if (attr) return attr.toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en';
-    var docLang = (document.documentElement.lang || '').toLowerCase();
-    if (docLang.indexOf('ar') === 0) return 'ar';
-    if ((document.documentElement.dir || '').toLowerCase() === 'rtl') return 'ar';
+    if (attr) return normalizeLang(attr);
     var p = (location.pathname || '').toLowerCase();
-    if (p === '/ar' || p.indexOf('/ar/') === 0 || p.indexOf('/ar/') !== -1) return 'ar';
+    var first = p.split('/')[1] || '';
+    if (SUPPORTED_LANGS.indexOf(first) !== -1) return first;
+    if ((document.documentElement.dir || '').toLowerCase() === 'rtl') return 'ar';
     return 'en';
   }
 
@@ -42,6 +50,8 @@
   }
 
   var LANG = detectLang();
+  var IS_RTL = LANG === 'ar' || LANG === 'ckb';
+  var INDEX_LANG = LANG;
   var SITE_ID = detectSiteId();
   var IS_HOME = isHomepage();
 
@@ -89,6 +99,82 @@
     readyMeta: function (docs, sites) { return 'Indexed: ' + docs.toLocaleString('en-US') + ' pages across ' + sites + ' sites'; }
   };
 
+  var EXTRA_I18N = {
+    fr: {
+      brandName: 'Infinitle Agent',
+      brandSub: 'Recherche dans tout le réseau · 18 sites',
+      placeholder: 'Rechercher dans les 18 sites Infinitle (écoles, restaurants, hôpitaux, immobilier…)',
+      placeholderCompact: 'Rechercher dans les 18 sites du réseau Infinitle…',
+      searchBtn: 'Rechercher',
+      clearLabel: 'Effacer la recherche',
+      closeBtn: 'Fermer',
+      tryLbl: 'Essayez :',
+      chips: ['écoles internationales', 'restaurants', 'hôpitaux', 'zones franches', 'immobilier', 'robots'],
+      loading: 'Chargement de l’index du réseau Infinitle…',
+      error: 'Impossible de charger l’index du réseau. Veuillez réessayer.',
+      allSites: 'Tous les sites',
+      thisSite: 'Ce site',
+      resultsCount: function (n, s) { return n + (n === 1 ? ' résultat' : ' résultats') + ' sur ' + s + (s === 1 ? ' site' : ' sites'); },
+      resultsInSite: function (n, name) { return n + (n === 1 ? ' résultat' : ' résultats') + ' sur ' + name; },
+      noResults: 'Aucune page correspondante sur le réseau Infinitle. Essayez des termes plus généraux.',
+      showMore: 'Afficher plus de résultats',
+      openHub: 'Ouvrir Infinitle Agent ↗',
+      bridgeTitle: 'Infinitle Agent · Résultats du réseau',
+      readyMeta: function (docs, sites) { return 'Indexé : ' + docs.toLocaleString('fr-FR') + ' pages sur ' + sites + ' sites'; },
+      englishResults: 'résultats en anglais inclus',
+      badge: 'Infinitle — Membre du réseau Infinitle'
+    },
+    tr: {
+      brandName: 'Infinitle Agent',
+      brandSub: 'Tüm ağda arama · 18 site',
+      placeholder: '18 Infinitle sitesinde arayın (okullar, restoranlar, hastaneler, emlak…)',
+      placeholderCompact: '18 Infinitle ağ sitesinde arayın…',
+      searchBtn: 'Ara',
+      clearLabel: 'Aramayı temizle',
+      closeBtn: 'Kapat',
+      tryLbl: 'Deneyin:',
+      chips: ['uluslararası okullar', 'restoranlar', 'hastaneler', 'serbest bölgeler', 'emlak', 'robotlar'],
+      loading: 'Infinitle ağ dizini yükleniyor…',
+      error: 'Ağ dizini yüklenemedi. Lütfen tekrar deneyin.',
+      allSites: 'Tüm siteler',
+      thisSite: 'Bu site',
+      resultsCount: function (n, s) { return s + ' sitede ' + n + ' sonuç'; },
+      resultsInSite: function (n, name) { return name + ' sitesinde ' + n + ' sonuç'; },
+      noResults: 'Infinitle ağında eşleşen sayfa bulunamadı. Daha genel terimler deneyin.',
+      showMore: 'Daha fazla sonuç göster',
+      openHub: 'Infinitle Agent’ı aç ↗',
+      bridgeTitle: 'Infinitle Agent · Ağ sonuçları',
+      readyMeta: function (docs, sites) { return 'Dizinde: ' + sites + ' sitede ' + docs.toLocaleString('tr-TR') + ' sayfa'; },
+      englishResults: 'İngilizce sonuçlar dahil',
+      badge: 'Infinitle — Infinitle ağının bir parçası'
+    },
+    ckb: {
+      brandName: 'Infinitle Agent',
+      brandSub: 'گەڕان لە تەواوی تۆڕدا · ١٨ ماڵپەڕ',
+      placeholder: 'لە هەموو ماڵپەڕەکانی Infinitle بگەڕێ (قوتابخانە، چێشتخانە، نەخۆشخانە، خانووبەرە…)',
+      placeholderCompact: 'لە ١٨ ماڵپەڕی تۆڕی Infinitle بگەڕێ…',
+      searchBtn: 'گەڕان',
+      clearLabel: 'سڕینەوەی گەڕان',
+      closeBtn: 'داخستن',
+      tryLbl: 'تاقیکردنەوە:',
+      chips: ['قوتابخانە', 'چێشتخانە', 'نەخۆشخانە', 'ناوچەی ئازاد', 'خانووبەرە', 'ڕۆبۆت'],
+      loading: 'پێڕستی تۆڕی Infinitle بار دەکرێت…',
+      error: 'نەتوانرا پێڕستی تۆڕ بار بکرێت. تکایە دووبارە هەوڵ بدەرەوە.',
+      allSites: 'هەموو ماڵپەڕەکان',
+      thisSite: 'ئەم ماڵپەڕە',
+      resultsCount: function (n, s) { return n + ' ئەنجام لە ' + s + ' ماڵپەڕ'; },
+      resultsInSite: function (n, name) { return n + ' ئەنجام لە ' + name; },
+      noResults: 'هیچ پەڕەیەکی گونجاو لە تۆڕی Infinitle نەدۆزرایەوە. وشەی گشتگیرتر تاقی بکەرەوە.',
+      showMore: 'پیشاندانی ئەنجامی زیاتر',
+      openHub: 'کردنەوەی Infinitle Agent ↗',
+      bridgeTitle: 'Infinitle Agent · ئەنجامەکانی تۆڕ',
+      readyMeta: function (docs, sites) { return 'پێڕستکراو: ' + docs.toLocaleString('ckb') + ' پەڕە لە ' + sites + ' ماڵپەڕ'; },
+      englishResults: 'ئەنجامی ئینگلیزیش لەخۆدەگرێت',
+      badge: 'Infinitle — بەشێک لە تۆڕی Infinitle'
+    }
+  };
+  if (EXTRA_I18N[LANG]) I18N = EXTRA_I18N[LANG];
+
   // Exact Infinitle infinity-loop mark from infinitle.com/assets/img/logo.svg
   var LOGO_SVG =
     '<svg class="iaw-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 48" aria-hidden="true">' +
@@ -134,6 +220,9 @@
     if (!s) return '';
     var out = String(s).toLowerCase();
     if (out.normalize) out = out.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    if (LANG === 'tr') out = out.replace(/ı/g, 'i');
+    if (LANG === 'fr') out = out.replace(/œ/g, 'oe').replace(/æ/g, 'ae');
+    if (LANG === 'ckb') out = out.replace(/ي/g, 'ی').replace(/ك/g, 'ک');
     out = out.replace(DIACRITICS_AR, '')
       .replace(/[أإآٱ]/g, 'ا')
       .replace(/ة/g, 'ه')
@@ -181,50 +270,65 @@
     return prev[lb];
   }
 
-  function ensureIndex() {
-    if (state.loaded) return Promise.resolve();
-    if (state.loading) return state.loading;
-    state.loading = fetch(SEARCH_BASE + '/' + LANG + '/index.json', { mode: 'cors' })
+  function fetchIndex(lang) {
+    return fetch(SEARCH_BASE + '/' + lang + '/index.json', { mode: 'cors' })
       .then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.json();
-      })
+      });
+  }
+
+  function compileIndex(data) {
+    var sites = data.sites || [];
+    var siteByIdx = Object.create(null);
+    var currentSiteIdx = -1;
+    for (var s = 0; s < sites.length; s++) {
+      var so = sites[s];
+      siteByIdx[so.i] = so;
+      if (SITE_ID && so.id === SITE_ID) currentSiteIdx = so.i;
+    }
+    var rawDocs = data.docs || [];
+    var tokenMap = Object.create(null);
+    var docs = new Array(rawDocs.length);
+    for (var i = 0; i < rawDocs.length; i++) {
+      var r = rawDocs[i];
+      var nt = normText(r[2]);
+      var nd = normText(r[3]);
+      var nk = normText(r[4]);
+      docs[i] = { i: i, s: r[0], u: r[1], t: r[2], d: r[3], k: r[4], nt: nt, nd: nd, nk: nk };
+      var seen = Object.create(null);
+      var toks = tokenize(nt + ' ' + nk + ' ' + nd);
+      for (var j = 0; j < toks.length; j++) {
+        var tk = toks[j];
+        if (!seen[tk]) {
+          seen[tk] = 1;
+          if (!tokenMap[tk]) tokenMap[tk] = [];
+          tokenMap[tk].push(i);
+        }
+      }
+    }
+    return { sites: sites, siteByIdx: siteByIdx, currentSiteIdx: currentSiteIdx, docs: docs, tokenMap: tokenMap, vocab: Object.keys(tokenMap) };
+  }
+
+  function ensureIndex() {
+    if (state.loaded) return Promise.resolve();
+    if (state.loading) return state.loading;
+    var primary = fetchIndex(LANG);
+    if (LANG !== 'en') {
+      primary = primary.catch(function () {
+        INDEX_LANG = 'en';
+        return fetchIndex('en');
+      });
+    }
+    state.loading = primary
       .then(function (data) {
-        state.sites = data.sites || [];
-        state.siteByIdx = Object.create(null);
-        state.currentSiteIdx = -1;
-        for (var s = 0; s < state.sites.length; s++) {
-          var so = state.sites[s];
-          state.siteByIdx[so.i] = so;
-          if (SITE_ID && so.id === SITE_ID) state.currentSiteIdx = so.i;
-        }
-        var rawDocs = data.docs || [];
-        var tokenMap = Object.create(null);
-        var docs = new Array(rawDocs.length);
-        for (var i = 0; i < rawDocs.length; i++) {
-          var r = rawDocs[i];
-          var nt = normText(r[2]);
-          var nd = normText(r[3]);
-          var nk = normText(r[4]);
-          docs[i] = { i: i, s: r[0], u: r[1], t: r[2], d: r[3], k: r[4], nt: nt, nd: nd, nk: nk };
-          var seen = Object.create(null);
-          var toks = tokenize(nt + ' ' + nk + ' ' + nd);
-          for (var j = 0; j < toks.length; j++) {
-            var tk = toks[j];
-            if (!seen[tk]) {
-              seen[tk] = 1;
-              if (!tokenMap[tk]) tokenMap[tk] = [];
-              tokenMap[tk].push(i);
-            }
-          }
-        }
-        state.docs = docs;
-        state.tokenMap = tokenMap;
-        state.vocab = Object.keys(tokenMap);
+        var compiled = compileIndex(data);
+        for (var key in compiled) state[key] = compiled[key];
         state.loaded = true;
       })
       .catch(function (err) {
         state.loading = null;
+        INDEX_LANG = LANG;
         throw err;
       });
     return state.loading;
@@ -314,6 +418,84 @@
     return results;
   }
 
+  var englishIndex = null;
+  var englishLoading = null;
+
+  function loadEnglishIndex() {
+    if (englishIndex) return Promise.resolve(englishIndex);
+    if (!englishLoading) {
+      englishLoading = fetchIndex('en').then(function (data) {
+        englishIndex = compileIndex(data);
+        return englishIndex;
+      }).catch(function (err) {
+        englishLoading = null;
+        throw err;
+      });
+    }
+    return englishLoading;
+  }
+
+  // Additional languages: when there are few local-language results, append English results.
+  function searchWithFallback(rawQuery) {
+    var matches = searchDocs(rawQuery);
+    if (LANG === 'en' || LANG === 'ar' || INDEX_LANG === 'en' || matches.length >= 3 || !tokenize(rawQuery).length) {
+      return Promise.resolve(matches);
+    }
+    return loadEnglishIndex().then(function (en) {
+      var keys = ['sites', 'siteByIdx', 'currentSiteIdx', 'docs', 'tokenMap', 'vocab'];
+      var saved = {};
+      var english = [];
+      for (var k = 0; k < keys.length; k++) {
+        saved[keys[k]] = state[keys[k]];
+        state[keys[k]] = en[keys[k]];
+      }
+      try {
+        english = searchDocs(rawQuery);
+      } finally {
+        for (var k2 = 0; k2 < keys.length; k2++) state[keys[k2]] = saved[keys[k2]];
+      }
+
+      // Map English site numbers onto the primary index by site id.
+      var merged = matches.slice();
+      var seen = Object.create(null);
+      for (var m = 0; m < matches.length; m++) seen[docUrl(matches[m].doc)] = 1;
+      for (var e = 0; e < english.length && merged.length < matches.length + 12; e++) {
+        var source = english[e];
+        var enSite = en.siteByIdx[source.doc.s];
+        if (!enSite) continue;
+        var target = null;
+        for (var t = 0; t < state.sites.length; t++) {
+          if (state.sites[t].id === enSite.id) { target = state.sites[t]; break; }
+        }
+        if (!target) {
+          target = Object.assign({}, enSite);
+          var max = -1;
+          for (var z = 0; z < state.sites.length; z++) max = Math.max(max, state.sites[z].i);
+          target.i = max + 1;
+          state.sites.push(target);
+          state.siteByIdx[target.i] = target;
+        }
+        var doc = Object.assign({}, source.doc, { s: target.i, fallback: true });
+        var url = docUrl(doc);
+        if (seen[url]) continue;
+        seen[url] = 1;
+        merged.push({ doc: doc, score: source.score, isLocal: source.isLocal });
+      }
+      return merged;
+    }).catch(function () {
+      return matches;
+    });
+  }
+
+  function statusWithFallback(text, matches) {
+    if (I18N.englishResults) {
+      for (var i = 0; i < matches.length; i++) {
+        if (matches[i].doc.fallback) return text + ' · ' + I18N.englishResults;
+      }
+    }
+    return text;
+  }
+
   function esc(s) {
     return String(s || '')
       .replace(/&/g, '&amp;')
@@ -371,7 +553,8 @@
     var bar = document.createElement('section');
     bar.className = 'iaw-bar' + (IS_HOME ? ' iaw-home' : ' iaw-inner-page');
     bar.setAttribute('aria-label', 'Infinitle Agent Network Search');
-    if (LANG === 'ar') bar.setAttribute('dir', 'rtl');
+    if (IS_RTL) bar.setAttribute('dir', 'rtl');
+    if (EXTRA_I18N[LANG]) bar.setAttribute('lang', LANG);
 
     var hubUrl = HUB_ORIGIN + (LANG === 'ar' ? '/ar/#agent' : '/#agent');
     var chipsHtml = '';
@@ -465,6 +648,8 @@
           var so = state.siteByIdx[sKeys[j]];
           if (!so) continue;
           var lbl = LANG === 'ar' ? (so.short_ar || so.name) : (so.short || so.name);
+          // Network sites are always identified by their full domain.
+          if (EXTRA_I18N[LANG]) lbl = so.base ? so.base.replace(/^https?:\/\//, '').replace(/\/$/, '') : so.name;
           fltHtml += '<button type="button" class="iaw-flt' + (state.activeSite === so.id ? ' is-active' : '') + '" data-site="' + esc(so.id) + '">' +
             '<span class="iaw-flt-dot" style="background:' + esc(so.color || '#38E1FF') + '"></span>' +
             esc(lbl) + ' (' + counts[sKeys[j]] + ')</button>';
@@ -477,13 +662,13 @@
       }
 
       if (state.activeSite === 'all') {
-        statusEl.textContent = I18N.resultsCount(all.length, siteSet);
+        statusEl.textContent = statusWithFallback(I18N.resultsCount(all.length, siteSet), all);
       } else {
         var activeObj = null;
         for (var s = 0; s < state.sites.length; s++) {
           if (state.sites[s].id === state.activeSite) { activeObj = state.sites[s]; break; }
         }
-        statusEl.textContent = I18N.resultsInSite(filtered.length, activeObj ? activeObj.name : state.activeSite);
+        statusEl.textContent = statusWithFallback(I18N.resultsInSite(filtered.length, activeObj ? activeObj.name : state.activeSite), filtered);
       }
 
       hubLink.href = HUB_ORIGIN + (LANG === 'ar' ? '/ar/?q=' : '/?q=') + encodeURIComponent(state.query) + '#agent';
@@ -509,7 +694,10 @@
         moreBtn.hidden = true;
       }
       ensureIndex().then(function () {
-        state.lastMatches = searchDocs(q);
+        return searchWithFallback(q);
+      }).then(function (matches) {
+        if (LANG !== 'en' && LANG !== 'ar' && state.query !== q) return;
+        state.lastMatches = matches;
         renderMainResults();
       }).catch(function () {
         statusEl.textContent = I18N.error;
@@ -565,8 +753,9 @@
 
     // Expose for local search bridge & programmatic verification
     window.InfinitleAgentWidget = {
+      language: LANG,
       search: function (q) {
-        return ensureIndex().then(function () { return searchDocs(q); });
+        return ensureIndex().then(function () { return searchWithFallback(q); });
       },
       openQuery: function (q) {
         input.value = q;
@@ -595,7 +784,8 @@
     var bridge = document.createElement('div');
     bridge.className = 'iaw-bridge';
     bridge.hidden = true;
-    if (LANG === 'ar') bridge.setAttribute('dir', 'rtl');
+    if (IS_RTL) bridge.setAttribute('dir', 'rtl');
+    if (EXTRA_I18N[LANG]) bridge.setAttribute('lang', LANG);
     bridge.innerHTML =
       '<div class="iaw-bridge-head">' +
         '<span class="iaw-bridge-title">' + LOGO_SVG + '<span>' + esc(I18N.bridgeTitle) + '</span></span>' +
@@ -616,7 +806,9 @@
         return;
       }
       ensureIndex().then(function () {
-        var matches = searchDocs(q);
+        return searchWithFallback(q);
+      }).then(function (matches) {
+        if (LANG !== 'en' && LANG !== 'ar' && String(inp.value || '').trim() !== q) return;
         // Prefer cross-network matches if local site has 0, or show top network matches
         if (!matches.length) {
           bridge.hidden = true;
@@ -670,7 +862,7 @@
     var fab = document.createElement('a');
     fab.className = 'iaw-mask-fab';
     fab.href = HUB_ORIGIN + (LANG === 'ar' ? '/ar/' : '/');
-    fab.setAttribute('aria-label', LANG === 'ar' ? 'Infinitle — جزء من شبكة Infinitle' : 'Infinitle — Part of the Infinitle network');
+    fab.setAttribute('aria-label', LANG === 'ar' ? 'Infinitle — جزء من شبكة Infinitle' : (I18N.badge || 'Infinitle — Part of the Infinitle network'));
     fab.setAttribute('title', 'Infinitle');
     fab.innerHTML =
       '<span class="iaw-mask-spin"><img src="' + MASK_IMG_URL + '" alt="" width="46" height="32"></span>' +
