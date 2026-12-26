@@ -97,7 +97,7 @@
     thisSite: 'This site',
     resultsCount: function (n, s) { return n + (n === 1 ? ' result' : ' results') + ' across ' + s + (s === 1 ? ' site' : ' sites'); },
     resultsInSite: function (n, name) { return n + (n === 1 ? ' result' : ' results') + ' in ' + name; },
-    noResults: 'No matching pages found across the Infinitle network. Try broader terms.',
+    noResults: 'No strong matches in the Infinitle network for this query. Infinitle covers the UAE, Gulf, and 12 Middle East countries — try one of the suggested topics.',
     showMore: 'Show more results',
     openHub: 'Open Infinitle Agent ↗',
     bridgeTitle: 'Infinitle Agent · Network results',
@@ -339,24 +339,53 @@
     return state.loading;
   }
 
+  var STOP_WORDS = Object.create(null);
+  ('a an the in on of for to and or with at by from is are was were be been best top good how what where when why who which near me my list directory guide guides rated about into all more most find search show your our this that these ' +
+   'في من على الي عن مع او و هل ما كيف اين افضل احسن دليل قائمه كل ' +
+   'le la les de du des en dans pour par sur avec et ou un une au aux meilleur meilleurs ' +
+   've veya ile icin da iyi bir bu rehber لە بۆ بە یان باشترین').split(' ').forEach(function (w) { if (w) STOP_WORDS[w] = 1; });
+  var GEO_WORDS = Object.create(null);
+  ('dubai uae emirates abu dhabi sharjah ajman ras khaimah fujairah umm quwain gulf gcc middle east mena ' +
+   'دبي الامارات ابوظبي الشارقه الخليج الشرق الاوسط').split(' ').forEach(function (w) { if (w) GEO_WORDS[w] = 1; });
+  var OUT_OF_SCOPE_CITIES = Object.create(null);
+  ('paris london tokyo york berlin madrid rome sydney toronto chicago miami angeles singapore bangkok seoul moscow amsterdam barcelona milan lisbon zurich geneva vienna prague dublin munich frankfurt').split(' ').forEach(function (w) { if (w) OUT_OF_SCOPE_CITIES[w] = 1; });
+
+  function detectQueryLang(q, fallbackLang) {
+    if (/[\u0600-\u06FF]/.test(q)) {
+      if (/[پچژڤگکەۆێڵڕ]/.test(q)) return 'ckb';
+      return 'ar';
+    }
+    return fallbackLang;
+  }
+
   function expandToken(qTok) {
     var hits = [];
     if (state.tokenMap[qTok]) hits.push({ tok: qTok, w: 1.0 });
     var vocab = state.vocab;
     var qLen = qTok.length;
-    var maxEd = qLen >= 7 ? 2 : (qLen >= 4 ? 1 : 0);
+    var isAr = /[\u0600-\u06FF]/.test(qTok);
     for (var i = 0; i < vocab.length; i++) {
       var v = vocab[i];
       if (v === qTok) continue;
-      if (qLen >= 3 && v.indexOf(qTok) === 0) {
-        hits.push({ tok: v, w: 0.78 });
-      } else if (qLen >= 3 && (v === 'ال' + qTok || v.indexOf('ال' + qTok) === 0 || v === 'وال' + qTok)) {
-        hits.push({ tok: v, w: 0.88 });
-      } else if (qLen >= 5 && qTok.indexOf('ال') === 0 && (v === qTok.slice(2) || v.indexOf(qTok.slice(2)) === 0)) {
-        hits.push({ tok: v, w: 0.85 });
-      } else if (maxEd > 0 && Math.abs(v.length - qLen) <= maxEd && v.charCodeAt(0) === qTok.charCodeAt(0)) {
-        var dist = editDist(qTok, v, maxEd);
-        if (dist <= maxEd) hits.push({ tok: v, w: dist === 1 ? 0.58 : 0.36 });
+      if (isAr && qLen >= 3 && (v === 'ال' + qTok || v === 'وال' + qTok || v === 'لل' + qTok)) {
+        hits.push({ tok: v, w: 0.92 });
+      } else if (isAr && qLen >= 5 && qTok.indexOf('ال') === 0 && v === qTok.slice(2)) {
+        hits.push({ tok: v, w: 0.90 });
+      } else if ((qLen >= 4 || (isAr && qLen >= 3)) && v.indexOf(qTok) === 0 && v.length <= qLen + 4) {
+        hits.push({ tok: v, w: 0.80 });
+      } else if (qLen >= 5 && qTok.slice(-1) === 's' && v === qTok.slice(0, -1)) {
+        hits.push({ tok: v, w: 0.92 });
+      } else if (qLen >= 4 && v === qTok + 's') {
+        hits.push({ tok: v, w: 0.92 });
+      }
+    }
+    var docCount = 0;
+    for (var h = 0; h < hits.length; h++) docCount += (state.tokenMap[hits[h].tok] || []).length;
+    if (docCount < 5 && qLen >= 6) {
+      for (var i2 = 0; i2 < vocab.length; i2++) {
+        var v2 = vocab[i2];
+        if (v2 === qTok || Math.abs(v2.length - qLen) > 1 || v2.charCodeAt(0) !== qTok.charCodeAt(0)) continue;
+        if (editDist(qTok, v2, 1) === 1) hits.push({ tok: v2, w: 0.55 });
       }
     }
     return hits;
@@ -364,62 +393,93 @@
 
   function searchDocs(rawQuery) {
     var nq = normText(rawQuery).trim();
-    var qTokens = tokenize(nq);
-    if (!qTokens.length) return [];
+    var rawToks = tokenize(nq);
+    var dedup = [], seenT = Object.create(null);
+    for (var i = 0; i < rawToks.length; i++) {
+      var w = rawToks[i];
+      if (!STOP_WORDS[w] && !seenT[w]) { seenT[w] = 1; dedup.push(w); }
+    }
+    if (!dedup.length) return [];
+    var core = [], geo = [], hasOutOfScope = false;
+    for (var j = 0; j < dedup.length; j++) {
+      if (OUT_OF_SCOPE_CITIES[dedup[j]]) hasOutOfScope = true;
+      if (GEO_WORDS[dedup[j]]) geo.push(dedup[j]);
+      else core.push(dedup[j]);
+    }
+    if (!core.length) core = geo.slice();
 
-    var scores = Object.create(null);
-    var matchedTermCount = Object.create(null);
-
-    for (var t = 0; t < qTokens.length; t++) {
-      var expanded = expandToken(qTokens[t]);
-      var bestForDoc = Object.create(null);
-      for (var e = 0; e < expanded.length; e++) {
-        var term = expanded[e].tok;
-        var tw = expanded[e].w;
-        var postings = state.tokenMap[term];
-        if (!postings) continue;
-        var idf = Math.log(1 + state.docs.length / (postings.length + 1));
-        for (var p = 0; p < postings.length; p++) {
-          var docIdx = postings[p];
-          var doc = state.docs[docIdx];
-          var fieldW = 1.0;
-          if (doc.nt.indexOf(term) !== -1) fieldW = 6.0;
-          else if (doc.nk.indexOf(term) !== -1) fieldW = 3.2;
-          else if (doc.nd.indexOf(term) !== -1) fieldW = 2.0;
-          var s = tw * fieldW * idf;
-          if (!bestForDoc[docIdx] || s > bestForDoc[docIdx]) bestForDoc[docIdx] = s;
+    var scores = Object.create(null), coreHit = Object.create(null), geoHit = Object.create(null), coreDocPresence = [];
+    function scoreList(toks, mult, hitMap, recordPresence) {
+      for (var t = 0; t < toks.length; t++) {
+        var expanded = expandToken(toks[t]);
+        if (recordPresence) coreDocPresence.push(expanded.length > 0);
+        var bestForDoc = Object.create(null);
+        for (var e = 0; e < expanded.length; e++) {
+          var term = expanded[e].tok, tw = expanded[e].w, postings = state.tokenMap[term];
+          if (!postings) continue;
+          var idf = Math.log(1 + state.docs.length / (postings.length + 1));
+          for (var p = 0; p < postings.length; p++) {
+            var docIdx = postings[p], doc = state.docs[docIdx];
+            var fieldW = 1.0;
+            if (doc.nt.indexOf(term) !== -1) fieldW = 8.0;
+            else if (doc.nk.indexOf(term) !== -1) fieldW = 3.2;
+            else if (doc.nd.indexOf(term) !== -1) fieldW = 1.8;
+            var sObj = state.siteByIdx && state.siteByIdx[doc.s];
+            var sName = sObj ? normText((sObj.name || '') + ' ' + (sObj.id || '')) : '';
+            var siteBonus = sName.indexOf(term) !== -1 ? 4.0 : 0;
+            var s = (tw * fieldW * idf + siteBonus) * mult;
+            if (!bestForDoc[docIdx] || s > bestForDoc[docIdx]) bestForDoc[docIdx] = s;
+          }
+        }
+        for (var k in bestForDoc) {
+          scores[k] = (scores[k] || 0) + bestForDoc[k];
+          hitMap[k] = (hitMap[k] || 0) + 1;
         }
       }
-      for (var k in bestForDoc) {
-        scores[k] = (scores[k] || 0) + bestForDoc[k];
-        matchedTermCount[k] = (matchedTermCount[k] || 0) + 1;
+    }
+    scoreList(core, 1.0, coreHit, true);
+    scoreList(geo, 0.35, geoHit, false);
+
+    function collect(minCore, minScore, requireTitleOnSingle) {
+      var res = [], phrase = core.join(' ');
+      for (var idxStr in scores) {
+        var ch = coreHit[idxStr] || 0;
+        if (ch < minCore) continue;
+        var docIdx2 = Number(idxStr), doc2 = state.docs[docIdx2];
+        if (requireTitleOnSingle) {
+          var inTitle = false;
+          for (var ct = 0; ct < core.length; ct++) if (doc2.nt.indexOf(core[ct]) !== -1) { inTitle = true; break; }
+          if (!inTitle) continue;
+        }
+        var cov = ch / core.length;
+        var score = scores[idxStr] * (0.35 + 0.65 * cov * cov);
+        if (core.length > 1) {
+          if (doc2.nt.indexOf(phrase) !== -1) score *= 2.0;
+          else if (doc2.nk.indexOf(phrase) !== -1 || doc2.nd.indexOf(phrase) !== -1) score *= 1.4;
+        }
+        if (geo.length && (geoHit[idxStr] || 0) > 0) score *= 1.15;
+        if ((doc2.u.indexOf('privacy') !== -1 || doc2.u.indexOf('sitemap') !== -1 || doc2.u.indexOf('disclaimer') !== -1 || doc2.u.indexOf('404') !== -1) && nq.indexOf('privacy') === -1 && nq.indexOf('خصوصي') === -1) score *= 0.25;
+        if (score < minScore) continue;
+        var isLocal = (state.currentSiteIdx !== -1 && doc2.s === state.currentSiteIdx);
+        res.push({ doc: doc2, score: score, isLocal: isLocal });
       }
+      res.sort(function (a, b) {
+        if (b.score !== a.score) return b.score - a.score;
+        if (a.isLocal !== b.isLocal) return a.isLocal ? -1 : 1;
+        return a.doc.i - b.doc.i;
+      });
+      if (!res.length) return [];
+      var cutoff = Math.max(minScore, res[0].score * 0.22);
+      var out = [];
+      for (var r2 = 0; r2 < res.length; r2++) if (res[r2].score >= cutoff) out.push(res[r2]);
+      return out;
     }
 
-    var results = [];
-    var totalTerms = qTokens.length;
-    for (var idxStr in scores) {
-      var docIdx2 = Number(idxStr);
-      var doc2 = state.docs[docIdx2];
-      var cov = matchedTermCount[idxStr] / totalTerms;
-      var score = scores[idxStr] * (0.4 + 0.6 * cov * cov);
-      if (totalTerms > 1) {
-        if (doc2.nt.indexOf(nq) !== -1) score *= 2.1;
-        else if (doc2.nk.indexOf(nq) !== -1 || doc2.nd.indexOf(nq) !== -1) score *= 1.45;
-      }
-      if ((doc2.u.indexOf('privacy') !== -1 || doc2.u.indexOf('sitemap') !== -1) && nq.indexOf('privacy') === -1 && nq.indexOf('خصوصي') === -1) {
-        score *= 0.35;
-      }
-      var isLocal = (state.currentSiteIdx !== -1 && doc2.s === state.currentSiteIdx);
-      results.push({ doc: doc2, score: score, isLocal: isLocal });
+    var minCore = core.length === 1 ? 1 : (core.length === 2 ? 2 : Math.ceil(core.length * 0.65));
+    var results = collect(minCore, 8.0, false);
+    if (!results.length && core.length === 2 && !hasOutOfScope && coreDocPresence[0] && coreDocPresence[1]) {
+      results = collect(1, 35.0, true);
     }
-
-    // Current site results first (when strong match), otherwise ranked by relevance across all sites
-    results.sort(function (a, b) {
-      if (a.isLocal !== b.isLocal) return a.isLocal ? -1 : 1;
-      if (b.score !== a.score) return b.score - a.score;
-      return a.doc.i - b.doc.i;
-    });
     return results;
   }
 
@@ -441,7 +501,24 @@
   }
 
   // Additional languages: when there are few local-language results, append English results.
+  var scriptIndexCache = Object.create(null);
   function searchWithFallback(rawQuery) {
+    var targetLang = detectQueryLang(rawQuery, INDEX_LANG);
+    if (targetLang !== INDEX_LANG) {
+      var loadP = scriptIndexCache[targetLang]
+        ? Promise.resolve(scriptIndexCache[targetLang])
+        : fetchIndex(targetLang).then(function (data) {
+            scriptIndexCache[targetLang] = compileIndex(data);
+            return scriptIndexCache[targetLang];
+          });
+      return loadP.then(function (alt) {
+        var keys = ['sites', 'siteByIdx', 'currentSiteIdx', 'docs', 'tokenMap', 'vocab'];
+        var saved = {};
+        for (var k = 0; k < keys.length; k++) { saved[keys[k]] = state[keys[k]]; state[keys[k]] = alt[keys[k]]; }
+        try { return searchDocs(rawQuery); }
+        finally { for (var k2 = 0; k2 < keys.length; k2++) state[keys[k2]] = saved[keys[k2]]; }
+      }).catch(function () { return searchDocs(rawQuery); });
+    }
     var matches = searchDocs(rawQuery);
     if (LANG === 'en' || LANG === 'ar' || INDEX_LANG === 'en' || matches.length >= 3 || !tokenize(rawQuery).length) {
       return Promise.resolve(matches);
