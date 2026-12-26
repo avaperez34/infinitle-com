@@ -174,9 +174,9 @@ def patch_page(path, page, lang):
     h = open(path, encoding="utf-8", errors="replace").read()
     sub_url = "" if page == "index.html" else page
     canon = f"https://{DOMAIN}/" + ("" if lang == "en" else f"{lang}/") + sub_url
-    h = re.sub(r'<link[^>]+rel=["']alternate["'][^>]+hreflang=[^>]*>', "", h, flags=re.I)
-    h = re.sub(r'<link[^>]+rel=["']canonical["'][^>]*>', f'<link rel="canonical" href="{canon}">' + build_hreflangs(page), h, count=1, flags=re.I)
-    h = re.sub(r'<meta[^>]+property=["']og:url["'][^>]*>', f'<meta property="og:url" content="{canon}">', h, flags=re.I)
+    h = re.sub(r'<link[^>]+rel=["\']alternate["\'][^>]+hreflang=[^>]*>', "", h, flags=re.I)
+    h = re.sub(r'<link[^>]+rel=["\']canonical["\'][^>]*>', f'<link rel="canonical" href="{canon}">' + build_hreflangs(page), h, count=1, flags=re.I)
+    h = re.sub(r'<meta[^>]+property=["\']og:url["\'][^>]*>', f'<meta property="og:url" content="{canon}">', h, flags=re.I)
     h = re.sub(r'<div class="lang-switch"[^>]*>.*?</div>', build_lang_switch(page, lang), h, flags=re.S | re.I)
     if lang in ("ar", "ckb") and "Noto+Sans+Arabic" not in h:
         font = '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"><style>body{font-family:"Noto Sans Arabic",Sora,system-ui,sans-serif}</style>'
