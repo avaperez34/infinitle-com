@@ -191,6 +191,15 @@ SITES = [
         "color": "#E5B95C",
     },
     {
+        "id": "middleeastagent",
+        "name": "middleeastagent.com",
+        "short": "Middle East country guides",
+        "short_ar": "أدلة دول الشرق الأوسط",
+        "domain": "middleeastagent.com",
+        "repo": "middleeastagent-com",
+        "color": "#5B8DEF",
+    },
+    {
         "id": "infinitle",
         "name": "Infinitle.com",
         "short": "Infinitle",
