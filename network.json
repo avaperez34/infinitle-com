@@ -1,12 +1,26 @@
 {
  "name": "Infinitle",
  "url": "https://infinitle.com/",
- "updated": "2026-12-20",
+ "updated": "2026-12-26",
  "owned_site_cap": null,
- "goal_sites": 16,
+ "goal_sites": 17,
  "partners_may_join": true,
- "total_sitemap_pages": 3430,
+ "total_sitemap_pages": 3458,
  "sites": [
+  {
+   "id": "dubaiite",
+   "name": "dubaiite.com",
+   "url": "https://dubaiite.com/",
+   "arabic_url": "https://dubaiite.com/ar/",
+   "topic": "UAE heritage, identity & future (flagship)",
+   "flagship": true,
+   "listings": 14,
+   "listing_type": "editorial guides",
+   "sitemap_pages": 28,
+   "sitemap_pages_en": 14,
+   "sitemap_pages_ar": 14,
+   "sitemap": "https://dubaiite.com/sitemap.xml"
+  },
   {
    "id": "internationalschools",
    "name": "InternationalSchools.ae",
