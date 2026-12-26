@@ -216,8 +216,15 @@ def main():
                 patch_page(p, page, lc)
                 total += 1
 
-    # Update sitemap.xml
+    # Update sitemap.xml (preserve measured_date lastmod from assets/data/network-stats.json)
     sm_p = os.path.join(ROOT, "sitemap.xml")
+    _lm = "2026-12-27"
+    _sp = os.path.join(ROOT, "assets", "data", "network-stats.json")
+    if os.path.exists(_sp):
+        try:
+            _lm = json.load(open(_sp, encoding="utf-8")).get("measured_date", _lm)
+        except Exception:
+            pass
     if os.path.exists(sm_p):
         sm = open(sm_p, encoding="utf-8", errors="replace").read()
         existing = set(re.findall(r"<loc>(.*?)</loc>", sm))
