@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Build the static, sharded EN + AR search index for Infinitle Agent.
+Build the static, sharded multilingual search index for Infinitle Agent.
 
 Usage:
   # Rebuild from live sitemaps & data JSONs (default):
@@ -11,6 +11,10 @@ Usage:
 
   # Live with local repo fallback (useful if a new site's HTTPS cert is still pending):
   python3 tools/build_search_index.py --source live --fallback-repos-dir /path/to/sites
+
+  # Rebuild only additional languages (FR, TR, CKB and any other <html lang> found),
+  # preserving the existing EN and AR indexes:
+  python3 tools/build_search_index.py --additional-only --workers 24
 
 Requires only Python 3 standard library.
 """
@@ -354,7 +358,19 @@ def parse_sitemap_locs(xml_text: str) -> list[str]:
     return out
 
 
+_FETCH_CACHE: dict[str, str | None] | None = None
+
+
 def fetch_url(url: str, timeout: int = 12) -> str | None:
+    if _FETCH_CACHE is not None and url in _FETCH_CACHE:
+        return _FETCH_CACHE[url]
+    result = _fetch_url(url, timeout)
+    if _FETCH_CACHE is not None:
+        _FETCH_CACHE[url] = result
+    return result
+
+
+def _fetch_url(url: str, timeout: int = 12) -> str | None:
     req = urllib.request.Request(
         url,
         headers={
@@ -404,6 +420,30 @@ def detect_lang(path_only: str, html_lang: str = "") -> str:
     if html_lang.startswith("ar"):
         return "ar"
     return "en"
+
+
+KNOWN_EXTRA_LANGS = ("fr", "tr", "ckb")
+EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+")
+
+
+def page_language(path_only: str, html_lang: str = "") -> str:
+    code = (html_lang or "").strip().lower().replace("_", "-").split("-")[0]
+    if re.fullmatch(r"[a-z]{2,3}", code or ""):
+        return code
+    first = path_only.strip("/").split("/")[0].lower()
+    if first in KNOWN_EXTRA_LANGS or first == "ar":
+        return first
+    return "en"
+
+
+def html_language(raw: str) -> str:
+    m = re.search(r"<html\b[^>]*>", raw, flags=re.I)
+    if not m:
+        return ""
+    l = re.search(r"\blang\s*=\s*(?:\"([^\"]*)\"|'([^']*)'|([^\s>]+))", m.group(0), flags=re.I)
+    if not l:
+        return ""
+    return next((g for g in l.groups() if g is not None), "").lower()
 
 
 def load_site_json(site: dict, use_repo: Path | None) -> dict | None:
@@ -701,6 +741,9 @@ def index_site(
         except Exception:
             pass
 
+        actual_lang = page_language(path_only, parser.lang)
+        if actual_lang not in ("en", "ar"):
+            return None
         lang = detect_lang(path_only, parser.lang)
         title = clean_text(" ".join(parser.title_parts), 120)
         if not title and parser.headings:
@@ -761,6 +804,239 @@ def index_site(
     return en_docs, ar_docs, method
 
 
+def build_additional_indexes(
+    args: argparse.Namespace,
+    site_meta_list: list[dict] | None = None,
+) -> dict[str, int]:
+    """Index every live page whose <html lang> is neither English nor Arabic."""
+    out_root = args.root / "assets" / "search"
+    if site_meta_list is None:
+        base_path = out_root / "en" / "index.json"
+        if not base_path.is_file():
+            raise SystemExit("--additional-only requires an existing assets/search/en/index.json")
+        site_meta_list = json.loads(base_path.read_text(encoding="utf-8"))["sites"]
+
+    # Preserve the site numbering of the existing EN/AR indexes.
+    by_id = {site["id"]: site for site in SITES}
+    sites_meta = [dict(sm) for sm in site_meta_list]
+    scan_sites: list[tuple[int, dict]] = []
+    for sm in sites_meta:
+        if sm["id"] in by_id:
+            scan_sites.append((sm["i"], by_id[sm["id"]]))
+
+    # dubaiite.com is part of the network; include it in language discovery.
+    if not any(site["id"] == "dubaiite" for _, site in scan_sites):
+        dubaiite = {
+            "id": "dubaiite", "name": "dubaiite.com", "short": "dubaiite.com",
+            "short_ar": "dubaiite.com", "domain": "dubaiite.com",
+            "repo": "dubaiite-com", "color": "#38E1FF",
+        }
+        next_i = max([sm["i"] for sm in sites_meta], default=-1) + 1
+        scan_sites.append((next_i, dubaiite))
+        by_id["dubaiite"] = dubaiite
+
+    failures: list[str] = []
+
+    def scan(entry: tuple[int, dict]) -> tuple[int, dict, dict[str, list[dict]]]:
+        idx, site = entry
+        domain = site["domain"]
+        base = f"https://{domain}"
+
+        def repo_path(base_dir: Path | None) -> Path | None:
+            if site["id"] == "infinitle":
+                return args.root
+            if base_dir and (base_dir / site["repo"]).is_dir():
+                return base_dir / site["repo"]
+            return None
+
+        use_repo = None
+        if args.source == "repos":
+            use_repo = repo_path(args.repos_dir)
+
+        def read_local_or_live(url: str) -> str | None:
+            parsed = urllib.parse.urlparse(url)
+            if use_repo is not None:
+                f = rel_path_to_local_file(use_repo, parsed.path or "/")
+                return f.read_text(encoding="utf-8", errors="replace") if f else None
+            raw = fetch_url(url, timeout=20)
+            if raw is None:
+                raw = _fetch_url(url, timeout=20)
+            return raw
+
+        sitemap = read_local_or_live(base + "/sitemap.xml")
+        if not sitemap and args.source == "live" and args.fallback_repos_dir:
+            use_repo = repo_path(args.fallback_repos_dir)
+            if use_repo is not None:
+                sitemap = read_local_or_live(base + "/sitemap.xml")
+        if not sitemap:
+            failures.append(base + "/sitemap.xml")
+            return idx, site, {}
+
+        def same_site(url: str) -> str | None:
+            u = urllib.parse.urljoin(base + "/", html.unescape(url))
+            parsed = urllib.parse.urlparse(u)
+            if parsed.netloc.lower().removeprefix("www.") != domain:
+                return None
+            return base + (parsed.path or "/") + (("?" + parsed.query) if parsed.query else "")
+
+        urls: list[str] = []
+        seen_maps: set[str] = set()
+
+        def collect(xml_text: str) -> None:
+            if "<sitemapindex" in xml_text:
+                for child in parse_sitemap_locs(xml_text):
+                    c = same_site(child)
+                    if c and c not in seen_maps:
+                        seen_maps.add(c)
+                        body = read_local_or_live(c)
+                        if body:
+                            collect(body)
+                        else:
+                            failures.append(c)
+                return
+            for loc in parse_sitemap_locs(xml_text):
+                u = same_site(loc)
+                if u:
+                    urls.append(u)
+            for tag in re.findall(r"<xhtml:link\b[^>]*>", xml_text, flags=re.I):
+                h = re.search(r'\bhref=["\']([^"\']+)', tag, flags=re.I)
+                if h:
+                    u = same_site(h.group(1))
+                    if u:
+                        urls.append(u)
+
+        collect(sitemap)
+
+        def process(url: str) -> tuple[dict | None, list[str]]:
+            rel_url, path_only, _ = url_to_rel_path(url)
+            if path_only.endswith("/404.html"):
+                return None, []
+            raw = read_local_or_live(url)
+            if raw is None:
+                failures.append(url)
+                return None, []
+            alternates = []
+            for tag in re.findall(r"<link\b[^>]*>", raw, flags=re.I):
+                if re.search(r'\bhreflang\s*=', tag, flags=re.I) and re.search(r'\brel=["\']alternate', tag, flags=re.I):
+                    h = re.search(r'\bhref=["\']([^"\']+)', tag, flags=re.I)
+                    hl = re.search(r'\bhreflang=["\']([^"\']+)', tag, flags=re.I)
+                    if h and hl and page_language("/", hl.group(1)) not in ("en", "ar") and hl.group(1).lower() != "x-default":
+                        u = same_site(urllib.parse.urljoin(url, h.group(1)))
+                        if u:
+                            alternates.append(u)
+            lang = page_language(path_only, html_language(raw))
+            if lang in ("en", "ar"):
+                return None, alternates
+
+            def scrub(text: str, limit: int = 0) -> str:
+                return clean_text(EMAIL_RE.sub("", html.unescape(text or "")), limit)
+
+            parser = PageExtractor()
+            main_m = re.search(r"<main\b[^>]*>([\s\S]*?)</main>", raw, flags=re.I)
+            try:
+                parser.feed(raw)
+            except Exception:
+                pass
+            body_parser = parser
+            if main_m:
+                body_parser = PageExtractor()
+                try:
+                    body_parser.feed(main_m.group(1))
+                except Exception:
+                    pass
+            title = scrub(" ".join(parser.title_parts), 120)
+            title = re.sub(r"\s*[|]\s*" + re.escape(domain) + r"\s*$", "", title, flags=re.I).strip()
+            headings = [scrub(h) for h in (body_parser.headings or parser.headings)]
+            headings = [h for h in headings if h]
+            if not title and headings:
+                title = headings[0]
+            if not title:
+                return None, alternates
+            body = scrub(" ".join(body_parser.body_parts), 2200)
+            desc = scrub(parser.description, 145) or scrub(body, 145)
+            # The shared widget searches the master index, so include main-page
+            # content (listing names etc.) in the keywords of translated pages.
+            kw = scrub(" · ".join(headings[:10] + [body]), 2600)
+            return {
+                "lang": lang, "u": rel_url, "t": title, "d": desc, "k": kw,
+                "h": scrub(" · ".join(headings[:10]), 280), "b": body,
+            }, alternates
+
+        found: dict[str, list[dict]] = {}
+        seen: set[str] = set()
+        todo = list(dict.fromkeys(urls))
+        with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as ex:
+            while todo:
+                seen.update(todo)
+                following: list[str] = []
+                for rec, alts in ex.map(process, todo):
+                    if rec:
+                        found.setdefault(rec["lang"], []).append(rec)
+                    for a in alts:
+                        if a not in seen and a not in following:
+                            following.append(a)
+                todo = following
+        return idx, site, found
+
+    # Scan sites concurrently, with each site using its own bounded pool.
+    collected: dict[str, dict[int, list[dict]]] = {lang: {} for lang in KNOWN_EXTRA_LANGS}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as outer:
+        for idx, site, found in outer.map(scan, scan_sites):
+            print(f"[languages] {site['domain']:28s} -> " + (", ".join(f"{k.upper()}={len(v)}" for k, v in sorted(found.items())) or "EN/AR only"))
+            for lang, docs in found.items():
+                collected.setdefault(lang, {})[idx] = sorted(docs, key=lambda d: d["u"])
+                if not any(sm["i"] == idx for sm in sites_meta):
+                    sites_meta.append({
+                        "i": idx, "id": site["id"], "name": site["name"],
+                        "short": site["short"], "short_ar": site["short_ar"],
+                        "base": f"https://{site['domain']}", "color": site["color"],
+                        "en": 0, "ar": 0,
+                    })
+
+    if failures:
+        for f in failures[:20]:
+            print(f"ERROR: could not read {f}", file=sys.stderr)
+        raise SystemExit(f"{len(failures)} pages could not be read; additional-language indexes were not written.")
+
+    built_at = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    counts: dict[str, int] = {}
+
+    def write(path: Path, payload) -> None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+    for lang in sorted(collected):
+        docs = []
+        lang_sites = [dict(sm) for sm in sites_meta]
+        for sm in lang_sites:
+            sm[lang] = len(collected[lang].get(sm["i"], []))
+        for idx, site in scan_sites:
+            site_docs = collected[lang].get(idx, [])
+            if not site_docs:
+                continue
+            docs.extend([[idx, d["u"], d["t"], d["d"], d["k"]] for d in site_docs])
+            write(out_root / lang / "sites" / f"{site['id']}.json",
+                  [[d["u"], d["h"], d["b"]] for d in site_docs])
+        write(out_root / lang / "index.json", {
+            "v": 1, "lang": lang, "built": built_at, "sites": lang_sites, "docs": docs,
+        })
+        counts[lang] = len(docs)
+        print(f"Built {lang}: {len(docs)} pages")
+    return counts
+
+
+def update_meta_languages(out_root: Path, counts: dict[str, int]) -> None:
+    meta_path = out_root / "meta.json"
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    languages = {"en": meta.get("total_en", 0), "ar": meta.get("total_ar", 0)}
+    languages.update(counts)
+    meta["languages"] = languages
+    for lang, count in counts.items():
+        meta["total_" + lang] = count
+    meta["total"] = sum(languages.values())
+    meta_path.write_text(json.dumps(meta, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Build sharded search index for Infinitle Agent")
     ap.add_argument("--source", choices=("live", "repos"), default="live")
@@ -768,9 +1044,18 @@ def main() -> int:
     ap.add_argument("--fallback-repos-dir", type=Path, default=None, help="Fallback local repos directory when --source live")
     ap.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent, help="infinitle-com repo root")
     ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--additional-only", action="store_true", help="Build only languages other than EN and AR, preserving existing EN/AR indexes")
     args = ap.parse_args()
 
     out_root = args.root / "assets" / "search"
+    if args.additional_only:
+        counts = build_additional_indexes(args)
+        if (out_root / "meta.json").is_file():
+            update_meta_languages(out_root, counts)
+        return 0
+
+    global _FETCH_CACHE
+    _FETCH_CACHE = {}
     for lang in ("en", "ar"):
         (out_root / lang / "sites").mkdir(parents=True, exist_ok=True)
 
@@ -835,6 +1120,10 @@ def main() -> int:
         }
         p = out_root / lang / "index.json"
         p.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+    additional_counts = build_additional_indexes(args, site_meta_list)
+    update_meta_languages(out_root, additional_counts)
+    _FETCH_CACHE = None
 
     en_sz = (out_root / "en" / "index.json").stat().st_size
     ar_sz = (out_root / "ar" / "index.json").stat().st_size
