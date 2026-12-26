@@ -204,6 +204,15 @@ SITES = [
         "color": "#5B8DEF",
     },
     {
+        "id": "dubaiite",
+        "name": "dubaiite.com",
+        "short": "Dubaiite",
+        "short_ar": "دبيّت",
+        "domain": "dubaiite.com",
+        "repo": "dubaiite-com",
+        "color": "#38E1FF",
+    },
+    {
         "id": "infinitle",
         "name": "Infinitle.com",
         "short": "Infinitle",

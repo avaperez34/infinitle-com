@@ -279,10 +279,86 @@ def install_notrack(root: Path, host: str, mid: str) -> Path:
     return dest
 
 
+
+INF_STATS_DIV = '<div class="f-stats" data-inf-stats="1" hidden></div>\n'
+INF_STATS_JS = r"""<script>
+(function(){
+  if(window.__infStatsBound)return;window.__infStatsBound=true;
+  var els=document.querySelectorAll('[data-inf-stats]');
+  if(!els.length||!window.fetch)return;
+  var d=new Date().toISOString().slice(0,10);
+  var lang=(document.documentElement.lang||'en').toLowerCase().split('-')[0];
+  var M={
+    en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+    ar:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],
+    fr:['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'],
+    tr:['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'],
+    ckb:['کانوونی دووەم','شوبات','ئازار','نیسان','ئایار','حوزەیران','تەممووز','ئاب','ئەیلوول','تشرینی یەکەم','تشرینی دووەم','کانوونی یەکەم']
+  };
+  function fmtNum(n,l){
+    var loc=(l==='fr')?'fr-FR':(l==='tr')?'tr-TR':'en-US';
+    try{return new Intl.NumberFormat(loc).format(n);}catch(e){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+  }
+  function fmtDate(iso,l){
+    var p=(iso||'').split('-');
+    if(p.length!==3)return iso||'';
+    var y=p[0],m=parseInt(p[1],10)-1,day=parseInt(p[2],10);
+    var ms=M[l]||M.en;
+    if(m<0||m>11||isNaN(day))return iso;
+    return day+' '+ms[m]+' '+y;
+  }
+  function buildText(pv,vs,upd,l){
+    var p=fmtNum(pv,l),v=fmtNum(vs,l),dt=fmtDate(upd,l);
+    if(l==='ar')return 'شبكة Infinitle · <strong>'+p+'</strong> مشاهدة صفحة · <strong>'+v+'</strong> زيارة · تحديث '+dt;
+    if(l==='fr')return 'Réseau Infinitle · <strong>'+p+'</strong> pages vues · <strong>'+v+'</strong> visites · mis à jour le '+dt;
+    if(l==='tr')return 'Infinitle ağı · <strong>'+p+'</strong> sayfa görüntüleme · <strong>'+v+'</strong> ziyaret · güncelleme '+dt;
+    if(l==='ckb')return 'تۆڕی Infinitle · <strong>'+p+'</strong> بینینی پەڕە · <strong>'+v+'</strong> سەردان · نوێکراوە '+dt;
+    return 'Infinitle network · <strong>'+p+'</strong> page views · <strong>'+v+'</strong> visits · updated '+dt;
+  }
+  fetch('https://infinitle.com/assets/network-stats.json?d='+encodeURIComponent(d))
+    .then(function(r){if(!r.ok)throw 0;return r.json();})
+    .then(function(data){
+      if(!data||!data.total||typeof data.total.pageviews!=='number'||typeof data.total.visits!=='number')return;
+      var h='<span class="f-stats-dot" aria-hidden="true"></span><span>'+buildText(data.total.pageviews,data.total.visits,data.updated,lang)+'</span>';
+      var rtl=(lang==='ar'||lang==='ckb');
+      els.forEach(function(el){
+        el.setAttribute('dir',rtl?'rtl':'ltr');
+        el.innerHTML=h;
+        el.hidden=false;
+      });
+    })
+    .catch(function(){});
+})();
+</script>
+"""
+
+
+def install_network_counter(root: Path) -> int:
+    """Inject the localized Infinitle network traffic counter into footer HTML pages."""
+    updated = 0
+    for path in sorted(root.rglob("*.html")):
+        rel = path.relative_to(root).parts
+        if any(part.startswith(".") for part in rel):
+            continue
+        if "notrack" in rel:
+            continue
+        src = path.read_text(encoding="utf-8", errors="replace")
+        new_src = src
+        if 'data-inf-stats="1"' not in new_src and '<div class="fbar">' in new_src:
+            new_src = new_src.replace('<div class="fbar">', INF_STATS_DIV + '<div class="fbar">', 1)
+        if "__infStatsBound" not in new_src and "</body>" in new_src:
+            new_src = new_src.replace("</body>", INF_STATS_JS + "</body>", 1)
+        if new_src != src:
+            path.write_text(new_src, encoding="utf-8")
+            updated += 1
+    return updated
+
+
 def patch_site(root: Path) -> dict:
     sid, host, mid = detect_host(root)
     n_html = install_gtag(root, mid)
     install_notrack(root, host, mid)
+    install_network_counter(root)
     return {"site_id": sid, "host": host, "measurement_id": mid, "html_updated": n_html}
 
 

@@ -257,3 +257,8 @@ html[lang=ar] .ag-form{padding:6px 14px 6px 8px}
 @media (min-width:961px) and (max-width:1180px){
  .nav a[href="contact.html"]{display:none}
 }
+
+.f-stats{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;margin:20px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--mut);font-size:13px;line-height:1.5;text-align:center}
+.f-stats[hidden]{display:none}
+.f-stats strong{color:var(--tx);font-weight:600;font-variant-numeric:tabular-nums}
+.f-stats .f-stats-dot{width:7px;height:7px;border-radius:50%;background:var(--cy);flex:none;display:inline-block}
