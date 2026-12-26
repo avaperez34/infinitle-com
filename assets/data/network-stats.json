@@ -1,0 +1,456 @@
+{
+  "schema_version": 1,
+  "measured_date": "2026-12-27",
+  "measured_date_human": "27 December 2026",
+  "measured_at_utc": "2026-12-26T23:21:53Z",
+  "counts": {
+    "specialist_guides": 17,
+    "regional_guides": 1,
+    "network_sites": 18,
+    "hub_sites": 1,
+    "total_domains": 19,
+    "languages": 5,
+    "language_codes": [
+      "en",
+      "ar",
+      "fr",
+      "tr",
+      "ckb"
+    ],
+    "language_labels": [
+      "EN",
+      "AR",
+      "FR",
+      "TR",
+      "CKB"
+    ],
+    "middleeast_countries": 12,
+    "middleeast_topics_per_country": 17
+  },
+  "sitemap_pages": {
+    "network_18": {
+      "total": 10364,
+      "en": 2063,
+      "ar": 2055,
+      "fr": 2082,
+      "tr": 2082,
+      "ckb": 2082
+    },
+    "specialist_17": {
+      "total": 9354,
+      "en": 1861,
+      "ar": 1853,
+      "fr": 1880,
+      "tr": 1880,
+      "ckb": 1880
+    },
+    "all_19_domains": {
+      "total": 10397,
+      "en": 2069,
+      "ar": 2061,
+      "fr": 2089,
+      "tr": 2089,
+      "ckb": 2089
+    },
+    "hub_infinitle": {
+      "total": 33,
+      "en": 6,
+      "ar": 6,
+      "fr": 7,
+      "tr": 7,
+      "ckb": 7
+    }
+  },
+  "search_index": {
+    "built_at_utc": "2026-12-26T19:35:31Z",
+    "sites_indexed": 19,
+    "total_pages_all_languages": 10461,
+    "en": 2050,
+    "ar": 2042,
+    "fr": 2123,
+    "tr": 2123,
+    "ckb": 2123
+  },
+  "hub": {
+    "id": "infinitle",
+    "domain": "infinitle.com",
+    "kind": "hub",
+    "topic": "Network hub",
+    "url": "https://infinitle.com/",
+    "sitemap": "https://infinitle.com/sitemap.xml",
+    "sitemap_pages": {
+      "total": 33,
+      "en": 6,
+      "ar": 6,
+      "fr": 7,
+      "tr": 7,
+      "ckb": 7
+    },
+    "indexed_pages": {
+      "en": 4,
+      "ar": 4
+    }
+  },
+  "sites": [
+    {
+      "id": "dubaiite",
+      "domain": "dubaiite.com",
+      "kind": "specialist_guide",
+      "topic": "Flagship UAE & Gulf guide",
+      "url": "https://dubaiite.com/",
+      "sitemap": "https://dubaiite.com/sitemap.xml",
+      "sitemap_pages": {
+        "total": 75,
+        "en": 15,
+        "ar": 15,
+        "fr": 15,
+        "tr": 15,
+        "ckb": 15
+      },
+      "indexed_pages": {
+        "en": 15,
+        "ar": 15
+      }
+    },
+    {
+      "id": "internationalschools",
+      "domain": "internationalschools.ae",
+      "kind": "specialist_guide",
+      "topic": "International schools",
+      "url": "https://internationalschools.ae/",
+      "sitemap": "https://internationalschools.ae/sitemap.xml",
+      "sitemap_pages": {
+        "total": 3309,
+        "en": 660,
+        "ar": 660,
+        "fr": 663,
+        "tr": 663,
+        "ckb": 663
+      },
+      "indexed_pages": {
+        "en": 658,
+        "ar": 658
+      }
+    },
+    {
+      "id": "finedining",
+      "domain": "finedining.ae",
+      "kind": "specialist_guide",
+      "topic": "Fine dining",
+      "url": "https://finedining.ae/",
+      "sitemap": "https://finedining.ae/sitemap.xml",
+      "sitemap_pages": {
+        "total": 1482,
+        "en": 295,
+        "ar": 293,
+        "fr": 298,
+        "tr": 298,
+        "ckb": 298
+      },
+      "indexed_pages": {
+        "en": 294,
+        "ar": 292
+      }
+    },
+    {
+      "id": "antiaging",
+      "domain": "antiaging.ae",
+      "kind": "specialist_guide",
+      "topic": "Longevity & clinics",
+      "url": "https://antiaging.ae/",
+      "sitemap": "https://antiaging.ae/sitemap.xml",
+      "sitemap_pages": {
+        "total": 1097,
+        "en": 218,
+        "ar": 216,
+        "fr": 221,
+        "tr": 221,
+        "ckb": 221
+      },
+      "indexed_pages": {
+        "en": 217,
+        "ar": 215
+      }
+    },
+    {
+      "id": "surgeons",
+      "domain": "surgeons.ae",
+      "kind": "specialist_guide",
+      "topic": "Specialist surgeons",
+      "url": "https://surgeons.ae/",
+      "sitemap": "https://surgeons.ae/sitemap.xml",
+      "sitemap_pages": {
+        "total": 1012,
+        "en": 201,
+        "ar": 199,
+        "fr": 204,
+        "tr": 204,
+        "ckb": 204
+      },
+      "indexed_pages": {
+        "en": 200,
+        "ar": 198
+      }
+    },
+    {
+      "id": "gulfproperty",
+      "domain": "gulfproperty.ae",
+      "kind": "specialist_guide",
+      "topic": "Gulf property",
+      "url": "https://gulfproperty.ae/",
+      "sitemap": "https://gulfproperty.ae/sitemap.xml",
+      "sitemap_pages": {
+        "total": 869,
+        "en": 172,
+        "ar": 172,
+        "fr": 175,
+        "tr": 175,
+        "ckb": 175
+      },
+      "indexed_pages": {
+        "en": 171,
+        "ar": 171
+      }
+    },
+    {
+      "id": "uaefz",
+      "domain": "uaefz.ae",
+      "kind": "specialist_guide",
+      "topic": "UAE free zones",
+      "url": "https://uaefz.ae/",
+      "sitemap": "https://uaefz.ae/sitemap.xml",
+      "sitemap_pages": {
+        "total": 324,
+        "en": 63,
+        "ar": 63,
+        "fr": 66,
+        "tr": 66,
+        "ckb": 66
+      },
+      "indexed_pages": {
+        "en": 62,
+        "ar": 62
+      }
+    },
+    {
+      "id": "elites",
+      "domain": "elites.ae",
+      "kind": "specialist_guide",
+      "topic": "Luxury & superyachts",
+      "url": "https://elites.ae/",
+      "sitemap": "https://elites.ae/sitemap.xml",
+      "sitemap_pages": {
+        "total": 150,
+        "en": 30,
+        "ar": 30,
+        "fr": 30,
+        "tr": 30,
+        "ckb": 30
+      },
+      "indexed_pages": {
+        "en": 29,
+        "ar": 29
+      }
+    },
+    {
+      "id": "oldmoney",
+      "domain": "oldmoney.ae",
+      "kind": "specialist_guide",
+      "topic": "Heritage & style",
+      "url": "https://oldmoney.ae/",
+      "sitemap": "https://oldmoney.ae/sitemap.xml",
+      "sitemap_pages": {
+        "total": 116,
+        "en": 23,
+        "ar": 21,
+        "fr": 24,
+        "tr": 24,
+        "ckb": 24
+      },
+      "indexed_pages": {
+        "en": 22,
+        "ar": 20
+      }
+    },
+    {
+      "id": "dubaimesh",
+      "domain": "dubaimesh.com",
+      "kind": "specialist_guide",
+      "topic": "Dubai neighbourhoods",
+      "url": "https://dubaimesh.com/",
+      "sitemap": "https://dubaimesh.com/sitemap.xml",
+      "sitemap_pages": {
+        "total": 125,
+        "en": 25,
+        "ar": 25,
+        "fr": 25,
+        "tr": 25,
+        "ckb": 25
+      },
+      "indexed_pages": {
+        "en": 24,
+        "ar": 24
+      }
+    },
+    {
+      "id": "dubaiboutiques",
+      "domain": "dubaiboutiques.com",
+      "kind": "specialist_guide",
+      "topic": "Dubai boutiques",
+      "url": "https://dubaiboutiques.com/",
+      "sitemap": "https://dubaiboutiques.com/sitemap.xml",
+      "sitemap_pages": {
+        "total": 100,
+        "en": 20,
+        "ar": 20,
+        "fr": 20,
+        "tr": 20,
+        "ckb": 20
+      },
+      "indexed_pages": {
+        "en": 19,
+        "ar": 19
+      }
+    },
+    {
+      "id": "dubaiguidelines",
+      "domain": "dubaiguidelines.com",
+      "kind": "specialist_guide",
+      "topic": "Dubai practical guides",
+      "url": "https://dubaiguidelines.com/",
+      "sitemap": "https://dubaiguidelines.com/sitemap.xml",
+      "sitemap_pages": {
+        "total": 115,
+        "en": 23,
+        "ar": 23,
+        "fr": 23,
+        "tr": 23,
+        "ckb": 23
+      },
+      "indexed_pages": {
+        "en": 22,
+        "ar": 22
+      }
+    },
+    {
+      "id": "robos",
+      "domain": "robos.ae",
+      "kind": "specialist_guide",
+      "topic": "Robotics",
+      "url": "https://robos.ae/",
+      "sitemap": "https://robos.ae/sitemap.xml",
+      "sitemap_pages": {
+        "total": 130,
+        "en": 26,
+        "ar": 26,
+        "fr": 26,
+        "tr": 26,
+        "ckb": 26
+      },
+      "indexed_pages": {
+        "en": 25,
+        "ar": 25
+      }
+    },
+    {
+      "id": "embodied",
+      "domain": "embodied.ae",
+      "kind": "specialist_guide",
+      "topic": "Embodied intelligence",
+      "url": "https://embodied.ae/",
+      "sitemap": "https://embodied.ae/sitemap.xml",
+      "sitemap_pages": {
+        "total": 120,
+        "en": 24,
+        "ar": 24,
+        "fr": 24,
+        "tr": 24,
+        "ckb": 24
+      },
+      "indexed_pages": {
+        "en": 23,
+        "ar": 23
+      }
+    },
+    {
+      "id": "synth",
+      "domain": "synth.ae",
+      "kind": "specialist_guide",
+      "topic": "Lab-grown diamonds",
+      "url": "https://synth.ae/",
+      "sitemap": "https://synth.ae/sitemap.xml",
+      "sitemap_pages": {
+        "total": 100,
+        "en": 20,
+        "ar": 20,
+        "fr": 20,
+        "tr": 20,
+        "ckb": 20
+      },
+      "indexed_pages": {
+        "en": 19,
+        "ar": 19
+      }
+    },
+    {
+      "id": "ai1",
+      "domain": "ai1.ae",
+      "kind": "specialist_guide",
+      "topic": "UAE AI index",
+      "url": "https://ai1.ae/",
+      "sitemap": "https://ai1.ae/sitemap.xml",
+      "sitemap_pages": {
+        "total": 110,
+        "en": 22,
+        "ar": 22,
+        "fr": 22,
+        "tr": 22,
+        "ckb": 22
+      },
+      "indexed_pages": {
+        "en": 21,
+        "ar": 21
+      }
+    },
+    {
+      "id": "arabcamelracing",
+      "domain": "arabcamelracing.com",
+      "kind": "specialist_guide",
+      "topic": "Camel racing",
+      "url": "https://arabcamelracing.com/",
+      "sitemap": "https://arabcamelracing.com/sitemap.xml",
+      "sitemap_pages": {
+        "total": 120,
+        "en": 24,
+        "ar": 24,
+        "fr": 24,
+        "tr": 24,
+        "ckb": 24
+      },
+      "indexed_pages": {
+        "en": 23,
+        "ar": 23
+      }
+    },
+    {
+      "id": "middleeastagent",
+      "domain": "middleeastagent.com",
+      "kind": "regional_guide",
+      "topic": "12 Middle East country guides",
+      "url": "https://middleeastagent.com/",
+      "sitemap": "https://middleeastagent.com/sitemap.xml",
+      "sitemap_pages": {
+        "total": 1010,
+        "en": 202,
+        "ar": 202,
+        "fr": 202,
+        "tr": 202,
+        "ckb": 202
+      },
+      "indexed_pages": {
+        "en": 15,
+        "ar": 15
+      }
+    }
+  ]
+}
