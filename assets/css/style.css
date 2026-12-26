@@ -296,3 +296,14 @@ html[lang=ar] .ag-form{padding:6px 14px 6px 8px}
 .mena-dot{fill:#85B2FF;stroke:rgba(232,238,252,.9);stroke-width:1}
 .mena-c:hover .mena-dot{fill:#fff}
 @media(max-width:720px){.site.site-mea{grid-column:auto}.founder-card{flex-direction:column;align-items:flex-start;padding:22px}.founder-card img{width:104px;height:104px}}
+
+/* audit-credibility-polish */
+.model-divider{display:flex;align-items:center;gap:12px;margin:22px 0 14px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.model-divider::before,.model-divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.model-agent{margin-top:0;padding:20px 22px;border-top:none;border:1px solid var(--line);border-inline-start:3px solid var(--acc,#2563eb);border-radius:14px;background:rgba(37,99,235,.04)}
+.ag-honest{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;background:rgba(37,99,235,.08);color:inherit;border:1px solid rgba(37,99,235,.22)}
+.brief-meta{display:flex;flex-wrap:wrap;gap:12px 20px;margin:0 0 22px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;font-size:14px;color:var(--mut)}
+.brief-meta strong{color:inherit}
+.form-privacy{margin:14px 0 0;font-size:13px;line-height:1.55;color:var(--mut)}
+.form-alt-route{margin:22px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+.site-mea .nums{margin-top:14px}

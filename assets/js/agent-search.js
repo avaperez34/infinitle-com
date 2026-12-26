@@ -25,7 +25,7 @@
       showMore: 'Show more results',
       openPage: 'Open page ↗',
       deepLoaded: 'Full page snippets loaded for this site',
-      readyMeta: function (docs, sites) { return 'Indexed: ' + docs.toLocaleString('en-US') + ' pages across ' + sites + ' sites'; },
+      readyMeta: function (docs, sites, totalAll) { return totalAll ? ('Indexed: ' + totalAll.toLocaleString('en-US') + ' pages across ' + sites + ' domains (5 languages; ' + docs.toLocaleString('en-US') + ' in English) · Live search, not AI') : ('Indexed: ' + docs.toLocaleString('en-US') + ' pages across ' + sites + ' domains · Live search, not AI'); },
       groupBySite: 'Group by site',
       rankAll: 'Best match'
     },
@@ -39,7 +39,7 @@
       showMore: 'عرض المزيد من النتائج',
       openPage: 'فتح الصفحة ↗',
       deepLoaded: 'تم تحميل النصوص الكاملة لهذا الموقع',
-      readyMeta: function (docs, sites) { return 'مفهرس: ' + docs.toLocaleString('ar-EG') + ' صفحة عبر ' + sites + ' موقعاً'; },
+      readyMeta: function (docs, sites, totalAll) { return totalAll ? ('مفهرس: ' + totalAll.toLocaleString('en-US') + ' صفحة عبر ' + sites + ' نطاقاً (5 لغات؛ ' + docs.toLocaleString('en-US') + ' بالعربية) · بحث مباشر بدون ذكاء اصطناعي') : ('مفهرس: ' + docs.toLocaleString('en-US') + ' صفحة عبر ' + sites + ' نطاقاً · بحث مباشر بدون ذكاء اصطناعي'); },
       groupBySite: 'تجميع حسب الموقع',
       rankAll: 'الأكثر صلة'
     },
@@ -53,7 +53,7 @@
       showMore: 'Afficher plus de résultats',
       openPage: 'Ouvrir la page ↗',
       deepLoaded: 'Extraits complets chargés pour ce site',
-      readyMeta: function (docs, sites) { return 'Indexé : ' + docs.toLocaleString('fr-FR') + ' pages sur ' + sites + ' sites'; },
+      readyMeta: function (docs, sites, totalAll) { return totalAll ? ('Indexé : ' + totalAll.toLocaleString('fr-FR') + ' pages sur ' + sites + ' domaines (5 langues ; ' + docs.toLocaleString('fr-FR') + ' en français) · Recherche directe, sans IA') : ('Indexé : ' + docs.toLocaleString('fr-FR') + ' pages sur ' + sites + ' domaines · Recherche directe, sans IA'); },
       groupBySite: 'Grouper par site',
       rankAll: 'Meilleure correspondance'
     },
@@ -67,7 +67,7 @@
       showMore: 'Daha fazla sonuç göster',
       openPage: 'Sayfayı aç ↗',
       deepLoaded: 'Bu site için tam özetler yüklendi',
-      readyMeta: function (docs, sites) { return 'Dizinlenen: ' + sites + ' sitede ' + docs.toLocaleString('tr-TR') + ' sayfa'; },
+      readyMeta: function (docs, sites, totalAll) { return totalAll ? ('Dizinlenen: ' + sites + ' alan adında ' + totalAll.toLocaleString('tr-TR') + ' sayfa (5 dil; ' + docs.toLocaleString('tr-TR') + ' Türkçe) · Canlı arama, yapay zekâ değil') : ('Dizinlenen: ' + sites + ' alan adında ' + docs.toLocaleString('tr-TR') + ' sayfa · Canlı arama, yapay zekâ değil'); },
       groupBySite: 'Siteye göre grupla',
       rankAll: 'En iyi eşleşme'
     },
@@ -81,7 +81,7 @@
       showMore: 'ئەنجامی زیاتر پیشان بدە',
       openPage: 'کردنەوەی پەڕە ↗',
       deepLoaded: 'پوختەی تەواو بۆ ئەم ماڵپەڕە بارکرا',
-      readyMeta: function (docs, sites) { return 'پێڕستکراو: ' + docs.toLocaleString('en-US') + ' پەڕە لە ' + sites + ' ماڵپەڕدا'; },
+      readyMeta: function (docs, sites, totalAll) { return totalAll ? ('پێڕستکراو: ' + totalAll.toLocaleString('en-US') + ' پەڕە لە ' + sites + ' دۆمەیندا (5 زمان؛ ' + docs.toLocaleString('en-US') + ' بە کوردی) · گەڕانی ڕاستەوخۆ، نەک ژیریی دەستکرد') : ('پێڕستکراو: ' + docs.toLocaleString('en-US') + ' پەڕە لە ' + sites + ' دۆمەیندا · گەڕانی ڕاستەوخۆ، نەک ژیریی دەستکرد'); },
       groupBySite: 'پۆلێنکردن بەپێی ماڵپەڕ',
       rankAll: 'باشترین هاوتا'
     }
@@ -613,7 +613,8 @@
         var siteCount = Array.isArray(m.sites) ? m.sites.length : (m.site_count || 19);
         var docCount = (m.languages && m.languages[lang]) || (m.counts && m.counts[lang]) || (m.docs && m.docs[lang]) || m[lang + '_docs'] || m.total_docs;
         if (typeof docCount === 'object' && docCount) docCount = docCount.docs || docCount.pages || docCount.count;
-        if (docCount) statusEl.textContent = I18N.readyMeta(docCount, siteCount);
+        var totalAll = m.total || 0;
+        if (docCount) statusEl.textContent = I18N.readyMeta(docCount, siteCount, totalAll);
       })
       .catch(function () {});
   }

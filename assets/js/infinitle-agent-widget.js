@@ -62,7 +62,7 @@
 
   var I18N = LANG === 'ar' ? {
     brandName: 'Infinitle Agent',
-    brandSub: 'بحث الشبكة الكامل · 18 موقعاً',
+    brandSub: 'بحث مباشر للشبكة (بدون ذكاء اصطناعي) · 19 نطاقاً',
     placeholder: 'ابحث في جميع مواقع شبكة إنفينيتل (المدارس، الألماس، اليخوت، العقارات، الروبوتات…)',
     placeholderCompact: 'ابحث في شبكة إنفينيتل (18 موقعاً)…',
     searchBtn: 'بحث',
@@ -83,7 +83,7 @@
     readyMeta: function (docs, sites) { return 'مفهرس: ' + docs.toLocaleString('ar-EG') + ' صفحة عبر ' + sites + ' موقعاً'; }
   } : {
     brandName: 'Infinitle Agent',
-    brandSub: 'Full Network Search · 18 Network Sites',
+    brandSub: 'Live Network Search (not AI) · 19 Domains',
     placeholder: 'Search all 18 Infinitle sites (schools, diamonds, superyachts, free zones, clinics, AI…)',
     placeholderCompact: 'Search all 18 Infinitle network sites…',
     searchBtn: 'Search',
@@ -107,7 +107,7 @@
   var EXTRA_I18N = {
     fr: {
       brandName: 'Infinitle Agent',
-      brandSub: 'Recherche dans tout le réseau · 18 sites',
+      brandSub: 'Recherche directe (sans IA) · 19 domaines',
       placeholder: 'Rechercher dans les 18 sites Infinitle (écoles, restaurants, hôpitaux, immobilier…)',
       placeholderCompact: 'Rechercher dans les 18 sites du réseau Infinitle…',
       searchBtn: 'Rechercher',
@@ -131,7 +131,7 @@
     },
     tr: {
       brandName: 'Infinitle Agent',
-      brandSub: 'Tüm ağda arama · 18 site',
+      brandSub: 'Canlı ağ araması (yapay zekâ değil) · 19 alan adı',
       placeholder: '18 Infinitle sitesinde arayın (okullar, restoranlar, hastaneler, emlak…)',
       placeholderCompact: '18 Infinitle ağ sitesinde arayın…',
       searchBtn: 'Ara',
@@ -155,7 +155,7 @@
     },
     ckb: {
       brandName: 'Infinitle Agent',
-      brandSub: 'گەڕان لە تەواوی تۆڕدا · ١٨ ماڵپەڕ',
+      brandSub: 'گەڕانی ڕاستەوخۆ (نەک ژیریی دەستکرد) · 19 دۆمەین',
       placeholder: 'لە هەموو ماڵپەڕەکانی Infinitle بگەڕێ (قوتابخانە، چێشتخانە، نەخۆشخانە، خانووبەرە…)',
       placeholderCompact: 'لە ١٨ ماڵپەڕی تۆڕی Infinitle بگەڕێ…',
       searchBtn: 'گەڕان',
