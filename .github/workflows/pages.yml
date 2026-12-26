@@ -31,6 +31,8 @@ jobs:
             tar -xzf "$t" && rm "$t"
           done
           ls -la assets/img || true
+      - name: Build 5-language pages (EN/AR/FR/TR/CKB)
+        run: python3 .github/scripts/build_i18n.py
       - name: Device-level GA opt-out (gtag + /notrack/)
         run: python3 .github/scripts/patch_ga_notrack.py
       - name: Remove non-site files

@@ -5,36 +5,83 @@
   var root = document.getElementById('agent-app');
   if (!root) return;
 
-  var lang = (root.getAttribute('data-lang') || document.documentElement.lang || 'en').toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en';
-  var basePath = root.getAttribute('data-search-base') || (lang === 'ar' ? '../assets/search' : 'assets/search');
+  var rawLang = (root.getAttribute('data-lang') || document.documentElement.lang || 'en').toLowerCase().split('-')[0];
+  var lang = (rawLang === 'ar' || rawLang === 'fr' || rawLang === 'tr' || rawLang === 'ckb') ? rawLang : 'en';
+  var basePath = root.getAttribute('data-search-base') || (lang !== 'en' ? '../assets/search' : 'assets/search');
 
-  var I18N = lang === 'ar' ? {
-    loading: 'جارٍ تحميل فهرس الشبكة…',
-    error: 'تعذّر تحميل فهرس البحث. حاول تحديث الصفحة.',
-    allSites: 'كل المواقع',
-    resultsCount: function (n, s) { return n + ' نتيجة عبر ' + s + (s === 1 ? ' موقع' : ' مواقع'); },
-    resultsInSite: function (n, name) { return n + ' نتيجة في ' + name; },
-    noResults: 'لم نعثر على نتائج مطابقة. جرّب كلمات أعمّ أو اختر أحد الاقتراحات أعلاه.',
-    showMore: 'عرض المزيد من النتائج',
-    openPage: 'فتح الصفحة ↗',
-    deepLoaded: 'تم تحميل النصوص الكاملة لهذا الموقع',
-    readyMeta: function (docs, sites) { return 'مفهرس: ' + docs.toLocaleString('ar-EG') + ' صفحة عبر ' + sites + ' موقعاً'; },
-    groupBySite: 'تجميع حسب الموقع',
-    rankAll: 'الأكثر صلة'
-  } : {
-    loading: 'Loading network index…',
-    error: 'Could not load the search index. Please refresh and try again.',
-    allSites: 'All sites',
-    resultsCount: function (n, s) { return n + (n === 1 ? ' result' : ' results') + ' across ' + s + (s === 1 ? ' site' : ' sites'); },
-    resultsInSite: function (n, name) { return n + (n === 1 ? ' result' : ' results') + ' in ' + name; },
-    noResults: 'No matching pages found across the network. Try broader terms or one of the suggested queries above.',
-    showMore: 'Show more results',
-    openPage: 'Open page ↗',
-    deepLoaded: 'Full page snippets loaded for this site',
-    readyMeta: function (docs, sites) { return 'Indexed: ' + docs.toLocaleString('en-US') + ' pages across ' + sites + ' sites'; },
-    groupBySite: 'Group by site',
-    rankAll: 'Best match'
+  var I18N_MAP = {
+    en: {
+      loading: 'Loading network index…',
+      error: 'Could not load the search index. Please refresh and try again.',
+      allSites: 'All sites',
+      resultsCount: function (n, s) { return n + (n === 1 ? ' result' : ' results') + ' across ' + s + (s === 1 ? ' site' : ' sites'); },
+      resultsInSite: function (n, name) { return n + (n === 1 ? ' result' : ' results') + ' in ' + name; },
+      noResults: 'No matching pages found across the network. Try broader terms or one of the suggested queries above.',
+      showMore: 'Show more results',
+      openPage: 'Open page ↗',
+      deepLoaded: 'Full page snippets loaded for this site',
+      readyMeta: function (docs, sites) { return 'Indexed: ' + docs.toLocaleString('en-US') + ' pages across ' + sites + ' sites'; },
+      groupBySite: 'Group by site',
+      rankAll: 'Best match'
+    },
+    ar: {
+      loading: 'جارٍ تحميل فهرس الشبكة…',
+      error: 'تعذّر تحميل فهرس البحث. حاول تحديث الصفحة.',
+      allSites: 'كل المواقع',
+      resultsCount: function (n, s) { return n + ' نتيجة عبر ' + s + (s === 1 ? ' موقع' : ' مواقع'); },
+      resultsInSite: function (n, name) { return n + ' نتيجة في ' + name; },
+      noResults: 'لم نعثر على نتائج مطابقة. جرّب كلمات أعمّ أو اختر أحد الاقتراحات أعلاه.',
+      showMore: 'عرض المزيد من النتائج',
+      openPage: 'فتح الصفحة ↗',
+      deepLoaded: 'تم تحميل النصوص الكاملة لهذا الموقع',
+      readyMeta: function (docs, sites) { return 'مفهرس: ' + docs.toLocaleString('ar-EG') + ' صفحة عبر ' + sites + ' موقعاً'; },
+      groupBySite: 'تجميع حسب الموقع',
+      rankAll: 'الأكثر صلة'
+    },
+    fr: {
+      loading: 'Chargement de l’index du réseau…',
+      error: 'Impossible de charger l’index de recherche. Veuillez actualiser la page.',
+      allSites: 'Tous les sites',
+      resultsCount: function (n, s) { return n + (n === 1 ? ' résultat' : ' résultats') + ' sur ' + s + (s === 1 ? ' site' : ' sites'); },
+      resultsInSite: function (n, name) { return n + (n === 1 ? ' résultat' : ' résultats') + ' dans ' + name; },
+      noResults: 'Aucune page correspondante trouvée. Essayez des termes plus larges.',
+      showMore: 'Afficher plus de résultats',
+      openPage: 'Ouvrir la page ↗',
+      deepLoaded: 'Extraits complets chargés pour ce site',
+      readyMeta: function (docs, sites) { return 'Indexé : ' + docs.toLocaleString('fr-FR') + ' pages sur ' + sites + ' sites'; },
+      groupBySite: 'Grouper par site',
+      rankAll: 'Meilleure correspondance'
+    },
+    tr: {
+      loading: 'Ağ dizini yükleniyor…',
+      error: 'Arama dizini yüklenemedi. Lütfen sayfayı yenileyin.',
+      allSites: 'Tüm siteler',
+      resultsCount: function (n, s) { return s + ' sitede ' + n + ' sonuç'; },
+      resultsInSite: function (n, name) { return name + ' içinde ' + n + ' sonuç'; },
+      noResults: 'Eşleşen sayfa bulunamadı. Daha genel terimler deneyin.',
+      showMore: 'Daha fazla sonuç göster',
+      openPage: 'Sayfayı aç ↗',
+      deepLoaded: 'Bu site için tam özetler yüklendi',
+      readyMeta: function (docs, sites) { return 'Dizinlenen: ' + sites + ' sitede ' + docs.toLocaleString('tr-TR') + ' sayfa'; },
+      groupBySite: 'Siteye göre grupla',
+      rankAll: 'En iyi eşleşme'
+    },
+    ckb: {
+      loading: 'بارکردنی پێڕستی تۆڕ…',
+      error: 'پێڕستی گەڕان بارنەکرا. تکایە پەڕەکە نوێ بکەرەوە.',
+      allSites: 'هەموو ماڵپەڕەکان',
+      resultsCount: function (n, s) { return n + ' ئەنجام لە ' + s + ' ماڵپەڕدا'; },
+      resultsInSite: function (n, name) { return n + ' ئەنجام لە ' + name; },
+      noResults: 'هیچ پەڕەیەکی هاوتا نەدۆزرایەوە. وشەی فراوانتر تاقی بکەرەوە.',
+      showMore: 'ئەنجامی زیاتر پیشان بدە',
+      openPage: 'کردنەوەی پەڕە ↗',
+      deepLoaded: 'پوختەی تەواو بۆ ئەم ماڵپەڕە بارکرا',
+      readyMeta: function (docs, sites) { return 'پێڕستکراو: ' + docs.toLocaleString('en-US') + ' پەڕە لە ' + sites + ' ماڵپەڕدا'; },
+      groupBySite: 'پۆلێنکردن بەپێی ماڵپەڕ',
+      rankAll: 'باشترین هاوتا'
+    }
   };
+  var I18N = I18N_MAP[lang] || I18N_MAP.en;
 
   var input = root.querySelector('.ag-input');
   var clearBtn = root.querySelector('.ag-clear');
@@ -498,60 +545,3 @@
   clearBtn.addEventListener('click', function () {
     input.value = '';
     state.activeSite = 'all';
-    runSearch('', false);
-    input.focus();
-  });
-
-  filtersEl.addEventListener('click', function (e) {
-    var btn = e.target.closest('.ag-pill');
-    if (!btn) return;
-    var sid = btn.getAttribute('data-site') || 'all';
-    state.activeSite = sid;
-    state.shown = 18;
-    if (sid !== 'all') loadShard(sid);
-    renderResults();
-  });
-
-  moreBtn.addEventListener('click', function () {
-    state.shown += 24;
-    renderResults();
-  });
-
-  if (modeToggle) {
-    modeToggle.addEventListener('click', function () {
-      state.grouped = !state.grouped;
-      renderResults();
-    });
-  }
-
-  for (var c = 0; c < chips.length; c++) {
-    chips[c].addEventListener('click', function () {
-      var q = this.getAttribute('data-q') || this.textContent.trim();
-      input.value = q;
-      state.activeSite = 'all';
-      runSearch(q, false);
-      input.focus();
-    });
-  }
-
-  document.addEventListener('keydown', function (e) {
-    if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey) {
-      var tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
-      if (tag !== 'input' && tag !== 'textarea' && tag !== 'select') {
-        e.preventDefault();
-        input.focus();
-        input.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-    } else if (e.key === 'Escape' && document.activeElement === input && input.value) {
-      input.value = '';
-      state.activeSite = 'all';
-      runSearch('', false);
-    }
-  });
-
-  var initialQ = new URLSearchParams(location.search).get('q');
-  if (initialQ) {
-    input.value = initialQ;
-    runSearch(initialQ, false);
-  }
-})();
