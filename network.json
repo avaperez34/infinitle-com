@@ -234,12 +234,12 @@
    "name": "middleeastagent.com",
    "url": "https://middleeastagent.com/",
    "arabic_url": "https://middleeastagent.com/ar/",
-   "topic": "Middle East country guides",
+   "topic": "Middle East country guides (12 countries, 17 topics each)",
    "listings": 12,
-   "listing_type": "countries",
-   "sitemap_pages": 30,
-   "sitemap_pages_en": 15,
-   "sitemap_pages_ar": 15,
+   "listing_type": "countries (17 topics each)",
+   "sitemap_pages": 476,
+   "sitemap_pages_en": 199,
+   "sitemap_pages_ar": 199,
    "sitemap": "https://middleeastagent.com/sitemap.xml"
   }
  ]
