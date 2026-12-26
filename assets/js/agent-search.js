@@ -545,3 +545,71 @@
   clearBtn.addEventListener('click', function () {
     input.value = '';
     state.activeSite = 'all';
+    runSearch('', false);
+    input.focus();
+  });
+
+  filtersEl.addEventListener('click', function (e) {
+    var btn = e.target.closest('.ag-pill');
+    if (!btn) return;
+    var sid = btn.getAttribute('data-site') || 'all';
+    state.activeSite = sid;
+    state.shown = 18;
+    if (sid !== 'all') loadShard(sid);
+    renderResults();
+  });
+
+  moreBtn.addEventListener('click', function () {
+    state.shown += 24;
+    renderResults();
+  });
+
+  if (modeToggle) {
+    modeToggle.addEventListener('click', function () {
+      state.grouped = !state.grouped;
+      renderResults();
+    });
+  }
+
+  for (var c = 0; c < chips.length; c++) {
+    chips[c].addEventListener('click', function () {
+      var q = this.getAttribute('data-q') || this.textContent.trim();
+      input.value = q;
+      state.activeSite = 'all';
+      runSearch(q, false);
+      input.focus();
+    });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      var tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+      if (tag !== 'input' && tag !== 'textarea' && tag !== 'select') {
+        e.preventDefault();
+        input.focus();
+        input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    } else if (e.key === 'Escape' && document.activeElement === input && input.value) {
+      input.value = '';
+      state.activeSite = 'all';
+      runSearch('', false);
+    }
+  });
+
+  var initialQ = new URLSearchParams(location.search).get('q');
+  if (initialQ) {
+    input.value = initialQ;
+    runSearch(initialQ, false);
+  } else {
+    fetch(basePath + '/meta.json')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (m) {
+        if (!m || state.query) return;
+        var siteCount = Array.isArray(m.sites) ? m.sites.length : (m.site_count || 19);
+        var docCount = (m.languages && m.languages[lang]) || (m.counts && m.counts[lang]) || (m.docs && m.docs[lang]) || m[lang + '_docs'] || m.total_docs;
+        if (typeof docCount === 'object' && docCount) docCount = docCount.docs || docCount.pages || docCount.count;
+        if (docCount) statusEl.textContent = I18N.readyMeta(docCount, siteCount);
+      })
+      .catch(function () {});
+  }
+})();
