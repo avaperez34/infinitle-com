@@ -3,9 +3,9 @@
  "url": "https://infinitle.com/",
  "updated": "2026-12-26",
  "owned_site_cap": null,
- "goal_sites": 17,
+ "goal_sites": 18,
  "partners_may_join": true,
- "total_sitemap_pages": 3458,
+ "total_sitemap_pages": 3488,
  "sites": [
   {
    "id": "dubaiite",
@@ -228,6 +228,19 @@
    "sitemap_pages_en": 23,
    "sitemap_pages_ar": 23,
    "sitemap": "https://arabcamelracing.com/sitemap.xml"
+  },
+  {
+   "id": "middleeastagent",
+   "name": "middleeastagent.com",
+   "url": "https://middleeastagent.com/",
+   "arabic_url": "https://middleeastagent.com/ar/",
+   "topic": "Middle East country guides",
+   "listings": 12,
+   "listing_type": "countries",
+   "sitemap_pages": 30,
+   "sitemap_pages_en": 15,
+   "sitemap_pages_ar": 15,
+   "sitemap": "https://middleeastagent.com/sitemap.xml"
   }
  ]
 }
