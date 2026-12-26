@@ -288,11 +288,11 @@ html[lang=ar] .ag-form{padding:6px 14px 6px 8px}
 .mea-countries a:hover{background:rgba(91,141,239,.32);border-color:#7DA8FF;color:#fff}
 .mena-map-wrap{margin:4px 0 12px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#070E1F}
 .mena-svg{display:block;width:100%;height:auto}
-.mena-sea{fill:#070E1F}
-.mena-bg path{fill:#1E2A44;stroke:#0B1326;stroke-width:.75;vector-effect:non-scaling-stroke}
-.mena-c path{fill:#5B8DEF;stroke:#0B1326;stroke-width:.85;vector-effect:non-scaling-stroke;transition:fill .15s}
+.mena-sea{fill:#050B18}
+.mena-bg path{fill:#263554;stroke:#0B1428;stroke-width:.75;vector-effect:non-scaling-stroke}
+.mena-c path{fill:#5B8DEF;stroke:rgba(232,238,252,.78);stroke-width:.9;vector-effect:non-scaling-stroke;transition:fill .15s}
 .mena-c:hover path,.mena-c:focus-visible path{fill:#85B2FF}
 .mena-hit{fill:transparent}
-.mena-dot{fill:#85B2FF;stroke:#070E1F;stroke-width:1}
+.mena-dot{fill:#85B2FF;stroke:rgba(232,238,252,.9);stroke-width:1}
 .mena-c:hover .mena-dot{fill:#fff}
 @media(max-width:720px){.site.site-mea{grid-column:auto}.founder-card{flex-direction:column;align-items:flex-start;padding:22px}.founder-card img{width:104px;height:104px}}
