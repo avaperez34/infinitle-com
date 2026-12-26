@@ -45,8 +45,13 @@
   }
 
   function isHomepage() {
-    var p = (location.pathname || '/').toLowerCase();
-    return p === '/' || p === '/index.html' || p === '/ar' || p === '/ar/' || p === '/ar/index.html';
+    var p = (location.pathname || '/').toLowerCase().replace(/\/+$/, '') || '/';
+    return p === '/' || p === '/index.html' || /^\/(ar|fr|tr|ckb)(\/index\.html)?$/.test(p);
+  }
+
+  function langHubUrl(query) {
+    var base = HUB_ORIGIN + (LANG === 'en' ? '/' : '/' + LANG + '/');
+    return query ? (base + '?q=' + encodeURIComponent(query) + '#agent') : (base + '#agent');
   }
 
   var LANG = detectLang();
@@ -556,7 +561,7 @@
     if (IS_RTL) bar.setAttribute('dir', 'rtl');
     if (EXTRA_I18N[LANG]) bar.setAttribute('lang', LANG);
 
-    var hubUrl = HUB_ORIGIN + (LANG === 'ar' ? '/ar/#agent' : '/#agent');
+    var hubUrl = langHubUrl('');
     var chipsHtml = '';
     if (IS_HOME) {
       chipsHtml = '<div class="iaw-chips"><span class="iaw-chips-lbl">' + esc(I18N.tryLbl) + '</span>';
@@ -647,9 +652,7 @@
         for (var j = 0; j < sKeys.length; j++) {
           var so = state.siteByIdx[sKeys[j]];
           if (!so) continue;
-          var lbl = LANG === 'ar' ? (so.short_ar || so.name) : (so.short || so.name);
-          // Network sites are always identified by their full domain.
-          if (EXTRA_I18N[LANG]) lbl = so.base ? so.base.replace(/^https?:\/\//, '').replace(/\/$/, '') : so.name;
+          var lbl = so.base ? so.base.replace(/^https?:\/\//, '').replace(/\/$/, '') : so.name;
           fltHtml += '<button type="button" class="iaw-flt' + (state.activeSite === so.id ? ' is-active' : '') + '" data-site="' + esc(so.id) + '">' +
             '<span class="iaw-flt-dot" style="background:' + esc(so.color || '#38E1FF') + '"></span>' +
             esc(lbl) + ' (' + counts[sKeys[j]] + ')</button>';
@@ -671,7 +674,7 @@
         statusEl.textContent = statusWithFallback(I18N.resultsInSite(filtered.length, activeObj ? activeObj.name : state.activeSite), filtered);
       }
 
-      hubLink.href = HUB_ORIGIN + (LANG === 'ar' ? '/ar/?q=' : '/?q=') + encodeURIComponent(state.query) + '#agent';
+      hubLink.href = langHubUrl(state.query);
       resultsEl.innerHTML = renderCardsHtml(filtered, qTokens, state.shown);
       moreBtn.hidden = filtered.length <= state.shown;
     }
@@ -859,21 +862,251 @@
     if (!document.body) return;
     if (document.querySelector('.inf-btn') || document.querySelector('.iaw-mask-fab')) return;
 
-    var fab = document.createElement('a');
+    var openLabel = LANG === 'ar' ? 'فتح بحث شبكة Infinitle Agent' :
+      LANG === 'fr' ? 'Ouvrir la recherche Infinitle Agent' :
+      LANG === 'tr' ? 'Infinitle Agent ağ aramasını aç' :
+      LANG === 'ckb' ? 'کردنەوەی گەڕانی تۆڕی Infinitle Agent' :
+      'Open Infinitle Agent network search';
+
+    var fab = document.createElement('button');
+    fab.type = 'button';
     fab.className = 'iaw-mask-fab';
-    fab.href = HUB_ORIGIN + (LANG === 'ar' ? '/ar/' : '/');
-    fab.setAttribute('aria-label', LANG === 'ar' ? 'Infinitle — جزء من شبكة Infinitle' : (I18N.badge || 'Infinitle — Part of the Infinitle network'));
-    fab.setAttribute('title', 'Infinitle');
+    fab.setAttribute('aria-label', openLabel);
+    fab.setAttribute('title', I18N.brandName + ' — ' + I18N.brandSub);
+    fab.setAttribute('aria-expanded', 'false');
+    fab.setAttribute('aria-controls', 'iaw-drawer');
     fab.innerHTML =
       '<span class="iaw-mask-spin"><img src="' + MASK_IMG_URL + '" alt="" width="46" height="32"></span>' +
       '<span class="iaw-mask-lbl">Infinitle</span>';
     document.body.appendChild(fab);
+
+    var drawer = document.createElement('aside');
+    drawer.id = 'iaw-drawer';
+    drawer.className = 'iaw-drawer';
+    drawer.setAttribute('role', 'dialog');
+    drawer.setAttribute('aria-modal', 'false');
+    drawer.setAttribute('aria-label', I18N.brandName);
+    if (IS_RTL) drawer.setAttribute('dir', 'rtl');
+    drawer.setAttribute('lang', LANG);
+    drawer.hidden = true;
+
+    var chipsHtml = '<div class="iaw-chips"><span class="iaw-chips-lbl">' + esc(I18N.tryLbl) + '</span>';
+    for (var i = 0; i < I18N.chips.length; i++) {
+      chipsHtml += '<button type="button" class="iaw-chip" data-q="' + esc(I18N.chips[i]) + '">' + esc(I18N.chips[i]) + '</button>';
+    }
+    chipsHtml += '</div>';
+
+    drawer.innerHTML =
+      '<div class="iaw-drawer-head">' +
+        '<div class="iaw-drawer-brand">' +
+          LOGO_SVG +
+          '<span class="iaw-brand-text">' +
+            '<span class="iaw-brand-name"><span class="iaw-dot"></span>' + esc(I18N.brandName) + '</span>' +
+            '<span class="iaw-brand-sub">' + esc(I18N.brandSub) + '</span>' +
+          '</span>' +
+        '</div>' +
+        '<button type="button" class="iaw-drawer-close" aria-label="' + esc(I18N.closeBtn) + '">&times; <span>' + esc(I18N.closeBtn) + '</span></button>' +
+      '</div>' +
+      '<form class="iaw-drawer-form" role="search" aria-label="' + esc(I18N.brandName) + '">' +
+        '<svg class="iaw-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>' +
+        '<input class="iaw-input iaw-drawer-input" type="search" name="q" autocomplete="off" spellcheck="false" placeholder="' + esc(I18N.placeholderCompact) + '" aria-label="' + esc(I18N.placeholder) + '">' +
+        '<button type="button" class="iaw-clear iaw-drawer-clear" aria-label="' + esc(I18N.clearLabel) + '" hidden>&times;</button>' +
+        '<button type="submit" class="iaw-submit">' + esc(I18N.searchBtn) + '</button>' +
+      '</form>' +
+      chipsHtml +
+      '<div class="iaw-drawer-body">' +
+        '<div class="iaw-status iaw-drawer-status" role="status" aria-live="polite"></div>' +
+        '<div class="iaw-filters iaw-drawer-filters" hidden></div>' +
+        '<div class="iaw-results iaw-drawer-results"></div>' +
+        '<button type="button" class="iaw-more iaw-drawer-more" hidden>' + esc(I18N.showMore) + '</button>' +
+      '</div>' +
+      '<div class="iaw-drawer-foot">' +
+        '<a class="iaw-hub-link iaw-drawer-hub" href="' + esc(langHubUrl('')) + '" target="_blank" rel="noopener">' + esc(I18N.openHub) + '</a>' +
+      '</div>';
+    document.body.appendChild(drawer);
+
+    var dForm = drawer.querySelector('.iaw-drawer-form');
+    var dInput = drawer.querySelector('.iaw-drawer-input');
+    var dClear = drawer.querySelector('.iaw-drawer-clear');
+    var dClose = drawer.querySelector('.iaw-drawer-close');
+    var dStatus = drawer.querySelector('.iaw-drawer-status');
+    var dFilters = drawer.querySelector('.iaw-drawer-filters');
+    var dResults = drawer.querySelector('.iaw-drawer-results');
+    var dMore = drawer.querySelector('.iaw-drawer-more');
+    var dHub = drawer.querySelector('.iaw-drawer-hub');
+
+    var dState = { query: '', activeSite: 'all', shown: 8, matches: [] };
+    var dTimer = null;
+
+    function renderDrawer() {
+      var qTokens = tokenize(dState.query);
+      var all = dState.matches;
+      var filtered = dState.activeSite === 'all' ? all : all.filter(function (m) {
+        var so = state.siteByIdx[m.doc.s];
+        return so && so.id === dState.activeSite;
+      });
+
+      var counts = Object.create(null);
+      var siteSet = 0;
+      for (var i = 0; i < all.length; i++) {
+        var sIdx = all[i].doc.s;
+        if (!counts[sIdx]) siteSet++;
+        counts[sIdx] = (counts[sIdx] || 0) + 1;
+      }
+
+      if (all.length && siteSet > 1) {
+        var fltHtml = '<button type="button" class="iaw-flt' + (dState.activeSite === 'all' ? ' is-active' : '') + '" data-site="all">' +
+          esc(I18N.allSites) + ' (' + all.length + ')</button>';
+        var sKeys = Object.keys(counts).map(Number).sort(function (a, b) {
+          if (a === state.currentSiteIdx) return -1;
+          if (b === state.currentSiteIdx) return 1;
+          return counts[b] - counts[a];
+        });
+        for (var j = 0; j < sKeys.length; j++) {
+          var so = state.siteByIdx[sKeys[j]];
+          if (!so) continue;
+          var lbl = so.base ? so.base.replace(/^https?:\/\//, '').replace(/\/$/, '') : so.name;
+          fltHtml += '<button type="button" class="iaw-flt' + (dState.activeSite === so.id ? ' is-active' : '') + '" data-site="' + esc(so.id) + '">' +
+            '<span class="iaw-flt-dot" style="background:' + esc(so.color || '#38E1FF') + '"></span>' +
+            esc(lbl) + ' (' + counts[sKeys[j]] + ')</button>';
+        }
+        dFilters.innerHTML = fltHtml;
+        dFilters.hidden = false;
+      } else {
+        dFilters.innerHTML = '';
+        dFilters.hidden = true;
+      }
+
+      if (dState.activeSite === 'all') {
+        dStatus.textContent = statusWithFallback(I18N.resultsCount(all.length, siteSet), all);
+      } else {
+        var activeObj = null;
+        for (var s = 0; s < state.sites.length; s++) {
+          if (state.sites[s].id === dState.activeSite) { activeObj = state.sites[s]; break; }
+        }
+        dStatus.textContent = statusWithFallback(I18N.resultsInSite(filtered.length, activeObj ? activeObj.name : dState.activeSite), filtered);
+      }
+
+      dHub.href = langHubUrl(dState.query);
+      dResults.innerHTML = renderCardsHtml(filtered, qTokens, dState.shown);
+      dMore.hidden = filtered.length <= dState.shown;
+    }
+
+    function runDrawerQuery(raw) {
+      var q = String(raw || '').trim();
+      dState.query = q;
+      dClear.hidden = !q;
+      if (!q) {
+        dFilters.hidden = true;
+        dResults.innerHTML = '';
+        dMore.hidden = true;
+        dHub.href = langHubUrl('');
+        if (state.loaded) {
+          dStatus.textContent = I18N.readyMeta(state.docs.length, state.sites.length);
+        } else {
+          dStatus.textContent = '';
+        }
+        return;
+      }
+      dState.activeSite = 'all';
+      dState.shown = 8;
+      if (!state.loaded) {
+        dStatus.textContent = I18N.loading;
+        dResults.innerHTML = '';
+        dFilters.hidden = true;
+        dMore.hidden = true;
+      }
+      ensureIndex().then(function () {
+        return searchWithFallback(q);
+      }).then(function (matches) {
+        if (dState.query !== q) return;
+        dState.matches = matches;
+        renderDrawer();
+      }).catch(function () {
+        dStatus.textContent = I18N.error;
+      });
+    }
+
+    function openDrawer() {
+      drawer.hidden = false;
+      fab.setAttribute('aria-expanded', 'true');
+      fab.classList.add('is-open');
+      if (!state.loaded && !dState.query) {
+        dStatus.textContent = I18N.loading;
+        ensureIndex().then(function () {
+          if (!dState.query) {
+            dStatus.textContent = I18N.readyMeta(state.docs.length, state.sites.length);
+          }
+        }).catch(function () {
+          if (!dState.query) dStatus.textContent = I18N.error;
+        });
+      } else if (state.loaded && !dState.query) {
+        dStatus.textContent = I18N.readyMeta(state.docs.length, state.sites.length);
+      }
+      setTimeout(function () { dInput.focus(); }, 20);
+    }
+
+    function closeDrawer(refocus) {
+      if (drawer.hidden) return;
+      drawer.hidden = true;
+      fab.setAttribute('aria-expanded', 'false');
+      fab.classList.remove('is-open');
+      if (refocus) fab.focus();
+    }
+
+    fab.addEventListener('click', function () {
+      if (drawer.hidden) openDrawer();
+      else closeDrawer(false);
+    });
+    dClose.addEventListener('click', function () { closeDrawer(true); });
+    dInput.addEventListener('input', function () {
+      dClear.hidden = !dInput.value.trim();
+      clearTimeout(dTimer);
+      dTimer = setTimeout(function () { runDrawerQuery(dInput.value); }, 150);
+    });
+    dForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      clearTimeout(dTimer);
+      runDrawerQuery(dInput.value);
+    });
+    dClear.addEventListener('click', function () {
+      dInput.value = '';
+      runDrawerQuery('');
+      dInput.focus();
+    });
+    dMore.addEventListener('click', function () {
+      dState.shown += 8;
+      renderDrawer();
+    });
+    dFilters.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('.iaw-flt') : null;
+      if (!btn) return;
+      dState.activeSite = btn.getAttribute('data-site') || 'all';
+      dState.shown = 8;
+      renderDrawer();
+    });
+    drawer.addEventListener('click', function (e) {
+      var chip = e.target.closest ? e.target.closest('.iaw-chip') : null;
+      if (!chip) return;
+      var q = chip.getAttribute('data-q') || '';
+      dInput.value = q;
+      runDrawerQuery(q);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !drawer.hidden) closeDrawer(true);
+    });
+    document.addEventListener('click', function (e) {
+      if (!drawer.hidden && !drawer.contains(e.target) && !fab.contains(e.target)) {
+        closeDrawer(false);
+      }
+    });
 
     // Avoid duplicate if site-local infinitle.js mounts .inf-btn asynchronously
     if (window.MutationObserver) {
       var dedupObs = new MutationObserver(function () {
         if (document.querySelector('.inf-btn')) {
           if (fab.parentNode) fab.parentNode.removeChild(fab);
+          if (drawer.parentNode) drawer.parentNode.removeChild(drawer);
           dedupObs.disconnect();
         }
       });
