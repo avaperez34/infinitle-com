@@ -354,11 +354,52 @@ def install_network_counter(root: Path) -> int:
     return updated
 
 
+
+def install_founder_footer(root: Path) -> int:
+    """Inject compact Founder & Team card into footer on pages without #founder."""
+    updated = 0
+    for path in sorted(root.rglob("*.html")):
+        rel = path.relative_to(root).parts
+        if any(part.startswith(".") for part in rel) or "notrack" in rel:
+            continue
+        src = path.read_text(encoding="utf-8", errors="replace")
+        if 'id="founder"' in src or 'class="f-founder"' in src:
+            continue
+        if '<div class="f-stats"' not in src and '<div class="fbar">' not in src:
+            continue
+        ar = ("ar" in rel) or ('lang="ar"' in src[:400])
+        if ar:
+            block = (
+                '<div class="f-founder" dir="rtl">'
+                '<picture><source type="image/webp" srcset="https://infinitle.com/assets/team/charles-damien-320.webp 320w, https://infinitle.com/assets/team/charles-damien-640.webp 640w" sizes="64px">'
+                '<img src="https://infinitle.com/assets/team/charles-damien-320.jpg" alt="Charles Damien — الرئيس التنفيذي والمؤسس، Infinitle" width="64" height="64" loading="lazy" decoding="async"></picture>'
+                '<div class="f-founder-body"><strong>Charles Damien</strong> · <span class="f-fr-role">الرئيس التنفيذي والمؤسس · Infinitle</span><br>'
+                'رائد أعمال متسلسل · خلفية في الفلسفة والمالية · 48 عاماً.'
+                '<span class="f-fr-team">الفريق: سيتم الإعلان عنه بعد جولة التمويل التمهيدي (Pre-seed).</span></div></div>\n'
+            )
+        else:
+            block = (
+                '<div class="f-founder" dir="ltr">'
+                '<picture><source type="image/webp" srcset="https://infinitle.com/assets/team/charles-damien-320.webp 320w, https://infinitle.com/assets/team/charles-damien-640.webp 640w" sizes="64px">'
+                '<img src="https://infinitle.com/assets/team/charles-damien-320.jpg" alt="Charles Damien — CEO &amp; Founder, Infinitle" width="64" height="64" loading="lazy" decoding="async"></picture>'
+                '<div class="f-founder-body"><strong>Charles Damien</strong> · <span class="f-fr-role">CEO &amp; Founder · Infinitle</span><br>'
+                'Serial entrepreneur · Philosophy &amp; finance background · 48 years old.'
+                '<span class="f-fr-team">Team: to be announced after the pre-seed round.</span></div></div>\n'
+            )
+        anchor = '<div class="f-stats"' if '<div class="f-stats"' in src else '<div class="fbar">'
+        new_src = src.replace(anchor, block + anchor, 1)
+        if new_src != src:
+            path.write_text(new_src, encoding="utf-8")
+            updated += 1
+    return updated
+
+
 def patch_site(root: Path) -> dict:
     sid, host, mid = detect_host(root)
     n_html = install_gtag(root, mid)
     install_notrack(root, host, mid)
     install_network_counter(root)
+    install_founder_footer(root)
     return {"site_id": sid, "host": host, "measurement_id": mid, "html_updated": n_html}
 
 
