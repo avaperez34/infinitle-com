@@ -2,6 +2,11 @@
 (function () {
   'use strict';
 
+  (function () {
+    var st = document.createElement('style');
+    st.textContent = '#agent-app [hidden]{display:none!important}';
+    document.head.appendChild(st);
+  })();
   var root = document.getElementById('agent-app');
   if (!root) return;
 
