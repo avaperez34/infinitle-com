@@ -667,3 +667,15 @@ button.iaw-mask-fab {
     max-height: min(76dvh, calc(100dvh - 96px));
   }
 }
+
+.iaw-drawer .iaw-chips,
+.iaw-drawer .iaw-filters {
+  flex: none;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding-bottom: 2px;
+}
+.iaw-drawer .iaw-status {
+  flex: none;
+}
