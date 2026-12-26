@@ -860,7 +860,14 @@
 
   function mountMaskBadge() {
     if (!document.body) return;
-    if (document.querySelector('.inf-btn') || document.querySelector('.iaw-mask-fab')) return;
+    if (document.querySelector('.iaw-mask-fab')) return;
+    function removeLegacyInf() {
+      var legacy = document.querySelectorAll('.inf-btn, #inf-panel');
+      for (var k = 0; k < legacy.length; k++) {
+        if (legacy[k].parentNode) legacy[k].parentNode.removeChild(legacy[k]);
+      }
+    }
+    removeLegacyInf();
 
     var openLabel = LANG === 'ar' ? 'فتح بحث شبكة Infinitle Agent' :
       LANG === 'fr' ? 'Ouvrir la recherche Infinitle Agent' :
@@ -1101,13 +1108,11 @@
       }
     });
 
-    // Avoid duplicate if site-local infinitle.js mounts .inf-btn asynchronously
+    // Supersede legacy English-only site-local infinitle.js (.inf-btn / #inf-panel) if it mounts asynchronously
     if (window.MutationObserver) {
       var dedupObs = new MutationObserver(function () {
-        if (document.querySelector('.inf-btn')) {
-          if (fab.parentNode) fab.parentNode.removeChild(fab);
-          if (drawer.parentNode) drawer.parentNode.removeChild(drawer);
-          dedupObs.disconnect();
+        if (document.querySelector('.inf-btn, #inf-panel')) {
+          removeLegacyInf();
         }
       });
       dedupObs.observe(document.body, { childList: true });
