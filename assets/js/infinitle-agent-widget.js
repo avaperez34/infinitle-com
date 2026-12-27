@@ -473,6 +473,95 @@
     return hits;
   }
 
+  // Intent-to-site ranking: prefer the specialist site for clear topical queries.
+  var INTENT_SITES = [
+    { site: 'internationalschools', terms: [
+      'school','schools','schooling','curriculum','curricula','ib','british','kindergarten','kindergartens','nursery','nurseries','preschool','tuition',
+      'مدرسه','مدارس','المدرسه','المدارس','منهج','مناهج','المنهج','المناهج','بريطاني','بريطانيه','البريطاني','البريطانيه','روضه','رياض اطفال','حضانه','حضانات','الروضه','الحضانه',
+      'ecole','ecoles','scolaire','scolaires','scolarite','britannique','britanniques','maternelle','maternelles','creche','creches','jardin d enfants','garderie',
+      'okul','okullar','okulu','okullari','okullarin','okulda','mufredat','mufredati','ingiliz','ingilizce egitim','anaokulu','anaokullari','ana okulu','kres','kresler',
+      'قوتابخانە','قوتابخانەکان','قوتابخانەی','قوتابخانەکانی','مەنهەج','بەرنامەی خوێندن','بەریتانی','بەریتانیا','باخچەی ساوایان','باخچەی منداڵان','شیرەخۆرەخانە','باخچە'
+    ] },
+    { site: 'uaefz', terms: ['free zone','free zones','freezone','business license','trade license','منطقه حره','مناطق حره','المنطقه الحره','zone franche','zones franches','serbest bolge','ناوچەی ئازاد'] },
+    { site: 'gulfproperty', terms: ['property','properties','off plan','real estate','apartment','apartments','villa','villas','عقار','عقارات','العقارات','immobilier','appartement','emlak','gayrimenkul','خانووبەرە'] },
+    { site: 'finedining', terms: ['restaurant','restaurants','fine dining','michelin','مطعم','مطاعم','المطاعم','restoran','restoranlar','چێشتخانە','ڕیستۆرانت'] },
+    { site: 'surgeons', terms: ['surgeon','surgeons','hospital','hospitals','جراح','جراحين','مستشفى','مستشفيات','chirurgien','hopital','cerrah','hastane','نەخۆشخانە','نەشتەرگەر'] },
+    { site: 'antiaging', terms: ['botox','anti aging','aesthetic clinic','aesthetic clinics','تجميل','التجميل','medecine esthetique','estetik klinik','جوانکاری'] },
+    { site: 'robos', terms: ['robot','robots','robotics','humanoid','روبوت','روبوتات','robotique','robotik','ڕۆبۆت'] },
+    { site: 'dubaiboutiques', terms: ['boutique','boutiques','بوتيك','بوتيكات','butik','بوتیک'] },
+    { site: 'synth', terms: ['lab grown diamond','lab grown diamonds','diamond','diamonds','الماس','diamant','diamants','elmas','ئەڵماس'] }
+  ];
+  var FEE_TERMS = ['fee','fees','رسوم','الرسوم','اقساط','frais','frais de scolarite','ucret','ucretler','ucretleri','harc','harclar','کرێ','کرێی','تێچووی خوێندن'];
+
+  function intentNorm(s) {
+    var out = String(s || '').toLowerCase();
+    if (out.normalize) out = out.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    out = out.replace(/[\u0610-\u065f\u0670\u0640]/g, '')
+      .replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/[ىيیئؤ]/g, function (c) { return c === 'ؤ' ? 'و' : 'ي'; })
+      .replace(/ک/g, 'ك').replace(/ه/g, 'ه').replace(/ە/g, 'ه')
+      .replace(/ı/g, 'i').replace(/œ/g, 'oe');
+    return ' ' + out.split(/[^\p{L}\p{N}]+/u).filter(Boolean).join(' ') + ' ';
+  }
+
+  function detectIntent(query) {
+    var q = intentNorm(query);
+    var best = null, bestScore = 0;
+    for (var i = 0; i < INTENT_SITES.length; i++) {
+      var entry = INTENT_SITES[i], hits = 0;
+      for (var j = 0; j < entry.terms.length; j++) {
+        var term = intentNorm(entry.terms[j]);
+        if (q.indexOf(term) !== -1) hits += term.trim().split(' ').length;
+      }
+      if (hits > bestScore) { best = entry.site; bestScore = hits; }
+    }
+    if (!best) {
+      for (var f = 0; f < FEE_TERMS.length; f++) {
+        if (q.indexOf(intentNorm(FEE_TERMS[f])) !== -1) { best = 'internationalschools'; break; }
+      }
+    }
+    // Respect an explicit request for another network domain.
+    var sites = state.sites || [];
+    for (var k = 0; k < sites.length; k++) {
+      var domain = String((sites[k] || {}).base || '').replace(/^https?:\/\//, '').split('/')[0];
+      if (domain && String(query || '').toLowerCase().indexOf(domain.toLowerCase()) !== -1 && sites[k].id !== best) return null;
+    }
+    return best;
+  }
+
+  function rankByIntent(query, results) {
+    var target = detectIntent(query);
+    if (!target) return results;
+    function siteId(r) {
+      var s = (state.siteByIdx ? state.siteByIdx[r.doc.s] : state.sites[r.doc.s]) || {};
+      return s.id;
+    }
+    var preferred = [], rest = [];
+    for (var i = 0; i < results.length; i++) {
+      if (siteId(results[i]) === target) preferred.push(results[i]);
+      else rest.push(results[i]);
+    }
+    if (!preferred.length) {
+      // If the translated term is absent from the index, offer the specialist site's homepage.
+      for (var d = 0; d < state.docs.length; d++) {
+        var doc = state.docs[d];
+        var candidate = { doc: doc, score: 8.0, cov: 0, isLocal: state.currentSiteIdx === doc.s };
+        if (siteId(candidate) === target && /^(?:\/(?:ar|fr|tr|ckb))?\/(?:index\.html)?$/.test(doc.u)) {
+          return [candidate].concat(results);
+        }
+      }
+      return results;
+    }
+    function utility(r) {
+      return /(?:^|\/)(?:about|contact|privacy|terms|disclaimer|sitemap)(?:\.html)?$/.test(r.doc.u) ? 1 : 0;
+    }
+    preferred = preferred.filter(function (r) { return !utility(r); }).concat(preferred.filter(utility));
+    // Put the three best specialist matches first and retain the remaining order.
+    var lead = preferred.slice(0, 3);
+    var restAll = preferred.slice(3).concat(rest);
+    restAll.sort(function (a, b) { return results.indexOf(a) - results.indexOf(b); });
+    return lead.concat(restAll);
+  }
+
   function searchDocs(rawQuery) {
     var nq = normText(rawQuery).trim();
     var rawToks = tokenize(nq);
@@ -566,7 +655,28 @@
     if (!results.length && core.length === 2 && !hasOutOfScope && coreDocPresence[0] && coreDocPresence[1]) {
       results = collect(1, 35.0, true);
     }
-    return results;
+    var intentSite = detectIntent(rawQuery);
+    if (intentSite) {
+      // Recover matching specialist pages removed by the relative score cutoff.
+      var relaxed = collect(1, 8.0, false);
+      var present = Object.create(null);
+      results.forEach(function (r) { present[r.doc.i] = 1; });
+      var recovered = 0;
+      var existing = results.filter(function (r) {
+        var site = (state.siteByIdx ? state.siteByIdx[r.doc.s] : state.sites[r.doc.s]) || {};
+        return site.id === intentSite;
+      }).length;
+      for (var ri = 0; ri < relaxed.length && existing + recovered < 3; ri++) {
+        var candidate = relaxed[ri];
+        var candidateSite = (state.siteByIdx ? state.siteByIdx[candidate.doc.s] : state.sites[candidate.doc.s]) || {};
+        if (candidateSite.id === intentSite && !present[candidate.doc.i] && (coreHit[candidate.doc.i] || 0) > 0) {
+          results.push(candidate);
+          present[candidate.doc.i] = 1;
+          recovered++;
+        }
+      }
+    }
+    return rankByIntent(rawQuery, results);
   }
 
   var englishIndex = null;
