@@ -17,9 +17,187 @@ STATS_PATH = os.path.join(ROOT, "assets", "data", "network-stats.json")
 def fmt(n: int) -> str:
     return f"{n:,}"
 
+
+def refresh_index_stats(stats):
+    """Derive all indexed-page statistics from the generated search index."""
+    meta_path = os.path.join(ROOT, "assets", "search", "meta.json")
+    with open(meta_path, "r", encoding="utf-8") as f:
+        meta = json.load(f)
+    languages = ("en", "ar", "fr", "tr", "ckb")
+    by_id = {s["id"]: s for s in meta["sites"]}
+    counts = {}
+    per_site = {}
+    for lang in languages:
+        total = 0
+        for site in meta["sites"]:
+            shard = os.path.join(ROOT, "assets", "search", lang, "sites", site["id"] + ".json")
+            with open(shard, "r", encoding="utf-8") as f:
+                n = len(json.load(f))
+            per_site[(site["id"], lang)] = n
+            total += n
+        counts[lang] = total
+
+    si = dict(stats.get("search_index") or {})
+    si.update({
+        "built_at_utc": meta.get("built_at"),
+        "sites_indexed": len(meta["sites"]),
+        "total_pages_all_languages": sum(counts.values()),
+        **counts,
+    })
+    stats["search_index"] = si
+    for entry in [stats["hub"]] + stats["sites"]:
+        if entry["id"] in by_id:
+            entry["indexed_pages"] = {lang: per_site[(entry["id"], lang)] for lang in ("en", "ar")}
+
+    sm = stats["sitemap_pages"]
+    difference = si["total_pages_all_languages"] - sm["all_19_domains"]["total"]
+    by_lang = {lang: counts[lang] - sm["all_19_domains"].get(lang, 0) for lang in languages}
+    stats["index_vs_sitemap"] = {
+        "indexed_pages": si["total_pages_all_languages"],
+        "sitemap_pages_18": sm["network_18"]["total"],
+        "sitemap_pages_19": sm["all_19_domains"]["total"],
+        "difference_19": difference,
+        "difference_18": si["total_pages_all_languages"] - sm["network_18"]["total"],
+        "by_language": by_lang,
+    }
+    detail = ", ".join(f"{lang.upper()} {by_lang[lang]:+,}" for lang in languages)
+    stats.setdefault("notes", {})["index_vs_sitemap_gap"] = (
+        f'{si["total_pages_all_languages"]:,} indexed pages vs {sm["all_19_domains"]["total"]:,} '
+        f'sitemap pages across all 19 domains ({difference:+,}); by language: {detail}. '
+        f'Compared with {sm["network_18"]["total"]:,} sitemap pages across the 18 network sites: '
+        f'{si["total_pages_all_languages"] - sm["network_18"]["total"]:+,}.'
+    )
+    return stats
+
+
+def refresh_live_sitemaps(stats):
+    """Refresh sitemap counts during deployment; retain stored counts if any fetch fails."""
+    import concurrent.futures
+    import datetime
+    from zoneinfo import ZoneInfo
+    from measure_network_stats import fetch_sitemap_counts
+
+    entries = [stats["hub"]] + stats["sites"]
+    try:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=19) as ex:
+            results = list(ex.map(lambda e: fetch_sitemap_counts(e["domain"]), entries))
+        if any(not c.get("total") for c in results):
+            raise ValueError("empty sitemap")
+    except Exception as exc:
+        print(f"Warning: could not refresh live sitemaps; using stored counts: {exc}")
+        return stats
+
+    for entry, counts in zip(entries, results):
+        entry["sitemap_pages"] = counts
+    keys = ("total", "en", "ar", "fr", "tr", "ckb")
+
+    def total(items):
+        return {k: sum(e["sitemap_pages"][k] for e in items) for k in keys}
+
+    stats["sitemap_pages"] = {
+        "network_18": total(stats["sites"]),
+        "specialist_17": total([s for s in stats["sites"] if s.get("kind") == "specialist_guide"]),
+        "all_19_domains": total(entries),
+        "hub_infinitle": dict(stats["hub"]["sitemap_pages"]),
+    }
+    now = datetime.datetime.now(datetime.timezone.utc)
+    paris = now.astimezone(ZoneInfo("Europe/Paris"))
+    stats["measured_date"] = paris.strftime("%Y-%m-%d")
+    stats["measured_date_human"] = paris.strftime("%-d %B %Y")
+    stats["measured_at_utc"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    return stats
+
+
+def reconciliation_text(stats, lang):
+    d = stats["index_vs_sitemap"]["difference_19"]
+    n = stats["counts"]["total_domains"]
+    signed = f"{d:+,}" if d else "0"
+    templates = {
+        "en": "({d} vs sitemaps across {n} domains)",
+        "ar": "({d} مقارنة بخرائط المواقع عبر {n} نطاقاً)",
+        "fr": "({d} par rapport aux sitemaps des {n} domaines)",
+        "tr": "({n} alan adının site haritalarına göre {d})",
+        "ckb": "({d} بەراورد بە نەخشەی سایتەکانی {n} دۆمەین)",
+    }
+    return templates.get(lang, templates["en"]).format(d=signed, n=n)
+
+
+def render_index_figures(h, stats, lang):
+    """Render canonical figures into marked elements and search status lines."""
+    import html
+    si = stats["search_index"]
+    sm = stats["sitemap_pages"]
+    values = {
+        "sitemap_pages_18": sm["network_18"]["total"],
+        "sitemap_pages_19": sm["all_19_domains"]["total"],
+        "indexed_pages_total": si["total_pages_all_languages"],
+        "indexed_pages_en": si["en"],
+        "indexed_pages_ar": si["ar"],
+        "indexed_sites": si["sites_indexed"],
+    }
+    status = {
+        "en": "Indexed: {total} pages across {sites} domains (5 languages; {n} in English) · Live search, not AI",
+        "ar": "مفهرس: {total} صفحة عبر {sites} نطاقاً (5 لغات؛ {n} بالعربية) · بحث مباشر بدون ذكاء اصطناعي",
+        "fr": "Indexé : {total} pages sur {sites} domaines (5 langues ; {n} en français) · Recherche en direct, pas IA",
+        "tr": "Dizine eklendi: {sites} alan adında {total} sayfa (5 dil; Türkçe {n}) · Canlı arama, yapay zekâ değil",
+        "ckb": "پێڕستکراو: {total} پەڕە لە {sites} دۆمەیندا (5 زمان؛ {n} بە کوردی) · گەڕانی ڕاستەوخۆ، نەک ژیریی دەستکرد",
+    }
+    h = re.sub(
+        r'(<span\b[^>]*\bdata-stat="index_reconciliation"[^>]*>).*?(</span>)',
+        lambda m: m.group(1) + html.escape(reconciliation_text(stats, lang), quote=False) + m.group(2),
+        h, flags=re.S)
+    h = re.sub(
+        r'(<(span|b)\b[^>]*\bdata-stat="([^"]+)"[^>]*>)([^<]*)(</\2>)',
+        lambda m: m.group(1) + (fmt(values[m.group(3)]) if m.group(3) in values else m.group(4)) + m.group(5), h)
+    h = re.sub(
+        r'(<b\b[^>]*\bdata-mk-stat="indexed_pages"[^>]*>)[^<]*(</b>)',
+        lambda m: m.group(1) + fmt(si["total_pages_all_languages"]) + m.group(2), h)
+    paragraphs = {
+        "en": "Figures measured from each site’s live sitemap and the Infinitle Agent index on {date}: {s18} sitemap pages across {n18} network sites in 5 languages ({s19} including infinitle.com). Infinitle Agent indexes {total} pages across all {n19} domains {rec}.",
+        "ar": "الأرقام مقاسة من خريطة الموقع الحيّة لكل موقع وفهرس وكيل إنفينيتل بتاريخ {date}: {s18} صفحة عبر {n18} موقعاً بخمس لغات ({s19} شاملة infinitle.com). ويفهرس وكيل إنفينيتل {total} صفحة عبر جميع النطاقات الـ {n19} {rec}.",
+        "fr": "Chiffres mesurés à partir du sitemap en ligne de chaque site et de l’index d’Infinitle Agent le {date} : {s18} pages dans les sitemaps de {n18} sites du réseau en 5 langues ({s19} en incluant infinitle.com). Infinitle Agent indexe {total} pages sur l’ensemble des {n19} domaines {rec}.",
+        "tr": "Rakamlar {date} tarihinde her sitenin canlı site haritasından ve Infinitle Agent dizininden ölçülmüştür: {n18} ağ sitesinde 5 dilde {s18} site haritası sayfası (infinitle.com dahil {s19}). Infinitle Agent, {n19} alan adının tamamında {total} sayfayı dizine eklemiştir {rec}.",
+        "ckb": "ژمارەکان لە {date} لە نەخشەی ڕاستەوخۆی هەر سایتێک و پێڕستی Infinitle Agent وەرگیراون: {s18} پەڕە لە نەخشەی {n18} سایتی تۆڕەکە بە 5 زمان ({s19} لەگەڵ infinitle.com). Infinitle Agent {total} پەڕەی لە هەموو {n19} دۆمەینەکەدا پێڕست کردووە {rec}.",
+    }
+    def span(key, value):
+        return '<span data-stat="' + key + '">' + html.escape(str(value), quote=False) + '</span>'
+    def paragraph(m):
+        if 'data-stat="index_reconciliation"' not in m.group(0):
+            return m.group(0)
+        date = (span("measured_date_human", stats["measured_date_human"]) if lang == "en"
+                else '<span dir="ltr" data-stat="measured_date">' + stats["measured_date"] + '</span>')
+        body = paragraphs[lang].format(
+            date=date,
+            s18=span("sitemap_pages_18", fmt(values["sitemap_pages_18"])),
+            s19=span("sitemap_pages_19", fmt(values["sitemap_pages_19"])),
+            total=span("indexed_pages_total", fmt(values["indexed_pages_total"])),
+            n18=stats["counts"]["network_sites"],
+            n19=stats["counts"]["total_domains"],
+            rec='<span data-stat="index_reconciliation" translate="no">' + html.escape(reconciliation_text(stats, lang), quote=False) + '</span>',
+        )
+        return m.group(1) + body + '</p>'
+    h = re.sub(r'(<p(?:\s[^>]*)?>).*?</p>', paragraph, h, flags=re.S)
+    text = status[lang].format(total=fmt(si["total_pages_all_languages"]), sites=si["sites_indexed"], n=fmt(si[lang]))
+    h = re.sub(r'(<div\b[^>]*\bclass="ag-status"[^>]*>).*?(</div>)',
+               lambda m: m.group(1) + html.escape(text, quote=False) + m.group(2), h, flags=re.S)
+    return h
+
+
+def render_all_index_figures(root, stats=None):
+    from pathlib import Path
+    stats = stats or load_stats()
+    for lang in ("en", "ar", "fr", "tr", "ckb"):
+        base = Path(root) if lang == "en" else Path(root) / lang
+        for path in base.glob("*.html"):
+            h = path.read_text(encoding="utf-8")
+            out = render_index_figures(h, stats, lang)
+            if out != h:
+                path.write_text(out, encoding="utf-8")
+
+
 def load_stats() -> dict:
     with open(STATS_PATH, "r", encoding="utf-8") as f:
-        return json.load(f)
+        return refresh_index_stats(json.load(f))
 
 
 def sync_footer_network_list(html: str, stats: dict, ar: bool) -> str:
@@ -151,7 +329,7 @@ def update_index_en(stats: dict):
     # P0.2, P0.3, P0.5: #network heading + date + arithmetic + all 18 cards updated
     h = re.sub(
         r'(<section id="network"[^>]*><div class="container">\s*<div class="sec-head rv"><span class="kicker">The live network</span>)<h2>.*?</h2><p>.*?</p>(</div>)',
-        rf'\1<h2><span data-stat="network_sites">{c["network_sites"]}</span> live network sites (<span data-stat="specialist_guides">{c["specialist_guides"]}</span> specialist guides + middleeastagent.com).</h2><p>Figures measured from each site’s live sitemap and the Infinitle Agent index on <span data-stat="measured_date_human">{date_h}</span>: <span data-stat="sitemap_pages_18">{fmt(sm18["total"])}</span> sitemap pages across 18 network sites in 5 languages (<span data-stat="sitemap_pages_19">{fmt(sm19["total"])}</span> including infinitle.com). Infinitle Agent indexes <span data-stat="indexed_pages_total">{fmt(si["total_pages_all_languages"])}</span> pages across all 19 domains (+64 vs sitemaps: +102 translated FR/TR/CKB utility/archive pages not in sitemaps, minus 38 non-content EN/AR utility pages).</p>\2',
+        rf'\1<h2><span data-stat="network_sites">{c["network_sites"]}</span> live network sites (<span data-stat="specialist_guides">{c["specialist_guides"]}</span> specialist guides + middleeastagent.com).</h2><p>Figures measured from each site’s live sitemap and the Infinitle Agent index on <span data-stat="measured_date_human">{date_h}</span>: <span data-stat="sitemap_pages_18">{fmt(sm18["total"])}</span> sitemap pages across 18 network sites in 5 languages (<span data-stat="sitemap_pages_19">{fmt(sm19["total"])}</span> including infinitle.com). Infinitle Agent indexes <span data-stat="indexed_pages_total">{fmt(si["total_pages_all_languages"])}</span> pages across all 19 domains <span data-stat="index_reconciliation" translate="no">{reconciliation_text(stats, "en")}</span>.</p>\2',
         h, count=1, flags=re.S
     )
 
@@ -307,7 +485,7 @@ def update_index_ar(stats: dict):
 
     h = re.sub(
         r'(<section id="network"[^>]*><div class="container">\s*<div class="sec-head rv"><span class="kicker">الشبكة الحيّة</span>)<h2>.*?</h2><p>.*?</p>(</div>)',
-        rf'\1<h2><span data-stat="network_sites">{c["network_sites"]}</span> موقعاً حيّاً في الشبكة (17 دليلاً متخصصاً + middleeastagent.com).</h2><p>الأرقام مقاسة من خريطة الموقع الحيّة لكل موقع وفهرس وكيل إنفينيتل بتاريخ 27 ديسمبر 2026: <span data-stat="sitemap_pages_18">{fmt(sm18["total"])}</span> صفحة عبر 18 موقعاً بخمس لغات (<span data-stat="sitemap_pages_19">{fmt(sm19["total"])}</span> شاملة infinitle.com). ويفهرس وكيل إنفينيتل <span data-stat="indexed_pages_total">{fmt(si["total_pages_all_languages"])}</span> صفحة عبر جميع النطاقات الـ 19 (+64 صفحة مقارنة بخرائط المواقع: +102 صفحة أرشيف وخدمات مترجمة غير مدرجة في الخرائط مقابل استثناء 38 صفحة خدمية غير محتوى).</p>\2',
+        rf'\1<h2><span data-stat="network_sites">{c["network_sites"]}</span> موقعاً حيّاً في الشبكة (17 دليلاً متخصصاً + middleeastagent.com).</h2><p>الأرقام مقاسة من خريطة الموقع الحيّة لكل موقع وفهرس وكيل إنفينيتل بتاريخ 27 ديسمبر 2026: <span data-stat="sitemap_pages_18">{fmt(sm18["total"])}</span> صفحة عبر 18 موقعاً بخمس لغات (<span data-stat="sitemap_pages_19">{fmt(sm19["total"])}</span> شاملة infinitle.com). ويفهرس وكيل إنفينيتل <span data-stat="indexed_pages_total">{fmt(si["total_pages_all_languages"])}</span> صفحة عبر جميع النطاقات الـ 19 <span data-stat="index_reconciliation" translate="no">{reconciliation_text(stats, "ar")}</span>.</p>\2',
         h, count=1, flags=re.S
     )
 
@@ -516,7 +694,14 @@ def update_sitemap_xml(stats: dict):
 
 
 def main():
-    stats = load_stats()
+    with open(STATS_PATH, "r", encoding="utf-8") as f:
+        stats = json.load(f)
+    if os.environ.get("GITHUB_ACTIONS") == "true" or "--refresh-sitemaps" in __import__("sys").argv:
+        refresh_live_sitemaps(stats)
+    refresh_index_stats(stats)
+    with open(STATS_PATH, "w", encoding="utf-8") as f:
+        json.dump(stats, f, indent=2, ensure_ascii=False)
+        f.write("\n")
     from sync_trust_pages import sync_trust_pages
     sync_trust_pages()
     update_index_en(stats)
@@ -526,6 +711,7 @@ def main():
     update_contact_and_other_pages(stats)
     from sync_media_kit import sync_media_kit
     sync_media_kit()
+    render_all_index_figures(ROOT, stats)
     update_network_json(stats)
     update_sitemap_xml(stats)
     print("Done syncing canonical stats across infinitle.com.")

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "measured_date": "2026-12-27",
   "measured_date_human": "27 December 2026",
-  "measured_at_utc": "2026-12-26T23:21:53Z",
+  "measured_at_utc": "2026-12-27T10:46:30Z",
   "counts": {
     "specialist_guides": 17,
     "regional_guides": 1,
@@ -45,31 +45,31 @@
       "ckb": 1880
     },
     "all_19_domains": {
-      "total": 10397,
-      "en": 2069,
-      "ar": 2061,
-      "fr": 2089,
-      "tr": 2089,
-      "ckb": 2089
+      "total": 10427,
+      "en": 2072,
+      "ar": 2064,
+      "fr": 2097,
+      "tr": 2097,
+      "ckb": 2097
     },
     "hub_infinitle": {
-      "total": 33,
-      "en": 6,
-      "ar": 6,
-      "fr": 7,
-      "tr": 7,
-      "ckb": 7
+      "total": 63,
+      "en": 9,
+      "ar": 9,
+      "fr": 15,
+      "tr": 15,
+      "ckb": 15
     }
   },
   "search_index": {
-    "built_at_utc": "2026-12-26T19:35:31Z",
+    "built_at_utc": "2026-12-27T10:36:28Z",
     "sites_indexed": 19,
-    "total_pages_all_languages": 10461,
-    "en": 2050,
-    "ar": 2042,
-    "fr": 2123,
-    "tr": 2123,
-    "ckb": 2123
+    "total_pages_all_languages": 10529,
+    "en": 2072,
+    "ar": 2064,
+    "fr": 2131,
+    "tr": 2131,
+    "ckb": 2131
   },
   "hub": {
     "id": "infinitle",
@@ -79,16 +79,16 @@
     "url": "https://infinitle.com/",
     "sitemap": "https://infinitle.com/sitemap.xml",
     "sitemap_pages": {
-      "total": 33,
-      "en": 6,
-      "ar": 6,
-      "fr": 7,
-      "tr": 7,
-      "ckb": 7
+      "total": 63,
+      "en": 9,
+      "ar": 9,
+      "fr": 15,
+      "tr": 15,
+      "ckb": 15
     },
     "indexed_pages": {
-      "en": 4,
-      "ar": 4
+      "en": 9,
+      "ar": 9
     }
   },
   "sites": [
@@ -128,8 +128,8 @@
         "ckb": 663
       },
       "indexed_pages": {
-        "en": 658,
-        "ar": 658
+        "en": 660,
+        "ar": 660
       },
       "entities": {
         "count": 654,
@@ -169,8 +169,8 @@
         "ckb": 298
       },
       "indexed_pages": {
-        "en": 294,
-        "ar": 292
+        "en": 295,
+        "ar": 293
       },
       "entities": {
         "count": 288,
@@ -207,8 +207,8 @@
         "ckb": 221
       },
       "indexed_pages": {
-        "en": 217,
-        "ar": 215
+        "en": 218,
+        "ar": 216
       },
       "entities": {
         "count": 194,
@@ -245,8 +245,8 @@
         "ckb": 204
       },
       "indexed_pages": {
-        "en": 200,
-        "ar": 198
+        "en": 201,
+        "ar": 199
       },
       "entities": {
         "count": 182,
@@ -283,8 +283,8 @@
         "ckb": 175
       },
       "indexed_pages": {
-        "en": 171,
-        "ar": 171
+        "en": 172,
+        "ar": 172
       },
       "entities": {
         "count": 166,
@@ -323,8 +323,8 @@
         "ckb": 66
       },
       "indexed_pages": {
-        "en": 62,
-        "ar": 62
+        "en": 63,
+        "ar": 63
       },
       "entities": {
         "count": 47,
@@ -361,8 +361,8 @@
         "ckb": 30
       },
       "indexed_pages": {
-        "en": 29,
-        "ar": 29
+        "en": 30,
+        "ar": 30
       },
       "entities": {
         "count": 91,
@@ -403,8 +403,8 @@
         "ckb": 24
       },
       "indexed_pages": {
-        "en": 22,
-        "ar": 20
+        "en": 23,
+        "ar": 21
       }
     },
     {
@@ -423,8 +423,8 @@
         "ckb": 25
       },
       "indexed_pages": {
-        "en": 24,
-        "ar": 24
+        "en": 25,
+        "ar": 25
       },
       "entities": {
         "count": 18,
@@ -448,8 +448,8 @@
         "ckb": 20
       },
       "indexed_pages": {
-        "en": 19,
-        "ar": 19
+        "en": 20,
+        "ar": 20
       }
     },
     {
@@ -468,8 +468,8 @@
         "ckb": 23
       },
       "indexed_pages": {
-        "en": 22,
-        "ar": 22
+        "en": 23,
+        "ar": 23
       },
       "entities": {
         "count": 16,
@@ -493,8 +493,8 @@
         "ckb": 26
       },
       "indexed_pages": {
-        "en": 25,
-        "ar": 25
+        "en": 26,
+        "ar": 26
       }
     },
     {
@@ -513,8 +513,8 @@
         "ckb": 24
       },
       "indexed_pages": {
-        "en": 23,
-        "ar": 23
+        "en": 24,
+        "ar": 24
       }
     },
     {
@@ -533,8 +533,8 @@
         "ckb": 20
       },
       "indexed_pages": {
-        "en": 19,
-        "ar": 19
+        "en": 20,
+        "ar": 20
       }
     },
     {
@@ -553,8 +553,8 @@
         "ckb": 22
       },
       "indexed_pages": {
-        "en": 21,
-        "ar": 21
+        "en": 22,
+        "ar": 22
       }
     },
     {
@@ -573,8 +573,8 @@
         "ckb": 24
       },
       "indexed_pages": {
-        "en": 23,
-        "ar": 23
+        "en": 24,
+        "ar": 24
       }
     },
     {
@@ -593,13 +593,13 @@
         "ckb": 202
       },
       "indexed_pages": {
-        "en": 15,
-        "ar": 15
+        "en": 202,
+        "ar": 202
       }
     }
   ],
   "notes": {
-    "index_vs_sitemap_gap": "10,461 indexed pages vs 10,397 sitemap pages across all 19 domains (+64): the search index includes 102 translated utility/archive pages across FR/TR/CKB not listed in sitemaps and excludes 38 non-content EN/AR utility pages."
+    "index_vs_sitemap_gap": "10,529 indexed pages vs 10,427 sitemap pages across all 19 domains (+102); by language: EN +0, AR +0, FR +34, TR +34, CKB +34. Compared with 10,364 sitemap pages across the 18 network sites: +165."
   },
   "entities": {
     "elites": {
@@ -753,6 +753,20 @@
         "median_age_days": 8,
         "checked_date": "2026-12-19"
       }
+    }
+  },
+  "index_vs_sitemap": {
+    "indexed_pages": 10529,
+    "sitemap_pages_18": 10364,
+    "sitemap_pages_19": 10427,
+    "difference_19": 102,
+    "difference_18": 165,
+    "by_language": {
+      "en": 0,
+      "ar": 0,
+      "fr": 34,
+      "tr": 34,
+      "ckb": 34
     }
   }
 }

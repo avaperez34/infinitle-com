@@ -320,6 +320,15 @@ def apply_dataset_licenses(root):
                     f.write(h)
 
 
+def sync_translated_index_figures(root):
+    import sys
+    tools = os.path.join(root, "tools")
+    if tools not in sys.path:
+        sys.path.insert(0, tools)
+    from sync_network_stats import render_all_index_figures
+    render_all_index_figures(root)
+
+
 def main():
     i18n_dir = os.path.join(ROOT, ".github", "scripts", "i18n")
     en_pages = sorted(f for f in os.listdir(ROOT) if f.endswith(".html") and f != "404.html" and not f.startswith("google"))
@@ -351,6 +360,7 @@ def main():
                 total += 1
 
     apply_dataset_licenses(ROOT)
+    sync_translated_index_figures(ROOT)
 
     # Update sitemap.xml (preserve measured_date lastmod from assets/data/network-stats.json)
     sm_p = os.path.join(ROOT, "sitemap.xml")

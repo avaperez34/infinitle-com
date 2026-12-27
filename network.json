@@ -2,7 +2,7 @@
   "network": "Infinitle",
   "hub": "https://infinitle.com/",
   "measured_date": "2026-12-27",
-  "measured_at_utc": "2026-12-26T23:21:53Z",
+  "measured_at_utc": "2026-12-27T10:46:30Z",
   "counts": {
     "specialist_guides": 17,
     "regional_guides": 1,
@@ -28,16 +28,16 @@
     "middleeast_topics_per_country": 17
   },
   "sitemap_pages_total_18_sites": 10364,
-  "sitemap_pages_total_19_domains": 10397,
+  "sitemap_pages_total_19_domains": 10427,
   "search_index": {
-    "built_at_utc": "2026-12-26T19:35:31Z",
+    "built_at_utc": "2026-12-27T10:36:28Z",
     "sites_indexed": 19,
-    "total_pages_all_languages": 10461,
-    "en": 2050,
-    "ar": 2042,
-    "fr": 2123,
-    "tr": 2123,
-    "ckb": 2123
+    "total_pages_all_languages": 10529,
+    "en": 2072,
+    "ar": 2064,
+    "fr": 2131,
+    "tr": 2131,
+    "ckb": 2131
   },
   "sites": [
     {
