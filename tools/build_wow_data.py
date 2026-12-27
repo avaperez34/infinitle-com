@@ -276,6 +276,7 @@ for fn in sorted(os.listdir(MEA_DIR)):
     cmeta = d.get("country") if isinstance(d.get("country"), dict) else {}
     cname_en = cmeta.get("name_en") or cmeta.get("name") or cslug.replace("-", " ").title()
     cname_ar = cmeta.get("name_ar") or cname_en
+    cname_ar = {'Bahrain': 'البحرين', 'Egypt': 'مصر', 'Iraq': 'العراق', 'Jordan': 'الأردن', 'Kuwait': 'الكويت', 'Lebanon': 'لبنان', 'Morocco': 'المغرب', 'Oman': 'عُمان', 'Qatar': 'قطر', 'Saudi Arabia': 'السعودية', 'Turkey': 'تركيا'}.get(cname_en, cname_ar)
     cells = {}
     raw_topics = d.get("topics") or {}
     for slug, _, _ in TOPIC_ORDER:
@@ -349,7 +350,7 @@ plan_data = {
 sys.path.insert(0, os.path.join(INF, ".github", "scripts"))
 from dataset_proof import specialist as _specialist, SCRIPT as _SCRIPT, datasets as _datasets
 import trust_rules as _trust_rules
-_plan_sources = {'schools': 'internationalschools-ae', 'neighborhoods': 'dubaimesh-com', 'developments': 'gulfproperty-ae', 'free_zones': 'uaefz-ae', 'dining': 'finedining-ae', 'clinics': 'antiaging-ae', 'elites': 'elites-ae', 'guidelines': 'dubaiguidelines-com'}
+_plan_sources = {'schools': 'internationalschools-ae', 'neighborhoods': 'dubaimesh-com', 'developments': 'gulfproperty-ae', 'free_zones': 'uaefz-ae', 'dining': 'finedining-ae', 'clinics': 'antiaging-ae', 'elites': 'elites-ae', 'guidelines': 'dubaiguidelines-com', 'oldmoney': 'oldmoney-ae', 'boutiques': 'dubaiboutiques-com'}
 _plan_proof = {}
 for _key, _repo in _plan_sources.items():
     _root = os.path.join(REPOS, _repo)
@@ -357,8 +358,11 @@ for _key, _repo in _plan_sources.items():
         _html = _f.read()
     _ds = [x for _m in _SCRIPT.finditer(_html) for x in _datasets(json.loads(_m.group(2)))][0]
     _plan_proof[_key] = _specialist(_root, _trust_rules, _repo.split("-")[0], "data.html", _ds)
-    for _row in plan_data[_key]:
+    for _row in plan_data.get(_key, []):
         _row["checked"] = _plan_proof[_key]["date"]
+for _country in countries_matrix:
+    if _country["slug"] in plan_data["country_setup"]:
+        plan_data["country_setup"][_country["slug"]]["checked"] = _country["updated"]
 plan_data["checked_basis"] = "mixed"
 plan_data["dataset_proof"] = _plan_proof
 open(os.path.join(DATA_DIR, "plan-data.json"), "w", encoding="utf-8").write(json.dumps(plan_data, ensure_ascii=False) + "\n")

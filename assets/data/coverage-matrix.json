@@ -273,7 +273,7 @@
     {
       "slug": "bahrain",
       "name_en": "Bahrain",
-      "name_ar": "Bahrain",
+      "name_ar": "البحرين",
       "url": "https://middleeastagent.com/bahrain.html",
       "updated": "2026-12-26",
       "topics": {
@@ -454,7 +454,7 @@
     {
       "slug": "egypt",
       "name_en": "Egypt",
-      "name_ar": "Egypt",
+      "name_ar": "مصر",
       "url": "https://middleeastagent.com/egypt.html",
       "updated": "2026-12-26",
       "topics": {
@@ -635,7 +635,7 @@
     {
       "slug": "iraq",
       "name_en": "Iraq",
-      "name_ar": "Iraq",
+      "name_ar": "العراق",
       "url": "https://middleeastagent.com/iraq.html",
       "updated": "2026-12-26",
       "topics": {
@@ -804,7 +804,7 @@
     {
       "slug": "jordan",
       "name_en": "Jordan",
-      "name_ar": "Jordan",
+      "name_ar": "الأردن",
       "url": "https://middleeastagent.com/jordan.html",
       "updated": "2026-12-26",
       "topics": {
@@ -983,7 +983,7 @@
     {
       "slug": "kuwait",
       "name_en": "Kuwait",
-      "name_ar": "Kuwait",
+      "name_ar": "الكويت",
       "url": "https://middleeastagent.com/kuwait.html",
       "updated": "2026-12-26",
       "topics": {
@@ -1172,7 +1172,7 @@
     {
       "slug": "lebanon",
       "name_en": "Lebanon",
-      "name_ar": "Lebanon",
+      "name_ar": "لبنان",
       "url": "https://middleeastagent.com/lebanon.html",
       "updated": "2026-12-26",
       "topics": {
@@ -1342,7 +1342,7 @@
     {
       "slug": "morocco",
       "name_en": "Morocco",
-      "name_ar": "Morocco",
+      "name_ar": "المغرب",
       "url": "https://middleeastagent.com/morocco.html",
       "updated": "2026-12-26",
       "topics": {
@@ -1511,7 +1511,7 @@
     {
       "slug": "oman",
       "name_en": "Oman",
-      "name_ar": "Oman",
+      "name_ar": "عُمان",
       "url": "https://middleeastagent.com/oman.html",
       "updated": "2026-12-26",
       "topics": {
@@ -1689,7 +1689,7 @@
     {
       "slug": "qatar",
       "name_en": "Qatar",
-      "name_ar": "Qatar",
+      "name_ar": "قطر",
       "url": "https://middleeastagent.com/qatar.html",
       "updated": "2026-12-26",
       "topics": {
@@ -1882,7 +1882,7 @@
     {
       "slug": "saudi-arabia",
       "name_en": "Saudi Arabia",
-      "name_ar": "Saudi Arabia",
+      "name_ar": "السعودية",
       "url": "https://middleeastagent.com/saudi-arabia.html",
       "updated": "2026-12-26",
       "topics": {
@@ -2075,7 +2075,7 @@
     {
       "slug": "turkey",
       "name_en": "Turkey",
-      "name_ar": "Turkey",
+      "name_ar": "تركيا",
       "url": "https://middleeastagent.com/turkey.html",
       "updated": "2026-12-26",
       "topics": {
