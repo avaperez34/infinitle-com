@@ -673,13 +673,46 @@ def update_network_json(stats: dict):
     print("Updated network.json")
 
 
+def hub_sitemap_pages():
+    """All indexable hub pages, preserving the original page order."""
+    preferred = ["", "briefing.html", "roadmap.html", "advertise.html", "partners.html",
+                 "editorial-policy.html", "contact.html", "privacy.html", "sitemap.html"]
+    pages = list(preferred)
+    for name in sorted(os.listdir(ROOT)):
+        if name.endswith(".html") and name not in ("index.html", "404.html") and not name.startswith("google") and name not in pages:
+            with open(os.path.join(ROOT, name), encoding="utf-8", errors="replace") as f:
+                content = f.read()
+            if re.search(r'<meta\b[^>]*name=["\']robots["\'][^>]*content=["\'][^"\']*noindex', content, re.I):
+                continue
+            pages.append(name)
+    return pages
+
+def sitemap_languages(pg):
+    name = pg or "index.html"
+    return [lg for lg in ("en", "ar", "fr", "tr", "ckb")
+            if lg == "en" or lg in ("fr", "tr", "ckb") or os.path.exists(os.path.join(ROOT, lg, name))]
+
+def refresh_hub_sitemap_stats(stats):
+    """Count the hub sitemap that this build publishes, rather than the previous deployment."""
+    counts = {"total": 0, "en": 0, "ar": 0, "fr": 0, "tr": 0, "ckb": 0}
+    for pg in hub_sitemap_pages():
+        for lg in sitemap_languages(pg):
+            counts[lg] += 1
+            counts["total"] += 1
+    stats["hub"]["sitemap_pages"] = dict(counts)
+    stats["sitemap_pages"]["hub_infinitle"] = dict(counts)
+    stats["sitemap_pages"]["all_19_domains"] = {
+        k: stats["sitemap_pages"]["network_18"][k] + counts[k] for k in counts
+    }
+
 def update_sitemap_xml(stats: dict):
     lastmod = stats["measured_date"]
-    pages = ["", "briefing.html", "roadmap.html", "advertise.html", "partners.html", "editorial-policy.html", "contact.html", "privacy.html", "sitemap.html"]
-    langs = ["en", "ar", "fr", "tr", "ckb"]
+    pages = hub_sitemap_pages()
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    count = 0
     for pg in pages:
+        langs = sitemap_languages(pg)
         for lg in langs:
             loc = f"https://infinitle.com/{pg}" if lg == "en" else f"https://infinitle.com/{lg}/{pg}"
             alts = "".join(
@@ -687,17 +720,18 @@ def update_sitemap_xml(stats: dict):
                 for al in langs
             ) + f'<xhtml:link rel="alternate" hreflang="x-default" href="https://infinitle.com/{pg}"/>'
             lines.append(f'<url><loc>{loc}</loc><lastmod>{lastmod}</lastmod>{alts}</url>')
+            count += 1
     lines.append("</urlset>")
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
-    print(f"Updated sitemap.xml ({len(pages)*len(langs)} URLs, lastmod={lastmod})")
-
+    print(f"Updated sitemap.xml ({count} URLs, lastmod={lastmod})")
 
 def main():
     with open(STATS_PATH, "r", encoding="utf-8") as f:
         stats = json.load(f)
     if os.environ.get("GITHUB_ACTIONS") == "true" or "--refresh-sitemaps" in __import__("sys").argv:
         refresh_live_sitemaps(stats)
+    refresh_hub_sitemap_stats(stats)
     refresh_index_stats(stats)
     with open(STATS_PATH, "w", encoding="utf-8") as f:
         json.dump(stats, f, indent=2, ensure_ascii=False)
