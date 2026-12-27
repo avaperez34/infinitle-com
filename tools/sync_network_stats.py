@@ -233,6 +233,7 @@ def update_index_en(stats: dict):
     # Sync canonical footer list (includes dubaiite.com through middleeastagent.com)
     h = sync_footer_network_list(h, stats, ar=False)
     h = ensure_sync_script_tag(h, False)
+    h = sync_entity_counts(h, stats, ar=False)
     with open(path, "w", encoding="utf-8") as f:
         f.write(h)
     print("Updated index.html")
