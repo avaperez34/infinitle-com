@@ -62,6 +62,9 @@
     if (n == null || isNaN(n)) return '—';
     return 'AED ' + Math.round(Number(n)).toLocaleString('en-US');
   }
+  function proofDate(key) {
+    return DATA && DATA.dataset_proof && DATA.dataset_proof[key] ? DATA.dataset_proof[key].date : '';
+  }
   function badge(tier) {
     var cls = tier === 'Official' ? 'b-off' : (tier === 'Official site' ? 'b-site' : (tier === 'Secondary' ? 'b-sec' : 'b-ind'));
     return '<span class="v-badge ' + cls + '">' + esc(tier || 'Official site') + '</span>';
@@ -73,7 +76,15 @@
   // Deterministic slot extraction (EN + AR regex rules — zero LLM calls)
   function parsePrompt(text) {
     var q = String(text || '').trim();
-    var low = q.toLowerCase();
+    var presetButtons = document.querySelectorAll('[data-canonical-q]');
+    for (var pi = 0; pi < presetButtons.length; pi++) {
+      if (presetButtons[pi].getAttribute('data-q') === q) {
+        var canonicalSlots = parsePrompt(presetButtons[pi].getAttribute('data-canonical-q'));
+        canonicalSlots.raw = q;
+        return canonicalSlots;
+      }
+    }
+    var low = q.toLowerCase().replace(/̇/g, '');
     var slots = {
       preset: 'custom',
       city: 'Dubai',
@@ -85,38 +96,38 @@
       raw: q
     };
 
-    if (/saudi|qatar|السعودية|قطر|vs\s+saudi|مقارنة/.test(low)) {
+    if (/saudi|qatar|arabie saoudite|suudi|سعودیە|السعودية|قطر|vs\s+saudi|مقارنة/.test(low)) {
       slots.preset = 'gulf-setup';
       slots.goal = 'compare_setup';
       return slots;
     }
-    if (/weekend|alcohol|no alcohol|بدون كحول|عطلة نهاية|luxury weekend/.test(low)) {
+    if (/weekend|week-end|hafta sonu|کۆتایی هەفتە|alcohol|alcool|alkol|کحول|بدون كحول|عطلة نهاية|luxury weekend/.test(low)) {
       slots.preset = 'dubai-luxury';
       slots.goal = 'luxury_weekend';
-      slots.noAlcohol = /no alcohol|alcohol-free|بدون كحول|halal/.test(low);
+      slots.noAlcohol = /no alcohol|alcohol-free|sans alcool|alkolsüz|بەبێ کحول|بدون كحول|halal/.test(low);
       slots.city = 'Dubai';
       return slots;
     }
 
     // Hard geography extraction
-    if (/abu dhabi|أبوظبي/.test(low)) slots.city = 'Abu Dhabi';
-    else if (/sharjah|الشارقة/.test(low)) slots.city = 'Sharjah';
+    if (/abu dhabi|abou dabi|أبوظبي|ئەبو زەبی/.test(low)) slots.city = 'Abu Dhabi';
+    else if (/sharjah|charjah|şarika|الشارقة|شارقە/.test(low)) slots.city = 'Sharjah';
     else slots.city = 'Dubai';
 
     // Kids count
-    var km = low.match(/(\d+)\s*(?:kids?|children|أطفال|طفل)/);
+    var km = low.match(/(\d+)\s*(?:kids?|children|enfants?|çocuk|cocuk|منداڵ|أطفال|طفل)/);
     if (km) slots.kids = Math.max(1, Math.min(6, parseInt(km[1], 10)));
-    else if (/two\s+(?:kids?|children)|طفلين|طفلان/.test(low)) slots.kids = 2;
-    else if (/three\s+(?:kids?|children)|ثلاثة/.test(low)) slots.kids = 3;
-    else if (/one\s+(?:kid|child)|طفل واحد/.test(low)) slots.kids = 1;
+    else if (/(?:two|deux|iki|دوو)\s+(?:kids?|children|enfants?|çocuk|منداڵ)|طفلين|طفلان/.test(low)) slots.kids = 2;
+    else if (/(?:three|trois|üç|سێ)\s+(?:kids?|children|enfants?|çocuk|منداڵ)|ثلاثة/.test(low)) slots.kids = 3;
+    else if (/(?:one|un|bir|یەک)\s+(?:kid|child|enfant|çocuk|منداڵ)|طفل واحد/.test(low)) slots.kids = 1;
 
     // Curriculum
-    if (/french|فرنسي|الفرنسي/.test(low)) slots.curriculum = 'French';
-    else if (/british|uk|بريطاني/.test(low)) slots.curriculum = 'British';
-    else if (/american|us|أمريكي/.test(low)) slots.curriculum = 'American';
+    if (/french|français|francaise|française|fransız|فەرەنسی|فرنسي|الفرنسي/.test(low)) slots.curriculum = 'French';
+    else if (/british|\buk\b|britannique|ingiliz|ingilizce|İngiliz|بەریتانی|بريطاني/.test(low)) slots.curriculum = 'British';
+    else if (/american|américain|américaine|\bus\b|amerikan|ئەمریکی|أمريكي/.test(low)) slots.curriculum = 'American';
     else if (/\bib\b|international baccalaureate|البكالوريا/.test(low)) slots.curriculum = 'IB';
-    else if (/indian|cbse|هندي/.test(low)) slots.curriculum = 'Indian';
-    else if (/german|ألماني/.test(low)) slots.curriculum = 'German';
+    else if (/indian|indien|hint|هیندی|هندي/.test(low)) slots.curriculum = 'Indian';
+    else if (/german|allemand|alman|ئەڵمانی|ألماني/.test(low)) slots.curriculum = 'German';
     else slots.curriculum = 'Any';
 
     // Budget (AED)
@@ -126,7 +137,7 @@
       slots.budget = rawB.endsWith('k') ? parseInt(rawB, 10) * 1000 : parseInt(rawB, 10);
     }
 
-    if (/company|business|free zone|تأسيس|شركة/.test(low)) slots.goal = 'move_and_company';
+    if (/company|business|free zone|entreprise|société|şirket|کۆمپانیا|تأسيس|شركة/.test(low)) slots.goal = 'move_and_company';
     else slots.goal = 'move';
     return slots;
   }
@@ -213,7 +224,7 @@
         '<p><strong>' + (isAr ? 'المناطق الحرة وتأسيس الشركات:' : 'Free zones &amp; setup:') + '</strong> ' + esc(isAr ? fz.summary_ar : fz.summary_en) + '</p>' +
         '<p><strong>' + (isAr ? 'المدارس الدولية:' : 'International schools:') + '</strong> ' + esc(isAr ? sc.summary_ar : sc.summary_en) + '</p>' +
         '<p><strong>' + (isAr ? 'العقارات:' : 'Property:') + '</strong> ' + esc(isAr ? pr.summary_ar : pr.summary_en) + '</p>' +
-        ledger(k === 'uae' ? 'uaefz.ae' : 'middleeastagent.com', fz.url || 'https://middleeastagent.com/', '2026-12-27', 'Official site') +
+        ledger(k === 'uae' ? 'uaefz.ae' : 'middleeastagent.com', fz.url || 'https://middleeastagent.com/', k === 'uae' ? proofDate('free_zones') : (DATA.country_setup[k].checked || ''), 'Official site') +
         '</article>';
     }
     html += '</div></section>';
@@ -255,9 +266,9 @@
         ledger('finedining.ae', v.source_url || v.url, v.checked, v.confidence) + '</article>';
     }
     html += '</div><h3>' + (isAr ? 'أناقة الخليج والمتاجر وقواعد دبي' : 'Quiet Luxury Style, Boutiques &amp; Dubai Rules') + '</h3><div class="p-grid-3">' +
-      '<article class="p-card"><h4><a href="https://oldmoney.ae/" target="_blank" rel="noopener">oldmoney.ae</a></h4><p>' + (isAr ? '11 دليل أناقة لأجواء الخليج والفخامة الهادئة.' : '11 editorial style guides for Gulf climate &amp; quiet luxury.') + '</p>' + ledger('oldmoney.ae', 'https://oldmoney.ae/', '2026-12-27', 'Official site') + '</article>' +
-      '<article class="p-card"><h4><a href="https://dubaiboutiques.com/" target="_blank" rel="noopener">dubaiboutiques.com</a></h4><p>' + (isAr ? '139 متجراً منتقى عبر 5 فئات في دبي.' : '139 curated Dubai boutiques across 5 categories.') + '</p>' + ledger('dubaiboutiques.com', 'https://dubaiboutiques.com/', '2026-12-27', 'Official site') + '</article>' +
-      '<article class="p-card"><h4><a href="https://dubaiguidelines.com/guide/alcohol-rules.html" target="_blank" rel="noopener">' + (isAr ? 'قوانين الكحول والآداب العامة في دبي' : 'Dubai Alcohol &amp; Public Conduct Rules') + '</a></h4><p>' + (isAr ? 'دليل عملي لقواعد الضيافة والآداب العامة في دبي.' : 'Practical overview of hospitality and public conduct rules in Dubai.') + '</p>' + ledger('dubaiguidelines.com', 'https://dubaiguidelines.com/guide/alcohol-rules.html', '2026-12-27', 'Official') + '</article>' +
+      '<article class="p-card"><h4><a href="https://oldmoney.ae/" target="_blank" rel="noopener">oldmoney.ae</a></h4><p>' + (isAr ? '11 دليل أناقة لأجواء الخليج والفخامة الهادئة.' : '11 editorial style guides for Gulf climate &amp; quiet luxury.') + '</p>' + ledger('oldmoney.ae', 'https://oldmoney.ae/', proofDate('oldmoney'), 'Official site') + '</article>' +
+      '<article class="p-card"><h4><a href="https://dubaiboutiques.com/" target="_blank" rel="noopener">dubaiboutiques.com</a></h4><p>' + (isAr ? '139 متجراً منتقى عبر 5 فئات في دبي.' : '139 curated Dubai boutiques across 5 categories.') + '</p>' + ledger('dubaiboutiques.com', 'https://dubaiboutiques.com/', proofDate('boutiques'), 'Official site') + '</article>' +
+      '<article class="p-card"><h4><a href="https://dubaiguidelines.com/guide/alcohol-rules.html" target="_blank" rel="noopener">' + (isAr ? 'قوانين الكحول والآداب العامة في دبي' : 'Dubai Alcohol &amp; Public Conduct Rules') + '</a></h4><p>' + (isAr ? 'دليل عملي لقواعد الضيافة والآداب العامة في دبي.' : 'Practical overview of hospitality and public conduct rules in Dubai.') + '</p>' + ledger('dubaiguidelines.com', 'https://dubaiguidelines.com/guide/alcohol-rules.html', proofDate('guidelines'), 'Official') + '</article>' +
       '</div></section>';
     return html;
   }
@@ -388,7 +399,7 @@
     html += '<article class="p-card"><h4>' + (isAr ? 'المتاجر والإرشادات العملية' : 'Boutiques &amp; Practical Dubai Rules') + '</h4><p>' +
       DATA.guidelines.slice(0, 4).map(function (g) { return '<a href="' + esc(isAr ? g.url_ar : g.url) + '" target="_blank" rel="noopener">' + esc(isAr ? g.title_ar : g.title) + '</a>'; }).join(' · ') +
       ' · <a href="https://dubaiboutiques.com/" target="_blank" rel="noopener">dubaiboutiques.com (139)</a></p>' +
-      ledger('dubaiguidelines.com', 'https://dubaiguidelines.com/', '2026-12-27', 'Official') + '</article>';
+      ledger('dubaiguidelines.com', 'https://dubaiguidelines.com/', proofDate('guidelines'), 'Official') + '</article>';
     html += '</div></section>';
 
     // 6. First-year cost summary (strictly from shown records!)
@@ -410,7 +421,7 @@
         (isAr ? 'تأسيس شركة في منطقة حرة (' + lowestFz.name + ')' : 'Free zone licence entry (' + lowestFz.name + ')'),
         fmtAed(lowestFz.aed),
         lowestFz.url,
-        'uaefz.ae (Checked 2026-12-27)'
+        'uaefz.ae (Checked ' + proofDate('free_zones') + ')'
       ]);
     }
     if (pricedDevs.length) {
@@ -419,7 +430,7 @@
         (isAr ? 'سعر شراء عقار (للمرجعية فقط · ' + dp0.name + ')' : 'Property purchase reference (capital cost, not rent · ' + dp0.name + ')'),
         fmtAed(dp0.price_usd * 3.6725),
         dp0.url,
-        'gulfproperty.ae (Checked 2026-12-27)'
+        'gulfproperty.ae (Checked ' + proofDate('developments') + ')'
       ]);
     }
 
@@ -513,7 +524,16 @@
   fetch(dataUrl)
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function (d) {
-      DATA = d;
+      // Source data may contain encoded entities; renderers escape text again.
+      function decodeEntities(v) {
+        if (typeof v === 'string') return v.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+        if (Array.isArray(v)) return v.map(decodeEntities);
+        if (v && typeof v === 'object') {
+          Object.keys(v).forEach(function (k) { v[k] = decodeEntities(v[k]); });
+        }
+        return v;
+      }
+      DATA = decodeEntities(d);
       var sp = new URLSearchParams(location.search);
       var initQ = sp.get('q') || (input ? input.value : '');
       if (initQ && input) input.value = initQ;

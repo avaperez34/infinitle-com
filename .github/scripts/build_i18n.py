@@ -393,6 +393,10 @@ def ensure_hub_chrome(root):
                 if "inf-agent-footer-logo" not in h and "assets/img/logo.svg" not in footer_text and "assets/img/mark.svg" not in footer_text:
                     h = h.replace('<ul class="inf-net-list">', logo + '<ul class="inf-net-list">', 1)
 
+            if path.name in ("plan.html", "compare.html"):
+                h = h.replace('/assets/js/plan-engine.js?v=20261227-mk1', '/assets/js/plan-engine.js?v=20261227-r5')
+                if lang != "en" and "assets/js/tools-i18n.js" not in h:
+                    h = h.replace("</body>", '<script src="/assets/js/tools-i18n.js?v=20261227-r5" defer></script></body>', 1)
             if "infinitle-agent-widget.js" not in h and "agent-search.js" not in h:
                 tag = ('<script defer src="https://infinitle.com/assets/js/infinitle-agent-widget.js?v=20261227-r5" '
                        'data-site="infinitle" data-lang="' + lang + '"></script>')
