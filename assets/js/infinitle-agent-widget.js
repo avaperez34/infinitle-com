@@ -1047,7 +1047,7 @@
         '<button type="button" class="iaw-more iaw-drawer-more" hidden>' + esc(I18N.showMore) + '</button>' +
       '</div>' +
       '<div class="iaw-drawer-foot">' +
-        '<a class="iaw-hub-link iaw-drawer-hub" href="' + esc(langHubUrl('')) + '" target="_blank" rel="noopener">' + esc(I18N.openHub) + '</a>' +
+        '<a class="iaw-hub-link iaw-drawer-hub" href="' + esc(langHubUrl('plan.html')) + '" target="_blank" rel="noopener" style="margin-inline-end:12px">' + (LANG === 'ar' ? 'خطّط لانتقالك ←' : 'Plan my move →') + '</a><a class="iaw-hub-link iaw-drawer-hub" href="' + esc(langHubUrl('')) + '" target="_blank" rel="noopener">' + esc(I18N.openHub) + '</a>' +
       '</div>';
     document.body.appendChild(drawer);
 
