@@ -482,6 +482,13 @@ def main():
         if extra and "</urlset>" in sm:
             sm = sm.replace("</urlset>", "\n".join(extra) + "\n</urlset>", 1)
             open(sm_p, "w", encoding="utf-8").write(sm)
+    import sys as _seo_sys
+    _seo_dir = os.path.join(str(ROOT), ".github", "scripts")
+    if _seo_dir not in _seo_sys.path:
+        _seo_sys.path.insert(0, _seo_dir)
+    from seo_indexing import apply_seo_indexing
+    apply_seo_indexing(ROOT, "infinitle.com")
+
     print(f"infinitle.com: processed {total} pages across 5 languages.")
 
 if __name__ == "__main__":

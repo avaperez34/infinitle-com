@@ -155,7 +155,7 @@ def apply_reviewed_translations(root):
         inner=''.join(nodes)
       else:inner=html.escape(value,quote=False)
       replacements.append((b.start(3),b.end(3),inner))
-    for a,b,v in reversed(replacements):h=h[:a]+v+h[b:]
+    for a,b,v in sorted(replacements,key=lambda item:item[0],reverse=True):h=h[:a]+v+h[b:]
 
     title=re.search(r'<title[^>]*>(.*?)</title>',h,re.S|re.I)
     if title:
@@ -202,5 +202,5 @@ def apply_reviewed_translations(root):
      nodes[texts[0]]=html.escape(value,quote=False)
      for j in texts[1:]:nodes[j]=''
      replacements.append((b.start(3),b.end(3),''.join(nodes)))
-    for a,b,v in reversed(replacements):h=h[:a]+v+h[b:]
+    for a,b,v in sorted(replacements,key=lambda item:item[0],reverse=True):h=h[:a]+v+h[b:]
    target.write_text(h,encoding='utf-8')
