@@ -320,11 +320,12 @@
   }
 
   function fetchIndex(lang) {
-    return fetch(SEARCH_BASE + '/' + lang + '/index.json', { mode: 'cors' })
+    return Promise.all([fetch(SEARCH_BASE + '/' + lang + '/index.json', { mode: 'cors' })
       .then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.json();
-      });
+      }), loadSchoolRanking(SEARCH_BASE)])
+      .then(function (loaded) { return loaded[0]; });
   }
 
   function compileIndex(data) {
@@ -476,6 +477,7 @@
   // Intent-to-site ranking: prefer the specialist site for clear topical queries.
   var INTENT_SITES = [
     { site: 'internationalschools', terms: [
+      "khda","adek","spea","k h d a","هيئة المعرفة","هيئة المعرفة والتنمية البشرية","المعرفة والتنمية البشرية","دائرة التعليم والمعرفة","هيئة الشارقة للتعليم الخاص","المعرفة","education","educational","تعليم","التعليم","تعليمي","تعليمية","مدارس دبي","مدارس","المدرسة","مدرسه","مدارسها","للمدارس","بالمدارس","مدارسكم","مدارسنا","قوتابخانه","مدارس","lycee","lycees","college","colleges","enseignement","ecoles","okullarda","okullara","okulun","okullarin","egitim","egitimi","anaokullari","ilkokul","lise","قوتابخانەکان","قوتابخانەی","خوێندنگە","پەروەردە","فێرگە","هەیئەتی مەعریفە",
       'school','schools','schooling','curriculum','curricula','ib','british','kindergarten','kindergartens','nursery','nurseries','preschool','tuition',
       'مدرسه','مدارس','المدرسه','المدارس','منهج','مناهج','المنهج','المناهج','بريطاني','بريطانيه','البريطاني','البريطانيه','روضه','رياض اطفال','حضانه','حضانات','الروضه','الحضانه',
       'ecole','ecoles','scolaire','scolaires','scolarite','britannique','britanniques','maternelle','maternelles','creche','creches','jardin d enfants','garderie',
@@ -496,7 +498,7 @@
   function intentNorm(s) {
     var out = String(s || '').toLowerCase();
     if (out.normalize) out = out.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-    out = out.replace(/[\u0610-\u065f\u0670\u0640]/g, '')
+    out = out.replace(/[\u0610-\u061a\u064b-\u065f\u0670\u0640]/g, '')
       .replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/[ىيیئؤ]/g, function (c) { return c === 'ؤ' ? 'و' : 'ي'; })
       .replace(/ک/g, 'ك').replace(/ه/g, 'ه').replace(/ە/g, 'ه')
       .replace(/ı/g, 'i').replace(/œ/g, 'oe');
@@ -528,9 +530,143 @@
     return best;
   }
 
+  // School-specific ranking uses the same inspection order as the planner.
+  var SCHOOL_RANKING = null, SCHOOL_RANKING_PROMISE = null;
+  function loadSchoolRanking(searchBase) {
+    if (SCHOOL_RANKING_PROMISE) return SCHOOL_RANKING_PROMISE;
+    SCHOOL_RANKING_PROMISE = fetch(searchBase + '/school-ranking.json?v=20261227-r6', { mode: 'cors' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) { SCHOOL_RANKING = d.schools || null; })
+      .catch(function () { SCHOOL_RANKING_PROMISE = null; });
+    return SCHOOL_RANKING_PROMISE;
+  }
+
+  function schoolHas(q, terms) {
+    for (var i = 0; i < terms.length; i++) {
+      if (q.indexOf(intentNorm(terms[i])) !== -1) return true;
+    }
+    return false;
+  }
+
+  var SCHOOL_PLACES = {
+    Dubai: ['dubai','دبي','دوبای','دوبەی','khda','هيئة المعرفة','هيئة المعرفة والتنمية البشرية','هەیئەتی مەعریفە'],
+    'Abu Dhabi': ['abu dhabi','abudhabi','abou dabi','ابوظبي','ابو ظبي','أبوظبي','ئەبو زەبی','ئەبوزەبی','adek','دائرة التعليم والمعرفة'],
+    Sharjah: ['sharjah','charjah','sarika','الشارقة','شارقة','شارقە','spea','هيئة الشارقة للتعليم الخاص'],
+    Ajman: ['ajman','عجمان','عەجمان'],
+    'Ras Al Khaimah': ['ras al khaimah','رأس الخيمة','راكدوك','rakdok'],
+    Fujairah: ['fujairah','الفجيرة'],
+    'Umm Al Quwain': ['umm al quwain','أم القيوين']
+  };
+  var SCHOOL_CURRICULA = {
+    IB: ['ib','international baccalaureate','البكالوريا الدولية','البكالوريا','بكالوريا دولية','baccalaureat international','uluslararasi bakalorya','بەکالۆریای نێودەوڵەتی'],
+    British: ['british','uk','britannique','britanniques','بريطاني','بريطانية','البريطاني','البريطانية','ingiliz','ingilizce','بەریتانی'],
+    American: ['american','americain','americaine','amerikain','amerikan','امريكي','امريكية','الامريكي','الامريكية','ئەمریکی'],
+    Indian: ['indian','cbse','indien','indienne','hint','هندي','هندية','الهندي','الهندية','هیندی'],
+    French: ['french','francais','francaise','fransiz','فرنسي','فرنسية','الفرنسي','الفرنسية','فەرەنسی'],
+    German: ['german','allemand','allemande','alman','الماني','المانية','الالماني','ئەڵمانی']
+  };
+
+  function rankSchools(query, results) {
+    if (!SCHOOL_RANKING) return null;
+    var q = intentNorm(query);
+    var places = [], curricula = [];
+    Object.keys(SCHOOL_PLACES).forEach(function (p) { if (schoolHas(q, SCHOOL_PLACES[p])) places.push(p); });
+    Object.keys(SCHOOL_CURRICULA).forEach(function (c) { if (schoolHas(q, SCHOOL_CURRICULA[c])) curricula.push(c); });
+
+    var generic = Object.create(null);
+    function addGeneric(list) {
+      list.forEach(function (t) { intentNorm(t).trim().split(' ').forEach(function (w) { if (w) generic[w] = 1; }); });
+    }
+    addGeneric(INTENT_SITES[0].terms);
+    addGeneric(FEE_TERMS);
+    Object.keys(SCHOOL_PLACES).forEach(function (p) { addGeneric(SCHOOL_PLACES[p]); });
+    Object.keys(SCHOOL_CURRICULA).forEach(function (c) { addGeneric(SCHOOL_CURRICULA[c]); });
+    addGeneric(Object.keys(STOP_WORDS));
+    addGeneric(['international','internationaux','internationale','internationales','private','prive','privees','privee','education','rating','ratings','rated','inspection','uae','emirates','الامارات','دولية','الدولية','دولي','الدولي','خاصة','الخاصة','تعليم','التعليم','تقييم','تقييمات','تصنيف','مدارس','مدرسه','مدارسها','بمدرسة','بالمدارس','مدارسها','في','بدبي','للمدارس','مدرسه','الدولية','تعليمية','meilleurs','meilleures','meilleure','fiyat','fiyatlari','uluslararasi','ozel','egitim','egitimi','puan','puanlari','en','نێودەوڵەتی','تایبەت','هەڵسەنگاندن','پەروەردە','outstanding','very','good','acceptable','weak','ممتاز','متميز','جيد','جدا','مقبول','excellent','tres','bon','mukemmel','cok','iyi','نایاب','زۆر','باش','annual','cost','costs','cheap','children','kids']);
+
+    var extra = q.trim().split(' ').filter(function (w) { return w && !generic[w]; });
+    var ratingTerms = [
+      ['Very Good',['very good','جيد جدا','جيدة جدا','tres bien','tres bon','cok iyi','زۆر باش']],
+      ['Outstanding',['outstanding','ممتاز','ممتازة','متميز','متميزة','exceptionnel','exceptionnels','mukemmel','ustun','نایاب']],
+      ['Acceptable',['acceptable','مقبول','مقبولة','acceptable','kabul edilebilir','قبوڵکراو']]
+    ];
+    var requestedRating = null;
+    for (var ri = 0; ri < ratingTerms.length; ri++) {
+      if (schoolHas(q, ratingTerms[ri][1])) { requestedRating = ratingTerms[ri][0]; break; }
+    }
+
+    var existing = Object.create(null);
+    results.forEach(function (r) { existing[r.doc.i] = r; });
+    var schools = [], otherSchoolPages = [], rest = [];
+    for (var i = 0; i < state.docs.length; i++) {
+      var doc = state.docs[i];
+      var site = (state.siteByIdx ? state.siteByIdx[doc.s] : state.sites[doc.s]) || {};
+      if (site.id !== 'internationalschools') continue;
+      var m = String(doc.u || '').match(/(?:^|\/)school\/([^/?#]+)\.html(?:[?#].*)?$/);
+      var info = m ? SCHOOL_RANKING[m[1]] : null;
+      if (!info) {
+        if (existing[doc.i]) otherSchoolPages.push(existing[doc.i]);
+        continue;
+      }
+      // [emirate, rating, minimum fee, curricula, English name, Arabic name]
+      var name = intentNorm(info[4] + ' ' + info[5] + ' ' + doc.t);
+      var named = extra.length > 0 && extra.every(function (w) { return name.indexOf(' ' + w) !== -1; });
+      var placeOK = !places.length || places.indexOf(info[0]) !== -1;
+      var currOK = !curricula.length || curricula.some(function (c) { return info[3].indexOf(c) !== -1; });
+      var ratingOK = !requestedRating || info[1] === requestedRating;
+      if (!placeOK || !currOK || !ratingOK) continue;
+      if (extra.length && !named) continue;
+      var item = existing[doc.i] || { doc: doc, score: 8.0, cov: 0, isLocal: state.currentSiteIdx === doc.s };
+      schools.push({ item: item, info: info, order: i });
+    }
+
+    // A specific query that does not name a school keeps the ordinary relevance ranking,
+    // while still placing specialist results before other sites.
+    if (!schools.length && extra.length) {
+      for (var j = 0; j < results.length; j++) {
+        var rr = results[j];
+        var ss = (state.siteByIdx ? state.siteByIdx[rr.doc.s] : state.sites[rr.doc.s]) || {};
+        if (ss.id !== 'internationalschools') continue;
+        var mm = String(rr.doc.u || '').match(/(?:^|\/)school\/([^/?#]+)\.html(?:[?#].*)?$/);
+        var inf = mm ? SCHOOL_RANKING[mm[1]] : null;
+        if (inf && (!places.length || places.indexOf(inf[0]) !== -1) &&
+            (!curricula.length || curricula.some(function (c) { return inf[3].indexOf(c) !== -1; }))) {
+          schools.push({ item: rr, info: inf, order: rr.doc.i });
+        }
+      }
+    }
+
+    var ranks = { 'Outstanding': 1, 'Very Good': 2, 'Good': 3, 'Acceptable': 4 };
+    schools.sort(function (a, b) {
+      var ra = ranks[a.info[1]] || 9, rb = ranks[b.info[1]] || 9;
+      if (ra !== rb) return ra - rb;
+      var fa = a.info[2] || 999999, fb = b.info[2] || 999999;
+      if (fa !== fb) return fa - fb;
+      return a.order - b.order;
+    });
+
+    var used = Object.create(null), out = [];
+    function add(r) { if (!used[r.doc.i]) { used[r.doc.i] = 1; out.push(r); } }
+    schools.forEach(function (x) { add(x.item); });
+    otherSchoolPages.forEach(function (r) {
+      if (!/(?:^|\/)(?:about|contact|privacy|terms|disclaimer|sitemap)(?:\.html)?$/.test(r.doc.u)) add(r);
+    });
+    if (!out.length) return null;
+    results.forEach(function (r) {
+      var s = (state.siteByIdx ? state.siteByIdx[r.doc.s] : state.sites[r.doc.s]) || {};
+      if (s.id !== 'internationalschools') rest.push(r);
+    });
+    rest.forEach(add);
+    return out;
+  }
+
   function rankByIntent(query, results) {
     var target = detectIntent(query);
     if (!target) return results;
+    if (target === 'internationalschools') {
+      var schoolResults = rankSchools(query, results);
+      if (schoolResults) return schoolResults;
+    }
     function siteId(r) {
       var s = (state.siteByIdx ? state.siteByIdx[r.doc.s] : state.sites[r.doc.s]) || {};
       return s.id;
@@ -555,8 +691,9 @@
       return /(?:^|\/)(?:about|contact|privacy|terms|disclaimer|sitemap)(?:\.html)?$/.test(r.doc.u) ? 1 : 0;
     }
     preferred = preferred.filter(function (r) { return !utility(r); }).concat(preferred.filter(utility));
-    // Put the three best specialist matches first and retain the remaining order.
-    var lead = preferred.slice(0, 3);
+    // Keep all specialist matches first for school queries.
+    var lead = target === 'internationalschools' ? preferred.slice() : preferred.slice(0, 3);
+    if (target === 'internationalschools') return lead.concat(rest);
     var restAll = preferred.slice(3).concat(rest);
     restAll.sort(function (a, b) { return results.indexOf(a) - results.indexOf(b); });
     return lead.concat(restAll);

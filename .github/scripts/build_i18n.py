@@ -394,11 +394,11 @@ def ensure_hub_chrome(root):
                     h = h.replace('<ul class="inf-net-list">', logo + '<ul class="inf-net-list">', 1)
 
             if path.name in ("plan.html", "compare.html"):
-                h = h.replace('/assets/js/plan-engine.js?v=20261227-mk1', '/assets/js/plan-engine.js?v=20261227-r5')
+                h = h.replace('/assets/js/plan-engine.js?v=20261227-mk1', '/assets/js/plan-engine.js?v=20261227-r6')
                 if lang != "en" and "assets/js/tools-i18n.js" not in h:
                     h = h.replace("</body>", '<script src="/assets/js/tools-i18n.js?v=20261227-r5" defer></script></body>', 1)
             if "infinitle-agent-widget.js" not in h and "agent-search.js" not in h:
-                tag = ('<script defer src="https://infinitle.com/assets/js/infinitle-agent-widget.js?v=20261227-r5" '
+                tag = ('<script defer src="https://infinitle.com/assets/js/infinitle-agent-widget.js?v=20261227-r6" '
                        'data-site="infinitle" data-lang="' + lang + '"></script>')
                 h = h.replace("</body>", tag + "</body>", 1)
             if h != original:
@@ -435,6 +435,12 @@ def main():
                 patch_page(p, page, lc)
                 total += 1
 
+    import sys as _review_sys
+    _review_dir = os.path.join(str(ROOT), ".github", "scripts")
+    if _review_dir not in _review_sys.path:
+        _review_sys.path.insert(0, _review_dir)
+    from reviewed_translations import apply_reviewed_translations
+    apply_reviewed_translations(ROOT)
     apply_dataset_licenses(ROOT)
     import sys as _proof_sys
     _proof_dir = os.path.join(str(ROOT), ".github", "scripts")

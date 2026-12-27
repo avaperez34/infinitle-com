@@ -69,8 +69,20 @@
     var cls = tier === 'Official' ? 'b-off' : (tier === 'Official site' ? 'b-site' : (tier === 'Secondary' ? 'b-sec' : 'b-ind'));
     return '<span class="v-badge ' + cls + '">' + esc(tier || 'Official site') + '</span>';
   }
+  function dateLabel(site) {
+    var keys = {'internationalschools.ae':'schools','dubaimesh.com':'neighborhoods','gulfproperty.ae':'developments','uaefz.ae':'free_zones','finedining.ae':'dining','antiaging.ae':'clinics','elites.ae':'elites','dubaiguidelines.com':'guidelines','oldmoney.ae':'oldmoney','dubaiboutiques.com':'boutiques'};
+    var key = keys[site];
+    var recorded = key && DATA && DATA.dataset_proof && DATA.dataset_proof[key] && DATA.dataset_proof[key].basis === 'recorded';
+    var labels = {
+      en:['Last checked','Data as of'], ar:['آخر تحقق','البيانات بتاريخ'],
+      fr:['Dernière vérification','Données au'], tr:['Son kontrol','Veri tarihi'],
+      ckb:['دوایین پشکنین','زانیارییەکان بەرواری']
+    };
+    var l = (document.documentElement.lang || 'en').toLowerCase().split('-')[0];
+    return (labels[l] || labels.en)[recorded ? 0 : 1];
+  }
   function ledger(site, url, checked, tier) {
-    return '<div class="v-ledger"><span>' + esc(T.source) + ': <a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(site) + '</a></span> · <span>' + esc(T.checked) + ' ' + esc(checked || '—') + '</span> · ' + badge(tier) + '</div>';
+    return '<div class="v-ledger"><span>' + esc(T.source) + ': <a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(site) + '</a></span> · <span translate="no">' + esc(dateLabel(site)) + ' ' + esc(checked || '—') + '</span> · ' + badge(tier) + '</div>';
   }
 
   // Deterministic slot extraction (EN + AR regex rules — zero LLM calls)
@@ -421,7 +433,7 @@
         (isAr ? 'تأسيس شركة في منطقة حرة (' + lowestFz.name + ')' : 'Free zone licence entry (' + lowestFz.name + ')'),
         fmtAed(lowestFz.aed),
         lowestFz.url,
-        'uaefz.ae (Checked ' + proofDate('free_zones') + ')'
+        'uaefz.ae (' + dateLabel('uaefz.ae') + ' ' + proofDate('free_zones') + ')'
       ]);
     }
     if (pricedDevs.length) {
@@ -430,7 +442,7 @@
         (isAr ? 'سعر شراء عقار (للمرجعية فقط · ' + dp0.name + ')' : 'Property purchase reference (capital cost, not rent · ' + dp0.name + ')'),
         fmtAed(dp0.price_usd * 3.6725),
         dp0.url,
-        'gulfproperty.ae (Checked ' + proofDate('developments') + ')'
+        'gulfproperty.ae (' + dateLabel('gulfproperty.ae') + ' ' + proofDate('developments') + ')'
       ]);
     }
 
