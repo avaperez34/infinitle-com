@@ -44,6 +44,10 @@ CSS="""
  header.inf-mobile-header .inf-mobile-panel a{box-sizing:border-box!important;color:#f8fafc!important;text-decoration:none!important;font-size:16px!important;line-height:1.4!important;white-space:normal!important;overflow-wrap:anywhere!important;margin:0!important}
  header.inf-mobile-header .inf-mobile-links{display:flex!important;flex-direction:column!important;gap:0!important;width:100%!important}
  header.inf-mobile-header .inf-mobile-links a{display:block!important;padding:9px 4px!important;border:0!important;border-bottom:1px solid #263244!important;border-radius:0!important;background:transparent!important}
+ header.inf-mobile-header .inf-mobile-links a.inf-mobile-map{display:flex!important;align-items:center!important;gap:9px!important;color:#67e8f9!important;background:rgba(103,232,249,.10)!important;border:0!important;border-inline-start:3px solid #67e8f9!important;border-radius:8px!important;padding:9px 10px!important;margin:4px 0!important;font-weight:700!important}
+ header.inf-mobile-header .inf-mobile-links a.inf-mobile-map:hover{background:rgba(103,232,249,.16)!important;color:#67e8f9!important}
+ header.inf-mobile-header .inf-mobile-links a.inf-mobile-map:focus-visible{outline:3px solid #f8fafc!important;outline-offset:2px!important}
+ header.inf-mobile-header .inf-mobile-map-icon{display:inline-block!important;width:18px!important;height:18px!important;flex:0 0 18px!important}
  header.inf-mobile-header .inf-mobile-lang-label{display:block;margin:14px 0 8px;color:#cbd5e1;font-size:13px;font-weight:600}
  header.inf-mobile-header .inf-mobile-langs{display:flex!important;flex-wrap:wrap!important;gap:8px!important;width:100%!important}
  header.inf-mobile-header .inf-mobile-langs a,header.inf-mobile-header .inf-mobile-langs span{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:40px!important;padding:6px 10px!important;border:1px solid #475569!important;border-radius:8px!important;font-size:14px!important;color:#f8fafc!important;box-sizing:border-box!important}
@@ -138,7 +142,18 @@ def transform(h,domain,lang,rel):
     if page=='index.html':
      found=found or any(x in ('./','/',prefix+'/') for x in existing)
     if not found:add(prefix+'/'+('' if page=='index.html' else page),label)
-  add(map_url,t['map'])
+  plan_labels=set(v[1] for v in HUB.values()) | {'Plan my move','Plan','Taşınmamı planla','خطّط لانتقالك'}
+  position=min(1,len(links))
+  for i,x in enumerate(links):
+   m=A.search(x)
+   href=attr(m.group(1),'href')
+   label=html.unescape(re.sub('<[^>]+>','',m.group(2))).strip()
+   target=href.split('#')[0].split('?')[0].split('/')[-1]
+   if target=='plan.html' or label in plan_labels:
+    position=i+1
+    break
+  pin='<svg class="inf-mobile-map-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>'
+  links.insert(position,'<a class="inf-mobile-map" href="'+E(map_url)+'">'+pin+'<span>'+E(t['map'])+'</span></a>')
 
   langs=[]
   lm=re.search(r'<(div|nav)\b[^>]*class="(?:lang-switch|langs)"[^>]*>(.*?)</\1>',header,re.S|re.I)
@@ -202,13 +217,13 @@ def transform(h,domain,lang,rel):
    if 'fonts.googleapis.com' in u or 'fonts.gstatic.com' in u:return a.group(0)
    if u.startswith(('http://','https://')) and not u.startswith('https://infinitle.com/') and not u.startswith('https://'+domain+'/'):return a.group(0)
    if 'mobile=' in u:return a.group(0)
-   u+=('&' if '?' in u else '?')+'mobile=20261227-1'
+   u+=('&' if '?' in u else '?')+'mobile=20261227-2'
    return 'href='+a.group(1)+u+a.group(1)
   return re.sub(r'href=(["\'])(.*?)\1',href,tag,count=1,flags=re.I)
  h=re.sub(r'<link\b[^>]*>',version_link,h,flags=re.I)
 
  if hm or (domain=='infinitle.com' and rel=='index.html'):
-  style='<style id="inf-mobile-nav-css" data-inf-mobile="1" data-version="20261227-mobile1">'+CSS+'</style>'
+  style='<style id="inf-mobile-nav-css" data-inf-mobile="1" data-version="20261227-mobile2">'+CSS+'</style>'
   h=h.replace('</head>',style+'</head>',1)
   if hm:
    script='<script id="inf-mobile-nav-js">'+JS+'</script>'
