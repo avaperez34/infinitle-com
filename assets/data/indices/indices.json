@@ -262,23 +262,16 @@
   },
   "free_zone_setup": {
     "title": "Infinitle UAE Free Zone Setup Cost Index",
-    "source": "uaefz.ae (47 UAE free zones; published entry licence packages for n=20). Sources: 20 / 20 official or primary",
+    "source": "uaefz.ae (47 UAE free zones; published entry licence packages for n=19). Sources: 19 / 19 official or primary",
     "source_breakdown": {
-      "n": 20,
-      "official_or_primary": 20,
+      "n": 19,
+      "official_or_primary": 19,
       "secondary": 0,
       "indicative": 0
     },
-    "total_priced_n": 20,
+    "total_priced_n": 19,
     "csv": "assets/data/indices/free-zone-setup-index.csv",
     "by_emirate": [
-      {
-        "emirate": "Abu Dhabi",
-        "n": 5,
-        "lowest_aed": 0,
-        "median_aed": 7000,
-        "highest_aed": 21300
-      },
       {
         "emirate": "Ras Al Khaimah",
         "n": 3,
@@ -292,6 +285,13 @@
         "lowest_aed": 3500,
         "median_aed": 3500,
         "highest_aed": 3500
+      },
+      {
+        "emirate": "Abu Dhabi",
+        "n": 4,
+        "lowest_aed": 4000,
+        "median_aed": 8225,
+        "highest_aed": 21300
       },
       {
         "emirate": "Ajman",
@@ -316,13 +316,6 @@
       }
     ],
     "zones": [
-      {
-        "zone": "twofour54",
-        "name": "twofour54",
-        "emirate": "Abu Dhabi",
-        "entry_aed": 0,
-        "url": "https://uaefz.ae/zone/twofour54.html"
-      },
       {
         "zone": "RAK ICC",
         "name": "RAK International Corporate Centre",
