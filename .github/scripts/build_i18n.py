@@ -329,6 +329,78 @@ def sync_translated_index_figures(root):
     render_all_index_figures(root)
 
 
+def ensure_hub_chrome(root):
+    """Ensure every hub page has the network footer, agent logo, languages and search."""
+    import json as _json
+    import re as _re
+    from pathlib import Path as _Path
+    root = _Path(root)
+    stats = _json.loads((root / "assets/data/network-stats.json").read_text(encoding="utf-8"))
+    domains = ["infinitle.com"] + [x["domain"] for x in stats["sites"]]
+    labels = {"en": "EN", "ar": "عربي", "fr": "FR", "tr": "TR", "ckb": "کوردی"}
+    network_labels = {"en": "Infinitle network", "ar": "شبكة إنفينيتل", "fr": "Réseau Infinitle", "tr": "Infinitle ağı", "ckb": "تۆڕی Infinitle"}
+    language_labels = {"en": "Languages", "ar": "اللغات", "fr": "Langues", "tr": "Diller", "ckb": "زمانەکان"}
+
+    for lang in labels:
+        base = root if lang == "en" else root / lang
+        for path in sorted(base.glob("*.html")):
+            if path.name.startswith("google"):
+                continue
+            h = path.read_text(encoding="utf-8")
+            original = h
+            prefix = "" if lang == "en" else "/" + lang
+            home = prefix + "/"
+
+            if not _re.search(r'class="(?:langs|lang-switch)"', h):
+                links = []
+                for lc, label in labels.items():
+                    page = "" if path.name in ("index.html", "404.html") else path.name
+                    target = root / ("" if lc == "en" else lc) / (page or "index.html")
+                    if not target.exists():
+                        page = ""
+                    href = ("" if lc == "en" else "/" + lc) + "/" + page
+                    current = ' aria-current="page"' if lc == lang else ""
+                    links.append('<a href="' + href + '" hreflang="' + lc + '" lang="' + lc + '"' + current + '>' + label + '</a>')
+                switch = ('<nav class="langs" aria-label="' + language_labels[lang] +
+                          '" translate="no" style="display:flex;flex-wrap:wrap;gap:12px;padding:12px 20px">' +
+                          "".join(links) + "</nav>")
+                h = _re.sub(r'(<body\b[^>]*>)', lambda m: m.group(1) + switch, h, count=1, flags=_re.I)
+
+            logo = ('<a class="inf-agent-footer-logo" href="' + home + '#agent" translate="no" '
+                    'style="display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;color:inherit;text-decoration:none;font-weight:600">'
+                    '<img src="/assets/img/mark.svg" alt="Infinitle Agent" width="36" height="29">'
+                    '<span>Infinitle Agent</span></a>')
+
+            def network():
+                items = []
+                for domain in domains:
+                    if domain == "infinitle.com":
+                        items.append('<li><span class="inf-net-current" aria-current="page">infinitle.com</span></li>')
+                    else:
+                        href = "https://" + domain + "/" + ("" if lang == "en" else lang + "/")
+                        items.append('<li><a href="' + href + '" dir="ltr">' + domain + '</a></li>')
+                return ('<nav class="inf-net" aria-label="' + network_labels[lang] + '"><ul class="inf-net-list" '
+                        'style="display:flex;flex-wrap:wrap;gap:8px 16px;list-style:none;padding:0">' +
+                        "".join(items) + "</ul></nav>")
+
+            if '<ul class="inf-net-list">' not in h:
+                footer = ('<footer class="inf-added-footer" style="padding:24px 20px;border-top:1px solid rgba(127,127,127,.35)">'
+                          + logo + network() + "</footer>")
+                h = h.replace("</body>", footer + "</body>", 1)
+            else:
+                fm = _re.search(r'<footer\b[^>]*>.*?</footer>', h, _re.S | _re.I)
+                footer_text = fm.group(0) if fm else ""
+                if "inf-agent-footer-logo" not in h and "assets/img/logo.svg" not in footer_text and "assets/img/mark.svg" not in footer_text:
+                    h = h.replace('<ul class="inf-net-list">', logo + '<ul class="inf-net-list">', 1)
+
+            if "infinitle-agent-widget.js" not in h and "agent-search.js" not in h:
+                tag = ('<script defer src="https://infinitle.com/assets/js/infinitle-agent-widget.js?v=20261227-r5" '
+                       'data-site="infinitle" data-lang="' + lang + '"></script>')
+                h = h.replace("</body>", tag + "</body>", 1)
+            if h != original:
+                path.write_text(h, encoding="utf-8")
+
+
 def main():
     i18n_dir = os.path.join(ROOT, ".github", "scripts", "i18n")
     en_pages = sorted(f for f in os.listdir(ROOT) if f.endswith(".html") and f != "404.html" and not f.startswith("google"))
@@ -367,6 +439,7 @@ def main():
     from dataset_proof import apply_dataset_proof
     apply_dataset_proof(ROOT)
     sync_translated_index_figures(ROOT)
+    ensure_hub_chrome(ROOT)
 
     # Update sitemap.xml (preserve measured_date lastmod from assets/data/network-stats.json)
     sm_p = os.path.join(ROOT, "sitemap.xml")
