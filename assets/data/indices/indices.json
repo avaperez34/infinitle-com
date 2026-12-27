@@ -1,1 +1,455 @@
-{"baseline_date":"2026-12-27","baseline_label":"December 2026","cadence":"Monthly (baseline established 27 December 2026; historical points append each month)","school_fees":{"title":"Infinitle UAE School Fees Index","source":"internationalschools.ae (regulator open tuition data and independent guides; ADEK Abu Dhabi fee bands not published in open directory). Sources: 362 / 383 official or primary; 21 secondary","source_breakdown":{"n":383,"official_or_primary":362,"secondary":21,"indicative":0},"total_priced_n":383,"csv":"assets/data/indices/school-fees-index.csv","rows":[{"emirate":"Dubai","curriculum":"British","n":86,"median_entry_aed":34250,"median_top_aed":52372},{"emirate":"Dubai","curriculum":"American","n":36,"median_entry_aed":24617,"median_top_aed":43400},{"emirate":"Sharjah","curriculum":"American","n":32,"median_entry_aed":17430,"median_top_aed":31117},{"emirate":"Dubai","curriculum":"Indian","n":31,"median_entry_aed":10883,"median_top_aed":19570},{"emirate":"Sharjah","curriculum":"UAE MoE","n":31,"median_entry_aed":5716,"median_top_aed":12090},{"emirate":"Dubai","curriculum":"IB","n":29,"median_entry_aed":47584,"median_top_aed":88658},{"emirate":"Sharjah","curriculum":"British","n":27,"median_entry_aed":13715,"median_top_aed":28600},{"emirate":"Sharjah","curriculum":"Indian","n":27,"median_entry_aed":8350,"median_top_aed":13973},{"emirate":"Ras Al Khaimah","curriculum":"UAE MoE","n":11,"median_entry_aed":6000,"median_top_aed":12000},{"emirate":"Dubai","curriculum":"UAE MoE","n":8,"median_entry_aed":7828,"median_top_aed":10944},{"emirate":"Ras Al Khaimah","curriculum":"Indian","n":8,"median_entry_aed":4605,"median_top_aed":8077},{"emirate":"Dubai","curriculum":"French","n":7,"median_entry_aed":38875,"median_top_aed":63150},{"emirate":"Sharjah","curriculum":"Australian","n":6,"median_entry_aed":23000,"median_top_aed":52740},{"emirate":"Ajman","curriculum":"Indian","n":5,"median_entry_aed":6350,"median_top_aed":10850},{"emirate":"Ras Al Khaimah","curriculum":"British","n":5,"median_entry_aed":13600,"median_top_aed":26000},{"emirate":"Ajman","curriculum":"British","n":4,"median_entry_aed":16500,"median_top_aed":26500},{"emirate":"Dubai","curriculum":"Iranian","n":4,"median_entry_aed":6271,"median_top_aed":11401},{"emirate":"Fujairah","curriculum":"British","n":4,"median_entry_aed":14925,"median_top_aed":26145},{"emirate":"Ras Al Khaimah","curriculum":"American","n":4,"median_entry_aed":17252,"median_top_aed":35475},{"emirate":"Ajman","curriculum":"American","n":3,"median_entry_aed":15600,"median_top_aed":30900},{"emirate":"Fujairah","curriculum":"Indian","n":3,"median_entry_aed":4360,"median_top_aed":9300},{"emirate":"Sharjah","curriculum":"Pakistani","n":3,"median_entry_aed":5120,"median_top_aed":8270},{"emirate":"Sharjah","curriculum":"Philippine","n":3,"median_entry_aed":4617,"median_top_aed":7470},{"emirate":"Dubai","curriculum":"Pakistani","n":2,"median_entry_aed":5384,"median_top_aed":8589},{"emirate":"Dubai","curriculum":"Philippine","n":2,"median_entry_aed":5876,"median_top_aed":13955},{"emirate":"Umm Al Quwain","curriculum":"Indian","n":2,"median_entry_aed":4100,"median_top_aed":5750}]},"property_entry":{"title":"Infinitle Gulf Property Entry Index","source":"gulfproperty.ae (166 tracked developments; starting prices published for n=39). Sources: 39 / 39 official or primary","source_breakdown":{"n":39,"official_or_primary":39,"secondary":0,"indicative":0},"total_priced_n":39,"csv":"assets/data/indices/property-entry-index.csv","rows":[{"market":"Dubai (UAE)","n":22,"median_entry_usd":781484,"median_entry_aed_approx":2870000,"min_usd":217835,"max_usd":4803268},{"market":"Abu Dhabi (UAE)","n":6,"median_entry_usd":1456773,"median_entry_aed_approx":5349999,"min_usd":544588,"max_usd":2368958},{"market":"Muscat (Oman)","n":5,"median_entry_usd":195059,"median_entry_aed_approx":716354,"min_usd":130039,"max_usd":408138},{"market":"Sharjah (UAE)","n":3,"median_entry_usd":563649,"median_entry_aed_approx":2070001,"min_usd":289721,"max_usd":762968},{"market":"Lusail (Qatar)","n":2,"median_entry_usd":532273,"median_entry_aed_approx":1954773,"min_usd":515096,"max_usd":549451},{"market":"Ras Al Khaimah (UAE)","n":1,"median_entry_usd":2310112,"median_entry_aed_approx":8483886,"min_usd":2310112,"max_usd":2310112}]},"free_zone_setup":{"title":"Infinitle UAE Free Zone Setup Cost Index","source":"uaefz.ae (47 UAE free zones; published entry licence packages for n=19). Sources: 19 / 19 official or primary","source_breakdown":{"n":19,"official_or_primary":19,"secondary":0,"indicative":0},"total_priced_n":19,"csv":"assets/data/indices/free-zone-setup-index.csv","by_emirate":[{"emirate":"Ras Al Khaimah","n":3,"lowest_aed":3250,"median_aed":6000,"highest_aed":6600},{"emirate":"Fujairah","n":1,"lowest_aed":3500,"median_aed":3500,"highest_aed":3500},{"emirate":"Abu Dhabi","n":4,"lowest_aed":4000,"median_aed":8225,"highest_aed":21300},{"emirate":"Ajman","n":1,"lowest_aed":4999,"median_aed":4999,"highest_aed":4999},{"emirate":"Dubai","n":7,"lowest_aed":5000,"median_aed":15500,"highest_aed":73450},{"emirate":"Sharjah","n":3,"lowest_aed":5750,"median_aed":5750,"highest_aed":11000}],"zones":[{"zone":"RAK ICC","name":"RAK International Corporate Centre","emirate":"Ras Al Khaimah","entry_aed":3250,"url":"https://uaefz.ae/zone/rakicc.html"},{"zone":"Creative City","name":"Creative City Fujairah","emirate":"Fujairah","entry_aed":3500,"url":"https://uaefz.ae/zone/ccf.html"},{"zone":"ADAFZ","name":"Abu Dhabi Airports Free Zone","emirate":"Abu Dhabi","entry_aed":4000,"url":"https://uaefz.ae/zone/adafz.html"},{"zone":"AMC","name":"Ajman Media City Free Zone","emirate":"Ajman","entry_aed":4999,"url":"https://uaefz.ae/zone/amc.html"},{"zone":"Jafza","name":"Jebel Ali Free Zone","emirate":"Dubai","entry_aed":5000,"url":"https://uaefz.ae/zone/jafza.html"},{"zone":"Shams","name":"Sharjah Media City","emirate":"Sharjah","entry_aed":5750,"url":"https://uaefz.ae/zone/shams.html"},{"zone":"SPC Free Zone","name":"Sharjah Publishing City Free Zone","emirate":"Sharjah","entry_aed":5750,"url":"https://uaefz.ae/zone/spc.html"},{"zone":"RAKEZ","name":"Ras Al Khaimah Economic Zone","emirate":"Ras Al Khaimah","entry_aed":6000,"url":"https://uaefz.ae/zone/rakez.html"},{"zone":"Innovation City","name":"Innovation City","emirate":"Ras Al Khaimah","entry_aed":6600,"url":"https://uaefz.ae/zone/innov.html"},{"zone":"Masdar","name":"Masdar City Free Zone","emirate":"Abu Dhabi","entry_aed":7000,"url":"https://uaefz.ae/zone/masdar.html"},{"zone":"KEZAD","name":"Khalifa Economic Zones Abu Dhabi","emirate":"Abu Dhabi","entry_aed":9450,"url":"https://uaefz.ae/zone/kezad.html"},{"zone":"HFZA","name":"Hamriyah Free Zone","emirate":"Sharjah","entry_aed":11000,"url":"https://uaefz.ae/zone/hfza.html"},{"zone":"Dubai South","name":"Dubai South","emirate":"Dubai","entry_aed":12500,"url":"https://uaefz.ae/zone/dsouth.html"},{"zone":"Meydan FZ","name":"Meydan Free Zone","emirate":"Dubai","entry_aed":12500,"url":"https://uaefz.ae/zone/meydan.html"},{"zone":"Expo City","name":"Expo City Dubai","emirate":"Dubai","entry_aed":15500,"url":"https://uaefz.ae/zone/expo.html"},{"zone":"DHCC","name":"Dubai Healthcare City","emirate":"Dubai","entry_aed":16550,"url":"https://uaefz.ae/zone/dhcc.html"},{"zone":"ADGM","name":"Abu Dhabi Global Market","emirate":"Abu Dhabi","entry_aed":21300,"url":"https://uaefz.ae/zone/adgm.html"},{"zone":"DMCC","name":"Dubai Multi Commodities Centre","emirate":"Dubai","entry_aed":43780,"url":"https://uaefz.ae/zone/dmcc.html"},{"zone":"DIFC","name":"Dubai International Financial Centre","emirate":"Dubai","entry_aed":73450,"url":"https://uaefz.ae/zone/difc.html"}]},"non_price_note":"Fine Dining (finedining.ae), Aesthetic Clinics (antiaging.ae) and Luxury Services (elites.ae) datasets do not carry standardized numeric menu/procedure prices across all rows; rather than invent price indices, they remain tracked as verified coverage benchmarks until standardized price bands are audited."}
+{
+  "baseline_date": "2026-12-27",
+  "baseline_label": "December 2026",
+  "cadence": "Monthly (baseline established 27 December 2026; historical points append each month)",
+  "school_fees": {
+    "title": "Infinitle UAE School Fees Index",
+    "source": "internationalschools.ae (regulator open tuition data and independent guides; ADEK Abu Dhabi fee bands not published in open directory). Sources: 362 / 383 official or primary; 21 secondary",
+    "source_breakdown": {
+      "n": 383,
+      "official_or_primary": 362,
+      "secondary": 21,
+      "indicative": 0
+    },
+    "total_priced_n": 383,
+    "csv": "assets/data/indices/school-fees-index.csv",
+    "rows": [
+      {
+        "emirate": "Dubai",
+        "curriculum": "British",
+        "n": 86,
+        "median_entry_aed": 34250,
+        "median_top_aed": 52372
+      },
+      {
+        "emirate": "Dubai",
+        "curriculum": "American",
+        "n": 36,
+        "median_entry_aed": 24617,
+        "median_top_aed": 43400
+      },
+      {
+        "emirate": "Sharjah",
+        "curriculum": "American",
+        "n": 32,
+        "median_entry_aed": 17430,
+        "median_top_aed": 31117
+      },
+      {
+        "emirate": "Dubai",
+        "curriculum": "Indian",
+        "n": 31,
+        "median_entry_aed": 10883,
+        "median_top_aed": 19570
+      },
+      {
+        "emirate": "Sharjah",
+        "curriculum": "UAE MoE",
+        "n": 31,
+        "median_entry_aed": 5716,
+        "median_top_aed": 12090
+      },
+      {
+        "emirate": "Dubai",
+        "curriculum": "IB",
+        "n": 29,
+        "median_entry_aed": 47584,
+        "median_top_aed": 88658
+      },
+      {
+        "emirate": "Sharjah",
+        "curriculum": "British",
+        "n": 27,
+        "median_entry_aed": 13715,
+        "median_top_aed": 28600
+      },
+      {
+        "emirate": "Sharjah",
+        "curriculum": "Indian",
+        "n": 27,
+        "median_entry_aed": 8350,
+        "median_top_aed": 13973
+      },
+      {
+        "emirate": "Ras Al Khaimah",
+        "curriculum": "UAE MoE",
+        "n": 11,
+        "median_entry_aed": 6000,
+        "median_top_aed": 12000
+      },
+      {
+        "emirate": "Dubai",
+        "curriculum": "UAE MoE",
+        "n": 8,
+        "median_entry_aed": 7828,
+        "median_top_aed": 10944
+      },
+      {
+        "emirate": "Ras Al Khaimah",
+        "curriculum": "Indian",
+        "n": 8,
+        "median_entry_aed": 4605,
+        "median_top_aed": 8077
+      },
+      {
+        "emirate": "Dubai",
+        "curriculum": "French",
+        "n": 7,
+        "median_entry_aed": 38875,
+        "median_top_aed": 63150
+      },
+      {
+        "emirate": "Sharjah",
+        "curriculum": "Australian",
+        "n": 6,
+        "median_entry_aed": 23000,
+        "median_top_aed": 52740
+      },
+      {
+        "emirate": "Ajman",
+        "curriculum": "Indian",
+        "n": 5,
+        "median_entry_aed": 6350,
+        "median_top_aed": 10850
+      },
+      {
+        "emirate": "Ras Al Khaimah",
+        "curriculum": "British",
+        "n": 5,
+        "median_entry_aed": 13600,
+        "median_top_aed": 26000
+      },
+      {
+        "emirate": "Ajman",
+        "curriculum": "British",
+        "n": 4,
+        "median_entry_aed": 16500,
+        "median_top_aed": 26500
+      },
+      {
+        "emirate": "Dubai",
+        "curriculum": "Iranian",
+        "n": 4,
+        "median_entry_aed": 6271,
+        "median_top_aed": 11401
+      },
+      {
+        "emirate": "Fujairah",
+        "curriculum": "British",
+        "n": 4,
+        "median_entry_aed": 14925,
+        "median_top_aed": 26145
+      },
+      {
+        "emirate": "Ras Al Khaimah",
+        "curriculum": "American",
+        "n": 4,
+        "median_entry_aed": 17252,
+        "median_top_aed": 35475
+      },
+      {
+        "emirate": "Ajman",
+        "curriculum": "American",
+        "n": 3,
+        "median_entry_aed": 15600,
+        "median_top_aed": 30900
+      },
+      {
+        "emirate": "Fujairah",
+        "curriculum": "Indian",
+        "n": 3,
+        "median_entry_aed": 4360,
+        "median_top_aed": 9300
+      },
+      {
+        "emirate": "Sharjah",
+        "curriculum": "Pakistani",
+        "n": 3,
+        "median_entry_aed": 5120,
+        "median_top_aed": 8270
+      },
+      {
+        "emirate": "Sharjah",
+        "curriculum": "Philippine",
+        "n": 3,
+        "median_entry_aed": 4617,
+        "median_top_aed": 7470
+      },
+      {
+        "emirate": "Dubai",
+        "curriculum": "Pakistani",
+        "n": 2,
+        "median_entry_aed": 5384,
+        "median_top_aed": 8589
+      },
+      {
+        "emirate": "Dubai",
+        "curriculum": "Philippine",
+        "n": 2,
+        "median_entry_aed": 5876,
+        "median_top_aed": 13955
+      },
+      {
+        "emirate": "Umm Al Quwain",
+        "curriculum": "Indian",
+        "n": 2,
+        "median_entry_aed": 4100,
+        "median_top_aed": 5750
+      }
+    ]
+  },
+  "property_entry": {
+    "title": "Infinitle Gulf Property Entry Index",
+    "source": "gulfproperty.ae (166 tracked developments; starting prices published for n=39). Sources: 39 / 39 official or primary",
+    "source_breakdown": {
+      "n": 39,
+      "official_or_primary": 39,
+      "secondary": 0,
+      "indicative": 0
+    },
+    "total_priced_n": 39,
+    "csv": "assets/data/indices/property-entry-index.csv",
+    "rows": [
+      {
+        "market": "Dubai (UAE)",
+        "n": 22,
+        "median_entry_usd": 781484,
+        "median_entry_aed_approx": 2870000,
+        "min_usd": 217835,
+        "max_usd": 4803268
+      },
+      {
+        "market": "Abu Dhabi (UAE)",
+        "n": 6,
+        "median_entry_usd": 1456773,
+        "median_entry_aed_approx": 5349999,
+        "min_usd": 544588,
+        "max_usd": 2368958
+      },
+      {
+        "market": "Muscat (Oman)",
+        "n": 5,
+        "median_entry_usd": 195059,
+        "median_entry_aed_approx": 716354,
+        "min_usd": 130039,
+        "max_usd": 408138
+      },
+      {
+        "market": "Sharjah (UAE)",
+        "n": 3,
+        "median_entry_usd": 563649,
+        "median_entry_aed_approx": 2070001,
+        "min_usd": 289721,
+        "max_usd": 762968
+      },
+      {
+        "market": "Lusail (Qatar)",
+        "n": 2,
+        "median_entry_usd": 532273,
+        "median_entry_aed_approx": 1954773,
+        "min_usd": 515096,
+        "max_usd": 549451
+      },
+      {
+        "market": "Ras Al Khaimah (UAE)",
+        "n": 1,
+        "median_entry_usd": 2310112,
+        "median_entry_aed_approx": 8483886,
+        "min_usd": 2310112,
+        "max_usd": 2310112
+      }
+    ]
+  },
+  "free_zone_setup": {
+    "title": "Infinitle UAE Free Zone Setup Cost Index",
+    "source": "uaefz.ae (47 UAE free zones; published entry licence packages for n=19). Sources: 19 / 19 official or primary",
+    "source_breakdown": {
+      "n": 19,
+      "official_or_primary": 19,
+      "secondary": 0,
+      "indicative": 0
+    },
+    "total_priced_n": 19,
+    "csv": "assets/data/indices/free-zone-setup-index.csv",
+    "by_emirate": [
+      {
+        "emirate": "Ras Al Khaimah",
+        "n": 3,
+        "lowest_aed": 3250,
+        "median_aed": 6000,
+        "highest_aed": 6600
+      },
+      {
+        "emirate": "Fujairah",
+        "n": 1,
+        "lowest_aed": 3500,
+        "median_aed": 3500,
+        "highest_aed": 3500
+      },
+      {
+        "emirate": "Abu Dhabi",
+        "n": 4,
+        "lowest_aed": 4000,
+        "median_aed": 8225,
+        "highest_aed": 21300
+      },
+      {
+        "emirate": "Ajman",
+        "n": 1,
+        "lowest_aed": 4999,
+        "median_aed": 4999,
+        "highest_aed": 4999
+      },
+      {
+        "emirate": "Dubai",
+        "n": 7,
+        "lowest_aed": 5000,
+        "median_aed": 15500,
+        "highest_aed": 73450
+      },
+      {
+        "emirate": "Sharjah",
+        "n": 3,
+        "lowest_aed": 5750,
+        "median_aed": 5750,
+        "highest_aed": 11000
+      }
+    ],
+    "zones": [
+      {
+        "zone": "RAK ICC",
+        "name": "RAK International Corporate Centre",
+        "emirate": "Ras Al Khaimah",
+        "entry_aed": 3250,
+        "url": "https://uaefz.ae/zone/rakicc.html"
+      },
+      {
+        "zone": "Creative City",
+        "name": "Creative City Fujairah",
+        "emirate": "Fujairah",
+        "entry_aed": 3500,
+        "url": "https://uaefz.ae/zone/ccf.html"
+      },
+      {
+        "zone": "ADAFZ",
+        "name": "Abu Dhabi Airports Free Zone",
+        "emirate": "Abu Dhabi",
+        "entry_aed": 4000,
+        "url": "https://uaefz.ae/zone/adafz.html"
+      },
+      {
+        "zone": "AMC",
+        "name": "Ajman Media City Free Zone",
+        "emirate": "Ajman",
+        "entry_aed": 4999,
+        "url": "https://uaefz.ae/zone/amc.html"
+      },
+      {
+        "zone": "Jafza",
+        "name": "Jebel Ali Free Zone",
+        "emirate": "Dubai",
+        "entry_aed": 5000,
+        "url": "https://uaefz.ae/zone/jafza.html"
+      },
+      {
+        "zone": "Shams",
+        "name": "Sharjah Media City",
+        "emirate": "Sharjah",
+        "entry_aed": 5750,
+        "url": "https://uaefz.ae/zone/shams.html"
+      },
+      {
+        "zone": "SPC Free Zone",
+        "name": "Sharjah Publishing City Free Zone",
+        "emirate": "Sharjah",
+        "entry_aed": 5750,
+        "url": "https://uaefz.ae/zone/spc.html"
+      },
+      {
+        "zone": "RAKEZ",
+        "name": "Ras Al Khaimah Economic Zone",
+        "emirate": "Ras Al Khaimah",
+        "entry_aed": 6000,
+        "url": "https://uaefz.ae/zone/rakez.html"
+      },
+      {
+        "zone": "Innovation City",
+        "name": "Innovation City",
+        "emirate": "Ras Al Khaimah",
+        "entry_aed": 6600,
+        "url": "https://uaefz.ae/zone/innov.html"
+      },
+      {
+        "zone": "Masdar",
+        "name": "Masdar City Free Zone",
+        "emirate": "Abu Dhabi",
+        "entry_aed": 7000,
+        "url": "https://uaefz.ae/zone/masdar.html"
+      },
+      {
+        "zone": "KEZAD",
+        "name": "Khalifa Economic Zones Abu Dhabi",
+        "emirate": "Abu Dhabi",
+        "entry_aed": 9450,
+        "url": "https://uaefz.ae/zone/kezad.html"
+      },
+      {
+        "zone": "HFZA",
+        "name": "Hamriyah Free Zone",
+        "emirate": "Sharjah",
+        "entry_aed": 11000,
+        "url": "https://uaefz.ae/zone/hfza.html"
+      },
+      {
+        "zone": "Dubai South",
+        "name": "Dubai South",
+        "emirate": "Dubai",
+        "entry_aed": 12500,
+        "url": "https://uaefz.ae/zone/dsouth.html"
+      },
+      {
+        "zone": "Meydan FZ",
+        "name": "Meydan Free Zone",
+        "emirate": "Dubai",
+        "entry_aed": 12500,
+        "url": "https://uaefz.ae/zone/meydan.html"
+      },
+      {
+        "zone": "Expo City",
+        "name": "Expo City Dubai",
+        "emirate": "Dubai",
+        "entry_aed": 15500,
+        "url": "https://uaefz.ae/zone/expo.html"
+      },
+      {
+        "zone": "DHCC",
+        "name": "Dubai Healthcare City",
+        "emirate": "Dubai",
+        "entry_aed": 16550,
+        "url": "https://uaefz.ae/zone/dhcc.html"
+      },
+      {
+        "zone": "ADGM",
+        "name": "Abu Dhabi Global Market",
+        "emirate": "Abu Dhabi",
+        "entry_aed": 21300,
+        "url": "https://uaefz.ae/zone/adgm.html"
+      },
+      {
+        "zone": "DMCC",
+        "name": "Dubai Multi Commodities Centre",
+        "emirate": "Dubai",
+        "entry_aed": 43780,
+        "url": "https://uaefz.ae/zone/dmcc.html"
+      },
+      {
+        "zone": "DIFC",
+        "name": "Dubai International Financial Centre",
+        "emirate": "Dubai",
+        "entry_aed": 73450,
+        "url": "https://uaefz.ae/zone/difc.html"
+      }
+    ]
+  },
+  "non_price_note": "Fine Dining (finedining.ae), Aesthetic Clinics (antiaging.ae) and Luxury Services (elites.ae) datasets do not carry standardized numeric menu/procedure prices across all rows; rather than invent price indices, they remain tracked as verified coverage benchmarks until standardized price bands are audited."
+}
