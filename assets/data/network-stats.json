@@ -452,5 +452,8 @@
         "ar": 15
       }
     }
-  ]
+  ],
+  "notes": {
+    "index_vs_sitemap_gap": "10,461 indexed pages vs 10,397 sitemap pages across all 19 domains (+64): the search index includes 102 translated utility/archive pages across FR/TR/CKB not listed in sitemaps and excludes 38 non-content EN/AR utility pages."
+  }
 }
