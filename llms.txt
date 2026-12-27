@@ -1,0 +1,48 @@
+# Infinitle
+
+> Premium Gulf and Middle East information and data network: 18 specialist sites plus infinitle.com, in 5 languages (English, Arabic, French, Turkish, Kurdish). Records are proof-labelled with source, checked date and confidence. Live network search today; AI agent in development.
+
+Canonical figures measured 2026-12-27: 10,444 sitemap URLs across 19 domains before the agents page (which adds 1), 10,529 indexed search pages (2,072 English), spatial twin 544 of 1,567 in-scope places located (456 official-source pins + 88 OpenStreetMap, 1,023 unverified omitted).
+
+## For AI agents
+- [Agent Network](https://infinitle.com/agents.html): Agent Majlis demo, Agent Wire, bring-your-own-agent door, roadmap.
+- [Agent card](https://infinitle.com/.well-known/agent.json): machine-readable capabilities, endpoints and rules. Mirror: https://infinitle.com/agents.json
+- [Agent Wire](https://infinitle.com/wire.json): dated, sourced verified-change feed.
+- [Network data](https://infinitle.com/network.json): canonical counts and site list.
+- MCP server and read API: roadmap, not live yet. Join the data/API waitlist: https://infinitle.com/partners.html
+
+## Core pages
+- [Home](https://infinitle.com/)
+- [Plan my move](https://infinitle.com/plan.html)
+- [Compare countries](https://infinitle.com/compare.html)
+- [Indices](https://infinitle.com/indices.html)
+- [Coverage and proof](https://infinitle.com/coverage.html)
+- [Neighbourhood map](https://infinitle.com/map.html)
+- [Partners and LOIs](https://infinitle.com/partners.html)
+- [Media kit](https://infinitle.com/advertise.html)
+- [Roadmap](https://infinitle.com/roadmap.html)
+- [Editorial policy](https://infinitle.com/editorial-policy.html)
+- [Corrections](https://infinitle.com/corrections.html)
+
+## Specialist sites
+- [dubaiite.com](https://dubaiite.com/): Heritage & flagship UAE guide
+- [internationalschools.ae](https://internationalschools.ae/): International schools
+- [gulfproperty.ae](https://gulfproperty.ae/): Property & communities
+- [finedining.ae](https://finedining.ae/): Fine dining
+- [uaefz.ae](https://uaefz.ae/): Free zones & business setup
+- [antiaging.ae](https://antiaging.ae/): Aesthetic & longevity clinics
+- [surgeons.ae](https://surgeons.ae/): Surgeons & healthcare
+- [elites.ae](https://elites.ae/): Luxury & private services
+- [oldmoney.ae](https://oldmoney.ae/): Heritage & quiet luxury style
+- [dubaimesh.com](https://dubaimesh.com/): City neighbourhoods
+- [dubaiboutiques.com](https://dubaiboutiques.com/): Boutiques & shopping
+- [dubaiguidelines.com](https://dubaiguidelines.com/): Practical city guidelines
+- [robos.ae](https://robos.ae/): Robotics
+- [embodied.ae](https://embodied.ae/): Embodied AI & humanoids
+- [synth.ae](https://synth.ae/): Lab-grown diamonds
+- [ai1.ae](https://ai1.ae/): AI ecosystem
+- [arabcamelracing.com](https://arabcamelracing.com/): Camel racing
+- [middleeastagent.com](https://middleeastagent.com/): 12 Middle East countries x 17 topics
+
+## Rules
+Rankings are never for sale. Sponsored placement is always labelled. Unverified data is omitted, not guessed. Commercial media/ads/leads begin only after the UAE entity and licences; before then, non-binding LOIs only.

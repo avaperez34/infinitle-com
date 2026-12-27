@@ -1,0 +1,80 @@
+{
+  "name": "Infinitle Agent Wire",
+  "description": "Verified-change feed for the Infinitle network. Every entry is dated, sourced and confidence-labelled. No entry is published without a source.",
+  "updated": "2026-12-27",
+  "feed_url": "https://infinitle.com/wire.json",
+  "entries": [
+    {
+      "id": "2026-12-27-agent-network-phase0",
+      "date": "2026-12-27",
+      "type": "verified_change",
+      "title": "Infinitle Agent Network Phase 0 published",
+      "detail": "Agent Majlis demo, Agent Wire feed, llms.txt and agent cards are live as static files. MCP/API, claim submission and RFQ marketplace are roadmap, not live.",
+      "source": "https://infinitle.com/agents.html",
+      "confidence": "high"
+    },
+    {
+      "id": "2026-12-27-spatial-twin",
+      "date": "2026-12-27",
+      "type": "verified_change",
+      "title": "Spatial twin locates 544 of 1,567 in-scope places",
+      "detail": "456 official-source pins plus 88 OpenStreetMap points; every point carries source, method and checked date; 1,023 unverified places omitted, not guessed.",
+      "source": "https://infinitle.com/map.html",
+      "confidence": "high"
+    },
+    {
+      "id": "2026-12-27-search-index",
+      "date": "2026-12-27",
+      "type": "verified_change",
+      "title": "Search index regenerated: 10,529 pages across 19 domains",
+      "detail": "English 2,072; Arabic 2,064; French, Turkish and Kurdish 2,131 each. Per-site counts sum exactly.",
+      "source": "https://infinitle.com/network.json",
+      "confidence": "high"
+    },
+    {
+      "id": "2026-12-27-sitemap-parity",
+      "date": "2026-12-27",
+      "type": "verified_change",
+      "title": "Sitemap parity restored before this page: 80 hub URLs, 10,444 total",
+      "detail": "16 slugs x 5 languages on infinitle.com with hreflang; index minus sitemaps was +85 with the definition stated on the homepage. This agents page adds 1 sitemap URL (81 hub, 10,445 total) from publication; the search index is unchanged until re-indexed.",
+      "source": "https://infinitle.com/sitemap.xml",
+      "confidence": "high"
+    },
+    {
+      "id": "2026-12-27-school-ranking",
+      "date": "2026-12-27",
+      "type": "verified_change",
+      "title": "School-intent ranking fixed",
+      "detail": "'KHDA schools Dubai' top 10 are all Outstanding internationalschools.ae results in English and Arabic; the previous neighbourhood-page intrusion fell to rank 230.",
+      "source": "https://internationalschools.ae/",
+      "confidence": "high"
+    },
+    {
+      "id": "2026-12-27-proof-layer",
+      "date": "2026-12-27",
+      "type": "verified_change",
+      "title": "Proof layer on 110 pages across 19 sites",
+      "detail": "Checked dates and confidence disclosed per dataset; for example schools High 95.6%, property High 86%, dining Medium 62.8%.",
+      "source": "https://infinitle.com/coverage.html",
+      "confidence": "high"
+    },
+    {
+      "id": "2026-12-27-elites-labels",
+      "date": "2026-12-27",
+      "type": "verified_change",
+      "title": "elites.ae: 85 providers + 6 official authorities labelled",
+      "detail": "91 entries total, with all 6 authorities explicitly labelled as authorities, not providers.",
+      "source": "https://elites.ae/",
+      "confidence": "high"
+    },
+    {
+      "id": "2026-12-27-freezone-index",
+      "date": "2026-12-27",
+      "type": "verified_change",
+      "title": "Free-zone index corrected: Abu Dhabi lowest entry AED 4,000",
+      "detail": "A not-recorded AED 0 value no longer counts as a price; median AED 8,225 across 19 priced zones.",
+      "source": "https://infinitle.com/indices.html",
+      "confidence": "high"
+    }
+  ]
+}

@@ -407,7 +407,10 @@ def ensure_hub_chrome(root):
 
 def main():
     i18n_dir = os.path.join(ROOT, ".github", "scripts", "i18n")
-    en_pages = sorted(f for f in os.listdir(ROOT) if f.endswith(".html") and f != "404.html" and not f.startswith("google"))
+    # EN-only pages (no machine-faked translations): excluded from FR/TR/CKB mirroring,
+    # hreflang patching and sitemap auto-add. They carry their own honest hreflang.
+    EN_ONLY_PAGES = {"agents.html"}
+    en_pages = sorted(f for f in os.listdir(ROOT) if f.endswith(".html") and f != "404.html" and not f.startswith("google") and f not in EN_ONLY_PAGES)
     gen_langs = []
     for lang in ("fr", "tr", "ckb"):
         jp = os.path.join(i18n_dir, f"{lang}.json")
