@@ -438,7 +438,7 @@ def update_contact_and_other_pages(stats: dict):
         f.write(ah)
 
     # advertise.html, privacy.html, sitemap.html (EN & AR): update briefing links + fix tautology in privacy.html + unify newsletter
-    for rel in ["briefing.html", "ar/briefing.html", "contact.html", "ar/contact.html", "advertise.html", "ar/advertise.html", "privacy.html", "ar/privacy.html", "sitemap.html", "ar/sitemap.html"]:
+    for rel in ["partners.html", "ar/partners.html", "editorial-policy.html", "ar/editorial-policy.html", "briefing.html", "ar/briefing.html", "contact.html", "ar/contact.html", "advertise.html", "ar/advertise.html", "privacy.html", "ar/privacy.html", "sitemap.html", "ar/sitemap.html"]:
         p = os.path.join(ROOT, rel)
         if not os.path.exists(p):
             continue
@@ -497,7 +497,7 @@ def update_network_json(stats: dict):
 
 def update_sitemap_xml(stats: dict):
     lastmod = stats["measured_date"]
-    pages = ["", "briefing.html", "roadmap.html", "advertise.html", "contact.html", "privacy.html", "sitemap.html"]
+    pages = ["", "briefing.html", "roadmap.html", "advertise.html", "partners.html", "editorial-policy.html", "contact.html", "privacy.html", "sitemap.html"]
     langs = ["en", "ar", "fr", "tr", "ckb"]
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
@@ -524,6 +524,8 @@ def main():
     update_roadmap(stats, ar=False)
     update_roadmap(stats, ar=True)
     update_contact_and_other_pages(stats)
+    from sync_media_kit import sync_media_kit
+    sync_media_kit()
     update_network_json(stats)
     update_sitemap_xml(stats)
     print("Done syncing canonical stats across infinitle.com.")
