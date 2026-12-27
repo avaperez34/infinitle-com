@@ -517,6 +517,8 @@ def update_sitemap_xml(stats: dict):
 
 def main():
     stats = load_stats()
+    from sync_trust_pages import sync_trust_pages
+    sync_trust_pages()
     update_index_en(stats)
     update_index_ar(stats)
     update_roadmap(stats, ar=False)

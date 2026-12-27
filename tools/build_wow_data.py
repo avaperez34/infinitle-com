@@ -4,7 +4,9 @@ Compile static data bundles for Infinitle Phase 1 (Plan Demo), Phase 2 (Proof La
 and Phase 3 (Indices & Compare Engine) directly from the live network datasets.
 Zero invented numbers. Run before committing/deploying infinitle-com.
 """
-import csv, datetime, json, os, re, statistics
+import csv, datetime, json, os, re, statistics, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from trust_rules import *
 
 REPOS = "/workspace/infinitle-i18n/repos"
 INF = os.path.join(REPOS, "infinitle-com")
@@ -14,31 +16,6 @@ os.makedirs(IDX_DIR, exist_ok=True)
 
 TODAY = "2026-12-27"
 TODAY_HUMAN = "27 December 2026"
-
-GOV_DOMAINS = (
-    ".gov.ae", ".gov.sa", ".gov.qa", ".gov.bh", ".gov.kw", ".gov.om", ".gov.eg", ".gov.jo", ".gov.tr",
-    "khda.gov.ae", "adek.gov.ae", "spea.shj.ae", "dha.gov.ae", "doh.gov.ae", "mohap.gov.ae",
-    "dubaistatistics.com", "dsc.gov.ae", "dmcc.ae", "difc.ae", "adgm.com", "jafza.ae", "dafz.ae",
-    "ifza.com", "shams.ae", "rakez.com", "saif-zone.com", "hamriyahfreezone.ae", "dso.ae", "dwtc.com",
-    "kizad.ae", "kezadgroup.com", "masdarcity.ae", "twofour54.com", "hfza.ae", "fujairahfreezone.com",
-    "uaqftz.com", "afz.ae", "ajmanmedia.ae", "spcfreezone.com", "srtip.ae", "dubaicommercity.ae",
-    "meydanfz.ae", "d3.ae", "dubaidesigndistrict.com", "dic.ae", "dmc.ae", "dkp.ae", "diac.ae",
-    "dubaisciencepark.ae", "dubaistudiocity.ae", "dubaiproductioncity.ae", "dubaicomp.ae", "dubaigolfcity.ae",
-    "dubaisouth.ae", "expo2020dubai.com", "expocitydubai.com", "dhcr.gov.ae", "dhcc.ae", "gcaa.gov.ae",
-    "sca.gov.ae", "centralbank.ae", "misa.gov.sa", "qfc.qa", "qfz.gov.qa", "invest.qa"
-)
-
-def classify_url(url: str, fallback="Indicative") -> str:
-    if not url:
-        return fallback
-    u = str(url).lower()
-    if "wikipedia.org" in u or "reuters.com" in u or "bloomberg.com" in u or "gulfnews.com" in u or "khaleejtimes.com" in u or "thenationalnews.com" in u:
-        return "Secondary"
-    if any(g in u for g in GOV_DOMAINS):
-        return "Official"
-    if u.startswith("http"):
-        return "Official site"
-    return fallback
 
 def load_list(repo, rel, key=None):
     d = json.load(open(os.path.join(REPOS, repo, rel), encoding="utf-8"))
@@ -91,7 +68,7 @@ for s in schools:
             "url": f"https://internationalschools.ae/school/{s.get('id')}.html",
             "url_ar": f"https://internationalschools.ae/ar/school/{s.get('id')}.html",
             "source_url": fsrc if isinstance(fsrc, str) else (fsrc.get("url", "") if isinstance(fsrc, dict) else ""),
-            "confidence": classify_url(fsrc if isinstance(fsrc, str) else "", "Official" if em in ("Dubai", "Abu Dhabi", "Sharjah") else "Indicative"),
+            "confidence": classify_url(fsrc if isinstance(fsrc, str) else (fsrc.get("url", "") if isinstance(fsrc, dict) else ""), classify_record("internationalschools", s), "internationalschools"),
             "checked": TODAY,
         })
 
@@ -134,7 +111,7 @@ for p in projects:
         "price_usd": p.get("price_usd"),
         "url": f"https://gulfproperty.ae/project/{p.get('id')}.html" if p.get("id") else "https://gulfproperty.ae/",
         "source_url": src,
-        "confidence": classify_url(src, "Secondary"),
+        "confidence": classify_record("gulfproperty", p),
         "checked": TODAY,
     })
 
@@ -159,7 +136,7 @@ for z in zones:
         "focus": str(z.get("focus") or "")[:140],
         "url": f"https://uaefz.ae/zone/{z.get('id')}.html" if z.get("id") else "https://uaefz.ae/",
         "source_url": web,
-        "confidence": classify_url(web, "Official site"),
+        "confidence": classify_record("uaefz", z),
         "checked": TODAY,
     })
 
@@ -182,7 +159,7 @@ for v in venues:
         "distinctions": v.get("distinctions") or [],
         "url": f"https://finedining.ae/venue/{v.get('id')}.html" if v.get("id") else "https://finedining.ae/",
         "source_url": v.get("website") or "",
-        "confidence": classify_url(v.get("website") or "", "Official site"),
+        "confidence": classify_record("finedining", v),
         "checked": TODAY,
     })
 # Keep all non-licensed Dubai venues + top 25 distinguished Dubai venues for compact bundle
@@ -214,7 +191,7 @@ for e in providers:
         "note": (e.get("note") or "")[:140],
         "url": f"https://elites.ae/{e.get('slug')}.html" if e.get("slug") else "https://elites.ae/",
         "source_url": e.get("url") or "",
-        "confidence": classify_url(e.get("url") or "", "Official site"),
+        "confidence": classify_record("elites", e),
         "checked": TODAY,
     })
 
@@ -373,43 +350,14 @@ open(os.path.join(DATA_DIR, "plan-data.json"), "w", encoding="utf-8").write(json
 # ============================================================
 # 3. PHASE 2: Trust Scores per site -> trust-scores.json & network-stats.json
 # ============================================================
-def calc_trust(rows, url_fn, default_tier="Official site"):
-    n = len(rows)
-    if n == 0:
-        return {"records": 0, "pct_official_or_primary": 0, "pct_official_gov": 0, "pct_checked_90d": 100, "median_age_days": 0, "checked_date": TODAY}
-    gov = prim = sec = ind = 0
-    for r in rows:
-        tier = classify_url(url_fn(r), default_tier)
-        if tier == "Official": gov += 1
-        elif tier == "Official site": prim += 1
-        elif tier == "Secondary": sec += 1
-        else: ind += 1
-    return {
-        "records": n,
-        "official_gov": gov,
-        "official_site": prim,
-        "secondary": sec,
-        "indicative": ind,
-        "pct_official_gov": round(gov * 100 / n, 1),
-        "pct_official_or_primary": round((gov + prim) * 100 / n, 1),
-        "pct_checked_90d": 100.0,
-        "median_age_days": 0,
-        "checked_date": TODAY,
-    }
-
-trust_by_site = {
-    "internationalschools": calc_trust(schools, lambda s: (s.get("fees") or {}).get("source") or s.get("website") or "", "Official"),
-    "gulfproperty": calc_trust(projects, lambda p: p.get("source") or "", "Secondary"),
-    "uaefz": calc_trust(zones, lambda z: z.get("website") or "", "Official"),
-    "finedining": calc_trust(venues, lambda v: v.get("website") or "", "Official site"),
-    "antiaging": calc_trust(clinics, lambda c: c.get("website") or "", "Official"),
-    "surgeons": calc_trust(facilities, lambda f: f.get("website") or "", "Official"),
-    "elites": calc_trust(providers, lambda e: e.get("url") or "", "Official site"),
-}
+trust_by_site = {}
+for _site, (_repo, _rel, _key) in DATASETS.items():
+    with open(os.path.join(REPOS, _repo, _rel), encoding="utf-8") as _f:
+        trust_by_site[_site] = score_dataset(_site, json.load(_f))
 trust_payload = {
-    "measured_date": TODAY,
+    "measured_date": today_paris().isoformat(),
     "sla_days": 90,
-    "confidence_rule": "Official = government/regulator domain (.gov.ae, khda.gov.ae, dha.gov.ae, dmcc.ae, etc.); Official site = primary entity/developer/brand website; Secondary = reputable press or Wikipedia reference; Indicative = self-reported/unconfirmed.",
+    "confidence_rule": CONFIDENCE_RULE,
     "sites": trust_by_site,
 }
 open(os.path.join(DATA_DIR, "trust-scores.json"), "w", encoding="utf-8").write(json.dumps(trust_payload, indent=2, ensure_ascii=False) + "\n")
@@ -436,8 +384,9 @@ for s in schools:
     currs = s.get("curricula") or ["Other"]
     pc = currs[0]
     k = (em, pc)
-    school_buckets.setdefault(k, {"mins": [], "maxs": []})
+    school_buckets.setdefault(k, {"mins": [], "maxs": [], "records": []})
     school_buckets[k]["mins"].append(int(fmin))
+    school_buckets[k]["records"].append(s)
     if isinstance(fmax, (int, float)) and fmax > 0:
         school_buckets[k]["maxs"].append(int(fmax))
 
@@ -515,27 +464,59 @@ with open(os.path.join(IDX_DIR, "free-zone-setup-index.csv"), "w", newline="", e
     w.writeheader()
     w.writerows(fz_idx_rows)
 
+def index_sources(site, rows):
+    tiers = [classify_record(site, r) for r in rows]
+    primary = sum(t in ("Official", "Official site") for t in tiers)
+    return {
+        "n": len(rows),
+        "official_or_primary": primary,
+        "secondary": tiers.count("Secondary"),
+        "indicative": tiers.count("Indicative"),
+    }
+
+def index_source_text(info):
+    text = f'Sources: {info["official_or_primary"]} / {info["n"]} official or primary'
+    if info["secondary"]:
+        text += f'; {info["secondary"]} secondary'
+    if info["indicative"]:
+        text += f'; {info["indicative"]} indicative'
+    return text
+
+school_index_sources = index_sources("internationalschools", [
+    r for vals in school_buckets.values() if len(vals["mins"]) >= 2 for r in vals["records"]
+])
+property_index_sources = index_sources("gulfproperty", [
+    p for p in projects if isinstance(p.get("price_usd"), (int, float)) and p["price_usd"] > 0
+])
+fz_index_sources = index_sources("uaefz", [
+    z for z in zones if isinstance(z.get("price"), dict)
+    and isinstance(z["price"].get("aed"), (int, float)) and z["price"]["aed"] >= 0
+])
+
 indices_payload = {
     "baseline_date": TODAY,
     "baseline_label": "December 2026",
     "cadence": "Monthly (baseline established 27 December 2026; historical points append each month)",
     "school_fees": {
         "title": "Infinitle UAE School Fees Index",
-        "source": "internationalschools.ae (KHDA 2024–25 / SPEA 2024–25 open tuition data; ADEK Abu Dhabi fee bands not published in open directory)",
+        "source": "internationalschools.ae (regulator open tuition data and independent guides; ADEK Abu Dhabi fee bands not published in open directory). " + index_source_text(school_index_sources),
+        "source_breakdown": school_index_sources,
         "total_priced_n": sum(r["n"] for r in school_idx_rows),
         "csv": "assets/data/indices/school-fees-index.csv",
         "rows": school_idx_rows,
     },
     "property_entry": {
         "title": "Infinitle Gulf Property Entry Index",
-        "source": "gulfproperty.ae (166 tracked developments; starting prices published for n=" + str(sum(r["n"] for r in prop_idx_rows)) + ")",
+        "source": "gulfproperty.ae (166 tracked developments; starting prices published for n=" + str(sum(r["n"] for r in prop_idx_rows)) + "). " + index_source_text(property_index_sources),
+        "source_breakdown": property_index_sources,
         "total_priced_n": sum(r["n"] for r in prop_idx_rows),
         "csv": "assets/data/indices/property-entry-index.csv",
         "rows": prop_idx_rows,
     },
     "free_zone_setup": {
         "title": "Infinitle UAE Free Zone Setup Cost Index",
-        "source": "uaefz.ae (47 UAE free zones; published entry licence packages for n=" + str(len(fz_priced)) + ")",
+        "source": "uaefz.ae (47 UAE free zones; published entry licence packages for n=" + str(len(fz_priced)) + "). " + index_source_text(fz_index_sources),
+        "source_breakdown": fz_index_sources,
         "total_priced_n": len(fz_priced),
         "csv": "assets/data/indices/free-zone-setup-index.csv",
         "by_emirate": fz_idx_rows,
