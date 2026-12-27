@@ -175,11 +175,49 @@
    've veya ile icin da iyi bir bu rehber لە بۆ بە یان باشترین').split(' ').forEach(function (w) { if (w) STOP_WORDS[w] = 1; });
 
   var GEO_WORDS = Object.create(null);
-  ('dubai uae emirates abu dhabi sharjah ajman ras khaimah fujairah umm quwain gulf gcc middle east mena ' +
+  ('dubai uae emirates abu dhabi sharjah ajman ras khaimah fujairah umm quwain gulf gcc middle east mena khda adek spea dha doh ' +
    'دبي الامارات ابوظبي الشارقه الخليج الشرق الاوسط').split(' ').forEach(function (w) { if (w) GEO_WORDS[w] = 1; });
 
   var OUT_OF_SCOPE_CITIES = Object.create(null);
   ('paris london tokyo york berlin madrid rome sydney toronto chicago miami angeles singapore bangkok seoul moscow amsterdam barcelona milan lisbon zurich geneva vienna prague dublin munich frankfurt').split(' ').forEach(function (w) { if (w) OUT_OF_SCOPE_CITIES[w] = 1; });
+
+  var PLACES = {
+    dubai: { q: ['dubai','دبي','khda','dha'], urlGood: ['-dxb','/dubai','dxb-','dubai'], urlBad: ['-auh','-shj','-ajm','-fuj','-rak','-uaq','auh-','shj-','ajm-','fuj-','rak-','uaq-','/abu-dhabi','/sharjah','/ajman','/turkey/','/morocco/','/egypt/','/saudi-arabia/','/qatar/','/oman/','/kuwait/','/bahrain/','/jordan/','/lebanon/','/iraq/'], txtBad: ['abu dhabi','sharjah','ajman','fujairah','ras al khaimah','umm al quwain','turkey','morocco','riyadh','doha','jeddah'] },
+    abudhabi: { q: ['abudhabi','dhabi','ابوظبي','adek','doh'], urlGood: ['-auh','auh-','abu-dhabi'], urlBad: ['-dxb','-shj','-ajm','-fuj','-rak','dxb-','shj-'], txtBad: ['dubai','sharjah','ajman','fujairah'] },
+    sharjah: { q: ['sharjah','الشارقه','spea','sha'], urlGood: ['-shj','shj-','sharjah'], urlBad: ['-dxb','-auh','-ajm','-fuj','dxb-','auh-'], txtBad: ['dubai','abu dhabi','ajman','fujairah'] },
+    uae: { q: ['uae','emirates','الامارات'], urlGood: ['.ae','/uae/','dubai','abu-dhabi','sharjah'], urlBad: ['/turkey/','/morocco/','/egypt/','/saudi-arabia/','/qatar/','/oman/','/kuwait/','/bahrain/','/jordan/','/lebanon/','/iraq/'], txtBad: ['turkey','morocco','egypt','saudi arabia','qatar','oman','kuwait','bahrain','jordan','lebanon','iraq'] }
+  };
+
+  function detectSpecificPlace(toks) {
+    var keys = ['dubai', 'abudhabi', 'sharjah', 'uae'];
+    var found = [];
+    for (var i = 0; i < keys.length; i++) {
+      var p = PLACES[keys[i]];
+      for (var j = 0; j < toks.length; j++) {
+        if (p.q.indexOf(toks[j]) !== -1) { found.push(p); break; }
+      }
+    }
+    for (var k = 0; k < found.length; k++) if (found[k] !== PLACES.uae) return found[k];
+    return found[0] || null;
+  }
+
+  function applyGeoRank(doc, sc, place, siteBase) {
+    if (!place) return sc;
+    var uLow = normText((siteBase || '') + (doc.u || ''));
+    var tLow = doc.nt || '';
+    var i;
+    var isGoodUrl = false, isGoodTitle = false, isBadUrl = false, isBadTitle = false;
+    for (i = 0; i < place.urlGood.length; i++) if (uLow.indexOf(place.urlGood[i]) !== -1) { isGoodUrl = true; break; }
+    for (i = 0; i < place.q.length; i++) if (tLow.indexOf(place.q[i]) !== -1) { isGoodTitle = true; break; }
+    for (i = 0; i < place.urlBad.length; i++) if (uLow.indexOf(place.urlBad[i]) !== -1) { isBadUrl = true; break; }
+    if (!isGoodTitle) {
+      for (i = 0; i < place.txtBad.length; i++) if (tLow.indexOf(place.txtBad[i]) !== -1) { isBadTitle = true; break; }
+    }
+    if (isBadUrl || isBadTitle) return sc * 0.08;
+    if (isGoodUrl || isGoodTitle) return sc * 2.4;
+    for (i = 0; i < place.q.length; i++) if ((doc.nd && doc.nd.indexOf(place.q[i]) !== -1) || (doc.nk && doc.nk.indexOf(place.q[i]) !== -1)) return sc * 1.35;
+    return sc * 0.7;
+  }
 
   function detectQueryLang(q, fallbackLang) {
     if (/[\u0600-\u06FF]/.test(q)) {
@@ -369,7 +407,7 @@
             else if (doc.nk.indexOf(term) !== -1) fieldW = 3.2;
             else if (doc.nd.indexOf(term) !== -1) fieldW = 1.8;
             else if (doc.nb && doc.nb.indexOf(term) !== -1) fieldW = 1.2;
-            var siteBonus = (doc.ns && doc.ns.indexOf(term) !== -1) ? 4.0 : 0;
+            var siteBonus = (doc.ns && (doc.ns.indexOf(term) !== -1 || (term.indexOf('robot') === 0 && doc.ns.indexOf('robos') !== -1))) ? 5.0 : 0;
             var s = (tw * fieldW * idf + siteBonus) * mult;
             if (!bestForDoc[docIdx] || s > bestForDoc[docIdx]) bestForDoc[docIdx] = s;
           }
@@ -382,16 +420,20 @@
     }
 
     scoreList(core, 1.0, coreHit, true);
-    scoreList(geo, 0.35, geoHit, false);
+    var specificPlace = detectSpecificPlace(dedup);
+    scoreList(geo, 0.55, geoHit, false);
 
     function collect(minCore, minScore, requireTitleOnSingle) {
       var res = [];
       var phrase = core.join(' ');
       for (var idxStr in scores) {
         var ch = coreHit[idxStr] || 0;
-        if (ch < minCore) continue;
         var docIdx2 = Number(idxStr);
         var doc2 = state.docs[docIdx2];
+        var sObj2 = (state.siteByIdx ? state.siteByIdx[doc2.s] : state.sites[doc2.s]) || {};
+        var sNorm2 = normText((sObj2.name || '') + ' ' + (sObj2.id || ''));
+        var isSpecHome = (doc2.u === '/' || doc2.u === '/ar/') && ch >= 1 && (doc2.nt.indexOf(core[0]) !== -1 || (core[1] && doc2.nt.indexOf(core[1]) !== -1) || sNorm2.indexOf(core[0]) !== -1 || (core[1] && sNorm2.indexOf(core[1]) !== -1) || (core.join(' ').indexOf('robot') !== -1 && sNorm2.indexOf('robos') !== -1));
+        if (ch < minCore && !isSpecHome) continue;
         if (requireTitleOnSingle) {
           var inTitle = false;
           for (var ct = 0; ct < core.length; ct++) {
@@ -405,7 +447,7 @@
           if (doc2.nt.indexOf(phrase) !== -1) score *= 2.0;
           else if (doc2.nk.indexOf(phrase) !== -1 || doc2.nd.indexOf(phrase) !== -1) score *= 1.4;
         }
-        if (geo.length && (geoHit[idxStr] || 0) > 0) score *= 1.15;
+        score = applyGeoRank(doc2, score, specificPlace, sObj2.base || '');
         if ((doc2.u.indexOf('privacy') !== -1 || doc2.u.indexOf('sitemap') !== -1 || doc2.u.indexOf('disclaimer') !== -1 || doc2.u.indexOf('404') !== -1) && nq.indexOf('privacy') === -1 && nq.indexOf('خصوصي') === -1) {
           score *= 0.25;
         }
