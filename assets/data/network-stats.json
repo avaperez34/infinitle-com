@@ -138,6 +138,18 @@
         "card_label_ar": "مدرسة خاصة (544 دولية)",
         "tooltip_en": "654 private schools (544 international)",
         "tooltip_ar": "654 مدرسة خاصة (544 دولية)"
+      },
+      "trust": {
+        "records": 654,
+        "official_gov": 356,
+        "official_site": 298,
+        "secondary": 0,
+        "indicative": 0,
+        "pct_official_gov": 54.4,
+        "pct_official_or_primary": 100.0,
+        "pct_checked_90d": 100.0,
+        "median_age_days": 0,
+        "checked_date": "2026-12-27"
       }
     },
     {
@@ -163,6 +175,18 @@
         "count": 288,
         "card_label_en": "dining venues",
         "card_label_ar": "وجهة طعام"
+      },
+      "trust": {
+        "records": 288,
+        "official_gov": 0,
+        "official_site": 288,
+        "secondary": 0,
+        "indicative": 0,
+        "pct_official_gov": 0.0,
+        "pct_official_or_primary": 100.0,
+        "pct_checked_90d": 100.0,
+        "median_age_days": 0,
+        "checked_date": "2026-12-27"
       }
     },
     {
@@ -188,6 +212,18 @@
         "count": 194,
         "card_label_en": "licensed facilities",
         "card_label_ar": "منشأة مرخّصة"
+      },
+      "trust": {
+        "records": 194,
+        "official_gov": 0,
+        "official_site": 194,
+        "secondary": 0,
+        "indicative": 0,
+        "pct_official_gov": 0.0,
+        "pct_official_or_primary": 100.0,
+        "pct_checked_90d": 100.0,
+        "median_age_days": 0,
+        "checked_date": "2026-12-27"
       }
     },
     {
@@ -213,6 +249,18 @@
         "count": 182,
         "card_label_en": "UAE facilities",
         "card_label_ar": "منشأة صحية"
+      },
+      "trust": {
+        "records": 182,
+        "official_gov": 83,
+        "official_site": 99,
+        "secondary": 0,
+        "indicative": 0,
+        "pct_official_gov": 45.6,
+        "pct_official_or_primary": 100.0,
+        "pct_checked_90d": 100.0,
+        "median_age_days": 0,
+        "checked_date": "2026-12-27"
       }
     },
     {
@@ -240,6 +288,18 @@
         "card_label_ar": "مشروعاً سكنياً",
         "tooltip_en": "166 residential developments",
         "tooltip_ar": "166 مشروعاً سكنياً"
+      },
+      "trust": {
+        "records": 166,
+        "official_gov": 0,
+        "official_site": 149,
+        "secondary": 17,
+        "indicative": 0,
+        "pct_official_gov": 0.0,
+        "pct_official_or_primary": 89.8,
+        "pct_checked_90d": 100.0,
+        "median_age_days": 0,
+        "checked_date": "2026-12-27"
       }
     },
     {
@@ -265,6 +325,18 @@
         "count": 47,
         "card_label_en": "UAE free zones",
         "card_label_ar": "منطقة حرة"
+      },
+      "trust": {
+        "records": 47,
+        "official_gov": 30,
+        "official_site": 17,
+        "secondary": 0,
+        "indicative": 0,
+        "pct_official_gov": 63.8,
+        "pct_official_or_primary": 100.0,
+        "pct_checked_90d": 100.0,
+        "median_age_days": 0,
+        "checked_date": "2026-12-27"
       }
     },
     {
@@ -294,6 +366,18 @@
         "card_label_ar": "جهة فاخرة (85 مزوّداً + 6 جهات رسمية)",
         "tooltip_en": "91 luxury & private entries (85 providers + 6 authorities)",
         "tooltip_ar": "91 جهة فاخرة (85 مزوّداً + 6 جهات رسمية)"
+      },
+      "trust": {
+        "records": 91,
+        "official_gov": 4,
+        "official_site": 87,
+        "secondary": 0,
+        "indicative": 0,
+        "pct_official_gov": 4.4,
+        "pct_official_or_primary": 100.0,
+        "pct_checked_90d": 100.0,
+        "median_age_days": 0,
+        "checked_date": "2026-12-27"
       }
     },
     {
@@ -564,6 +648,97 @@
       "count": 16,
       "card_label_en": "practical guides",
       "card_label_ar": "دليلاً عملياً"
+    }
+  },
+  "trust_scores": {
+    "measured_date": "2026-12-27",
+    "sla_days": 90,
+    "confidence_rule": "Official = government/regulator domain (.gov.ae, khda.gov.ae, dha.gov.ae, dmcc.ae, etc.); Official site = primary entity/developer/brand website; Secondary = reputable press or Wikipedia reference; Indicative = self-reported/unconfirmed.",
+    "sites": {
+      "internationalschools": {
+        "records": 654,
+        "official_gov": 356,
+        "official_site": 298,
+        "secondary": 0,
+        "indicative": 0,
+        "pct_official_gov": 54.4,
+        "pct_official_or_primary": 100.0,
+        "pct_checked_90d": 100.0,
+        "median_age_days": 0,
+        "checked_date": "2026-12-27"
+      },
+      "gulfproperty": {
+        "records": 166,
+        "official_gov": 0,
+        "official_site": 149,
+        "secondary": 17,
+        "indicative": 0,
+        "pct_official_gov": 0.0,
+        "pct_official_or_primary": 89.8,
+        "pct_checked_90d": 100.0,
+        "median_age_days": 0,
+        "checked_date": "2026-12-27"
+      },
+      "uaefz": {
+        "records": 47,
+        "official_gov": 30,
+        "official_site": 17,
+        "secondary": 0,
+        "indicative": 0,
+        "pct_official_gov": 63.8,
+        "pct_official_or_primary": 100.0,
+        "pct_checked_90d": 100.0,
+        "median_age_days": 0,
+        "checked_date": "2026-12-27"
+      },
+      "finedining": {
+        "records": 288,
+        "official_gov": 0,
+        "official_site": 288,
+        "secondary": 0,
+        "indicative": 0,
+        "pct_official_gov": 0.0,
+        "pct_official_or_primary": 100.0,
+        "pct_checked_90d": 100.0,
+        "median_age_days": 0,
+        "checked_date": "2026-12-27"
+      },
+      "antiaging": {
+        "records": 194,
+        "official_gov": 0,
+        "official_site": 194,
+        "secondary": 0,
+        "indicative": 0,
+        "pct_official_gov": 0.0,
+        "pct_official_or_primary": 100.0,
+        "pct_checked_90d": 100.0,
+        "median_age_days": 0,
+        "checked_date": "2026-12-27"
+      },
+      "surgeons": {
+        "records": 182,
+        "official_gov": 83,
+        "official_site": 99,
+        "secondary": 0,
+        "indicative": 0,
+        "pct_official_gov": 45.6,
+        "pct_official_or_primary": 100.0,
+        "pct_checked_90d": 100.0,
+        "median_age_days": 0,
+        "checked_date": "2026-12-27"
+      },
+      "elites": {
+        "records": 91,
+        "official_gov": 4,
+        "official_site": 87,
+        "secondary": 0,
+        "indicative": 0,
+        "pct_official_gov": 4.4,
+        "pct_official_or_primary": 100.0,
+        "pct_checked_90d": 100.0,
+        "median_age_days": 0,
+        "checked_date": "2026-12-27"
+      }
     }
   }
 }

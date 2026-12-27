@@ -1,0 +1,2247 @@
+{
+  "measured_date": "2026-12-27",
+  "measured_date_human": "27 December 2026",
+  "countries_count": 12,
+  "topics_count": 17,
+  "topics": [
+    {
+      "slug": "local-heritage",
+      "name_en": "Local Heritage & Culture",
+      "name_ar": "التراث والثقافة"
+    },
+    {
+      "slug": "international-schools",
+      "name_en": "International Schools",
+      "name_ar": "المدارس الدولية"
+    },
+    {
+      "slug": "property-communities",
+      "name_en": "Property & Communities",
+      "name_ar": "العقارات والمجتمعات"
+    },
+    {
+      "slug": "fine-dining",
+      "name_en": "Fine Dining",
+      "name_ar": "المطاعم الفاخرة"
+    },
+    {
+      "slug": "free-zones",
+      "name_en": "Free Zones & Business Setup",
+      "name_ar": "المناطق الحرة وتأسيس الشركات"
+    },
+    {
+      "slug": "anti-aging-clinics",
+      "name_en": "Aesthetic & Longevity Clinics",
+      "name_ar": "عيادات التجميل وإطالة العمر"
+    },
+    {
+      "slug": "surgeons-healthcare",
+      "name_en": "Surgeons & Healthcare",
+      "name_ar": "الجرّاحون والرعاية الصحية"
+    },
+    {
+      "slug": "old-money-style",
+      "name_en": "Heritage & Quiet Luxury Style",
+      "name_ar": "أناقة الفخامة الهادئة"
+    },
+    {
+      "slug": "luxury-private-services",
+      "name_en": "Luxury & Private Services",
+      "name_ar": "الخدمات الخاصة والفاخرة"
+    },
+    {
+      "slug": "city-neighborhoods",
+      "name_en": "City Neighbourhoods",
+      "name_ar": "أحياء المدن"
+    },
+    {
+      "slug": "boutiques-shopping",
+      "name_en": "Boutiques & Shopping",
+      "name_ar": "المتاجر والتسوق"
+    },
+    {
+      "slug": "city-guidelines",
+      "name_en": "Practical City Guidelines",
+      "name_ar": "الإرشادات العملية"
+    },
+    {
+      "slug": "robotics",
+      "name_en": "Robotics",
+      "name_ar": "الروبوتات"
+    },
+    {
+      "slug": "embodied-ai",
+      "name_en": "Embodied AI & Humanoids",
+      "name_ar": "الذكاء المتجسّد والروبوتات البشرية"
+    },
+    {
+      "slug": "lab-grown-diamonds",
+      "name_en": "Lab-Grown Diamonds",
+      "name_ar": "الألماس المصنّع مخبرياً"
+    },
+    {
+      "slug": "ai-ecosystem",
+      "name_en": "AI Ecosystem",
+      "name_ar": "منظومة الذكاء الاصطناعي"
+    },
+    {
+      "slug": "camel-racing",
+      "name_en": "Camel Racing",
+      "name_ar": "سباقات الهجن"
+    }
+  ],
+  "countries": [
+    {
+      "slug": "uae",
+      "name_en": "United Arab Emirates",
+      "name_ar": "الإمارات العربية المتحدة",
+      "url": "https://middleeastagent.com/uae.html",
+      "updated": "2026-12-27",
+      "topics": {
+        "local-heritage": {
+          "status": "live",
+          "records": 15,
+          "url": "https://dubaiite.com/",
+          "summary_en": "Flagship UAE & Dubai data guide, demographics, heritage & 2040 vision.",
+          "summary_ar": "دليل الإمارات ودبي الشامل للبيانات والتراث ورؤية 2040.",
+          "facts_en": [
+            "Flagship UAE & Dubai data guide, demographics, heritage & 2040 vision."
+          ]
+        },
+        "international-schools": {
+          "status": "live",
+          "records": 654,
+          "url": "https://internationalschools.ae/",
+          "summary_en": "654 private schools (544 international); KHDA/ADEK/SPEA ratings (33 Outstanding, 113 Very Good).",
+          "summary_ar": "654 مدرسة خاصة (544 دولية) مع تقييمات KHDA وADEK وSPEA.",
+          "facts_en": [
+            "654 private schools (544 international); KHDA/ADEK/SPEA ratings (33 Outstanding, 113 Very Good)."
+          ]
+        },
+        "property-communities": {
+          "status": "live",
+          "records": 166,
+          "url": "https://gulfproperty.ae/",
+          "summary_en": "166 residential developments across the UAE & Gulf (off-plan & completed).",
+          "summary_ar": "166 مشروعاً سكنياً في الإمارات والخليج.",
+          "facts_en": [
+            "166 residential developments across the UAE & Gulf (off-plan & completed)."
+          ]
+        },
+        "fine-dining": {
+          "status": "live",
+          "records": 288,
+          "url": "https://finedining.ae/",
+          "summary_en": "288 dining venues across UAE; MICHELIN Dubai & Abu Dhabi coverage.",
+          "summary_ar": "288 وجهة طعام في الإمارات مع تغطية دليل ميشلان.",
+          "facts_en": [
+            "288 dining venues across UAE; MICHELIN Dubai & Abu Dhabi coverage."
+          ]
+        },
+        "free-zones": {
+          "status": "live",
+          "records": 47,
+          "url": "https://uaefz.ae/",
+          "summary_en": "47 UAE free zones across 7 emirates with published entry costs, visas & authorities.",
+          "summary_ar": "47 منطقة حرة في الإمارات السبع مع التكاليف والتأشيرات.",
+          "facts_en": [
+            "47 UAE free zones across 7 emirates with published entry costs, visas & authorities."
+          ]
+        },
+        "anti-aging-clinics": {
+          "status": "live",
+          "records": 194,
+          "url": "https://antiaging.ae/",
+          "summary_en": "194 licensed aesthetic & longevity facilities across DHA, DoH, SHA, MOHAP (19 JCI).",
+          "summary_ar": "194 منشأة مرخّصة للتجميل وإطالة العمر.",
+          "facts_en": [
+            "194 licensed aesthetic & longevity facilities across DHA, DoH, SHA, MOHAP (19 JCI)."
+          ]
+        },
+        "surgeons-healthcare": {
+          "status": "live",
+          "records": 182,
+          "url": "https://surgeons.ae/",
+          "summary_en": "182 UAE healthcare facilities; named Dubai/DHA specialist surgeons.",
+          "summary_ar": "182 منشأة صحية في الإمارات مع ملفات جرّاحين في دبي.",
+          "facts_en": [
+            "182 UAE healthcare facilities; named Dubai/DHA specialist surgeons."
+          ]
+        },
+        "old-money-style": {
+          "status": "live",
+          "records": 12,
+          "url": "https://oldmoney.ae/",
+          "summary_en": "11 style guides + FAQ for Gulf climate & quiet luxury.",
+          "summary_ar": "11 دليل أناقة وأسئلة شائعة لأجواء الخليج.",
+          "facts_en": [
+            "11 style guides + FAQ for Gulf climate & quiet luxury."
+          ]
+        },
+        "luxury-private-services": {
+          "status": "live",
+          "records": 91,
+          "url": "https://elites.ae/",
+          "summary_en": "91 entries across 15 categories (85 private providers + 6 official authorities).",
+          "summary_ar": "91 جهة في 15 فئة (85 مزوّداً خاصاً + 6 جهات رسمية).",
+          "facts_en": [
+            "91 entries across 15 categories (85 private providers + 6 official authorities)."
+          ]
+        },
+        "city-neighborhoods": {
+          "status": "live",
+          "records": 18,
+          "url": "https://dubaimesh.com/",
+          "summary_en": "18 Dubai neighbourhoods mapped with live indicators.",
+          "summary_ar": "18 حياً في دبي مع مؤشرات منظّمة.",
+          "facts_en": [
+            "18 Dubai neighbourhoods mapped with live indicators."
+          ]
+        },
+        "boutiques-shopping": {
+          "status": "live",
+          "records": 139,
+          "url": "https://dubaiboutiques.com/",
+          "summary_en": "139 curated Dubai boutiques across 5 categories.",
+          "summary_ar": "139 متجراً منتقى في دبي عبر 5 فئات.",
+          "facts_en": [
+            "139 curated Dubai boutiques across 5 categories."
+          ]
+        },
+        "city-guidelines": {
+          "status": "live",
+          "records": 16,
+          "url": "https://dubaiguidelines.com/",
+          "summary_en": "16 practical Dubai guides (Ejari, driving, dress code, visas, alcohol).",
+          "summary_ar": "16 دليلاً عملياً لقواعد الحياة والعمل في دبي.",
+          "facts_en": [
+            "16 practical Dubai guides (Ejari, driving, dress code, visas, alcohol)."
+          ]
+        },
+        "robotics": {
+          "status": "live",
+          "records": 15,
+          "url": "https://robos.ae/",
+          "summary_en": "15 industrial, autonomous & service robotics firms in the UAE.",
+          "summary_ar": "15 شركة روبوتات صناعية وذاتية في الإمارات.",
+          "facts_en": [
+            "15 industrial, autonomous & service robotics firms in the UAE."
+          ]
+        },
+        "embodied-ai": {
+          "status": "live",
+          "records": 13,
+          "url": "https://embodied.ae/",
+          "summary_en": "13 embodied AI & humanoid robotics initiatives in the UAE.",
+          "summary_ar": "13 مبادرة وشركة في الذكاء المتجسّد بالإمارات.",
+          "facts_en": [
+            "13 embodied AI & humanoid robotics initiatives in the UAE."
+          ]
+        },
+        "lab-grown-diamonds": {
+          "status": "live",
+          "records": 10,
+          "url": "https://synth.ae/",
+          "summary_en": "10 UAE lab-grown diamond jewellers with IGI/GIA notes.",
+          "summary_ar": "10 متاجر ألماس مصنّع مخبرياً في الإمارات.",
+          "facts_en": [
+            "10 UAE lab-grown diamond jewellers with IGI/GIA notes."
+          ]
+        },
+        "ai-ecosystem": {
+          "status": "live",
+          "records": 12,
+          "url": "https://ai1.ae/",
+          "summary_en": "12 UAE AI entities (G42 group, TII, MBZUAI, Derq, etc.).",
+          "summary_ar": "12 كياناً للذكاء الاصطناعي في الإمارات.",
+          "facts_en": [
+            "12 UAE AI entities (G42 group, TII, MBZUAI, Derq, etc.)."
+          ]
+        },
+        "camel-racing": {
+          "status": "live",
+          "records": 8,
+          "url": "https://arabcamelracing.com/",
+          "summary_en": "Camel racing tracks across 8 countries; UAE/Saudi/Qatar festival calendars.",
+          "summary_ar": "مضامير سباقات الهجن في 8 دول وجداول المهرجانات.",
+          "facts_en": [
+            "Camel racing tracks across 8 countries; UAE/Saudi/Qatar festival calendars."
+          ]
+        }
+      }
+    },
+    {
+      "slug": "bahrain",
+      "name_en": "Bahrain",
+      "name_ar": "Bahrain",
+      "url": "https://middleeastagent.com/bahrain.html",
+      "updated": "2026-12-26",
+      "topics": {
+        "local-heritage": {
+          "status": "live",
+          "records": 8,
+          "url": "https://middleeastagent.com/bahrain/local-heritage.html",
+          "summary_en": "8 heritage sites & museums · 3 UNESCO sites & Pearling Path",
+          "summary_ar": "8 مواقع تراثية ومتاحف · 3 مواقع لليونسكو ومسار اللؤلؤ",
+          "facts_en": [
+            "{'title': 'Three UNESCO World Heritage Sites', 'text': \"Qal'at al-Bahrain (2005), Pearling Path (2012), and Dilmun Burial Mounds (2019) are all inscribed on UNESCO's World Heritage",
+            "{'title': 'BACA Governance', 'text': 'The Bahrain Authority for Culture and Antiquities (culture.gov.bh) manages museums, archaeological digs, and the annual Spring of Culture fest"
+          ]
+        },
+        "international-schools": {
+          "status": "live",
+          "records": 7,
+          "url": "https://middleeastagent.com/bahrain/international-schools.html",
+          "summary_en": "7 BQA-reviewed schools · St Christopher's, BSB, IKNS & Bayan",
+          "summary_ar": "7 مدارس مراجعة من BQA · سانت كريستوفر والبريطانية وابن خلدون",
+          "facts_en": [
+            "{'title': 'Public BQA Inspection Reports', 'text': \"The Education & Training Quality Authority (bqa.gov.bh) publishes independent quality reviews for Bahrain's private and internat",
+            "{'title': 'MOE Licensing', 'text': 'All private schools are licensed by the Ministry of Education (moe.gov.bh), which also regulates tuition adjustments.'}"
+          ]
+        },
+        "property-communities": {
+          "status": "live",
+          "records": 7,
+          "url": "https://middleeastagent.com/bahrain/property-communities.html",
+          "summary_en": "7 RERA-regulated freehold zones · Amwaj, Reef & Bahrain Bay",
+          "summary_ar": "7 مناطق تملك حر منظمة من RERA · أمواج والريف وخليج البحرين",
+          "facts_en": [
+            "{'title': 'Golden Residency Visa (Property Route)', 'text': 'Foreign nationals owning one or more properties in Bahrain with a combined value of BHD 200,000+ may apply for the rene",
+            "{'title': 'RERA Bahrain Oversight', 'text': \"RERA (rera.gov.bh) maintains public registries of licensed developers, real-estate brokers, and approved owners' associations.\"}",
+            "{'title': 'Title Registration Fee', 'text': 'Property transfers are registered with the Survey and Land Registration Bureau (SLRB) with a standard 2% registration fee (reduced to 1"
+          ]
+        },
+        "fine-dining": {
+          "status": "live",
+          "records": 7,
+          "url": "https://middleeastagent.com/bahrain/fine-dining.html",
+          "summary_en": "7 acclaimed venues · Fusions by Tala (MENA 50 Best #6) & CUT",
+          "summary_ar": "7 مطاعم بارزة · فيوجنز باي تالا (المرتبة 6 في MENA 50 Best)",
+          "facts_en": [
+            "{'title': \"MENA's 50 Best Recognition\", 'text': \"Fusions by Tala was ranked No. 6 in MENA's 50 Best Restaurants 2025, making Bahrain one of the region's most celebrated culinary ca",
+            "{'title': 'Adliya Block 338', 'text': \"Block 338 in Adliya is Manama's walkable fine-dining and art-gallery district, especially lively on Thursday and Friday evenings.\"}"
+          ]
+        },
+        "free-zones": {
+          "status": "live",
+          "records": 6,
+          "url": "https://middleeastagent.com/bahrain/free-zones.html",
+          "summary_en": "6 zones & business bodies · Sijilat, EDB, CBB, BIIP & BLZ",
+          "summary_ar": "6 مناطق وهيئات أعمال · سجلات وEDB والمركزي وBIIP وBLZ",
+          "facts_en": [
+            "{'title': 'US–Bahrain Free Trade Agreement (FTA)', 'text': 'Bahrain is one of only two GCC states (alongside Oman) with a bilateral Free Trade Agreement with the United States, ena",
+            "{'title': 'Direct Causeway to Eastern Saudi Arabia', 'text': \"The 25 km King Fahd Causeway links Bahrain directly to Saudi Arabia's Eastern Province, making Bahrain a strategic log",
+            "{'title': 'VAT & Pillar Two DMTT', 'text': 'Standard VAT is 10% (administered by NBR — nbr.gov.bh); 15% Domestic Minimum Top-Up Tax applies only to large MNE groups exceeding EUR 7"
+          ]
+        },
+        "anti-aging-clinics": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/bahrain/anti-aging-clinics.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "surgeons-healthcare": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/bahrain/surgeons-healthcare.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "old-money-style": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/bahrain/old-money-style.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "luxury-private-services": {
+          "status": "live",
+          "records": 7,
+          "url": "https://middleeastagent.com/bahrain/luxury-private-services.html",
+          "summary_en": "7 verified resorts, private banks & private aviation",
+          "summary_ar": "7 منتجعات ومصارف خاصة وطيران تنفيذي موثّقة",
+          "facts_en": [
+            "{'title': 'Formula 1 Paddock Hospitality', 'text': 'Each spring, the Formula 1 Bahrain Grand Prix at Bahrain International Circuit (Sakhir) drives peak private-jet, superyacht, and",
+            "{'title': 'CBB Financial Regulation', 'text': 'All private banks and investment advisors in Bahrain are licensed and supervised by the Central Bank of Bahrain (cbb.gov.bh).'}"
+          ]
+        },
+        "city-neighborhoods": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/bahrain/city-neighborhoods.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "boutiques-shopping": {
+          "status": "live",
+          "records": 6,
+          "url": "https://middleeastagent.com/bahrain/boutiques-shopping.html",
+          "summary_en": "6 luxury malls & souqs · Marassi Galleria, Moda Mall & The Avenues",
+          "summary_ar": "6 مجمعات فاخرة وأسواق · مراسي جاليريا ومودا مول والأفنيوز",
+          "facts_en": [
+            "{'title': 'VAT (10%) & Tourist Refunds', 'text': 'Bahrain applies 10% standard VAT; check National Bureau for Revenue (nbr.gov.bh) for current tourist VAT refund procedures at Bahr",
+            "{'title': 'Natural Pearl Guarantee', 'text': 'Ask for a DANAT certificate when purchasing natural Bahraini pearls in Manama Souq or Jewellery Arabia.'}"
+          ]
+        },
+        "city-guidelines": {
+          "status": "live",
+          "records": 7,
+          "url": "https://middleeastagent.com/bahrain/city-guidelines.html",
+          "summary_en": "7 essential rules · Dress, licensed venues, privacy & 999",
+          "summary_ar": "7 قواعد أساسية · اللباس والخصوصية و999",
+          "facts_en": [
+            "{'title': 'Bahraini Dinar & Saudi Riyal', 'text': 'The Bahraini dinar is pegged to the US dollar (1 BHD ≈ USD 2.65), and many retail venues accept Saudi riyals seamlessly due to Ki",
+            "{'title': 'eVisa Access', 'text': \"Eligible visitors can apply online via Bahrain's official eVisa portal (evisa.gov.bh) prior to arrival.\"}"
+          ]
+        },
+        "robotics": {
+          "status": "live",
+          "records": 5,
+          "url": "https://middleeastagent.com/bahrain/robotics.html",
+          "summary_en": "5 verified academic & STEM hubs · UoB, Bahrain Polytechnic & Tamkeen",
+          "summary_ar": "5 مراكز أكاديمية وتقنية موثّقة · جامعة البحرين والبوليتكنك وتمكين",
+          "facts_en": [
+            "{'title': 'Focus on Talent & Industrial Automation', 'text': 'Bahrain focuses on training mechatronics engineers and deploying industrial automation in aluminium smelting, logistic"
+          ]
+        },
+        "embodied-ai": {
+          "status": "live",
+          "records": 3,
+          "url": "https://middleeastagent.com/bahrain/embodied-ai.html",
+          "summary_en": "Context guide · Cloud-first & fintech AI hub, no local humanoid OEMs",
+          "summary_ar": "دليل سياقي · تركيز على السحابة والتقنية المالية دون تصنيع محلي للروبوتات البشرية",
+          "facts_en": [
+            "{'title': 'Software & Cloud First', 'text': \"Bahrain's comparative advantage in AI is regulatory agility, open banking, and low-latency AWS cloud compute rather than robotics hardw"
+          ]
+        },
+        "lab-grown-diamonds": {
+          "status": "live",
+          "records": 3,
+          "url": "https://middleeastagent.com/bahrain/lab-grown-diamonds.html",
+          "summary_en": "Context guide · Natural-pearl capital, DANAT lab & Decree 10/1990",
+          "summary_ar": "دليل سياقي · عاصمة اللؤلؤ الطبيعي ومعهد دانات",
+          "facts_en": [
+            "{'title': 'Cultured Pearl Ban (Decree No. 10/1990)', 'text': 'Bahrain prohibits the commercial trade and import of cultured pearls; every pearl sold legally in Bahrain must be natu",
+            "{'title': 'Independent Diamond Screening at DANAT', 'text': 'Buyers in Bahrain can submit loose or mounted diamonds to DANAT in Manama to verify natural vs. lab-grown origin.'}"
+          ]
+        },
+        "ai-ecosystem": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/bahrain/ai-ecosystem.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "camel-racing": {
+          "status": "live",
+          "records": 3,
+          "url": "https://middleeastagent.com/bahrain/camel-racing.html",
+          "summary_en": "Context guide · Royal Camel Farm & Gulf heritage (horse racing leads)",
+          "summary_ar": "دليل سياقي · مزرعة الجمال الملكية وتفوّق سباقات الخيل في البحرين",
+          "facts_en": [
+            "{'title': 'Why Horse Racing Leads in Bahrain', 'text': \"Bahrain's compact island geography naturally favoured thoroughbred and Arabian horse breeding and endurance riding over mult",
+            "{'title': 'Regional Camel Racing Access', 'text': \"Visitors in Bahrain wishing to attend major camel racing can easily travel across the King Fahd Causeway to Saudi Arabia's Easter"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "egypt",
+      "name_en": "Egypt",
+      "name_ar": "Egypt",
+      "url": "https://middleeastagent.com/egypt.html",
+      "updated": "2026-12-26",
+      "topics": {
+        "local-heritage": {
+          "status": "live",
+          "records": 10,
+          "url": "https://middleeastagent.com/egypt/local-heritage.html",
+          "summary_en": "10 heritage sites & museums · 7 UNESCO sites, Grand Egyptian Museum & Bibliotheca Alexandrina",
+          "summary_ar": "10 مواقع تراثية ومتاحف · 7 مواقع لليونسكو، المتحف المصري الكبير ومكتبة الإسكندرية",
+          "facts_en": [
+            "{'title': 'Seven UNESCO World Heritage Sites', 'text': 'Egypt has 6 cultural properties and 1 natural property (Wadi Al-Hitan) inscribed on the UNESCO World Heritage List.'}",
+            "{'title': 'Official Ticketing', 'text': 'Online admission tickets for major archaeological sites and museums are sold via the Ministry of Tourism and Antiquities portal egymonument"
+          ]
+        },
+        "international-schools": {
+          "status": "live",
+          "records": 8,
+          "url": "https://middleeastagent.com/egypt/international-schools.html",
+          "summary_en": "8 accredited international schools · IB, American, British, French & German tracks",
+          "summary_ar": "8 مدارس دولية معتمدة · مناهج البكالوريا الدولية والأمريكية والبريطانية والفرنسية والألمانية",
+          "facts_en": [
+            "{'title': 'Regulatory Oversight', 'text': 'All international schools in Egypt require licensing from the Ministry of Education and Technical Education; Egyptian nationals must also",
+            "{'title': 'Admissions Cycle', 'text': 'Non-profit flagship campuses such as CAC, BISC, and LFC open admissions windows between October and March for the September academic year.'}"
+          ]
+        },
+        "property-communities": {
+          "status": "live",
+          "records": 8,
+          "url": "https://middleeastagent.com/egypt/property-communities.html",
+          "summary_en": "8 major urban communities & developers · New Cairo, Sheikh Zayed, New Alamein & El Gouna",
+          "summary_ar": "8 مجتمعات عمرانية ومطورون رئيسيون · القاهرة الجديدة والشيخ زايد والعلمين الجديدة والجونة",
+          "facts_en": [
+            "{'title': 'Foreign Ownership Framework', 'text': 'Under Law No. 230 of 1996 and subsequent amendments, foreign individuals may acquire residential property in Egypt subject to nota",
+            "{'title': 'Residency by Property Investment', 'text': 'Egyptian ministerial decrees provide renewable residency tiers linked to verified real estate purchases transferred in foreig"
+          ]
+        },
+        "fine-dining": {
+          "status": "live",
+          "records": 7,
+          "url": "https://middleeastagent.com/egypt/fine-dining.html",
+          "summary_en": "7 acclaimed restaurants · Khufu's (#1 MENA's 50 Best 2026) plus 4 more 2026 winners",
+          "summary_ar": "7 مطاعم بارزة · مطعم خفرع/خوفو (الأول في قائمة 50 أفضل مطعم بالشرق الأوسط 2026)",
+          "facts_en": [
+            "{'title': \"MENA's 50 Best 2026 Milestone\", 'text': \"Five Egyptian restaurants appeared on the 2026 MENA's 50 Best Restaurants list, led by Khufu's at No. 1.\"}",
+            "{'title': 'MICHELIN Status', 'text': \"The MICHELIN Guide does not currently publish an Egypt edition; MENA's 50 Best is the primary international benchmark.\"}"
+          ]
+        },
+        "free-zones": {
+          "status": "live",
+          "records": 7,
+          "url": "https://middleeastagent.com/egypt/free-zones.html",
+          "summary_en": "7 economic & public free zones · GAFI, Suez Canal Economic Zone (SCZONE) & major hubs",
+          "summary_ar": "7 مناطق اقتصادية وحرة عامة · هيئة الاستثمار والمنطقة الاقتصادية لقناة السويس",
+          "facts_en": [
+            "{'title': 'Investment Law No. 72 of 2017', 'text': 'Guarantees 100% foreign ownership across most sectors, profit repatriation, and Golden License fast-track approvals for strategi",
+            "{'title': 'Public Free Zone Expansion', 'text': 'Egypt operates 9 established public free zones under GAFI, with additional public free zones in New Alamein, 10th of Ramadan, New O"
+          ]
+        },
+        "anti-aging-clinics": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/egypt/anti-aging-clinics.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "surgeons-healthcare": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/egypt/surgeons-healthcare.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "old-money-style": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/egypt/old-money-style.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "luxury-private-services": {
+          "status": "live",
+          "records": 7,
+          "url": "https://middleeastagent.com/egypt/luxury-private-services.html",
+          "summary_en": "7 luxury hotels, private aviation & yachting hubs · Four Seasons, St. Regis, El Gouna & CIB Private",
+          "summary_ar": "7 فنادق فاخرة وطيران خاص ومراسٍ · فورسيزونز، سانت ريجيس، الجونة والبنك التجاري الدولي",
+          "facts_en": [
+            "{'title': 'Yacht Tourism Portal', 'text': \"Egypt's Maritime Transport Sector operates an official single-window digital platform for foreign leisure yachts entering Egyptian Red Se",
+            "{'title': 'Banking Regulation', 'text': 'All private banks and wealth managers operate under the supervision of the Central Bank of Egypt (CBE) and the Financial Regulatory Authori"
+          ]
+        },
+        "city-neighborhoods": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/egypt/city-neighborhoods.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "boutiques-shopping": {
+          "status": "live",
+          "records": 7,
+          "url": "https://middleeastagent.com/egypt/boutiques-shopping.html",
+          "summary_en": "7 malls, lifestyle plazas & historic souks · Cairo Festival City, Mall of Egypt, First Mall & Khan el-Khalili",
+          "summary_ar": "7 مراكز تسوق وأسواق تاريخية · كايرو فيستيفال سيتي، مول مصر، فيرست مول وخان الخليلي",
+          "facts_en": [
+            "{'title': 'VAT & Tourist Refund', 'text': 'Egypt applies a standard 14% Value Added Tax (VAT); foreign visitors may claim VAT refunds on eligible purchases over EGP 1,500 at partic",
+            "{'title': 'Trading Hours', 'text': 'Major Cairo malls typically open from 10:00 AM to 10:00 PM or midnight, with extended evening hours on Thursdays, Fridays, and during Ramadan.'}"
+          ]
+        },
+        "city-guidelines": {
+          "status": "live",
+          "records": 6,
+          "url": "https://middleeastagent.com/egypt/city-guidelines.html",
+          "summary_en": "6 official visitor & resident portals · e-Visa, Central Bank, Cairo Metro, NTRA & EgyptAir",
+          "summary_ar": "6 بوابات رسمية للزوار والمقيمين · التأشيرة الإلكترونية، البنك المركزي، مترو القاهرة وتنظيم الاتصالات",
+          "facts_en": [
+            "{'title': 'Working Week & Language', 'text': 'Government offices and banks operate Sunday to Thursday; Friday and Saturday are the weekend. Arabic is the official language, and Eng",
+            "{'title': 'Drone & Photography Rules', 'text': 'Importing or operating civilian drones without prior Ministry of Defence and Civil Aviation authorisation is strictly prohibited und"
+          ]
+        },
+        "robotics": {
+          "status": "live",
+          "records": 6,
+          "url": "https://middleeastagent.com/egypt/robotics.html",
+          "summary_en": "6 university labs & engineering hubs · E-JUST, Nile University, Zewail City, AUC & AASTMT",
+          "summary_ar": "6 مختبرات جامعية ومراكز هندسية · الجامعة المصرية اليابانية، جامعة النيل، مدينة زويل والأمريكية",
+          "facts_en": [
+            "{'title': 'STEM Talent Pool', 'text': 'Egypt graduates tens of thousands of engineering and computer science students annually, supplying both local industrial automation and globa",
+            "{'title': 'Industrial Adoption', 'text': 'Robotics deployment in Egypt is concentrated in automotive assembly, pharmaceuticals, food processing, and Suez Canal port logistics.'}"
+          ]
+        },
+        "embodied-ai": {
+          "status": "live",
+          "records": 3,
+          "url": "https://middleeastagent.com/egypt/embodied-ai.html",
+          "summary_en": "Emerging sector · Automotive ADAS R&D (Valeo Egypt) & university embodied-intelligence labs",
+          "summary_ar": "قطاع ناشئ · مراكز أبحاث القيادة الذاتية (فاليو مصر) ومختبرات الجامعات البحثية",
+          "facts_en": [
+            "{'title': 'Automotive Embedded Software Hub', 'text': \"Under ITIDA's Digital Egypt strategy, Egypt exports automotive embedded software and ADAS engineering services to European, J",
+            "{'title': 'No Commercial Humanoid Makers', 'text': 'As of December 2026, no Egyptian company manufactures commercial humanoid robots; hardware prototypes remain primarily academic."
+          ]
+        },
+        "lab-grown-diamonds": {
+          "status": "live",
+          "records": 3,
+          "url": "https://middleeastagent.com/egypt/lab-grown-diamonds.html",
+          "summary_en": "Nascent niche · Gold & natural diamonds dominate; regulated by Egypt's Assay Authority",
+          "summary_ar": "سوق ناشئ محدود · هيمنة الذهب والألماس الطبيعي تحت رقابة مصلحة الدمغة والموازين",
+          "facts_en": [
+            "{'title': 'Disclosure & Certification', 'text': 'Buyers considering lab-grown diamonds in Egypt should always request an independent GIA or IGI report confirming growth method and ",
+            "{'title': 'Resale Culture', 'text': 'Because Egyptian jewellery buyers heavily favour resale liquidity—especially in 21k gold—lab-grown diamonds currently represent a very small sh"
+          ]
+        },
+        "ai-ecosystem": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/egypt/ai-ecosystem.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "camel-racing": {
+          "status": "live",
+          "records": 4,
+          "url": "https://middleeastagent.com/egypt/camel-racing.html",
+          "summary_en": "4 verified tracks & governing bodies · Sharm El Sheikh International Track & Sinai heritage festivals",
+          "summary_ar": "4 مضامير وهيئات منظمة · مضمار شرم الشيخ الدولي ومهرجانات الهجن في سيناء ومطروح",
+          "facts_en": [
+            "{'title': 'Season & Climate', 'text': 'Major Egyptian camel racing festivals run during the cooler months from October through April, particularly in South Sinai (Sharm El Sheikh) ",
+            "{'title': 'UAE–Egypt Partnership', 'text': \"Joint festivals with the UAE Camel Racing Federation have upgraded Sharm El Sheikh's track facilities, veterinary support, and internati"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "iraq",
+      "name_en": "Iraq",
+      "name_ar": "Iraq",
+      "url": "https://middleeastagent.com/iraq.html",
+      "updated": "2026-12-26",
+      "topics": {
+        "local-heritage": {
+          "status": "live",
+          "records": 8,
+          "url": "https://middleeastagent.com/iraq/local-heritage.html",
+          "summary_en": "8 heritage sites & museums · All 6 UNESCO sites (Babylon, Erbil Citadel, Ahwar, Samarra, Hatra, Ashur) & Iraq Museum",
+          "summary_ar": "8 مواقع تراثية ومتاحف · مواقع اليونسكو الستة (بابل، قلعة أربيل، الأهوار، سامراء، الحضر، آشور) والمتحف العراقي",
+          "facts_en": [
+            "{'title': 'Six UNESCO World Heritage Sites', 'text': 'Iraq has five cultural properties and one mixed cultural-natural property (The Ahwar of Southern Iraq) on the UNESCO World Her"
+          ]
+        },
+        "international-schools": {
+          "status": "live",
+          "records": 5,
+          "url": "https://middleeastagent.com/iraq/international-schools.html",
+          "summary_en": "5 international schools & American-style institutions · SABIS Erbil, BISK, French School Erbil, AUIS & AUIB",
+          "summary_ar": "5 مدارس دولية ومؤسسات تعليمية · الشويفات أربيل، البريطانية الدولية، الفرنسية، والجامعتان الأمريكيتان",
+          "facts_en": [
+            "{'title': 'Accreditation Check', 'text': 'Parents should verify both local Ministry of Education licensing and international examination-board accreditation (Cambridge, IB, College"
+          ]
+        },
+        "property-communities": {
+          "status": "live",
+          "records": 4,
+          "url": "https://middleeastagent.com/iraq/property-communities.html",
+          "summary_en": "4 major residential developments & investment bodies · Bismayah New City, Empire World Erbil, NIC & Basra IC",
+          "summary_ar": "4 مشاريع سكنية وهيئات استثمار · مدينة بسماية، إمباير وورلد أربيل وهيئة الاستثمار الوطنية",
+          "facts_en": [
+            "{'title': 'Ownership Rules', 'text': 'Foreign ownership of real estate in federal Iraq is subject to statutory reciprocity and residency conditions, while the Kurdistan Region appl"
+          ]
+        },
+        "fine-dining": {
+          "status": "live",
+          "records": 3,
+          "url": "https://middleeastagent.com/iraq/fine-dining.html",
+          "summary_en": "Growing hotel & heritage dining · No MICHELIN/50 Best guide yet; flagship hotel tables & Baghdadi Masgouf",
+          "summary_ar": "مشهد ضيافة متنامٍ · دون دليل ميشلان حالياً؛ مطاعم الفنادق الكبرى ومسكوف بغداد التراثي",
+          "facts_en": [
+            "{'title': 'Signature Culinary Heritage', 'text': \"Baghdad's Abu Nuwas Street along the Tigris River remains the historic centre for open-fire Masgouf.\"}"
+          ]
+        },
+        "free-zones": {
+          "status": "live",
+          "records": 4,
+          "url": "https://middleeastagent.com/iraq/free-zones.html",
+          "summary_en": "4 investment & free-zone bodies · NIC Iraq, Khor Al-Zubair Free Zone (Basra), Kurdistan Board of Investment & Ports",
+          "summary_ar": "4 هيئات ومناطق استثمارية · الهيئة الوطنية للاستثمار، المنطقة الحرة بخور الزبير وهيئة استثمار كردستان",
+          "facts_en": [
+            "{'title': 'Investment Law Incentives', 'text': 'Both federal Investment Law No. 13/2006 and KRG Investment Law No. 4/2006 provide multi-year corporate tax exemptions and capital re"
+          ]
+        },
+        "anti-aging-clinics": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/iraq/anti-aging-clinics.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "surgeons-healthcare": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/iraq/surgeons-healthcare.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "old-money-style": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/iraq/old-money-style.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "luxury-private-services": {
+          "status": "live",
+          "records": 4,
+          "url": "https://middleeastagent.com/iraq/luxury-private-services.html",
+          "summary_en": "4 flagship five-star hotels · Erbil Rotana, Divan Erbil, Babylon Rotana Baghdad & Grand Millennium Sulaimani",
+          "summary_ar": "4 فنادق خمس نجوم رائدة · روتانا أربيل، ديفان أربيل، بابل روتانا بغداد وغراند ميلينيوم السليمانية",
+          "facts_en": [
+            "{'title': 'International Airports', 'text': 'Primary international gateways are Baghdad (BGW), Erbil (EBL), Basra (BSR), Najaf (NJF), and Sulaymaniyah (ISU).'}"
+          ]
+        },
+        "city-neighborhoods": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/iraq/city-neighborhoods.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "boutiques-shopping": {
+          "status": "live",
+          "records": 4,
+          "url": "https://middleeastagent.com/iraq/boutiques-shopping.html",
+          "summary_en": "4 major malls & historic bazaars · Family Mall Erbil, Baghdad Mall, Mansour Mall & Qaysari Bazaar",
+          "summary_ar": "4 مراكز تسوق وأسواق تراثية · فاميلي مول أربيل، بغداد مول، المنصور مول وسوق القيصرية",
+          "facts_en": [
+            "{'title': 'Currency & Payments', 'text': 'Cash in Iraqi Dinars (IQD) remains dominant for everyday retail and bazaars, though cards are accepted at international hotels and larger "
+          ]
+        },
+        "city-guidelines": {
+          "status": "live",
+          "records": 5,
+          "url": "https://middleeastagent.com/iraq/city-guidelines.html",
+          "summary_en": "5 official visitor & currency portals · Iraq e-Visa (evisa.iq), KRG e-Visa, Central Bank of Iraq & Iraqi Airways",
+          "summary_ar": "5 بوابات رسمية للزوار والعملة · التأشيرة الإلكترونية للعراق وإقليم كردستان والبنك المركزي العراقي",
+          "facts_en": [
+            "{'title': 'Separate Visa Note', 'text': 'A Kurdistan Region e-Visa (visit.gov.krd) covers travel within the Kurdistan Region only; travel to federal Iraq (Baghdad, Babylon, Basra, "
+          ]
+        },
+        "robotics": {
+          "status": "live",
+          "records": 4,
+          "url": "https://middleeastagent.com/iraq/robotics.html",
+          "summary_en": "4 engineering universities · University of Baghdad, University of Technology Iraq, AUIS & UKH Erbil",
+          "summary_ar": "4 جامعات هندسية · جامعة بغداد، الجامعة التكنولوجية، الأمريكية بالسليمانية وجامعة كردستان أربيل",
+          "facts_en": [
+            "{'title': 'Academic Base', 'text': \"Iraq's robotics activity is centred in university mechatronics departments and youth STEM clubs in Baghdad, Erbil, and Basra.\"}"
+          ]
+        },
+        "embodied-ai": {
+          "status": "status_tracker",
+          "records": 1,
+          "url": "https://middleeastagent.com/iraq/embodied-ai.html",
+          "summary_en": "Academic stage only · No commercial humanoid or embodied-AI manufacturing in Iraq",
+          "summary_ar": "مرحلة أكاديمية فقط · لا يوجد تصنيع تجاري للروبوتات البشرية في العراق حالياً",
+          "facts_en": [
+            "{'title': 'Current Stage', 'text': 'Commercial deployment of physical AI systems in Iraq remains limited primarily to industrial telemetry in energy and port operations.'}"
+          ]
+        },
+        "lab-grown-diamonds": {
+          "status": "stub",
+          "records": 1,
+          "url": "https://middleeastagent.com/iraq/lab-grown-diamonds.html",
+          "summary_en": "Minimal retail presence · 21k gold dominates Iraq's jewellery market under COSQC hallmarking",
+          "summary_ar": "حضور محدود جداً · يهيمن الذهب عيار 21 على سوق المجوهرات تحت إشراف الجهاز المركزي للتقييس",
+          "facts_en": [
+            "{'title': 'Gold Preference', 'text': 'Iraqi households overwhelmingly treat 21k gold jewellery as a liquid store of value rather than opting for synthetic gemstones.'}"
+          ]
+        },
+        "ai-ecosystem": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/iraq/ai-ecosystem.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "camel-racing": {
+          "status": "stub",
+          "records": 1,
+          "url": "https://middleeastagent.com/iraq/camel-racing.html",
+          "summary_en": "Traditional desert heritage only · Informal Bedouin festivals in Muthanna & Anbar; no international stadium circuit",
+          "summary_ar": "تراث بدوي تقليدي · فعاليات محلية محدودة في المثنى والأنبار دون مضامير دولية دائمة",
+          "facts_en": [
+            "{'title': 'Regional Racing Hubs', 'text': 'Organised international Arab camel racing is centred in the UAE, Qatar, Saudi Arabia, Kuwait, Oman, Jordan (Wadi Rum), and Egypt (Sharm E"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "jordan",
+      "name_en": "Jordan",
+      "name_ar": "Jordan",
+      "url": "https://middleeastagent.com/jordan.html",
+      "updated": "2026-12-26",
+      "topics": {
+        "local-heritage": {
+          "status": "live",
+          "records": 9,
+          "url": "https://middleeastagent.com/jordan/local-heritage.html",
+          "summary_en": "9 heritage sites & museums · All 7 UNESCO sites including Petra, Wadi Rum & Umm Al-Jimāl",
+          "summary_ar": "9 مواقع تراثية ومتاحف · مواقع اليونسكو السبعة بما فيها البتراء ووادي رم وأم الجمال",
+          "facts_en": [
+            "{'title': 'Seven UNESCO World Heritage Sites', 'text': \"With Umm Al-Jimāl's inscription in July 2024, Jordan has 6 cultural and 1 mixed (Wadi Rum) UNESCO World Heritage Sites.\"}",
+            "{'title': 'Jordan Pass Coverage', 'text': 'The official Jordan Pass bundles entry to Petra, Jerash, Amman Citadel, Wadi Rum, and over 40 sites with a tourist visa-fee waiver for st"
+          ]
+        },
+        "international-schools": {
+          "status": "live",
+          "records": 7,
+          "url": "https://middleeastagent.com/jordan/international-schools.html",
+          "summary_en": "7 accredited international schools · King's Academy, ABS, ACS Amman, IAA, ICS & French Lycée",
+          "summary_ar": "7 مدارس دولية معتمدة · كينغز أكاديمي، البكالوريا عمّان، الأمريكية، الدولية والفرنسية",
+          "facts_en": [
+            "{'title': 'Bilingual Equivalency', 'text': 'Students seeking Jordanian Tawjihi equivalency for local university admission must meet Ministry of Education requirements on Arabic and",
+            "{'title': 'West Amman Cluster', 'text': 'Most international campuses are located in West Amman (Dabouq, Abdoun, Deir Ghbar, Khalda) or along Airport Road and Madaba.'}"
+          ]
+        },
+        "property-communities": {
+          "status": "live",
+          "records": 6,
+          "url": "https://middleeastagent.com/jordan/property-communities.html",
+          "summary_en": "6 master developments & residential districts · Abdali, Ayla Oasis Aqaba, Saraya Aqaba & West Amman",
+          "summary_ar": "6 مشاريع عمرانية وأحياء سكنية رئيسية · العبدلي، أيلة العقبة، سرايا العقبة وغرب عمّان",
+          "facts_en": [
+            "{'title': 'Foreign Ownership & Residency', 'text': \"Under Jordan's Real Estate Property Law (No. 13 of 2019), non-Jordanians may purchase up to two residential apartments without C",
+            "{'title': 'Aqaba Special Regime', 'text': 'Inside the Aqaba Special Economic Zone (ASEZ), special tax and customs incentives apply to both residential and commercial property devel"
+          ]
+        },
+        "fine-dining": {
+          "status": "live",
+          "records": 6,
+          "url": "https://middleeastagent.com/jordan/fine-dining.html",
+          "summary_en": "6 acclaimed Amman restaurants · Shams Al Balad (#26), Alee (#28) & Dara Dining (#30) on MENA's 50 Best 2026",
+          "summary_ar": "6 مطاعم بارزة في عمّان · شمس البلد (#26)، علي (#28) ودارا (#30) في قائمة 50 أفضل مطعم 2026",
+          "facts_en": [
+            "{'title': \"MENA's 50 Best 2026\", 'text': \"Jordan placed three Amman restaurants on the 2026 MENA's 50 Best list (#26 Shams Al Balad, #28 Alee, #30 Dara Dining).\"}",
+            "{'title': 'Dining Districts', 'text': \"Jabal Amman (1st–3rd Circles and Rainbow Street), Jabal Al-Weibdeh, and Abdoun concentrate the majority of Amman's fine-dining venues.\"}"
+          ]
+        },
+        "free-zones": {
+          "status": "live",
+          "records": 6,
+          "url": "https://middleeastagent.com/jordan/free-zones.html",
+          "summary_en": "6 special zones & investment authorities · ASEZA Aqaba, King Hussein Business Park & Jordan Free Zones",
+          "summary_ar": "6 مناطق خاصة وهيئات استثمارية · سلطة العقبة الخاصة، مجمع الملك الحسين للأعمال والمناطق الحرة",
+          "facts_en": [
+            "{'title': 'Free Trade Access', 'text': 'Jordan holds bilateral Free Trade Agreements with the United States, Canada, Singapore, the EU Association Agreement, and GAFTA, enabling ta",
+            "{'title': 'Currency Stability', 'text': 'The Jordanian Dinar (JOD) has been pegged to the US Dollar at approximately 0.709 JOD per USD since 1995, providing predictable cross-borde"
+          ]
+        },
+        "anti-aging-clinics": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/jordan/anti-aging-clinics.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "surgeons-healthcare": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/jordan/surgeons-healthcare.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "old-money-style": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/jordan/old-money-style.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "luxury-private-services": {
+          "status": "live",
+          "records": 6,
+          "url": "https://middleeastagent.com/jordan/luxury-private-services.html",
+          "summary_en": "6 luxury hotels, desert camps & private banking · Four Seasons, St. Regis, Ritz-Carlton, Kempinski Dead Sea & Arab Bank Elite",
+          "summary_ar": "6 فنادق فاخرة ومصرفية خاصة · فورسيزونز، سانت ريجيس، ريتز كارلتون، كمبينسكي البحر الميت والبنك العربي",
+          "facts_en": [
+            "{'title': 'Private Aviation Gateways', 'text': 'Executive aviation operates through Queen Alia International Airport (AMM), Amman Civil Airport / Marka (ADJ), and King Hussein Inte",
+            "{'title': 'Yachting in Aqaba', 'text': 'Ayla Marina and Royal Yacht Club of Jordan in Aqaba provide Red Sea berthing and customs clearance for visiting yachts.'}"
+          ]
+        },
+        "city-neighborhoods": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/jordan/city-neighborhoods.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "boutiques-shopping": {
+          "status": "live",
+          "records": 6,
+          "url": "https://middleeastagent.com/jordan/boutiques-shopping.html",
+          "summary_en": "6 malls, lifestyle promenades & artisan souks · Taj Lifestyle, Abdali Mall, City Mall & Souk JARA",
+          "summary_ar": "6 مراكز تسوق وممرات تجارية · تاج مول، العبدلي مول، سيتي مول وسوق جارا",
+          "facts_en": [
+            "{'title': 'Tax-Free Shopping & Aqaba', 'text': \"Jordan's standard general sales tax is 16%; Aqaba Special Economic Zone applies a lower 7% sales tax and duty-free customs regime on",
+            "{'title': 'Souk JARA', 'text': 'The Jabal Amman Residents Association (JARA) hosts the open-air Souk JARA artisan and antique market on Fridays from May through September.'}"
+          ]
+        },
+        "city-guidelines": {
+          "status": "live",
+          "records": 6,
+          "url": "https://middleeastagent.com/jordan/city-guidelines.html",
+          "summary_en": "6 official visitor & resident portals · Jordan Pass, e-Visa, Central Bank of Jordan, Royal Jordanian & JETT",
+          "summary_ar": "6 بوابات رسمية للزوار والمقيمين · Jordan Pass، التأشيرة، البنك المركزي والملكية الأردنية",
+          "facts_en": [
+            "{'title': 'Working Week & Emergency', 'text': 'The official working week is Sunday to Thursday (Friday–Saturday weekend). Unified emergency number is 911.'}",
+            "{'title': 'Drone Restrictions', 'text': 'Bringing or flying recreational drones in Jordan requires prior written approval from the Civil Aviation Regulatory Commission (CARC); unap"
+          ]
+        },
+        "robotics": {
+          "status": "live",
+          "records": 5,
+          "url": "https://middleeastagent.com/jordan/robotics.html",
+          "summary_en": "5 engineering universities & STEM robotics hubs · PSUT, JUST, University of Jordan, GJU & Jubilee Center",
+          "summary_ar": "5 جامعات هندسية ومراكز روبوتات · جامعة الأميرة سمية، العلوم والتكنولوجيا، الأردنية والألمانية الأردنية",
+          "facts_en": [
+            "{'title': 'Applied Engineering Ties', 'text': \"Jordan's mechatronics programmes—especially GJU's German industrial placement model and PSUT's ICT focus—supply automation engineers ",
+            "{'title': 'Youth Robotics', 'text': 'The Arab Robotics Association, founded in Amman, coordinates annual regional youth robotics championships across Arab states.'}"
+          ]
+        },
+        "embodied-ai": {
+          "status": "status_tracker",
+          "records": 2,
+          "url": "https://middleeastagent.com/jordan/embodied-ai.html",
+          "summary_en": "Nascent academic niche · Software & AI engineering strong; no commercial humanoid manufacturing",
+          "summary_ar": "قطاع بحثي ناشئ · قوة في هندسة البرمجيات دون تصنيع تجاري للروبوتات البشرية",
+          "facts_en": [
+            "{'title': 'Software-First Ecosystem', 'text': \"Amman's tech sector focuses on enterprise software, Arabic AI, gaming, and regional engineering centres rather than physical humanoid"
+          ]
+        },
+        "lab-grown-diamonds": {
+          "status": "stub",
+          "records": 2,
+          "url": "https://middleeastagent.com/jordan/lab-grown-diamonds.html",
+          "summary_en": "Minimal local market · Traditional 21k/18k gold & natural diamonds dominate under JSMO hallmarking",
+          "summary_ar": "سوق محلي محدود جداً · هيمنة الذهب والألماس الطبيعي تحت رقابة المواصفات والمقاييس",
+          "facts_en": [
+            "{'title': 'Verification Advice', 'text': 'Any buyer purchasing a lab-grown diamond in Jordan should require clear written disclosure on the invoice plus an independent GIA grading "
+          ]
+        },
+        "ai-ecosystem": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/jordan/ai-ecosystem.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "camel-racing": {
+          "status": "live",
+          "records": 3,
+          "url": "https://middleeastagent.com/jordan/camel-racing.html",
+          "summary_en": "3 verified venues & heritage festivals · Sheikh Zayed Camel Racing Track at Wadi Disah (Wadi Rum)",
+          "summary_ar": "3 مضامير ومهرجانات موثّقة · مضمار الشيخ زايد لسباقات الهجن في وادي الديسة (وادي رم)",
+          "facts_en": [
+            "{'title': 'Festival Season', 'text': 'Major races in Wadi Disah are held in the cooler autumn and winter months (typically October–March) with multi-kilometre heats across age cate",
+            "{'title': 'Modern Rules', 'text': 'Formal races at the Sheikh Zayed track follow Arab Camel Racing Federation rules, including remote-controlled robot jockeys.'}"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "kuwait",
+      "name_en": "Kuwait",
+      "name_ar": "Kuwait",
+      "url": "https://middleeastagent.com/kuwait.html",
+      "updated": "2026-12-26",
+      "topics": {
+        "local-heritage": {
+          "status": "live",
+          "records": 8,
+          "url": "https://middleeastagent.com/kuwait/local-heritage.html",
+          "summary_en": "8 cultural & heritage landmarks · Sadu House, Souq Al-Mubarakiya & Failaka",
+          "summary_ar": "8 معالم تراثية وثقافية · بيت السدو وسوق المباركية وفيلكا",
+          "facts_en": [
+            "{'title': 'UNESCO Intangible Heritage — Al-Sadu', 'text': \"Traditional Bedouin Al-Sadu weaving was inscribed on UNESCO's Representative List of the Intangible Cultural Heritage of ",
+            "{'title': 'The Diwaniya Institution', 'text': \"Kuwait's diwaniya culture is a protected social tradition where families and civic leaders host open weekly gatherings.\"}",
+            "{'title': 'NCCAL Oversight', 'text': \"The National Council for Culture, Arts and Letters (nccal.gov.kw) manages Kuwait's museums, archaeological sites, and heritage festivals.\"}"
+          ]
+        },
+        "international-schools": {
+          "status": "live",
+          "records": 8,
+          "url": "https://middleeastagent.com/kuwait/international-schools.html",
+          "summary_en": "8 accredited schools · BSK, ASK, AIS, NES & KES",
+          "summary_ar": "8 مدارس دولية معتمدة · BSK وASK وAIS وNES وKES",
+          "facts_en": [
+            "{'title': 'MOE Private Education Oversight', 'text': 'All foreign and international schools in Kuwait are licensed by the Ministry of Education (moe.edu.kw) and subject to regulate",
+            "{'title': 'Arabic & Islamic Studies', 'text': 'Private schools in Kuwait are required to provide Arabic language instruction and Islamic Studies (for Muslim students) in accordance",
+            "{'title': 'BSO Inspection Transparency', 'text': 'Leading British schools in Kuwait (such as NES, BSK, KES, and KNES) publish independent British Schools Overseas (BSO) inspection "
+          ]
+        },
+        "property-communities": {
+          "status": "live",
+          "records": 6,
+          "url": "https://middleeastagent.com/kuwait/property-communities.html",
+          "summary_en": "6 residential areas & legal framework · Law 74/1979 & 7/2025",
+          "summary_ar": "6 مناطق سكنية والإطار القانوني · مرسوم 74/1979 وتعديل 7/2025",
+          "facts_en": [
+            "{'title': 'Decree-Law No. 74/1979 & Law No. 7/2025', 'text': 'Governs non-Kuwaiti real estate ownership; 2025 amendments updated rules around corporate/fund ownership and certain r",
+            "{'title': \"GCC Citizens' Rights\", 'text': 'Citizens of GCC member states enjoy reciprocal rights to own residential property in Kuwait subject to statutory limits.'}",
+            "{'title': 'Expatriate Rental Standards', 'text': \"Standard residential leases in Kuwait run for 1 year, typically paid monthly with 1 month's refundable security deposit.\"}"
+          ]
+        },
+        "fine-dining": {
+          "status": "live",
+          "records": 8,
+          "url": "https://middleeastagent.com/kuwait/fine-dining.html",
+          "summary_en": "8 acclaimed restaurants · Four Seasons, Waldorf & local icons",
+          "summary_ar": "8 مطاعم بارزة · فورسيزونز ووالدورف ومطاعم كويتية رائدة",
+          "facts_en": [
+            "{'title': '100% Alcohol-Free Dining', 'text': 'Alcohol is strictly prohibited everywhere in Kuwait, including five-star hotels; restaurants focus heavily on artisanal mocktails, fr",
+            "{'title': \"Kuwait's Culinary Entrepreneurship\", 'text': 'Many regional GCC restaurant and specialty-coffee brands originated in Kuwait before expanding to Dubai, Riyadh, and London",
+            "{'title': 'Dining Hours', 'text': 'Dinner service peaks late in Kuwait—especially Thursday and Friday nights between 8:30 PM and 11:30 PM.'}"
+          ]
+        },
+        "free-zones": {
+          "status": "live",
+          "records": 5,
+          "url": "https://middleeastagent.com/kuwait/free-zones.html",
+          "summary_en": "5 verified setup routes · KDIPA 100% ownership & MOCI",
+          "summary_ar": "5 مسارات تأسيس موثّقة · هيئة تشجيع الاستثمار المباشر KDIPA",
+          "facts_en": [
+            "{'title': 'Tax Environment', 'text': 'Kuwait levies 0% personal income tax and currently 0% VAT. Non-GCC foreign corporate entities pay a flat 15% corporate income tax on Kuwait-so",
+            "{'title': 'KDIPA One-Stop Shop', 'text': 'KDIPA (kdipa.gov.kw) operates a streamlined One-Stop Shop for licensing international tech, cloud, energy, and healthcare investors.'}",
+            "{'title': 'Shuwaikh Free Trade Zone Note', 'text': 'Prospective foreign investors should check KDIPA rather than relying on older references to the Shuwaikh Free Trade Zone, which "
+          ]
+        },
+        "anti-aging-clinics": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/kuwait/anti-aging-clinics.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "surgeons-healthcare": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/kuwait/surgeons-healthcare.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "old-money-style": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/kuwait/old-money-style.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "luxury-private-services": {
+          "status": "live",
+          "records": 7,
+          "url": "https://middleeastagent.com/kuwait/luxury-private-services.html",
+          "summary_en": "7 verified hotels, private banking & executive aviation",
+          "summary_ar": "7 فنادق ومصارف خاصة وخدمات طيران تنفيذي موثّقة",
+          "facts_en": [
+            "{'title': 'NBK Wealth Global Footprint', 'text': 'NBK Wealth connects Kuwaiti and Gulf private clients with wealth offices across Geneva, London, Paris, Dubai, and Saudi Arabia.'}",
+            "{'title': 'Private Aviation Clearance', 'text': 'Kuwait International Airport (KWI) offers dedicated private-jet FBO facilities separate from commercial terminals.'}",
+            "{'title': 'Yachting & Sea Clubs', 'text': \"Marina Yacht Club (Salmiya) and Sabah Al-Ahmad Sea City (Al-Khiran) anchor Kuwait's private boating community.\"}"
+          ]
+        },
+        "city-neighborhoods": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/kuwait/city-neighborhoods.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "boutiques-shopping": {
+          "status": "live",
+          "records": 7,
+          "url": "https://middleeastagent.com/kuwait/boutiques-shopping.html",
+          "summary_en": "7 luxury malls & souqs · The Avenues Prestige, 360 & Assima",
+          "summary_ar": "7 مجمعات فاخرة وأسواق · برستيج الأفنيوز و360 والعاصمة",
+          "facts_en": [
+            "{'title': '0% VAT Shopping', 'text': 'Kuwait currently does not levy Value Added Tax (VAT) on retail goods.'}",
+            "{'title': 'Strong Currency', 'text': 'The Kuwaiti dinar (KWD) is the highest-valued currency unit in the world (~USD 3.25 per KWD 1), and KNET/card payments are universal.'}",
+            "{'title': 'MOCI Consumer Protection', 'text': 'Commercial pricing, authenticity, and warranties are overseen by the Ministry of Commerce and Industry (hotline 135).'}"
+          ]
+        },
+        "city-guidelines": {
+          "status": "live",
+          "records": 7,
+          "url": "https://middleeastagent.com/kuwait/city-guidelines.html",
+          "summary_en": "7 essential rules · Alcohol ban, dress, privacy & 112",
+          "summary_ar": "7 قواعد أساسية · حظر الكحول واللباس والخصوصية و112",
+          "facts_en": [
+            "{'title': 'Strict Customs Screening', 'text': 'Luggage at Kuwait International Airport is thoroughly screened for alcohol, pork, narcotics, and restricted electronics.'}",
+            "{'title': 'Hospitality & Diwaniya Etiquette', 'text': 'If invited to a Kuwaiti diwaniya, greet elders first, accept Arabic coffee with the right hand, and gently shake the cup side",
+            "{'title': 'Driving & Traffic Cameras', 'text': 'Kuwait enforces strict automated speed and red-light cameras; an international driving permit is required for visitors renting a car"
+          ]
+        },
+        "robotics": {
+          "status": "live",
+          "records": 5,
+          "url": "https://middleeastagent.com/kuwait/robotics.html",
+          "summary_en": "5 verified academic & clinical hubs · KU, KISR & KFAS",
+          "summary_ar": "5 مراكز أكاديمية وبحثية وطبية موثّقة · جامعة الكويت وKISR",
+          "facts_en": [
+            "{'title': 'Research-Led Ecosystem', 'text': \"Kuwait's robotics activity is anchored by Kuwait University, KISR, and KFAS rather than local hardware factories.\"}",
+            "{'title': 'Oil-Sector Automation', 'text': 'Kuwait Petroleum Corporation (KPC) and KOC deploy automated monitoring and inspection technologies across upstream and refinery assets.'"
+          ]
+        },
+        "embodied-ai": {
+          "status": "live",
+          "records": 4,
+          "url": "https://middleeastagent.com/kuwait/embodied-ai.html",
+          "summary_en": "Context guide · Early-stage academic & cloud AI focus",
+          "summary_ar": "دليل سياقي · مرحلة مبكرة تركز على الأبحاث والسحابة",
+          "facts_en": [
+            "{'title': 'Honest Market Assessment', 'text': 'No Kuwait-based humanoid robotics manufacturers exist as of late 2026; local tech momentum is focused on cloud migration, cybersecuri",
+            "{'title': 'Regional Context', 'text': 'Kuwaiti universities and enterprises draw on GCC regional showcases (such as LEAP Riyadh and GITEX Dubai) for emerging physical-AI hardware.'"
+          ]
+        },
+        "lab-grown-diamonds": {
+          "status": "live",
+          "records": 3,
+          "url": "https://middleeastagent.com/kuwait/lab-grown-diamonds.html",
+          "summary_en": "Context guide · Traditional gold & natural-diamond market",
+          "summary_ar": "دليل سياقي · سوق تقليدي للذهب والألماس الطبيعي",
+          "facts_en": [
+            "{'title': 'Official Kuwaiti Hallmark', 'text': \"Gold jewellery sold commercially in Kuwait must carry the official assay stamp of MOCI's Precious Metals Department.\"}",
+            "{'title': 'Invoice Disclosure', 'text': 'Commercial fraud law prohibits selling laboratory-grown diamonds without explicit written disclosure on the receipt.'}"
+          ]
+        },
+        "ai-ecosystem": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/kuwait/ai-ecosystem.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "camel-racing": {
+          "status": "live",
+          "records": 4,
+          "url": "https://middleeastagent.com/kuwait/camel-racing.html",
+          "summary_en": "4 verified venues & heritage events · Kabd Racetrack",
+          "summary_ar": "4 ميادين وفعاليات تراثية موثّقة · ميدان كبد للهجن",
+          "facts_en": [
+            "{'title': 'Free Visitor Access', 'text': 'Admission to the Kuwait Camel Racing Club grandstand in Kabd is free; Saturday race days typically run in the morning and mid-afternoon du",
+            "{'title': 'Official Results Coverage', 'text': 'Kuwait News Agency (KUNA — kuna.net.kw) publishes official results and schedules for the annual Amir Festival and major meets.'}"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "lebanon",
+      "name_en": "Lebanon",
+      "name_ar": "Lebanon",
+      "url": "https://middleeastagent.com/lebanon.html",
+      "updated": "2026-12-26",
+      "topics": {
+        "local-heritage": {
+          "status": "live",
+          "records": 8,
+          "url": "https://middleeastagent.com/lebanon/local-heritage.html",
+          "summary_en": "8 heritage sites & museums · All 6 UNESCO sites, National Museum of Beirut & Sursock Museum",
+          "summary_ar": "8 مواقع تراثية ومتاحف · مواقع اليونسكو الستة، متحف بيروت الوطني ومتحف سرسق",
+          "facts_en": [
+            "{'title': 'Six UNESCO Properties', 'text': 'All six Lebanese UNESCO World Heritage properties are cultural sites spanning Phoenician, Roman, Umayyad, monastic, and 20th-century mod",
+            "{'title': 'Visitor Advisory', 'text': 'Travellers planning heritage visits outside Beirut should confirm opening hours and local road conditions in advance.'}"
+          ]
+        },
+        "international-schools": {
+          "status": "live",
+          "records": 6,
+          "url": "https://middleeastagent.com/lebanon/international-schools.html",
+          "summary_en": "6 historic international schools · IC Beirut (1891), ACS Beirut (1905), Grand Lycée & Brummana High",
+          "summary_ar": "6 مدارس دولية عريقة · إنترناشونال كوليدج، المدرسة الأمريكية، الليسيه الكبير وبرمانا",
+          "facts_en": [
+            "{'title': 'AEFE Network', 'text': 'Lebanon hosts one of the largest concentrations of AEFE-homologated French-curriculum schools in the world outside France.'}"
+          ]
+        },
+        "property-communities": {
+          "status": "live",
+          "records": 5,
+          "url": "https://middleeastagent.com/lebanon/property-communities.html",
+          "summary_en": "5 residential districts & mountain/coastal hubs · Solidere BCD, Achrafieh, Saifi, Faqra & Batroun",
+          "summary_ar": "5 مناطق سكنية وعقارية رئيسية · وسط بيروت، الأشرفية، الصيفي، فقرا والبترون",
+          "facts_en": [
+            "{'title': 'Law No. 296 of 2001', 'text': 'Non-Lebanese individuals may purchase up to 3,000 sq m of land nationwide without a Cabinet decree, subject to a 3% district cap on foreig"
+          ]
+        },
+        "fine-dining": {
+          "status": "live",
+          "records": 6,
+          "url": "https://middleeastagent.com/lebanon/fine-dining.html",
+          "summary_en": "6 acclaimed Beirut restaurants · Beihouse (#5), Em Sherif (#13) & Buco (#39) on MENA's 50 Best 2026",
+          "summary_ar": "6 مطاعم بارزة في بيروت · بيهوس (#5)، أم شريف (#13) وبوكو (#39) في قائمة 50 أفضل مطعم 2026",
+          "facts_en": [
+            "{'title': \"MENA's 50 Best 2026\", 'text': \"Three Beirut restaurants placed on the 2026 MENA's 50 Best list (#5 Beihouse, #13 Em Sherif, #39 Buco).\"}"
+          ]
+        },
+        "free-zones": {
+          "status": "live",
+          "records": 4,
+          "url": "https://middleeastagent.com/lebanon/free-zones.html",
+          "summary_en": "4 economic zones & business hubs · Tripoli Special Economic Zone (TSEZ), IDAL, Beirut Digital District & Berytech",
+          "summary_ar": "4 مناطق اقتصادية ومراكز أعمال · المنطقة الاقتصادية الخاصة بطرابلس، إيدال، بيروت الرقمية وبيريتك",
+          "facts_en": [
+            "{'title': 'TSEZ Legal Framework', 'text': \"Established by Law No. 18 (2008), TSEZ is structured as a duty-free logistics, industrial, and services zone beside Lebanon's second-larg"
+          ]
+        },
+        "anti-aging-clinics": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/lebanon/anti-aging-clinics.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "surgeons-healthcare": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/lebanon/surgeons-healthcare.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "old-money-style": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/lebanon/old-money-style.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "luxury-private-services": {
+          "status": "live",
+          "records": 5,
+          "url": "https://middleeastagent.com/lebanon/luxury-private-services.html",
+          "summary_en": "5 luxury hotels, alpine & marina hubs · Phoenicia Beirut, Albergo (Relais & Châteaux), Mzaar & Zaitunay Bay",
+          "summary_ar": "5 فنادق ومرافق فاخرة · فينيسيا بيروت، ألبيرغو، منتجع مزار وزيتونة باي",
+          "facts_en": [
+            "{'title': 'Aviation Gateway', 'text': \"Beirut–Rafic Hariri International Airport (BEY) hosts private-aviation FBO handling and Middle East Airlines' Cedar Lounge.\"}"
+          ]
+        },
+        "city-neighborhoods": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/lebanon/city-neighborhoods.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "boutiques-shopping": {
+          "status": "live",
+          "records": 5,
+          "url": "https://middleeastagent.com/lebanon/boutiques-shopping.html",
+          "summary_en": "5 retail & design destinations · ABC Achrafieh/Verdun, Beirut Souks, Saifi Village & City Centre Beirut",
+          "summary_ar": "5 وجهات تسوق وتصميم · ABC الأشرفية وفردان، أسواق بيروت، قرية الصيفي وسيتي سنتر بيروت",
+          "facts_en": [
+            "{'title': 'VAT & Cash Context', 'text': 'Lebanon applies an 11% VAT; retail prices are commonly quoted in USD alongside LBP, and both cash USD and cards are accepted at major malls"
+          ]
+        },
+        "city-guidelines": {
+          "status": "live",
+          "records": 5,
+          "url": "https://middleeastagent.com/lebanon/city-guidelines.html",
+          "summary_en": "5 official visitor & transport portals · Beirut Airport (BEY), Middle East Airlines, General Security & MoT",
+          "summary_ar": "5 بوابات رسمية للزوار والنقل · مطار بيروت، طيران الشرق الأوسط، الأمن العام ووزارة السياحة",
+          "facts_en": [
+            "{'title': 'Mobile Networks', 'text': \"Lebanon's two state-owned mobile operators are Alfa and Touch; tourist prepaid SIM cards are available at BEY airport and city branches with p"
+          ]
+        },
+        "robotics": {
+          "status": "live",
+          "records": 4,
+          "url": "https://middleeastagent.com/lebanon/robotics.html",
+          "summary_en": "4 university robotics hubs · AUB Maroun Semaan Faculty, LAU (VEX Robotics), USJ ESIB & Berytech",
+          "summary_ar": "4 مراكز جامعية للروبوتات · الجامعة الأمريكية، اللبنانية الأمريكية (VEX)، القديس يوسف وبيريتك",
+          "facts_en": [
+            "{'title': 'Engineering Talent', 'text': 'Lebanese engineering graduates from AUB, LAU, and USJ are heavily represented in robotics and AI teams across Europe, North America, and th"
+          ]
+        },
+        "embodied-ai": {
+          "status": "status_tracker",
+          "records": 1,
+          "url": "https://middleeastagent.com/lebanon/embodied-ai.html",
+          "summary_en": "Academic-only stage · University AI & robotics labs; no commercial humanoid hardware sector",
+          "summary_ar": "مرحلة أكاديمية فقط · أبحاث جامعية دون صناعة تجارية للروبوتات البشرية",
+          "facts_en": [
+            "{'title': 'Software Over Hardware', 'text': 'Lebanese technology startups predominantly focus on SaaS, fintech, and AI software services rather than capital-intensive physical robo"
+          ]
+        },
+        "lab-grown-diamonds": {
+          "status": "stub",
+          "records": 1,
+          "url": "https://middleeastagent.com/lebanon/lab-grown-diamonds.html",
+          "summary_en": "Small niche · Beirut's famed fine-jewellery houses remain anchored in natural diamonds & gold",
+          "summary_ar": "سوق محدود · تركز دور المجوهرات اللبنانية العريقة على الألماس الطبيعي والذهب",
+          "facts_en": [
+            "{'title': 'Disclosure Practice', 'text': 'Always request a written invoice specifying natural vs. lab-grown origin alongside a GIA dossier number.'}"
+          ]
+        },
+        "ai-ecosystem": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/lebanon/ai-ecosystem.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "camel-racing": {
+          "status": "stub",
+          "records": 1,
+          "url": "https://middleeastagent.com/lebanon/camel-racing.html",
+          "summary_en": "Not practised in Lebanon · Arabian horse racing at Beirut Hippodrome (1916) is the local tradition",
+          "summary_ar": "غير موجودة في لبنان · سباقات الخيول العربية بميدان بيروت (1916) هي التقليد المحلي",
+          "facts_en": [
+            "{'title': 'No Camel Racing Tracks', 'text': 'There are no camel-racing tracks or federations in Lebanon; regional enthusiasts travel to Jordan (Wadi Rum), Egypt (Sharm El Sheikh), "
+          ]
+        }
+      }
+    },
+    {
+      "slug": "morocco",
+      "name_en": "Morocco",
+      "name_ar": "Morocco",
+      "url": "https://middleeastagent.com/morocco.html",
+      "updated": "2026-12-26",
+      "topics": {
+        "local-heritage": {
+          "status": "live",
+          "records": 8,
+          "url": "https://middleeastagent.com/morocco/local-heritage.html",
+          "summary_en": "10 heritage sites & museums · All 9 UNESCO World Heritage Sites (Fez, Marrakech, Rabat, Volubilis, Essaouira) & Musée Yves Saint Laurent",
+          "summary_ar": "10 مواقع تراثية ومتاحف · مواقع اليونسكو التسعة في المغرب (فاس، مراكش، الرباط، وليلي، الصويرة) ومتحف إيف سان لوران",
+          "facts_en": [
+            "{'title': 'Nine UNESCO World Heritage Sites', 'text': \"Morocco has 9 cultural properties inscribed on UNESCO's World Heritage List plus rich intangible heritage including Jemaa el-"
+          ]
+        },
+        "international-schools": {
+          "status": "live",
+          "records": 6,
+          "url": "https://middleeastagent.com/morocco/international-schools.html",
+          "summary_en": "6 accredited international schools · Lycée Lyautey (1921), Casablanca American School, Rabat American School, Lycée Descartes & GWA",
+          "summary_ar": "6 مدارس دولية معتمدة · ليسيه ليوطي، الأمريكية بالدار البيضاء، الأمريكية بالرباط وليسيه ديكارت",
+          "facts_en": [
+            "{'title': 'Multilingual Pathways', 'text': 'International schools in Morocco typically combine English or French core instruction with Arabic and Spanish/French language tracks.'}"
+          ]
+        },
+        "property-communities": {
+          "status": "live",
+          "records": 5,
+          "url": "https://middleeastagent.com/morocco/property-communities.html",
+          "summary_en": "5 prime urban & resort hubs · Casa Anfa, Marrakech Palmeraie, Rabat Souissi, Tangier Bay & ANCFCC land registry",
+          "summary_ar": "5 مناطق عقارية ومطورون · كازا أنفا، نخيل مراكش، السويسي بالرباط، خليج طنجة والوكالة الوطنية للمحافظة العقارية",
+          "facts_en": [
+            "{'title': 'Convertible Dirham Rule', 'text': 'Foreign buyers should transfer purchase funds in foreign currency through a Moroccan bank (documented for the Office des Changes) to s"
+          ]
+        },
+        "fine-dining": {
+          "status": "live",
+          "records": 6,
+          "url": "https://middleeastagent.com/morocco/fine-dining.html",
+          "summary_en": "6 MENA's 50 Best 2026 restaurants · Table 3 Casablanca (#11), La Grande Table Marocaine (#19), Le Petit Cornichon, Sesamo, +61 & Farmers",
+          "summary_ar": "6 مطاعم في قائمة 50 أفضل مطعم 2026 · Table 3 الدار البيضاء (#11) وLa Grande Table Marocaine (#19) وأربعة مطاعم بمراكش",
+          "facts_en": [
+            "{'title': \"MENA's 50 Best 2026 Stronghold\", 'text': \"Six Moroccan restaurants appeared on the 2026 MENA's 50 Best list—five in Marrakech and No. 11 Table 3 in Casablanca.\"}"
+          ]
+        },
+        "free-zones": {
+          "status": "live",
+          "records": 5,
+          "url": "https://middleeastagent.com/morocco/free-zones.html",
+          "summary_en": "5 premier economic hubs · Casablanca Finance City (CFC), Tanger Med Zones (TFZ), Midparc Aerospace & AMDIE",
+          "summary_ar": "5 أقطاب اقتصادية ومناطق تسريع صناعي · القطب المالي للدار البيضاء، طنجة المتوسط وميدبارك للطيران",
+          "facts_en": [
+            "{'title': 'Trade Agreements', 'text': 'Morocco holds Free Trade Agreements with both the European Union and the United States, plus AfCFTA and GAFTA.'}"
+          ]
+        },
+        "anti-aging-clinics": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/morocco/anti-aging-clinics.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "surgeons-healthcare": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/morocco/surgeons-healthcare.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "old-money-style": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/morocco/old-money-style.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "luxury-private-services": {
+          "status": "live",
+          "records": 5,
+          "url": "https://middleeastagent.com/morocco/luxury-private-services.html",
+          "summary_en": "5 ultra-luxury hotels & private wealth hubs · Royal Mansour, Amanjena, Mandarin Oriental Marrakech, Four Seasons & Attijariwafa Private",
+          "summary_ar": "5 فنادق فائقة الفخامة ومصرفية خاصة · رويال منصور، أمانجينا، ماندارين أورينتال، فورسيزونز والتجاري وفا بنك",
+          "facts_en": [
+            "{'title': 'Executive Aviation', 'text': 'Marrakech Menara (RAK), Casablanca Mohammed V (CMN), Rabat–Salé (RBA), and Tangier (TNG) offer dedicated FBO executive terminals.'}"
+          ]
+        },
+        "city-neighborhoods": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/morocco/city-neighborhoods.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "boutiques-shopping": {
+          "status": "live",
+          "records": 4,
+          "url": "https://middleeastagent.com/morocco/boutiques-shopping.html",
+          "summary_en": "5 retail & artisan destinations · Morocco Mall, AnfaPlace, M Avenue Marrakech, Guéliz boutiques & Medina souks",
+          "summary_ar": "5 وجهات تسوق وحرف · موروكو مول، أنفا بليس، إم أفنيو مراكش وأسواق الصناعة التقليدية",
+          "facts_en": [
+            "{'title': 'VAT Refund (Détaxe)', 'text': 'Non-resident visitors spending MAD 2,000 or more on eligible goods at participating stores may claim a 20% VAT refund at airport customs u"
+          ]
+        },
+        "city-guidelines": {
+          "status": "live",
+          "records": 5,
+          "url": "https://middleeastagent.com/morocco/city-guidelines.html",
+          "summary_en": "5 official visitor & rail portals · Acces Maroc e-Visa, Royal Air Maroc, ONCF Al Boraq Rail & Bank Al-Maghrib",
+          "summary_ar": "5 بوابات رسمية للزوار والنقل · التأشيرة الإلكترونية، الخطوط الملكية المغربية، قطار البراق وبنك المغرب",
+          "facts_en": [
+            "{'title': 'Drone Prohibition', 'text': 'Importing or flying civilian drones in Morocco without prior authorisation from the Directorate General of Civil Aviation and Ministry of In"
+          ]
+        },
+        "robotics": {
+          "status": "live",
+          "records": 4,
+          "url": "https://middleeastagent.com/morocco/robotics.html",
+          "summary_en": "4 university & industrial robotics hubs · UM6P Benguerir, UIR Rabat, Al Akhawayn & automotive factory automation",
+          "summary_ar": "4 مراكز جامعية وصناعية للروبوتات · جامعة محمد السادس متعددة التخصصات، الجامعة الدولية بالرباط والأخوين",
+          "facts_en": [
+            "{'title': 'Industrial Automation Driver', 'text': \"Morocco is Africa's largest passenger-car producer, driving strong local demand for industrial-robotics integration and maintenan"
+          ]
+        },
+        "embodied-ai": {
+          "status": "status_tracker",
+          "records": 1,
+          "url": "https://middleeastagent.com/morocco/embodied-ai.html",
+          "summary_en": "Emerging R&D stage · UM6P AI Movement & automotive embedded software; no commercial humanoid builders",
+          "summary_ar": "مرحلة بحث وتطوير ناشئة · مركز الذكاء الاصطناعي بـ UM6P والبرمجيات المدمجة للسيارات دون تصنيع روبوتات بشرية",
+          "facts_en": [
+            "{'title': 'UNESCO Category II Status', 'text': \"UM6P's Ai Movement in Rabat was designated a UNESCO Category II Centre for Artificial Intelligence serving Africa.\"}"
+          ]
+        },
+        "lab-grown-diamonds": {
+          "status": "stub",
+          "records": 2,
+          "url": "https://middleeastagent.com/morocco/lab-grown-diamonds.html",
+          "summary_en": "Minimal local market · Traditional 18k gold & natural diamonds dominate under Customs hallmarking",
+          "summary_ar": "سوق محلي محدود جداً · هيمنة الذهب عيار 18 والألماس الطبيعي تحت رقابة الجمارك",
+          "facts_en": [
+            "{'title': 'Hallmark Check', 'text': 'Always verify the official ADII hallmark on gold pieces and request an independent GIA dossier for diamonds.'}"
+          ]
+        },
+        "ai-ecosystem": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/morocco/ai-ecosystem.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "camel-racing": {
+          "status": "live",
+          "records": 3,
+          "url": "https://middleeastagent.com/morocco/camel-racing.html",
+          "summary_en": "3 verified Saharan heritage events · Tan-Tan Moussem (UNESCO Intangible Heritage) & UAE–Morocco joint races",
+          "summary_ar": "3 فعاليات تراثية صحراوية موثّقة · موسم طانطان (تراث غير مادي لليونسكو) وسباقات الهجن الصحراوية",
+          "facts_en": [
+            "{'title': 'UNESCO Recognition', 'text': \"The Moussem of Tan-Tan was proclaimed a Masterpiece of the Oral and Intangible Heritage of Humanity in 2005 and inscribed on UNESCO's Repre"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "oman",
+      "name_en": "Oman",
+      "name_ar": "Oman",
+      "url": "https://middleeastagent.com/oman.html",
+      "updated": "2026-12-26",
+      "topics": {
+        "local-heritage": {
+          "status": "live",
+          "records": 9,
+          "url": "https://middleeastagent.com/oman/local-heritage.html",
+          "summary_en": "9 heritage sites & museums · 5 UNESCO sites, Nizwa & Royal Opera House",
+          "summary_ar": "9 مواقع تراثية ومتاحف · 5 مواقع لليونسكو ونزوى ودار الأوبرا",
+          "facts_en": [
+            "{'title': 'Five UNESCO World Heritage Sites', 'text': 'Oman holds 5 inscribed UNESCO World Heritage Sites (Bahla Fort, Bat/Al-Khutm/Al-Ayn, Land of Frankincense, Aflaj Irrigation S",
+            "{'title': 'Ministry of Heritage and Tourism', 'text': 'Oversees fort restorations, archaeological parks, and Experience Oman (experienceoman.om).'}"
+          ]
+        },
+        "international-schools": {
+          "status": "live",
+          "records": 7,
+          "url": "https://middleeastagent.com/oman/international-schools.html",
+          "summary_en": "7 accredited schools · BSM, TAISM, ABA, Cheltenham & Sultan's School",
+          "summary_ar": "7 مدارس دولية معتمدة · البريطانية والأمريكية وABA وشلتنهام",
+          "facts_en": [
+            "{'title': 'MOE Licensing & Oversight', 'text': 'Private and international schools in Oman are licensed and supervised by the Ministry of Education (home.moe.gov.om).'}",
+            "{'title': 'Not-for-Profit Flagships', 'text': 'BSM, TAISM, and ABA are community-governed not-for-profit schools with decades-long university placement records.'}"
+          ]
+        },
+        "property-communities": {
+          "status": "live",
+          "records": 7,
+          "url": "https://middleeastagent.com/oman/property-communities.html",
+          "summary_en": "7 ITC freehold communities · Al Mouj, Muscat Bay & Sultan Haitham City",
+          "summary_ar": "7 مجمعات تملك حر (ITC) · الموج وخليج مسقط ومدينة السلطان هيثم",
+          "facts_en": [
+            "{'title': 'ITC Property Residency', 'text': \"Non-Omani owners of completed ITC freehold units are eligible for renewable Omani residency permits for themselves and first-degree fam",
+            "{'title': 'Ministry of Housing & Urban Planning', 'text': 'Title deeds (Mulkiya) are issued and registered by the Ministry of Housing and Urban Planning (housing.gov.om).'}"
+          ]
+        },
+        "fine-dining": {
+          "status": "live",
+          "records": 7,
+          "url": "https://middleeastagent.com/oman/fine-dining.html",
+          "summary_en": "7 acclaimed venues · The Chedi, Six Senses, Mandarin Oriental & Omani",
+          "summary_ar": "7 مطاعم بارزة · ذا تشيدي وسيكس سينسز وماندارين أورينتال والمطبخ العُماني",
+          "facts_en": [
+            "{'title': 'Alcohol Licensing', 'text': 'Alcoholic beverages in Oman are served strictly in licensed hotels and select licensed venues; independent traditional Omani restaurants (su",
+            "{'title': 'Omani Culinary Signatures', 'text': 'Shuwa (spiced lamb slow-cooked underground in banana leaves), Omani halwa, and cardamom-infused Kahwa are central to Omani hospitali"
+          ]
+        },
+        "free-zones": {
+          "status": "live",
+          "records": 6,
+          "url": "https://middleeastagent.com/oman/free-zones.html",
+          "summary_en": "6 zones & authorities · OPAZ, Duqm SEZAD, Sohar & Salalah",
+          "summary_ar": "6 مناطق وهيئات أعمال · أوباز والدقم وصحار وصلالة",
+          "facts_en": [
+            "{'title': 'US–Oman Free Trade Agreement', 'text': 'Oman holds a bilateral Free Trade Agreement with the United States, allowing qualifying Oman-manufactured goods duty-free entry t",
+            "{'title': 'Tax Baseline', 'text': 'Standard mainland corporate income tax is 15% and VAT is 5%; OPAZ free zones offer multi-decade corporate tax holidays subject to Omanisation and"
+          ]
+        },
+        "anti-aging-clinics": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/oman/anti-aging-clinics.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "surgeons-healthcare": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/oman/surgeons-healthcare.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "old-money-style": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/oman/old-money-style.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "luxury-private-services": {
+          "status": "live",
+          "records": 7,
+          "url": "https://middleeastagent.com/oman/luxury-private-services.html",
+          "summary_en": "7 verified ultra-luxury resorts, private banks & executive aviation",
+          "summary_ar": "7 منتجعات فائقة الفخامة ومصارف خاصة وطيران تنفيذي موثّقة",
+          "facts_en": [
+            "{'title': 'Al Mouj Marina Yachting', 'text': \"Al Mouj Marina in Muscat is Oman's premier 400-berth superyacht and leisure marina with charter access to the Daymaniyat Islands Marin",
+            "{'title': 'Central Bank of Oman Regulation', 'text': 'All private banks in Oman are supervised by the Central Bank of Oman (cbo.gov.om).'}"
+          ]
+        },
+        "city-neighborhoods": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/oman/city-neighborhoods.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "boutiques-shopping": {
+          "status": "live",
+          "records": 6,
+          "url": "https://middleeastagent.com/oman/boutiques-shopping.html",
+          "summary_en": "6 verified shopping destinations · Opera Galleria, Mall of Oman & Mutrah Souq",
+          "summary_ar": "6 وجهات تسوق موثّقة · أوبرا جاليريا ومول عُمان وسوق مطرح",
+          "facts_en": [
+            "{'title': '5% VAT & Tax-Free Shopping', 'text': 'Oman applies a 5% VAT rate on standard retail purchases; tourist VAT refund services operate at Muscat International Airport via Pl",
+            "{'title': 'Consumer Protection Authority', 'text': 'Retail pricing and product authenticity are supervised by the Consumer Protection Authority (cpa.gov.om, toll-free 80077997).'}"
+          ]
+        },
+        "city-guidelines": {
+          "status": "live",
+          "records": 7,
+          "url": "https://middleeastagent.com/oman/city-guidelines.html",
+          "summary_en": "7 essential rules · Modesty, wadi safety, drones & 9999",
+          "summary_ar": "7 قواعد أساسية · الحشمة وسلامة الأودية والدرونز و9999",
+          "facts_en": [
+            "{'title': 'Jabal Akhdar 4WD Checkpoint', 'text': 'Royal Oman Police operate a mandatory checkpoint at the base of Jabal Akhdar; only 4WD vehicles are permitted to ascend the steep ",
+            "{'title': 'Cleanliness & Car-Wash Rule', 'text': 'Oman takes civic pride in clean streets—and ROP can fine vehicles driven in Muscat covered in heavy mud/dirt.'}"
+          ]
+        },
+        "robotics": {
+          "status": "live",
+          "records": 5,
+          "url": "https://middleeastagent.com/oman/robotics.html",
+          "summary_en": "5 verified academic & industrial hubs · SQU, MTCIT & PDO",
+          "summary_ar": "5 مراكز أكاديمية وتقنية موثّقة · جامعة السلطان قابوس وMTCIT",
+          "facts_en": [
+            "{'title': 'MTCIT 2024–2026 Implementation Cycle', 'text': \"MTCIT's National Program for AI & Advanced Digital Technologies runs through end-2026, targeting applied automation in lo"
+          ]
+        },
+        "embodied-ai": {
+          "status": "live",
+          "records": 3,
+          "url": "https://middleeastagent.com/oman/embodied-ai.html",
+          "summary_en": "Context guide · Nascent sector led by MTCIT AI Program & SQU",
+          "summary_ar": "دليل سياقي · قطاع ناشئ يرتكز على برنامج MTCIT وجامعة السلطان قابوس",
+          "facts_en": [
+            "{'title': 'Practical Sector Focus', 'text': 'Oman prioritises high-ROI applied AI in maritime logistics, renewable energy, and public services over consumer humanoid showcases.'}"
+          ]
+        },
+        "lab-grown-diamonds": {
+          "status": "live",
+          "records": 3,
+          "url": "https://middleeastagent.com/oman/lab-grown-diamonds.html",
+          "summary_en": "Context guide · Traditional gold, Omani silver & MOCIIP hallmarking",
+          "summary_ar": "دليل سياقي · سوق تقليدي للذهب والفضة العُمانية ودمغ MOCIIP",
+          "facts_en": [
+            "{'title': 'Truthful Invoice Disclosure', 'text': 'Under Omani Consumer Protection Law, jewellers must accurately state carat weight, metal purity, and whether any diamond is natura"
+          ]
+        },
+        "ai-ecosystem": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/oman/ai-ecosystem.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "camel-racing": {
+          "status": "live",
+          "records": 5,
+          "url": "https://middleeastagent.com/oman/camel-racing.html",
+          "summary_en": "5 verified venues & heritage events · Al Fulaij, OCRF & Royal Camel Corps",
+          "summary_ar": "5 ميادين وفعاليات تراثية موثّقة · ميدان الفليج والاتحاد العُماني للهجن",
+          "facts_en": [
+            "{'title': 'Omani Bloodlines Across the GCC', 'text': 'Omani purebred racing camels (Al-Omaniyat) are prized across the UAE, Qatar, and Saudi Arabia for speed and desert endurance.'",
+            "{'title': 'Free Public Admission', 'text': 'Spectator admission to Al Fulaij and regional Omani camel racetracks during the October–April season is free.'}"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "qatar",
+      "name_en": "Qatar",
+      "name_ar": "Qatar",
+      "url": "https://middleeastagent.com/qatar.html",
+      "updated": "2026-12-26",
+      "topics": {
+        "local-heritage": {
+          "status": "live",
+          "records": 10,
+          "url": "https://middleeastagent.com/qatar/local-heritage.html",
+          "summary_en": "10 heritage sites & museums · UNESCO & Qatar Museums",
+          "summary_ar": "10 مواقع تراثية ومتاحف · اليونسكو ومتاحف قطر",
+          "facts_en": [
+            "{'title': 'UNESCO World Heritage', 'text': 'Al Zubarah Archaeological Site was inscribed on the UNESCO World Heritage List in 2013 as an exceptional testimony to the Gulf pearl-tra",
+            "{'title': 'Qatar Museums Governance', 'text': 'Qatar Museums (qm.org.qa) oversees national museums, heritage sites, and public art programmes across the country, including Culture ",
+            "{'title': 'Traditional Arts & Crafts', 'text': 'Al Sadu weaving, traditional dhow boatbuilding, falconry, and Majlis hospitality are recognised pillars of Qatari and Gulf intangibl"
+          ]
+        },
+        "international-schools": {
+          "status": "live",
+          "records": 10,
+          "url": "https://middleeastagent.com/qatar/international-schools.html",
+          "summary_en": "10 accredited schools · MEHE, BSO, IB & US",
+          "summary_ar": "10 مدارس معتمدة · وزارة التعليم وBSO وIB والأمريكي",
+          "facts_en": [
+            "{'title': 'Regulator', 'text': 'All private and international schools in Qatar are licensed and inspected by the Ministry of Education and Higher Education (MEHE — edu.gov.qa).'}",
+            "{'title': 'Compulsory Subjects', 'text': 'Under MEHE regulations, private schools must offer Arabic language, Islamic Studies (for Muslim students), and Qatar History.'}",
+            "{'title': 'Fee Regulation', 'text': 'Tuition fee increases require prior approval from the Ministry of Education and Higher Education.'}"
+          ]
+        },
+        "property-communities": {
+          "status": "live",
+          "records": 9,
+          "url": "https://middleeastagent.com/qatar/property-communities.html",
+          "summary_en": "9 freehold & flagship zones · Law No. 16 of 2018",
+          "summary_ar": "9 مناطق تملك حر ومشاريع رئيسية · قانون 16 لسنة 2018",
+          "facts_en": [
+            "{'title': 'Law No. 16 of 2018', 'text': 'Establishes 9 freehold ownership zones and 16 99-year usufruct zones for non-Qataris, as well as ownership of individual units in designate",
+            "{'title': 'Residency Thresholds (Cabinet Decision 28/2020)', 'text': 'Non-Qataris purchasing property valued at not less than QAR 730,000 (~USD 200,000) may qualify for a residency",
+            "{'title': 'Aqarat Regulatory Authority', 'text': 'The Real Estate Regulatory Authority (aqarat.gov.qa) regulates brokerage, off-plan development, escrow compliance, and market tran"
+          ]
+        },
+        "fine-dining": {
+          "status": "live",
+          "records": 11,
+          "url": "https://middleeastagent.com/qatar/fine-dining.html",
+          "summary_en": "11 Michelin-recognised venues · Doha 2026 Guide",
+          "summary_ar": "11 مطعماً في دليل ميشلان · الدوحة 2026",
+          "facts_en": [
+            "{'title': 'MICHELIN Guide Doha 2026', 'text': 'Published on 11 December 2025 with 44 selected restaurants: 3 One-Star restaurants, 8 Bib Gourmand venues, and 33 Selected restaurant",
+            "{'title': 'Alcohol Licensing', 'text': 'In Qatar, alcoholic beverages are served exclusively in licensed hotel restaurants and bars; museum and standalone restaurants (such as IDAM",
+            "{'title': 'Reservations & Dress Code', 'text': 'Smart-elegant attire is standard at fine dining venues in Qatar; advance reservations are recommended, especially Thursday through S"
+          ]
+        },
+        "free-zones": {
+          "status": "live",
+          "records": 6,
+          "url": "https://middleeastagent.com/qatar/free-zones.html",
+          "summary_en": "6 zones & business authorities · QFZ, QFC & QSTP",
+          "summary_ar": "6 مناطق وهيئات أعمال · QFZ وQFC وQSTP",
+          "facts_en": [
+            "{'title': 'Corporate Tax Baseline', 'text': 'Qatar levies a 10% corporate income tax on foreign-owned profit shares for mainland and QFC entities, while QFZ and QSTP offer structur",
+            "{'title': 'No Personal Income Tax', 'text': 'Qatar does not levy personal income tax on individual salaries or wages.'}",
+            "{'title': 'QFC Common-Law Jurisdiction', 'text': 'QFC entities operate under an independent legal and regulatory environment (QFCRA for regulated financial firms, and the Qatar Int"
+          ]
+        },
+        "anti-aging-clinics": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/qatar/anti-aging-clinics.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "surgeons-healthcare": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/qatar/surgeons-healthcare.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "old-money-style": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/qatar/old-money-style.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "luxury-private-services": {
+          "status": "live",
+          "records": 8,
+          "url": "https://middleeastagent.com/qatar/luxury-private-services.html",
+          "summary_en": "8 verified aviation, hotel, yacht & private banking firms",
+          "summary_ar": "8 مؤسسات موثّقة في الطيران الخاص والضيافة والمصارف الخاصة",
+          "facts_en": [
+            "{'title': 'Private Aviation Hub', 'text': 'Doha International Airport (DIA) serves as a dedicated executive aviation hub with private FBO lounges operated by Qatar Executive.'}",
+            "{'title': 'Financial Regulation', 'text': 'Domestic private banks are regulated by the Qatar Central Bank (QCB), while international wealth managers operating inside the QFC are re",
+            "{'title': 'Superyacht Berthing', 'text': 'Ronautica Middle East (Porto Arabia, The Pearl) and Lusail Marina offer deep-water berthing and customs clearance for visiting yachts.'}"
+          ]
+        },
+        "city-neighborhoods": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/qatar/city-neighborhoods.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "boutiques-shopping": {
+          "status": "live",
+          "records": 8,
+          "url": "https://middleeastagent.com/qatar/boutiques-shopping.html",
+          "summary_en": "8 luxury malls, department stores & heritage souqs",
+          "summary_ar": "8 وجهات للتسوق الفاخر والبوتيكات والأسواق التراثية",
+          "facts_en": [
+            "{'title': 'Tax-Free Retail Environment', 'text': 'Qatar currently does not levy Value Added Tax (VAT) on retail goods, making luxury pricing competitive across the Gulf.'}",
+            "{'title': 'Opening Hours', 'text': 'Major malls generally open 10:00 AM–10:00 PM Saturday–Wednesday and until 11:00 PM or midnight Thursday–Friday (with Friday midday prayer pause ",
+            "{'title': 'Consumer Protection', 'text': 'Retail authenticity, pricing transparency, and warranties are regulated by the Ministry of Commerce and Industry (MoCI) Consumer Protectio"
+          ]
+        },
+        "city-guidelines": {
+          "status": "live",
+          "records": 8,
+          "url": "https://middleeastagent.com/qatar/city-guidelines.html",
+          "summary_en": "8 essential rules · Dress, alcohol, privacy & 999",
+          "summary_ar": "8 قواعد أساسية · اللباس والخصوصية والطوارئ 999",
+          "facts_en": [
+            "{'title': 'Weekend & Working Week', 'text': \"Qatar's official weekend is Friday and Saturday; the standard working week runs Sunday through Thursday.\"}",
+            "{'title': 'Currency & Payments', 'text': 'The Qatari riyal (QAR) is pegged to the US dollar at QAR 3.64 per USD 1. Contactless card payments are accepted almost everywhere.'}",
+            "{'title': 'Electricity & Connectivity', 'text': 'Qatar uses Type G (UK-style three-pin) plugs at 240V / 50Hz. Ooredoo and Vodafone Qatar provide nationwide 5G coverage.'}"
+          ]
+        },
+        "robotics": {
+          "status": "live",
+          "records": 7,
+          "url": "https://middleeastagent.com/qatar/robotics.html",
+          "summary_en": "7 research labs, surgical robotics & QSTP hubs",
+          "summary_ar": "7 مختبرات أبحاث وروبوتات جراحية ومراكز في QSTP",
+          "facts_en": [
+            "{'title': 'Research Funding', 'text': 'Qatar Research, Development and Innovation Council (QRDI — qrdi.org.qa) funds applied R&D in automation, smart agriculture, and industrial ro",
+            "{'title': 'Education City Concentration', 'text': \"Most advanced robotics labs in Qatar are clustered within Qatar Foundation's Education City (HBKU/QCRI, CMU-Q, and QSTP).\"}",
+            "{'title': 'Camel-Racing Robot Jockeys', 'text': 'Qatar was an early adopter of lightweight remote-controlled robotic jockeys in camel racing at Al Shahaniya starting in 2005.'}"
+          ]
+        },
+        "embodied-ai": {
+          "status": "live",
+          "records": 5,
+          "url": "https://middleeastagent.com/qatar/embodied-ai.html",
+          "summary_en": "Context guide · Nascent sector anchored by QCRI & QSTP",
+          "summary_ar": "دليل سياقي · قطاع ناشئ يرتكز على QCRI وQSTP",
+          "facts_en": [
+            "{'title': 'No Domestic Humanoid Manufacturing Yet', 'text': \"As of late 2026, Qatar's physical-AI activity is centred on university research, autonomous inspection/agriculture pilo",
+            "{'title': 'Digital Agenda 2030', 'text': \"MCIT's Digital Agenda 2030 prioritises cloud infrastructure, sovereign AI models, and applied automation across logistics, energy, and hea",
+            "{'title': 'Regional Context', 'text': 'Across the GCC, embodied AI deployments are currently led by pilot programmes in logistics, port automation, and hospitality rather than mass"
+          ]
+        },
+        "lab-grown-diamonds": {
+          "status": "live",
+          "records": 5,
+          "url": "https://middleeastagent.com/qatar/lab-grown-diamonds.html",
+          "summary_en": "Context guide · Natural-diamond & pearl market, MoCI rules",
+          "summary_ar": "دليل سياقي · سوق يغلب عليه الألماس الطبيعي واللؤلؤ",
+          "facts_en": [
+            "{'title': 'Mandatory Disclosure', 'text': 'Under GCC and Qatari commercial fraud regulations, retailers must disclose whether a stone is natural or laboratory-grown; passing off a ",
+            "{'title': 'Hallmarking & Assay', 'text': 'Gold and precious metals sold in Qatar are subject to assay and hallmarking under the Qatar General Organization for Standardization (QS).",
+            "{'title': 'Regional Trade Context', 'text': 'Dubai (DMCC) is the primary GCC wholesale trading centre for both natural and lab-grown diamonds, whereas Doha functions primarily as a"
+          ]
+        },
+        "ai-ecosystem": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/qatar/ai-ecosystem.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "camel-racing": {
+          "status": "live",
+          "records": 6,
+          "url": "https://middleeastagent.com/qatar/camel-racing.html",
+          "summary_en": "6 verified venues & festivals · Al Shahaniya & Hejen",
+          "summary_ar": "6 ميادين ومهرجانات موثّقة · الشحانية ولجنة سباق الهجن",
+          "facts_en": [
+            "{'title': 'Season & Visitor Timing', 'text': 'Races run mainly from October to April. Visitors can observe early-morning training sessions (typically 6:00–9:00 AM) at Al Shahaniya ",
+            "{'title': 'Robot Jockeys Since 2005', 'text': 'Qatar replaced human child jockeys with remote-controlled lightweight robotic jockeys in 2005, equipped with two-way radio and small ",
+            "{'title': 'Broadcast & Results', 'text': 'Official festival races are broadcast live on Al Rayyan TV and published by Qatar News Agency (QNA) and the Hejen Racing Committee (hejen."
+          ]
+        }
+      }
+    },
+    {
+      "slug": "saudi-arabia",
+      "name_en": "Saudi Arabia",
+      "name_ar": "Saudi Arabia",
+      "url": "https://middleeastagent.com/saudi-arabia.html",
+      "updated": "2026-12-26",
+      "topics": {
+        "local-heritage": {
+          "status": "live",
+          "records": 9,
+          "url": "https://middleeastagent.com/saudi-arabia/local-heritage.html",
+          "summary_en": "8 UNESCO World Heritage Sites · Diriyah, Hegra & Al-Balad",
+          "summary_ar": "8 مواقع تراث عالمي لليونسكو · الدرعية والحجر وجدة التاريخية",
+          "facts_en": [
+            "{'title': 'Eight UNESCO Inscriptions', 'text': 'Saudi Arabia holds 8 properties on the UNESCO World Heritage List (7 cultural and 1 natural), verified via whc.unesco.org.'}",
+            "{'title': 'Heritage Commission', 'text': 'Established under the Ministry of Culture, the Heritage Commission (heritage.moc.gov.sa) maintains the National Antiquities Register and o",
+            "{'title': 'Visitor Booking', 'text': 'Timed-entry permits are required for At-Turaif (Diriyah) and Hegra guided heritage tours (experiencealula.com).'}"
+          ]
+        },
+        "international-schools": {
+          "status": "live",
+          "records": 9,
+          "url": "https://middleeastagent.com/saudi-arabia/international-schools.html",
+          "summary_en": "9 accredited schools · Riyadh, Jeddah, Dhahran & KAUST",
+          "summary_ar": "9 مدارس دولية معتمدة · الرياض وجدة والظهران وكاوست",
+          "facts_en": [
+            "{'title': 'Ministry of Education Licensing', 'text': 'All international schools in Saudi Arabia are licensed by the Ministry of Education (moe.gov.sa) and supervised on facilities,",
+            "{'title': 'UK Independent School Entrants', 'text': \"Riyadh has attracted direct branches of British independent schools—including King's College Riyadh and Downe House Riyadh—unde",
+            "{'title': 'Eastern Province ISG Network', 'text': 'International Schools Group (ISG) operates accredited American and British schools (including Dhahran British Grammar School) ser"
+          ]
+        },
+        "property-communities": {
+          "status": "live",
+          "records": 8,
+          "url": "https://middleeastagent.com/saudi-arabia/property-communities.html",
+          "summary_en": "8 flagship communities & giga-projects · REGA 2026 law",
+          "summary_ar": "8 مجمعات ومشاريع كبرى · نظام تملك غير السعوديين 2026",
+          "facts_en": [
+            "{'title': 'Non-Saudi Property Ownership Law (2026)', 'text': \"REGA announced the entry into force of Saudi Arabia's updated Non-Saudi Property Ownership System in 2026, setting cle",
+            "{'title': 'REGA & Ejar Platform', 'text': 'The Real Estate General Authority (rega.gov.qa / rega.gov.sa) regulates brokerage licensing (FAL licence), mandatory electronic rental co",
+            "{'title': 'Real Estate Transaction Tax (RETT)', 'text': 'Real estate disposals in Saudi Arabia are subject to a 5% Real Estate Transaction Tax (RETT) administered by ZATCA (with sp"
+          ]
+        },
+        "fine-dining": {
+          "status": "live",
+          "records": 14,
+          "url": "https://middleeastagent.com/saudi-arabia/fine-dining.html",
+          "summary_en": "14 MICHELIN Guide Saudi Arabia 2026 restaurants",
+          "summary_ar": "14 مطعماً في دليل ميشلان السعودية 2026",
+          "facts_en": [
+            "{'title': 'Inaugural MICHELIN Guide Saudi Arabia 2026', 'text': 'Announced in December 2025 with 51 restaurants across Riyadh (33), Jeddah (14), and AlUla (5 total entries: 2 Bib G",
+            "{'title': 'Culinary Arts Commission', 'text': 'The Culinary Arts Commission (culinary.moc.gov.sa) under the Ministry of Culture partners on national gastronomy initiatives and Saud",
+            "{'title': 'Zero-Proof Dining Culture', 'text': 'All restaurants across Saudi Arabia are strictly alcohol-free, featuring bespoke botanical mocktails, Saudi specialty coffee, and fi"
+          ]
+        },
+        "free-zones": {
+          "status": "live",
+          "records": 7,
+          "url": "https://middleeastagent.com/saudi-arabia/free-zones.html",
+          "summary_en": "7 SEZs & setup frameworks · ECZA, MISA & RHQ",
+          "summary_ar": "7 مناطق اقتصادية خاصة وبرامج تأسيس · ECZA وMISA وRHQ",
+          "facts_en": [
+            "{'title': 'ECZA 2026 Regulatory Frameworks', 'text': \"The Economic Cities and Special Zones Authority (ecza.gov.sa) brought the full licensing and regulatory frameworks for Saudi A",
+            "{'title': 'VAT & Corporate Tax Baseline', 'text': 'Mainland Saudi Arabia levies 15% VAT and 20% corporate income tax on foreign-owned shares (Zakat at 2.5% applies to Saudi/GCC sha",
+            "{'title': 'No Personal Income Tax', 'text': 'Saudi Arabia does not levy personal income tax on individual employment salaries.'}"
+          ]
+        },
+        "anti-aging-clinics": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/saudi-arabia/anti-aging-clinics.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "surgeons-healthcare": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/saudi-arabia/surgeons-healthcare.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "old-money-style": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/saudi-arabia/old-money-style.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "luxury-private-services": {
+          "status": "live",
+          "records": 8,
+          "url": "https://middleeastagent.com/saudi-arabia/luxury-private-services.html",
+          "summary_en": "8 verified aviation, Red Sea resorts & private banks",
+          "summary_ar": "8 مؤسسات موثّقة في الطيران الخاص ومنتجعات البحر الأحمر والمصارف الخاصة",
+          "facts_en": [
+            "{'title': 'Red Sea Superyacht Entry', 'text': \"Jeddah Yacht Club & Marina operates as an official port of entry for foreign-flagged superyachts cruising Saudi Arabia's Red Sea coas",
+            "{'title': 'Financial Oversight', 'text': 'Private banks are regulated by the Saudi Central Bank (SAMA), while wealth managers, family offices, and investment funds are licensed by ",
+            "{'title': 'Tanfeethi VIP Airport Terminals', 'text': 'The Executive Office (Al Tanfeethi — tanfeethi.com.sa) operates dedicated VIP terminals across Saudi international and domesti"
+          ]
+        },
+        "city-neighborhoods": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/saudi-arabia/city-neighborhoods.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "boutiques-shopping": {
+          "status": "live",
+          "records": 8,
+          "url": "https://middleeastagent.com/saudi-arabia/boutiques-shopping.html",
+          "summary_en": "8 luxury destinations · Solitaire, VIA Riyadh & Centria",
+          "summary_ar": "8 وجهات تسوق فاخرة · سوليتير وفيا الرياض وسنتريا",
+          "facts_en": [
+            "{'title': 'VAT & Tourist Tax Refund', 'text': 'Saudi Arabia levies 15% VAT on retail purchases. Check ZATCA (zatca.gov.sa) for current tourist VAT refund eligibility at internation",
+            "{'title': 'Evening Retail Culture', 'text': 'Many luxury malls and boulevards stay vibrant until 11:00 PM or midnight, especially Thursday through Saturday.'}",
+            "{'title': 'Consumer Protection', 'text': 'Commercial fraud and counterfeit enforcement is overseen by the Ministry of Commerce (mc.gov.sa, hotline 1900).'}"
+          ]
+        },
+        "city-guidelines": {
+          "status": "live",
+          "records": 8,
+          "url": "https://middleeastagent.com/saudi-arabia/city-guidelines.html",
+          "summary_en": "8 essential rules · Public Decorum, 911 & Riyadh Metro",
+          "summary_ar": "8 قواعد أساسية · الذوق العام و911 ومترو الرياض",
+          "facts_en": [
+            "{'title': 'Unified 911 Emergency Center', 'text': \"Saudi Arabia's 911 Unified Security Operations Center covers Riyadh, Makkah, and Eastern Province with multilingual dispatch.\"}",
+            "{'title': 'Tourism Care Center 930', 'text': 'Visitors can call 930 from inside Saudi Arabia 24/7 for official tourism assistance and complaints.'}",
+            "{'title': 'eVisa Platform', 'text': 'Eligible nationalities apply online through the official Visit Saudi portal (visa.visitsaudi.com) for multi-entry tourist eVisas.'}"
+          ]
+        },
+        "robotics": {
+          "status": "live",
+          "records": 7,
+          "url": "https://middleeastagent.com/saudi-arabia/robotics.html",
+          "summary_en": "7 research labs, industrial & surgical robotics hubs",
+          "summary_ar": "7 مختبرات أبحاث ومراكز روبوتات صناعية وجراحية",
+          "facts_en": [
+            "{'title': 'Clinical World Firsts', 'text': \"KFSHRC in Riyadh performed the world's first fully robotic heart transplant (2024) and fully robotic living-donor liver transplant, esta",
+            "{'title': 'LEAP & DeepFest Riyadh', 'text': 'Riyadh hosts LEAP and DeepFest annually—among the largest technology and robotics showcases in the world.'}",
+            "{'title': 'Drone Regulation (GACA)', 'text': 'All commercial and recreational drone operations in Saudi Arabia require registration and licensing with the General Authority of Civi"
+          ]
+        },
+        "embodied-ai": {
+          "status": "live",
+          "records": 6,
+          "url": "https://middleeastagent.com/saudi-arabia/embodied-ai.html",
+          "summary_en": "6 verified humanoid & physical-AI anchors · QSS & KAUST",
+          "summary_ar": "6 جهات موثّقة في الروبوتات البشرية والذكاء المجسّد",
+          "facts_en": [
+            "{'title': \"MENA's First Humanoid Showroom\", 'text': \"Humanoid and Riyadh-based QSS AI & Robotics partnered to launch MENA's first dedicated humanoid robotics showroom in Saudi Arab",
+            "{'title': 'Arabic-First Interaction', 'text': 'Saudi humanoid pilots prioritise native Gulf Arabic speech and cultural etiquette for hospitality, exhibition, and public-service rol",
+            "{'title': 'Realistic Commercial Stage', 'text': 'While demonstrations and service pilots are active in Riyadh, industrial-scale general-purpose humanoid deployment remains in early"
+          ]
+        },
+        "lab-grown-diamonds": {
+          "status": "live",
+          "records": 5,
+          "url": "https://middleeastagent.com/saudi-arabia/lab-grown-diamonds.html",
+          "summary_en": "Context guide · Emerging niche, MTGL lab & MoC disclosure rules",
+          "summary_ar": "دليل سياقي · قطاع ناشئ ومختبر MTGL ولوائح وزارة التجارة",
+          "facts_en": [
+            "{'title': 'Amended Precious Metals & Gemstones Law', 'text': \"Saudi Arabia's updated law places jewellery sales outlets and trade compliance under Ministry of Commerce supervision,",
+            "{'title': 'Resale & Cultural Value', 'text': 'Natural diamonds and high-karat gold retain strong cultural preference for bridal and heirloom purchases across Saudi Arabia, while la",
+            "{'title': 'Verification Before Purchase', 'text': 'Buyers can have stones screened locally at MTGL Laboratories or verify GIA/IGI laser inscription numbers online.'}"
+          ]
+        },
+        "ai-ecosystem": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/saudi-arabia/ai-ecosystem.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "camel-racing": {
+          "status": "live",
+          "records": 6,
+          "url": "https://middleeastagent.com/saudi-arabia/camel-racing.html",
+          "summary_en": "6 flagship festivals & bodies · Taif & King Abdulaziz Festival",
+          "summary_ar": "6 مهرجانات وميادين كبرى · الطائف ومهرجان الملك عبدالعزيز",
+          "facts_en": [
+            "{'title': '8th Crown Prince Camel Festival (Sep 2026)', 'text': 'Concluded in Taif in September 2026 with over SAR 50 million in total prizes and elite finale races under the Saudi",
+            "{'title': 'International Year of Camelids Legacy', 'text': 'Saudi Arabia designated 2024 as the Year of the Camel, leaving permanent heritage documentation, museums, and internatio",
+            "{'title': 'Robot Jockeys & Anti-Doping', 'text': 'SCRF mandates lightweight robotic jockeys and strict veterinary anti-doping testing across all sanctioned race meets.'}"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "turkey",
+      "name_en": "Turkey",
+      "name_ar": "Turkey",
+      "url": "https://middleeastagent.com/turkey.html",
+      "updated": "2026-12-26",
+      "topics": {
+        "local-heritage": {
+          "status": "live",
+          "records": 8,
+          "url": "https://middleeastagent.com/turkey/local-heritage.html",
+          "summary_en": "10 flagship heritage sites & museums · 22 UNESCO World Heritage Sites including Istanbul, Cappadocia, Ephesus & Göbekli Tepe",
+          "summary_ar": "10 مواقع تراثية ومتاحف بارزة · 22 موقعاً لليونسكو منها إسطنبول وكبادوكيا وأفسس وغوبيكلي تيبي",
+          "facts_en": [
+            "{'title': '22 UNESCO Properties', 'text': 'Türkiye has 20 cultural and 2 mixed (Göreme–Cappadocia and Hierapolis–Pamukkale) UNESCO World Heritage Sites.'}",
+            "{'title': 'Official MuseumPass', 'text': \"The Ministry of Culture and Tourism's MuseumPass Türkiye provides single-ticket access to 350+ state museums and archaeological sites.\"}"
+          ]
+        },
+        "international-schools": {
+          "status": "live",
+          "records": 6,
+          "url": "https://middleeastagent.com/turkey/international-schools.html",
+          "summary_en": "6 accredited international & historic schools · IICS (1911), BISI, MEF International, Lycée Pierre Loti & Robert College",
+          "summary_ar": "6 مدارس دولية وتاريخية معتمدة · IICS إسطنبول، البريطانية الدولية، MEF، بيير لوتي وروبرت كوليدج",
+          "facts_en": [
+            "{'title': 'Passport Eligibility Rule', 'text': 'Under Turkish Ministry of National Education (MEB) regulations, purely international schools (such as IICS and BISI) admit students "
+          ]
+        },
+        "property-communities": {
+          "status": "live",
+          "records": 5,
+          "url": "https://middleeastagent.com/turkey/property-communities.html",
+          "summary_en": "5 prime urban & coastal corridors · Bosphorus (Bebek/Nişantaşı), Bodrum Peninsula, Antalya, İzmir & Tapu (TKGM) rules",
+          "summary_ar": "5 مناطق عقارية رئيسية · البوسفور (بيبيك ونيشانتاشي)، بودروم، أنطاليا، إزمير وضوابط الطابو",
+          "facts_en": [
+            "{'title': 'Citizenship Threshold', 'text': 'Under Turkish regulations, foreign nationals purchasing real estate valued at USD 400,000 or more (with a 3-year no-sale annotation at T",
+            "{'title': 'Area Cap', 'text': 'Foreign individuals may acquire up to 30 hectares nationwide and up to 10% of private land within any single district.'}"
+          ]
+        },
+        "fine-dining": {
+          "status": "live",
+          "records": 8,
+          "url": "https://middleeastagent.com/turkey/fine-dining.html",
+          "summary_en": "8 MICHELIN-starred restaurants (2026 Guide) · Two 2-Star (TURK Fatih Tutak & Vino Locale) + Cappadocia's first Star",
+          "summary_ar": "8 مطاعم حاصلة على نجوم ميشلان 2026 · مطعمان بنجمتين (تورك فاتح توتاك وفينو لوكالي) وأول نجمة في كبادوكيا",
+          "facts_en": [
+            "{'title': 'MICHELIN 2026 Expansion', 'text': 'Cappadocia debuted in the 2026 Guide with 18 selected establishments, including 1 One-Star (Revithia) and 5 Bib Gourmands.'}"
+          ]
+        },
+        "free-zones": {
+          "status": "live",
+          "records": 6,
+          "url": "https://middleeastagent.com/turkey/free-zones.html",
+          "summary_en": "6 free zones & technology development hubs · 19 Turkish Free Zones (ESBAŞ, Mersin, Istanbul) & Technoparks",
+          "summary_ar": "6 مناطق حرة ومجمعات تكنولوجية · 19 منطقة حرة تركية (إيجة، مرسين، إسطنبول) ومناطق التطوير التكنولوجي",
+          "facts_en": [
+            "{'title': 'EU Customs Union', 'text': 'Türkiye has been part of the EU Customs Union since 1995, enabling tariff-free industrial exports from Turkish Free Zones and OIZs into the E"
+          ]
+        },
+        "anti-aging-clinics": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/turkey/anti-aging-clinics.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "surgeons-healthcare": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/turkey/surgeons-healthcare.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "old-money-style": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/turkey/old-money-style.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "luxury-private-services": {
+          "status": "live",
+          "records": 5,
+          "url": "https://middleeastagent.com/turkey/luxury-private-services.html",
+          "summary_en": "6 ultra-luxury hotels & superyacht hubs · Four Seasons Bosphorus, Peninsula Istanbul, Mandarin Oriental Bodrum, Amanruya & Yalıkavak Marina",
+          "summary_ar": "6 فنادق فائقة الفخامة ومراسٍ · فورسيزونز البوسفور، بينينسولا إسطنبول، ماندارين أورينتال بودروم ومارينا ياليكافاك",
+          "facts_en": [
+            "{'title': 'Executive Aviation', 'text': 'Istanbul Airport (IST) and Atatürk Airport General Aviation Terminal (ISL) handle private jet FBO clearances alongside Milas–Bodrum (BJV) a"
+          ]
+        },
+        "city-neighborhoods": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/turkey/city-neighborhoods.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "boutiques-shopping": {
+          "status": "live",
+          "records": 4,
+          "url": "https://middleeastagent.com/turkey/boutiques-shopping.html",
+          "summary_en": "6 iconic retail destinations · İstinyePark, Zorlu Center, Abdi İpekçi (Nişantaşı), Grand Bazaar (1461) & Galataport",
+          "summary_ar": "6 وجهات تسوق بارزة · إستينيا بارك، زورلو سنتر، نيشانتاشي، البازار الكبير (1461) وغلاطة بورت",
+          "facts_en": [
+            "{'title': 'VAT Refund (Tax-Free)', 'text': 'Non-resident visitors can claim VAT refunds (KDV) on eligible Tax-Free purchases at Istanbul Airport and other international departure t"
+          ]
+        },
+        "city-guidelines": {
+          "status": "live",
+          "records": 5,
+          "url": "https://middleeastagent.com/turkey/city-guidelines.html",
+          "summary_en": "6 official visitor & transport portals · Türkiye e-Visa, Turkish Airlines, Istanbul Airport, CBRT & TCDD Rail",
+          "summary_ar": "6 بوابات رسمية للزوار والنقل · التأشيرة الإلكترونية، الخطوط التركية، مطار إسطنبول والبنك المركزي",
+          "facts_en": [
+            "{'title': 'Working Week & Language', 'text': 'Türkiye operates a Monday–Friday working week. Turkish is the official language; English is widely spoken in business, universities, a"
+          ]
+        },
+        "robotics": {
+          "status": "live",
+          "records": 5,
+          "url": "https://middleeastagent.com/turkey/robotics.html",
+          "summary_en": "6 leading robotics universities & autonomous-systems leaders · METU, ITU, Koç, Sabancı, Baykar & TÜBİTAK",
+          "summary_ar": "6 جامعات ومراكز رائدة للروبوتات والأنظمة الذاتية · ODTÜ، İTÜ، جامعة كوتش، سابانجي وتوبيتاك",
+          "facts_en": [
+            "{'title': 'TEKNOFEST Robotics', 'text': \"Türkiye hosts TEKNOFEST, one of the world's largest aviation, space, and robotics festivals with hundreds of thousands of student robotics "
+          ]
+        },
+        "embodied-ai": {
+          "status": "live",
+          "records": 4,
+          "url": "https://middleeastagent.com/turkey/embodied-ai.html",
+          "summary_en": "Active emerging sector · METU ROMER, Koç KUIS AI Center, Togg mobility & AkınRobotics service/humanoid prototypes",
+          "summary_ar": "قطاع ناشئ نشط · مركز ROMER ومركز KUIS للذكاء الاصطناعي وأبحاث الروبوتات الخدمية والمركبات الذكية",
+          "facts_en": [
+            "{'title': 'Industrial Base', 'text': \"Türkiye's status as Europe's fourth-largest motor-vehicle producer provides an active supply chain for actuators, sensors, and embedded comput"
+          ]
+        },
+        "lab-grown-diamonds": {
+          "status": "live",
+          "records": 3,
+          "url": "https://middleeastagent.com/turkey/lab-grown-diamonds.html",
+          "summary_en": "Emerging niche · World's top gold-jewellery exporter; natural diamonds dominate Istanbul's Grand Bazaar & Kuyumcukent",
+          "summary_ar": "قطاع ناشئ · من أكبر مصدّري المجوهرات الذهبية عالمياً مع هيمنة الألماس الطبيعي في إسطنبول",
+          "facts_en": [
+            "{'title': 'Local Testing', 'text': 'Having an official HRD Antwerp laboratory directly in Istanbul makes independent natural-vs-lab verification straightforward.'}"
+          ]
+        },
+        "ai-ecosystem": {
+          "status": "status_tracker",
+          "records": 0,
+          "url": "https://middleeastagent.com/turkey/ai-ecosystem.html",
+          "summary_en": "",
+          "summary_ar": "",
+          "facts_en": []
+        },
+        "camel-racing": {
+          "status": "stub",
+          "records": 1,
+          "url": "https://middleeastagent.com/turkey/camel-racing.html",
+          "summary_en": "Distinct Aegean tradition · Yörük Camel Wrestling (Deve Güreşleri) in Selçuk/Aydın rather than Arabian desert racing",
+          "summary_ar": "تقليد إيجي فريد · مهرجانات مصارعة الجمال (ديفي غوريشليري) في سلجوق وآيدن بدلاً من سباقات الهجن الصحراوية",
+          "facts_en": [
+            "{'title': 'Distinct from Gulf Racing', 'text': 'In Türkiye, horse racing is governed by the Jockey Club of Turkey (TJK, founded 1950) at major tracks like Veliefendi in Istanbul, w"
+          ]
+        }
+      }
+    }
+  ]
+}
