@@ -360,6 +360,12 @@ def main():
                 total += 1
 
     apply_dataset_licenses(ROOT)
+    import sys as _proof_sys
+    _proof_dir = os.path.join(str(ROOT), ".github", "scripts")
+    if _proof_dir not in _proof_sys.path:
+        _proof_sys.path.insert(0, _proof_dir)
+    from dataset_proof import apply_dataset_proof
+    apply_dataset_proof(ROOT)
     sync_translated_index_figures(ROOT)
 
     # Update sitemap.xml (preserve measured_date lastmod from assets/data/network-stats.json)
