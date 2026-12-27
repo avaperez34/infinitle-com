@@ -456,6 +456,25 @@
     if (slots.preset === 'gulf-setup') outEl.innerHTML = renderGulfSetup(slots);
     else if (slots.preset === 'dubai-luxury') outEl.innerHTML = renderLuxuryWeekend(slots);
     else outEl.innerHTML = renderMovePlan(slots);
+
+    try {
+      var scenario = slots.preset;
+      var text = String(promptText || '').trim();
+      var buttons = app.querySelectorAll('[data-preset]');
+      for (var j = 0; j < buttons.length; j++) {
+        if ((buttons[j].getAttribute('data-q') || '').trim() === text) scenario = buttons[j].getAttribute('data-preset');
+      }
+      if (text === 'Moving to Dubai with two kids, French curriculum, school budget AED 80,000/year, want to set up a company, live near the school.' ||
+          text === 'الانتقال إلى دبي مع طفلين، منهج فرنسي، ميزانية مدارس 80,000 درهم سنوياً، تأسيس شركة والسكن قرب المدرسة.') {
+        scenario = 'dubai-family';
+      }
+      if (['dubai-family', 'gulf-setup', 'dubai-luxury', 'custom'].indexOf(scenario) === -1) scenario = 'custom';
+      var optedOut = false;
+      try { optedOut = localStorage.getItem('infinitle_notrack') === '1'; } catch (e) {}
+      if (!optedOut && typeof window.gtag === 'function') {
+        window.gtag('event', 'plan_generated', { scenario: scenario });
+      }
+    } catch (e) {}
   }
 
   var form = document.getElementById('plan-form');

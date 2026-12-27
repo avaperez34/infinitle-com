@@ -636,11 +636,56 @@
     }
   }
 
+  // Analytics: send only language and result count, never the query text.
+  var queryTrackers = Object.create(null);
+  function flushQuery(ch) {
+    try {
+      var t = queryTrackers[ch];
+      if (!t) return;
+      clearTimeout(t.timer);
+      t.timer = null;
+      var p = t.pending;
+      t.pending = null;
+      if (!p || t.last === p.q) return;
+      t.last = p.q;
+      try { if (localStorage.getItem('infinitle_notrack') === '1') return; } catch (e) {}
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'agent_query', { query_lang: p.lang, results_count: p.count });
+      }
+    } catch (e) {}
+  }
+  function queueQuery(ch, q, count, language) {
+    try {
+      var t = queryTrackers[ch] || (queryTrackers[ch] = { timer: null, pending: null, last: null });
+      clearTimeout(t.timer);
+      q = String(q || '').trim();
+      if (!q) { t.pending = null; t.last = null; return; }
+      t.pending = { q: q, count: count, lang: language };
+      t.timer = setTimeout(function () { flushQuery(ch); }, 1200);
+    } catch (e) {}
+  }
+  function cancelPendingQuery(ch) {
+    try {
+      var t = queryTrackers[ch];
+      if (t) { clearTimeout(t.timer); t.pending = null; }
+    } catch (e) {}
+  }
+  function flushAllQueries() {
+    Object.keys(queryTrackers).forEach(flushQuery);
+  }
+  window.addEventListener('pagehide', flushAllQueries);
+  document.addEventListener('click', function (e) {
+    try {
+      if (e.target && e.target.closest && e.target.closest('a[href]')) flushAllQueries();
+    } catch (err) {}
+  }, true);
+
   function runSearch(q, keepShown) {
     state.query = q;
     if (!keepShown) state.shown = 18;
     clearBtn.hidden = !q.length;
     if (!q.trim()) {
+      queueQuery('hub', '', 0, lang);
       state.activeSite = 'all';
       state.lastMatches = [];
       renderResults();
@@ -651,12 +696,14 @@
       if (!state.loaded) return;
       state.lastMatches = searchDocs(state.query);
       renderResults();
+      if (state.query.trim()) queueQuery('hub', state.query, state.lastMatches.length, detectQueryLang(state.query, lang));
     });
   }
 
   var debounceTimer = null;
   input.addEventListener('focus', function () { ensureIndex(); });
   input.addEventListener('input', function () {
+    cancelPendingQuery('hub');
     clearTimeout(debounceTimer);
     var v = input.value;
     debounceTimer = setTimeout(function () { runSearch(v, false); }, 110);

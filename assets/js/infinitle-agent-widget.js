@@ -54,6 +54,50 @@
     return query ? (base + '?q=' + encodeURIComponent(query) + '#agent') : (base + '#agent');
   }
 
+  // Analytics: send only language and result count, never the query text.
+  var queryTrackers = Object.create(null);
+  function flushQuery(ch) {
+    try {
+      var t = queryTrackers[ch];
+      if (!t) return;
+      clearTimeout(t.timer);
+      t.timer = null;
+      var p = t.pending;
+      t.pending = null;
+      if (!p || t.last === p.q) return;
+      t.last = p.q;
+      try { if (localStorage.getItem('infinitle_notrack') === '1') return; } catch (e) {}
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'agent_query', { query_lang: p.lang, results_count: p.count });
+      }
+    } catch (e) {}
+  }
+  function queueQuery(ch, q, count, language) {
+    try {
+      var t = queryTrackers[ch] || (queryTrackers[ch] = { timer: null, pending: null, last: null });
+      clearTimeout(t.timer);
+      q = String(q || '').trim();
+      if (!q) { t.pending = null; t.last = null; return; }
+      t.pending = { q: q, count: count, lang: language };
+      t.timer = setTimeout(function () { flushQuery(ch); }, 1200);
+    } catch (e) {}
+  }
+  function cancelPendingQuery(ch) {
+    try {
+      var t = queryTrackers[ch];
+      if (t) { clearTimeout(t.timer); t.pending = null; }
+    } catch (e) {}
+  }
+  function flushAllQueries() {
+    Object.keys(queryTrackers).forEach(flushQuery);
+  }
+  window.addEventListener('pagehide', flushAllQueries);
+  document.addEventListener('click', function (e) {
+    try {
+      if (e.target && e.target.closest && e.target.closest('a[href]')) flushAllQueries();
+    } catch (err) {}
+  }, true);
+
   var LANG = detectLang();
   var IS_RTL = LANG === 'ar' || LANG === 'ckb';
   var INDEX_LANG = LANG;
@@ -803,6 +847,7 @@
       state.query = q;
       clearBtn.hidden = !q;
       if (!q) {
+        queueQuery('bar', '', 0, LANG);
         panel.hidden = true;
         return;
       }
@@ -821,6 +866,7 @@
         if (LANG !== 'en' && LANG !== 'ar' && state.query !== q) return;
         state.lastMatches = matches;
         renderMainResults();
+        if (state.query === q) queueQuery('bar', q, matches.length, detectQueryLang(q, LANG));
       }).catch(function () {
         statusEl.textContent = I18N.error;
       });
@@ -831,6 +877,7 @@
       ensureIndex().catch(function () {});
     });
     input.addEventListener('input', function () {
+      cancelPendingQuery('bar');
       clearBtn.hidden = !input.value.trim();
       clearTimeout(timer);
       timer = setTimeout(function () {
@@ -890,6 +937,7 @@
     hookLocalSearchInputs();
   }
 
+  var bridgeCounter = 0;
   function hookLocalSearchInputs() {
     var localInputs = document.querySelectorAll('input[type="search"]');
     for (var i = 0; i < localInputs.length; i++) {
@@ -920,10 +968,12 @@
     var bStatus = bridge.querySelector('.iaw-status');
     var bResults = bridge.querySelector('.iaw-results');
     var bTimer = null;
+    var bridgeChannel = 'bridge-' + (++bridgeCounter);
 
     function syncBridge(val) {
       var q = String(val || '').trim();
       if (q.length < 2) {
+        queueQuery(bridgeChannel, '', 0, LANG);
         bridge.hidden = true;
         return;
       }
@@ -931,6 +981,7 @@
         return searchWithFallback(q);
       }).then(function (matches) {
         if (LANG !== 'en' && LANG !== 'ar' && String(inp.value || '').trim() !== q) return;
+        if (String(inp.value || '').trim() === q) queueQuery(bridgeChannel, q, matches.length, detectQueryLang(q, LANG));
         // Prefer cross-network matches if local site has 0, or show top network matches
         if (!matches.length) {
           bridge.hidden = true;
@@ -959,6 +1010,7 @@
       ensureIndex().catch(function () {});
     });
     inp.addEventListener('input', function () {
+      cancelPendingQuery(bridgeChannel);
       clearTimeout(bTimer);
       bTimer = setTimeout(function () { syncBridge(inp.value); }, 200);
     });
@@ -1123,6 +1175,7 @@
       dState.query = q;
       dClear.hidden = !q;
       if (!q) {
+        queueQuery('drawer', '', 0, LANG);
         dFilters.hidden = true;
         dResults.innerHTML = '';
         dMore.hidden = true;
@@ -1148,6 +1201,7 @@
         if (dState.query !== q) return;
         dState.matches = matches;
         renderDrawer();
+        queueQuery('drawer', q, matches.length, detectQueryLang(q, LANG));
       }).catch(function () {
         dStatus.textContent = I18N.error;
       });
@@ -1186,6 +1240,7 @@
     });
     dClose.addEventListener('click', function () { closeDrawer(true); });
     dInput.addEventListener('input', function () {
+      cancelPendingQuery('drawer');
       dClear.hidden = !dInput.value.trim();
       clearTimeout(dTimer);
       dTimer = setTimeout(function () { runDrawerQuery(dInput.value); }, 150);
