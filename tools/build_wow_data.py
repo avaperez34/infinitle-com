@@ -437,7 +437,7 @@ fz_priced = []
 for z in zones:
     pr = z.get("price") if isinstance(z.get("price"), dict) else {}
     aed = pr.get("aed")
-    if isinstance(aed, (int, float)) and aed >= 0:
+    if isinstance(aed, (int, float)) and aed > 0:  # 0 = price not recorded, exclude from index
         em = z.get("emirate") or "UAE"
         fz_buckets.setdefault(em, []).append(int(aed))
         fz_priced.append({
