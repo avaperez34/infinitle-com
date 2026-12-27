@@ -37,6 +37,39 @@ def ensure_sync_script_tag(html: str, is_sub: bool) -> str:
         return html
     return html.replace("</body>", f"{tag}\n</body>", 1)
 
+
+def sync_entity_counts(html: str, stats: dict, ar: bool) -> str:
+    ents = stats.get("entities") or {}
+    # 1. Sync net-data tooltips
+    def repl_nd(m):
+        obj = json.loads(m.group(1))
+        for node in obj.get("nodes", []):
+            e = ents.get(node.get("id"))
+            if e:
+                k = "tooltip_ar" if ar else "tooltip_en"
+                if k in e:
+                    node["countLabel"] = e[k]
+        return '<script type="application/json" id="net-data">' + json.dumps(obj, ensure_ascii=False) + '</script>'
+    html = re.sub(r'<script type="application/json" id="net-data">(.*?)</script>', repl_nd, html, count=1, flags=re.S)
+    # 2. Sync site cards (<div class="nums"><div><b>N</b>label</div>...) for elites & gulfproperty
+    el = ents.get("elites")
+    if el:
+        lbl = el["card_label_ar"] if ar else el["card_label_en"]
+        html = re.sub(
+            r'(<span class="site-dom"[^>]*>elites\.ae</span>.*?<div class="nums"><div><b>)\d+(</b>)[^<]*(</div>)',
+            lambda m: f'{m.group(1)}{el["count"]}{m.group(2)}{lbl}{m.group(3)}',
+            html, count=1, flags=re.S
+        )
+    gp = ents.get("gulfproperty")
+    if gp:
+        lbl = gp["card_label_ar"] if ar else gp["card_label_en"]
+        html = re.sub(
+            r'(<span class="site-dom"[^>]*>gulfproperty\.ae</span>.*?<div class="nums"><div><b>)\d+(</b>)[^<]*(</div>)',
+            lambda m: f'{m.group(1)}{gp["count"]}{m.group(2)}{lbl}{m.group(3)}',
+            html, count=1, flags=re.S
+        )
+    return html
+
 def update_index_en(stats: dict):
     path = os.path.join(ROOT, "index.html")
     with open(path, "r", encoding="utf-8") as f:
@@ -306,6 +339,7 @@ def update_index_ar(stats: dict):
     # Sync canonical footer list (includes dubaiite.com through middleeastagent.com)
     h = sync_footer_network_list(h, stats, ar=True)
     h = ensure_sync_script_tag(h, True)
+    h = sync_entity_counts(h, stats, ar=True)
     with open(path, "w", encoding="utf-8") as f:
         f.write(h)
     print("Updated ar/index.html")

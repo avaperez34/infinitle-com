@@ -130,6 +130,14 @@
       "indexed_pages": {
         "en": 658,
         "ar": 658
+      },
+      "entities": {
+        "count": 654,
+        "international": 544,
+        "card_label_en": "private schools (544 international)",
+        "card_label_ar": "مدرسة خاصة (544 دولية)",
+        "tooltip_en": "654 private schools (544 international)",
+        "tooltip_ar": "654 مدرسة خاصة (544 دولية)"
       }
     },
     {
@@ -150,6 +158,11 @@
       "indexed_pages": {
         "en": 294,
         "ar": 292
+      },
+      "entities": {
+        "count": 288,
+        "card_label_en": "dining venues",
+        "card_label_ar": "وجهة طعام"
       }
     },
     {
@@ -170,6 +183,11 @@
       "indexed_pages": {
         "en": 217,
         "ar": 215
+      },
+      "entities": {
+        "count": 194,
+        "card_label_en": "licensed facilities",
+        "card_label_ar": "منشأة مرخّصة"
       }
     },
     {
@@ -190,6 +208,11 @@
       "indexed_pages": {
         "en": 200,
         "ar": 198
+      },
+      "entities": {
+        "count": 182,
+        "card_label_en": "UAE facilities",
+        "card_label_ar": "منشأة صحية"
       }
     },
     {
@@ -210,6 +233,13 @@
       "indexed_pages": {
         "en": 171,
         "ar": 171
+      },
+      "entities": {
+        "count": 166,
+        "card_label_en": "residential developments",
+        "card_label_ar": "مشروعاً سكنياً",
+        "tooltip_en": "166 residential developments",
+        "tooltip_ar": "166 مشروعاً سكنياً"
       }
     },
     {
@@ -230,6 +260,11 @@
       "indexed_pages": {
         "en": 62,
         "ar": 62
+      },
+      "entities": {
+        "count": 47,
+        "card_label_en": "UAE free zones",
+        "card_label_ar": "منطقة حرة"
       }
     },
     {
@@ -250,6 +285,15 @@
       "indexed_pages": {
         "en": 29,
         "ar": 29
+      },
+      "entities": {
+        "count": 91,
+        "providers": 85,
+        "official_authorities": 6,
+        "card_label_en": "luxury & private entries (85 providers + 6 authorities)",
+        "card_label_ar": "جهة فاخرة (85 مزوّداً + 6 جهات رسمية)",
+        "tooltip_en": "91 luxury & private entries (85 providers + 6 authorities)",
+        "tooltip_ar": "91 جهة فاخرة (85 مزوّداً + 6 جهات رسمية)"
       }
     },
     {
@@ -290,6 +334,11 @@
       "indexed_pages": {
         "en": 24,
         "ar": 24
+      },
+      "entities": {
+        "count": 18,
+        "card_label_en": "Dubai neighbourhoods",
+        "card_label_ar": "حياً في دبي"
       }
     },
     {
@@ -330,6 +379,11 @@
       "indexed_pages": {
         "en": 22,
         "ar": 22
+      },
+      "entities": {
+        "count": 16,
+        "card_label_en": "practical guides",
+        "card_label_ar": "دليلاً عملياً"
       }
     },
     {
@@ -455,5 +509,61 @@
   ],
   "notes": {
     "index_vs_sitemap_gap": "10,461 indexed pages vs 10,397 sitemap pages across all 19 domains (+64): the search index includes 102 translated utility/archive pages across FR/TR/CKB not listed in sitemaps and excludes 38 non-content EN/AR utility pages."
+  },
+  "entities": {
+    "elites": {
+      "count": 91,
+      "providers": 85,
+      "official_authorities": 6,
+      "card_label_en": "luxury & private entries (85 providers + 6 authorities)",
+      "card_label_ar": "جهة فاخرة (85 مزوّداً + 6 جهات رسمية)",
+      "tooltip_en": "91 luxury & private entries (85 providers + 6 authorities)",
+      "tooltip_ar": "91 جهة فاخرة (85 مزوّداً + 6 جهات رسمية)"
+    },
+    "gulfproperty": {
+      "count": 166,
+      "card_label_en": "residential developments",
+      "card_label_ar": "مشروعاً سكنياً",
+      "tooltip_en": "166 residential developments",
+      "tooltip_ar": "166 مشروعاً سكنياً"
+    },
+    "internationalschools": {
+      "count": 654,
+      "international": 544,
+      "card_label_en": "private schools (544 international)",
+      "card_label_ar": "مدرسة خاصة (544 دولية)",
+      "tooltip_en": "654 private schools (544 international)",
+      "tooltip_ar": "654 مدرسة خاصة (544 دولية)"
+    },
+    "finedining": {
+      "count": 288,
+      "card_label_en": "dining venues",
+      "card_label_ar": "وجهة طعام"
+    },
+    "antiaging": {
+      "count": 194,
+      "card_label_en": "licensed facilities",
+      "card_label_ar": "منشأة مرخّصة"
+    },
+    "surgeons": {
+      "count": 182,
+      "card_label_en": "UAE facilities",
+      "card_label_ar": "منشأة صحية"
+    },
+    "uaefz": {
+      "count": 47,
+      "card_label_en": "UAE free zones",
+      "card_label_ar": "منطقة حرة"
+    },
+    "dubaimesh": {
+      "count": 18,
+      "card_label_en": "Dubai neighbourhoods",
+      "card_label_ar": "حياً في دبي"
+    },
+    "dubaiguidelines": {
+      "count": 16,
+      "card_label_en": "practical guides",
+      "card_label_ar": "دليلاً عملياً"
+    }
   }
 }
