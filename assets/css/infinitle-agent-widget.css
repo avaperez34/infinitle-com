@@ -679,3 +679,10 @@ button.iaw-mask-fab {
 .iaw-drawer .iaw-status {
   flex: none;
 }
+
+/* Mobile: keep the agent branding within narrow screens. */
+@media (max-width: 899.98px) {
+ .iaw-brand { max-width: 100%; min-width: 0; flex-shrink: 1; }
+ .iaw-brand-text { min-width: 0; max-width: 100%; }
+ .iaw-brand-sub, .iaw-brand-name { white-space: normal; overflow-wrap: anywhere; }
+}

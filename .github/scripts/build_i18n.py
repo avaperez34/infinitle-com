@@ -453,6 +453,9 @@ def main():
     apply_spatial(ROOT)
     ensure_hub_chrome(ROOT)
 
+    from mobile_nav import apply_mobile_nav
+    apply_mobile_nav(ROOT, "infinitle.com")
+
     # Update sitemap.xml (preserve measured_date lastmod from assets/data/network-stats.json)
     sm_p = os.path.join(ROOT, "sitemap.xml")
     _lm = "2026-12-27"
