@@ -186,6 +186,140 @@ def patch_page(path, page, lang):
         h = re.sub(r'(<input[^>]+name="language"[^>]+value=")[^"]*(")', rf'\g<1>{lang}\g<2>', h)
     open(path, "w", encoding="utf-8").write(h)
 
+def apply_dataset_licenses(root):
+    """Apply the approved CC BY-NC 4.0 license to Dataset markup and add a visible notice."""
+    import hashlib as _hashlib, html as _html, json as _json, os as _os, re as _re, sys as _sys
+
+    license_url = "https://creativecommons.org/licenses/by-nc/4.0/"
+    en_notice = "Data compilation licensed {license}: free to reuse with credit and a link for non-commercial use; commercial use requires permission. Third-party sources cited remain under their own terms."
+    en_business = "For commercial use, contact us through our {partners}."
+    en_partners = "partners page"
+    ar_values = {
+        en_notice: "مجموعة البيانات مرخّصة بموجب {license}: يمكن إعادة استخدامها مجاناً لأغراض غير تجارية مع ذكر المصدر وإضافة رابط؛ ويتطلب الاستخدام التجاري الحصول على إذن. تبقى مصادر الأطراف الثالثة المذكورة خاضعة لشروطها الخاصة.",
+        en_business: "للاستخدام التجاري، تواصلوا معنا عبر {partners}.",
+        en_partners: "صفحة الشركاء",
+    }
+    cache = {}
+
+    def translated(text, lang):
+        if lang == "en":
+            return text
+        if lang == "ar":
+            return ar_values[text]
+        if lang not in cache:
+            script_dir = _os.path.join(root, ".github", "scripts")
+            path = _os.path.join(script_dir, "i18n", lang + ".json")
+            if _os.path.isfile(path):
+                with open(path, encoding="utf-8") as f:
+                    cache[lang] = _json.load(f)
+            elif _os.path.isfile(_os.path.join(script_dir, "mea_i18n.py")):
+                if script_dir not in _sys.path:
+                    _sys.path.insert(0, script_dir)
+                from mea_i18n import DATA_LICENSE_I18N
+                cache[lang] = DATA_LICENSE_I18N[lang]
+            else:
+                raise SystemExit("BUILD CHECK FAILED: missing dataset license translations for " + lang)
+        key = _hashlib.md5(_re.sub(r"\s+", " ", text).strip().encode("utf-8")).hexdigest()[:12]
+        if key not in cache[lang]:
+            raise SystemExit("BUILD CHECK FAILED: missing dataset license translation for " + lang + ": " + text)
+        return cache[lang][key]
+
+    def reject_constant(value):
+        raise ValueError("nonstandard JSON constant " + value)
+
+    def add_license(obj):
+        changed = False
+        found = False
+        if isinstance(obj, dict):
+            kind = obj.get("@type")
+            if kind == "Dataset" or (isinstance(kind, list) and "Dataset" in kind):
+                found = True
+                if obj.get("license") != license_url:
+                    obj["license"] = license_url
+                    changed = True
+            children = obj.values()
+        elif isinstance(obj, list):
+            children = obj
+        else:
+            children = []
+        for child in children:
+            c, f = add_license(child)
+            changed = changed or c
+            found = found or f
+        return changed, found
+
+    script_re = _re.compile(r'(<script\b[^>]*\bld\+json[^>]*>)(.*?)(<\/script\s*>)', _re.I | _re.S)
+    notice_re = _re.compile(r'<p class="inf-data-license"[^>]*>.*?</p>\n?', _re.S)
+
+    for base, dirs, files in _os.walk(root):
+        dirs[:] = [d for d in dirs if d not in (".git", ".github", "node_modules", "notrack")]
+        for name in files:
+            if not name.endswith(".html"):
+                continue
+            path = _os.path.join(base, name)
+            rel = _os.path.relpath(path, root).replace(_os.sep, "/")
+            with open(path, encoding="utf-8") as f:
+                original = f.read()
+            has_dataset = [False]
+
+            def replace_script(m):
+                try:
+                    data = _json.loads(m.group(2), parse_constant=reject_constant)
+                except ValueError as exc:
+                    raise SystemExit("BUILD CHECK FAILED: invalid JSON-LD in " + rel + ": " + str(exc))
+                changed, found = add_license(data)
+                has_dataset[0] = has_dataset[0] or found
+                if not changed:
+                    return m.group(0)
+                encoded = _json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+                _json.loads(encoded, parse_constant=reject_constant)
+                return m.group(1) + encoded + m.group(3)
+
+            h = script_re.sub(replace_script, original)
+            sub = rel
+            for lc in ("ar", "fr", "tr", "ckb"):
+                if rel.startswith(lc + "/"):
+                    sub = rel[len(lc) + 1:]
+                    break
+            cname = _os.path.join(root, "CNAME")
+            domain = ""
+            if _os.path.isfile(cname):
+                with open(cname, encoding="utf-8") as f:
+                    domain = f.read().strip()
+            extra = (
+                (domain == "middleeastagent.com" and sub == "data.html")
+                or (domain == "infinitle.com" and sub in ("editorial-policy.html", "indices.html"))
+            )
+            if has_dataset[0] or extra:
+                lm = _re.search(r'<html\b[^>]*\blang=["\']([^"\']+)', h, _re.I)
+                lang = lm.group(1).lower().split("-")[0] if lm else "en"
+                if lang not in ("en", "ar", "fr", "tr", "ckb"):
+                    raise SystemExit("BUILD CHECK FAILED: unsupported language in " + rel)
+                lic = '<a href="' + license_url + '" rel="license noopener" target="_blank" dir="ltr">CC BY-NC 4.0</a>'
+                partner_url = "https://infinitle.com/" + ("" if lang == "en" else lang + "/") + "partners.html"
+                partner = '<a href="' + partner_url + '">' + _html.escape(translated(en_partners, lang), quote=False) + "</a>"
+                text = _html.escape(translated(en_notice, lang), quote=False).replace("{license}", lic)
+                business = _html.escape(translated(en_business, lang), quote=False).replace("{partners}", partner)
+                notice = '<p class="inf-data-license" style="margin:16px 0;font-size:14px;line-height:1.6">' + text + " " + business + "</p>\n"
+                h = notice_re.sub("", h)
+                if '<div class="data-grid2">' in h:
+                    h = h.replace('<div class="data-grid2">', notice + '<div class="data-grid2">', 1)
+                elif domain == "middleeastagent.com" and "</table></div>" in h:
+                    h = h.replace("</table></div>", "</table></div>" + notice, 1)
+                elif domain == "infinitle.com" and sub == "editorial-policy.html" and "</div>\n</div></main>" in h:
+                    h = h.replace("</div>\n</div></main>", notice + "</div>\n</div></main>", 1)
+                elif "</main>" in h:
+                    if domain == "infinitle.com" and "</div></main>" in h:
+                        h = h.replace("</div></main>", notice + "</div></main>", 1)
+                    else:
+                        h = h.replace("</main>", notice + "</main>", 1)
+                else:
+                    raise SystemExit("BUILD CHECK FAILED: no place for dataset license notice in " + rel)
+            if h != original:
+                with open(path, "w", encoding="utf-8") as f:
+                    f.write(h)
+
+
 def main():
     i18n_dir = os.path.join(ROOT, ".github", "scripts", "i18n")
     en_pages = sorted(f for f in os.listdir(ROOT) if f.endswith(".html") and f != "404.html" and not f.startswith("google"))
@@ -215,6 +349,8 @@ def main():
             if os.path.exists(p):
                 patch_page(p, page, lc)
                 total += 1
+
+    apply_dataset_licenses(ROOT)
 
     # Update sitemap.xml (preserve measured_date lastmod from assets/data/network-stats.json)
     sm_p = os.path.join(ROOT, "sitemap.xml")
