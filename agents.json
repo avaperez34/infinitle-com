@@ -1,0 +1,150 @@
+{
+  "name": "Infinitle Agent Network",
+  "description": "Verified Gulf and Middle East data network for humans and AI agents: 18 specialist sites plus infinitle.com, 5 languages, proof-labelled records, spatial twin.",
+  "url": "https://infinitle.com/agents.html",
+  "version": "phase-0",
+  "updated": "2026-12-27",
+  "provider": {
+    "name": "Infinitle",
+    "url": "https://infinitle.com/"
+  },
+  "capabilities": {
+    "live_today": [
+      "network search",
+      "plan my move",
+      "compare",
+      "indices",
+      "spatial map",
+      "agent wire feed (wire.json)",
+      "llms.txt",
+      "agent cards"
+    ],
+    "roadmap_not_live": [
+      "MCP server",
+      "read API with keys",
+      "claim and challenge submissions",
+      "entity twin agents",
+      "agent-to-agent RFQ marketplace"
+    ]
+  },
+  "endpoints": {
+    "llms_txt": "https://infinitle.com/llms.txt",
+    "agent_card": "https://infinitle.com/.well-known/agent.json",
+    "agent_card_mirror": "https://infinitle.com/agents.json",
+    "wire_feed": "https://infinitle.com/wire.json",
+    "network_data": "https://infinitle.com/network.json",
+    "sitemap": "https://infinitle.com/sitemap.xml",
+    "map": "https://infinitle.com/map.html"
+  },
+  "canonical_figures_measured_2026_12_27": {
+    "network_sites": 18,
+    "total_domains": 19,
+    "languages": 5,
+    "sitemap_urls_all_domains_before_agents_page": 10444,
+    "search_index_pages": 10529,
+    "search_index_english": 2072,
+    "spatial_twin_located": 544,
+    "spatial_twin_in_scope": 1567,
+    "spatial_official_source_pins": 456,
+    "spatial_openstreetmap_points": 88
+  },
+  "specialist_agents": [
+    {
+      "domain": "dubaiite.com",
+      "role": "Heritage & flagship UAE guide",
+      "url": "https://dubaiite.com/"
+    },
+    {
+      "domain": "internationalschools.ae",
+      "role": "International schools",
+      "url": "https://internationalschools.ae/"
+    },
+    {
+      "domain": "gulfproperty.ae",
+      "role": "Property & communities",
+      "url": "https://gulfproperty.ae/"
+    },
+    {
+      "domain": "finedining.ae",
+      "role": "Fine dining",
+      "url": "https://finedining.ae/"
+    },
+    {
+      "domain": "uaefz.ae",
+      "role": "Free zones & business setup",
+      "url": "https://uaefz.ae/"
+    },
+    {
+      "domain": "antiaging.ae",
+      "role": "Aesthetic & longevity clinics",
+      "url": "https://antiaging.ae/"
+    },
+    {
+      "domain": "surgeons.ae",
+      "role": "Surgeons & healthcare",
+      "url": "https://surgeons.ae/"
+    },
+    {
+      "domain": "elites.ae",
+      "role": "Luxury & private services",
+      "url": "https://elites.ae/"
+    },
+    {
+      "domain": "oldmoney.ae",
+      "role": "Heritage & quiet luxury style",
+      "url": "https://oldmoney.ae/"
+    },
+    {
+      "domain": "dubaimesh.com",
+      "role": "City neighbourhoods",
+      "url": "https://dubaimesh.com/"
+    },
+    {
+      "domain": "dubaiboutiques.com",
+      "role": "Boutiques & shopping",
+      "url": "https://dubaiboutiques.com/"
+    },
+    {
+      "domain": "dubaiguidelines.com",
+      "role": "Practical city guidelines",
+      "url": "https://dubaiguidelines.com/"
+    },
+    {
+      "domain": "robos.ae",
+      "role": "Robotics",
+      "url": "https://robos.ae/"
+    },
+    {
+      "domain": "embodied.ae",
+      "role": "Embodied AI & humanoids",
+      "url": "https://embodied.ae/"
+    },
+    {
+      "domain": "synth.ae",
+      "role": "Lab-grown diamonds",
+      "url": "https://synth.ae/"
+    },
+    {
+      "domain": "ai1.ae",
+      "role": "AI ecosystem",
+      "url": "https://ai1.ae/"
+    },
+    {
+      "domain": "arabcamelracing.com",
+      "role": "Camel racing",
+      "url": "https://arabcamelracing.com/"
+    },
+    {
+      "domain": "middleeastagent.com",
+      "role": "12 Middle East countries x 17 topics",
+      "url": "https://middleeastagent.com/"
+    }
+  ],
+  "rules": [
+    "Rankings are never for sale.",
+    "Sponsored placement is always labelled.",
+    "No record is published without a source; unverified locations are omitted, not guessed.",
+    "Commercial media, advertising and lead operations begin only after the UAE entity and media/advertising licences are in place; before then, non-binding LOIs only."
+  ],
+  "contact": "https://infinitle.com/partners.html"
+}
