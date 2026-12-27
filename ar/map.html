@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>خريطة وسط مدينة دبي | Infinitle</title>
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f8fa;--card:#ffffff;--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--acc:#0f4c81;--acc-soft:#e8f1f8;--ok:#0f766e;--ok-bg:#e6f4f1;--warn:#92400e;--warn-bg:#fef3c7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.6}
+[dir="rtl"] body,[dir="rtl"]{font-family:'Noto Sans Arabic','Inter',sans-serif}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.top-hdr{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.top-hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:18px}
+.nav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.nav a{color:var(--muted);text-decoration:none;font-weight:500}
+.nav a:hover,.nav a.active{color:var(--acc);font-weight:600}
+.lang-switch{display:flex;gap:6px;font-size:12px}
+.lang-switch a{padding:4px 8px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted)}
+.lang-switch a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.hero{background:#fff;border-bottom:1px solid var(--line);padding:34px 0 28px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin:0 0 8px}
+h1{font-size:clamp(26px,3.6vw,38px);line-height:1.18;margin:0 0 10px;letter-spacing:-.02em}
+.lead{font-size:16px;color:var(--muted);max-width:780px;margin:0 0 16px}
+.notice{display:inline-block;background:var(--acc-soft);color:var(--acc);padding:6px 12px;border-radius:8px;font-size:13px;font-weight:600}
+main{padding:28px 0 56px}
+.p-sec{margin:0 0 30px}
+.p-sec h2{font-size:22px;margin:0 0 12px}
+.p-sec h3{font-size:17px;margin:16px 0 10px}
+.p-grid-3{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.p-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 2px rgba(15,23,42,.03)}
+.p-card h3,.p-card h4{margin:0;font-size:16px;line-height:1.35}
+.p-card a{color:var(--acc);text-decoration:none}
+.p-card a:hover{text-decoration:underline}
+.p-sub{font-size:13px;color:var(--muted);margin:0}
+.p-kpi{font-size:20px;font-weight:700;color:var(--ink)}
+.p-note{font-size:13px;color:var(--muted);margin:8px 0 14px}
+.p-gap{background:var(--warn-bg);color:var(--warn);border:1px solid #fde68a;border-radius:10px;padding:14px 16px;font-size:14px;margin:10px 0}
+.v-ledger{margin-top:auto;padding-top:8px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.v-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}
+.b-off{background:var(--ok-bg);color:var(--ok)}
+.b-site{background:var(--acc-soft);color:var(--acc)}
+.b-sec{background:var(--warn-bg);color:var(--warn)}
+.b-ind{background:#f1f5f9;color:#475569}
+.plan-box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:20px}
+.plan-form{display:flex;gap:10px;flex-wrap:wrap}
+.plan-form input[type="text"]{flex:1;min-width:260px;padding:12px 14px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px}
+.btn{background:var(--ink);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.sec{background:#fff;color:var(--ink);border:1px solid #cbd5e1}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.preset-btn{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer;color:var(--ink)}
+.preset-btn:hover{border-color:var(--acc);color:var(--acc)}
+.slot-bar{margin-top:12px;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.slot-chip{background:var(--acc-soft);color:var(--acc);padding:3px 9px;border-radius:999px;font-weight:600;font-size:12px}
+.actions-bar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 22px}
+.p-tbl{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:14px}
+.p-tbl th,.p-tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.p-tbl th{background:#f8fafc;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.p-tbl .p-tot td{background:#f1f5f9;font-weight:700}
+.lead-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:28px}
+.lead-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+.lead-grid input,.lead-grid select,.lead-grid textarea{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;font-family:inherit}
+.cov-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
+.cov-tbl{width:100%;border-collapse:collapse;font-size:12px;min-width:980px}
+.cov-tbl th,.cov-tbl td{padding:8px 9px;border:1px solid var(--line);text-align:center}
+.cov-tbl th:first-child,.cov-tbl td:first-child{text-align:start;font-weight:600;position:sticky;left:0;background:#fff;z-index:2;min-width:170px}
+.c-live{background:#e6f4f1;color:#0f766e;font-weight:700}
+.c-stub{background:#fef3c7;color:#92400e;font-weight:600}
+.c-trk{background:#f1f5f9;color:#475569}
+.bar-svg{width:100%;max-width:760px;height:auto;display:block;margin:12px 0}
+footer.site-ftr{background:#fff;border-top:1px solid var(--line);padding:26px 0;font-size:13px;color:var(--muted)}
+.inf-net-list{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.inf-net-list a{color:var(--muted);text-decoration:none}
+@media print{.top-hdr,.plan-box,.actions-bar,.lead-card,footer.site-ftr{display:none!important}body{background:#fff}.p-card{break-inside:avoid;box-shadow:none}}
+</style>
+
+<meta name="description" content="استكشف المواقع التي تم التحقق منها في شبكة Infinitle. اختر نقطة لعرض سجلها ومصدر موقعها.">
+<link rel="canonical" href="https://infinitle.com/ar/map.html">
+<link rel="alternate" hreflang="en" href="https://infinitle.com/map.html">
+<link rel="alternate" hreflang="ar" href="https://infinitle.com/ar/map.html">
+<link rel="alternate" hreflang="fr" href="https://infinitle.com/fr/map.html">
+<link rel="alternate" hreflang="tr" href="https://infinitle.com/tr/map.html">
+<link rel="alternate" hreflang="ckb" href="https://infinitle.com/ckb/map.html">
+<link rel="alternate" hreflang="x-default" href="https://infinitle.com/map.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "استكشف وسط مدينة دبي على الخريطة", "description": "استكشف المواقع التي تم التحقق منها في شبكة Infinitle. اختر نقطة لعرض سجلها ومصدر موقعها.", "url": "https://infinitle.com/ar/map.html", "inLanguage": "ar", "license": "https://creativecommons.org/licenses/by-nc/4.0/", "dateModified": "2026-12-27", "isBasedOn": "https://www.openstreetmap.org/copyright", "distribution": {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://infinitle.com/assets/data/spatial.json"}}</script>
+<style>
+#spatial-app{padding:24px 0 40px}
+#spatial-app [hidden]{display:none!important}
+.sp-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:14px}
+.sp-bar label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+#spatial-app select,#spatial-app input[type=search]{font:inherit;padding:9px 11px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#111827;max-width:100%}
+#spatial-app button{font:inherit;cursor:pointer}
+.sp-form{display:flex;gap:6px;flex-wrap:wrap}
+.sp-btn,#sp-card .sp-primary{display:inline-block;border:1px solid #cbd5e1;background:#fff;color:#111827;border-radius:8px;padding:8px 12px;text-decoration:none;font-size:14px}
+.sp-layers{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;border:0}
+.sp-layers legend{font-weight:600;margin-bottom:6px}
+.sp-layer{display:inline-flex;align-items:center;gap:6px;border:1px solid #e2e8f0;border-radius:999px;padding:6px 10px;font-size:14px;background:#fff;cursor:pointer}
+.sp-dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+.sp-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:16px;align-items:start}
+.sp-mapwrap{border:1px solid #cbd5e1;border-radius:12px;overflow:hidden;background:#fff}
+#sp-canvas{display:block;width:100%;height:580px;touch-action:none;direction:ltr}
+.sp-controls{display:flex;flex-wrap:wrap;gap:6px;padding:8px}
+.sp-attr{font-size:12px;color:#475569;padding:0 10px 8px;margin:0}
+#sp-card,.sp-listbox{border:1px solid #e2e8f0;border-radius:12px;padding:16px;background:#fff;color:#111827}
+#sp-card h2{font-size:21px;margin:10px 0;line-height:1.3}
+#sp-card dl{display:grid;grid-template-columns:1fr;gap:2px;font-size:14px}
+#sp-card dt{font-weight:600;margin-top:8px;color:#475569}
+#sp-card dd{margin:0;overflow-wrap:anywhere}
+#sp-card .sp-primary{background:#0f6e8c;border-color:#0f6e8c;color:#fff;margin:8px 0}
+#sp-card .sp-secondary{display:block;margin-top:10px;font-size:14px}
+.sp-badge{display:inline-block;color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600}
+.sp-coverage{font-size:16px;font-weight:600;margin:0 0 6px}
+.sp-small{font-size:13px;color:#475569;margin:4px 0 12px}
+.sp-listbox{margin-top:16px}
+#sp-list{list-style:none;padding:0;margin:0 0 10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px}
+.sp-item{width:100%;display:flex;align-items:center;gap:8px;text-align:start;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:9px;color:#111827}
+.sp-item[aria-current=true]{border-color:#0f6e8c;background:#ecf7fa}
+.sp-tablewrap{overflow-x:auto}
+#spatial-app table{width:100%;border-collapse:collapse;font-size:14px}
+#spatial-app th,#spatial-app td{padding:9px;border-bottom:1px solid #e2e8f0;text-align:start}
+@media(max-width:760px){.sp-grid{grid-template-columns:1fr}#sp-canvas{height:420px}.sp-bar>*{width:100%}.sp-form input{flex:1;min-width:0}}
+</style>
+</head>
+<body>
+<header class="top-hdr"><div class="wrap">
+  <a class="brand" href="index.html"><span>INFINITLE</span></a>
+  <nav class="nav" aria-label="Main"><a href="index.html" class="">الرئيسية</a><a href="plan.html" class="">خطّط لانتقالك</a><a href="indices.html" class="">المؤشرات</a><a href="compare.html" class="">المقارنة</a><a href="coverage.html" class="">خريطة التغطية</a><a href="corrections.html" class="">سجل التصحيحات</a><a href="briefing.html" class="">طلب إحاطة</a><a href="/ar/map.html" class="active" data-spatial-nav="1" translate="no">خريطة الأحياء</a></nav>
+  <div class="lang-switch" translate="no"><a href="/map.html" hreflang="en" lang="en" title="English">EN</a><span class="sep">|</span><span lang="ar" aria-current="true">عربي</span><span class="sep">|</span><a href="/fr/map.html" hreflang="fr" lang="fr" title="Français">FR</a><span class="sep">|</span><a href="/tr/map.html" hreflang="tr" lang="tr" title="Türkçe">TR</a><span class="sep">|</span><a href="/ckb/map.html" hreflang="ckb" lang="ckb" title="کوردی (سۆرانی)">کوردی</a></div>
+</div></header>
+<section class="hero" translate="no"><div class="wrap"><h1>استكشف وسط مدينة دبي على الخريطة</h1><p class="lead">استكشف المواقع التي تم التحقق منها في شبكة Infinitle. اختر نقطة لعرض سجلها ومصدر موقعها.</p><span class="notice">بحث مباشر في الشبكة اليوم؛ وكيل الذكاء الاصطناعي قيد التطوير.</span></div></section>
+<main><div class="wrap" id="spatial-app" translate="no">
+<p class="sp-coverage" id="sp-coverage"><a href="/ar/editorial-policy.html#location-method">تم تحديد موقع 13 من أصل 56 من مصادر رسمية، تاريخ التحقق: 2026-12-27</a></p>
+<p class="sp-small"><span id="sp-excluded">عدد المواقع المستبعدة لعدم التحقق من موقعها: 43.</span> تعتمد الخريطة على مصادر رسمية وعلى بيانات OpenStreetMap المطابقة.</p>
+<div class="sp-bar"><div><label for="sp-view">المنطقة</label><select id="sp-view"><option value="downtown">وسط مدينة دبي</option><option value="uae">جميع المواقع الموثّقة في الإمارات</option></select></div>
+<div><form id="sp-form"><label for="sp-search">ابحث عن مكان</label><div class="sp-form"><input type="search" id="sp-search" placeholder="الاسم أو العنوان أو الفئة"><button class="sp-btn" type="submit">عرض</button></div></form></div></div>
+<p class="sp-small" id="sp-scope">يعرض هذا العرض الأماكن المدرجة في دليل dubaimesh.com لوسط مدينة دبي ومتاجر دبي مول المدرجة على dubaiboutiques.com. لا يدرج ذلك الدليل مدارس في وسط مدينة دبي؛ ويمكنك الاطلاع على المدارس في عرض الإمارات بالكامل.</p>
+<fieldset class="sp-layers"><legend>الطبقات</legend><div id="sp-layers" style="display:contents"></div></fieldset>
+<div class="sp-grid"><div class="sp-mapwrap"><canvas id="sp-canvas" tabindex="0" role="img" aria-label="خريطة تفاعلية للمواقع الموثّقة"></canvas><div class="sp-controls">
+<button type="button" class="sp-btn" id="sp-in">تكبير</button>
+<button type="button" class="sp-btn" id="sp-out">تصغير</button>
+<button type="button" class="sp-btn" id="sp-reset">إعادة ضبط العرض</button>
+<button type="button" class="sp-btn" id="sp-left">تدوير لليسار</button>
+<button type="button" class="sp-btn" id="sp-right">تدوير لليمين</button>
+<button type="button" class="sp-btn" id="sp-mode">التبديل إلى عرض ثنائي الأبعاد</button>
+</div><p class="sp-attr">بيانات الخريطة: © <a href="https://www.openstreetmap.org/copyright" dir="ltr">OpenStreetMap contributors</a></p></div>
+<aside id="sp-card" aria-live="polite"><p>اختر نقطة على الخريطة أو من القائمة لعرض تفاصيلها.</p></aside></div>
+<section class="sp-listbox"><h2>المواقع</h2><p id="sp-count" class="sp-small" aria-live="polite"></p><ul id="sp-list"></ul><button type="button" class="sp-btn" id="sp-more" hidden>عرض المزيد</button></section>
+<section class="p-sec"><h2>التغطية حسب الموقع الإلكتروني</h2><div class="sp-tablewrap"><table><thead><tr><th>الموقع الإلكتروني</th><th>الفئة</th><th>مواقع محددة</th><th>الإجمالي</th><th>مستبعدة</th></tr></thead><tbody id="sp-table"><tr><td><a href="https://gulfproperty.ae/ar/">gulfproperty.ae</a></td><td>المشاريع العقارية</td><td>1</td><td>2</td><td>1</td></tr><tr><td><a href="https://finedining.ae/ar/">finedining.ae</a></td><td>المطاعم</td><td>6</td><td>13</td><td>7</td></tr><tr><td><a href="https://antiaging.ae/ar/">antiaging.ae</a></td><td>العيادات والمستشفيات</td><td>2</td><td>2</td><td>0</td></tr><tr><td><a href="https://surgeons.ae/ar/">surgeons.ae</a></td><td>العيادات والمستشفيات</td><td>1</td><td>1</td><td>0</td></tr><tr><td><a href="https://uaefz.ae/ar/">uaefz.ae</a></td><td>المناطق الحرة</td><td>2</td><td>2</td><td>0</td></tr><tr><td><a href="https://dubaiboutiques.com/ar/">dubaiboutiques.com</a></td><td>المتاجر</td><td>1</td><td>36</td><td>35</td></tr></tbody></table></div>
+<p class="sp-small">مجموعة البيانات مرخّصة بموجب <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. بيانات OpenStreetMap متاحة بموجب رخصة قاعدة البيانات المفتوحة. <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>.</p>
+<p><a href="/ar/plan.html">خطّط لانتقالك</a> · <a href="https://dubaimesh.com/ar/neighborhood/downtown-dubai.html">اقرأ دليل وسط مدينة دبي على dubaimesh.com</a></p></section>
+</div></main>
+<footer class="site-ftr"><div class="wrap">
+  <div><strong>Infinitle</strong> — بحث مباشر في الشبكة اليوم؛ وكيل الذكاء الاصطناعي قيد التطوير. · بيانات موثّقة المصادر عبر 18 موقعاً تخصصياً · 2026-12-27</div>
+  <a class="inf-agent-footer-logo" href="/ar/#agent" translate="no" style="display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;color:inherit;text-decoration:none;font-weight:600"><img src="/assets/img/mark.svg" alt="Infinitle Agent" width="36" height="29"><span>Infinitle Agent</span></a><ul class="inf-net-list"><li><span class="inf-net-current">infinitle.com</span></li><li><a href="https://dubaiite.com/ar/" dir="ltr">dubaiite.com</a></li><li><a href="https://internationalschools.ae/ar/" dir="ltr">internationalschools.ae</a></li><li><a href="https://finedining.ae/ar/" dir="ltr">finedining.ae</a></li><li><a href="https://antiaging.ae/ar/" dir="ltr">antiaging.ae</a></li><li><a href="https://surgeons.ae/ar/" dir="ltr">surgeons.ae</a></li><li><a href="https://gulfproperty.ae/ar/" dir="ltr">gulfproperty.ae</a></li><li><a href="https://uaefz.ae/ar/" dir="ltr">uaefz.ae</a></li><li><a href="https://elites.ae/ar/" dir="ltr">elites.ae</a></li><li><a href="https://oldmoney.ae/ar/" dir="ltr">oldmoney.ae</a></li><li><a href="https://dubaimesh.com/ar/" dir="ltr">dubaimesh.com</a></li><li><a href="https://dubaiboutiques.com/ar/" dir="ltr">dubaiboutiques.com</a></li><li><a href="https://dubaiguidelines.com/ar/" dir="ltr">dubaiguidelines.com</a></li><li><a href="https://robos.ae/ar/" dir="ltr">robos.ae</a></li><li><a href="https://embodied.ae/ar/" dir="ltr">embodied.ae</a></li><li><a href="https://synth.ae/ar/" dir="ltr">synth.ae</a></li><li><a href="https://ai1.ae/ar/" dir="ltr">ai1.ae</a></li><li><a href="https://arabcamelracing.com/ar/" dir="ltr">arabcamelracing.com</a></li><li><a href="https://middleeastagent.com/ar/" dir="ltr">middleeastagent.com</a></li></ul>
+<nav class="inf-footer-links" style="display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px"><a href="/ar/map.html" data-spatial-footer="1" translate="no">خريطة الأحياء</a><a href="advertise.html">الملف الإعلامي</a><a href="partners.html">الشركاء</a><a href="editorial-policy.html">السياسة التحريرية</a></nav></div></footer>
+<script type="application/json" id="spatial-i18n">{"nav": "خريطة الأحياء", "title": "خريطة وسط مدينة دبي | Infinitle", "h1": "استكشف وسط مدينة دبي على الخريطة", "lead": "استكشف المواقع التي تم التحقق منها في شبكة Infinitle. اختر نقطة لعرض سجلها ومصدر موقعها.", "notice": "بحث مباشر في الشبكة اليوم؛ وكيل الذكاء الاصطناعي قيد التطوير.", "view": "المنطقة", "downtown": "وسط مدينة دبي", "uae": "جميع المواقع الموثّقة في الإمارات", "layers": "الطبقات", "search": "ابحث عن مكان", "placeholder": "الاسم أو العنوان أو الفئة", "go": "عرض", "zin": "تكبير", "zout": "تصغير", "reset": "إعادة ضبط العرض", "left": "تدوير لليسار", "right": "تدوير لليمين", "to2d": "التبديل إلى عرض ثنائي الأبعاد", "to3d": "التبديل إلى عرض ثلاثي الأبعاد", "north": "ش", "select": "اختر نقطة على الخريطة أو من القائمة لعرض تفاصيلها.", "list": "المواقع", "more": "عرض المزيد", "results": "المواقع المعروضة: {n}", "coverage": "تم تحديد موقع {x} من أصل {y} من مصادر رسمية، تاريخ التحقق: {date}", "excluded": "عدد المواقع المستبعدة لعدم التحقق من موقعها: {n}.", "sourceNote": "تعتمد الخريطة على مصادر رسمية وعلى بيانات OpenStreetMap المطابقة.", "downtownScope": "يعرض هذا العرض الأماكن المدرجة في دليل dubaimesh.com لوسط مدينة دبي ومتاجر دبي مول المدرجة على dubaiboutiques.com. لا يدرج ذلك الدليل مدارس في وسط مدينة دبي؛ ويمكنك الاطلاع على المدارس في عرض الإمارات بالكامل.", "uaeScope": "يشمل هذا العرض المدارس والمشاريع العقارية والمطاعم والعيادات والمناطق الحرة في أنحاء الإمارات، بالإضافة إلى متاجر دبي مول المدرجة على dubaiboutiques.com.", "coordinates": "الإحداثيات", "source": "مصدر الموقع", "method": "الطريقة", "checked": "آخر تحقق", "rating": "تقييم التفتيش", "record": "عرض السجل", "guide": "اقرأ دليل وسط مدينة دبي على dubaimesh.com", "plan": "خطّط لانتقالك", "error": "تعذّر تحميل بيانات الخريطة. يُرجى المحاولة مرة أخرى لاحقاً.", "table": "التغطية حسب الموقع الإلكتروني", "site": "الموقع الإلكتروني", "category": "الفئة", "located": "مواقع محددة", "total": "الإجمالي", "omitted": "مستبعدة", "attribution": "بيانات الخريطة", "license": "مجموعة البيانات مرخّصة بموجب", "osm": "بيانات OpenStreetMap متاحة بموجب رخصة قاعدة البيانات المفتوحة.", "maplabel": "خريطة تفاعلية للمواقع الموثّقة", "categories": {"schools": "المدارس", "developments": "المشاريع العقارية", "dining": "المطاعم", "clinics": "العيادات والمستشفيات", "freezones": "المناطق الحرة", "boutiques": "المتاجر"}, "methods": {"official_pin": "موقع منشور من مصدر رسمي", "osm_object": "عنصر مطابق في OpenStreetMap"}, "ratings": {"Outstanding": "متميز", "Very Good": "جيد جداً", "Good": "جيد", "Acceptable": "مقبول", "Weak": "ضعيف", "Very Weak": "ضعيف جداً"}, "methodTitle": "كيف نتحقق من المواقع على الخريطة", "methodText": "لا تضع Infinitle أي جهة على الخريطة إلا إذا كان موقعها مأخوذاً من سجل رسمي أو هيئة رسمية أو موقع المطوّر أو المنشأة، أو من عنصر في OpenStreetMap يطابق اسم الجهة وموقعها. بالنسبة إلى المباني والمناطق في OpenStreetMap، تمثّل النقطة مركز ذلك العنصر نفسه. تُستبعد من الخريطة الجهات التي لم يتم التحقق من موقعها وتُحتسب ضمن المستبعدة، ولا نستخدم مراكز الأحياء بديلاً عنها. يُسجَّل لكل موقع مصدره وطريقة تحديده وتاريخ التحقق منه.", "english": {"schools": "Schools", "developments": "Developments", "dining": "Dining", "clinics": "Clinics and hospitals", "freezones": "Free zones", "boutiques": "Boutiques"}}</script>
+<script src="/assets/js/infinitle-events.js?v=20261227-mk1" defer></script>
+<script src="/assets/js/spatial-map.js?v=20261227-map1" defer></script>
+<script defer src="https://infinitle.com/assets/js/infinitle-agent-widget.js?v=20261227-r6" data-site="infinitle" data-lang="ar"></script></body></html>

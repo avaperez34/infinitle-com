@@ -449,6 +449,8 @@ def main():
     from dataset_proof import apply_dataset_proof
     apply_dataset_proof(ROOT)
     sync_translated_index_figures(ROOT)
+    from spatial_build import apply_spatial
+    apply_spatial(ROOT)
     ensure_hub_chrome(ROOT)
 
     # Update sitemap.xml (preserve measured_date lastmod from assets/data/network-stats.json)
