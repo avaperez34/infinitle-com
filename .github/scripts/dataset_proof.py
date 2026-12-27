@@ -29,7 +29,7 @@ NETWORK = (
 
 L = {
  "en": {
-  "checked":"Last checked","confidence":"Confidence","High":"High","Medium":"Medium","Low":"Low",
+  "checked":"Last checked","asof":"Data as of","confidence":"Confidence","High":"High","Medium":"Medium","Low":"Low",
   "share":"{p}% official or primary sources",
   "recorded":"The date is the earliest recorded source check; confidence reflects the share of official or primary sources (high ≥80%, medium ≥50%).",
   "git":"No source-check date is recorded, so the date is the last saved change to this data; confidence reflects the share of official or primary sources (high ≥80%, medium ≥50%).",
@@ -37,7 +37,7 @@ L = {
   "mixed":"Dates come from recorded source checks or, where none exist, saved data changes; confidence reflects the share of official or primary sources (high ≥80%, medium ≥50%).",
   "policy":"Editorial policy"},
  "ar": {
-  "checked":"آخر تحقق","confidence":"مستوى الثقة","High":"مرتفع","Medium":"متوسط","Low":"منخفض",
+  "checked":"آخر تحقق","asof":"البيانات بتاريخ","confidence":"مستوى الثقة","High":"مرتفع","Medium":"متوسط","Low":"منخفض",
   "share":"{p}% من المصادر رسمية أو أولية",
   "recorded":"التاريخ هو أقدم تحقق مسجّل من المصادر؛ وتعكس الثقة نسبة المصادر الرسمية أو الأولية (مرتفعة ≥80%، متوسطة ≥50%).",
   "git":"لا يوجد تاريخ مسجّل للتحقق من المصادر، لذا التاريخ هو آخر تعديل محفوظ لهذه البيانات؛ وتعكس الثقة نسبة المصادر الرسمية أو الأولية (مرتفعة ≥80%، متوسطة ≥50%).",
@@ -45,7 +45,7 @@ L = {
   "mixed":"التواريخ مأخوذة من عمليات التحقق المسجّلة من المصادر أو، عند عدم وجودها، من التعديلات المحفوظة على البيانات؛ وتعكس الثقة نسبة المصادر الرسمية أو الأولية (مرتفعة ≥80%، متوسطة ≥50%).",
   "policy":"السياسة التحريرية"},
  "fr": {
-  "checked":"Dernière vérification","confidence":"Confiance","High":"Élevée","Medium":"Moyenne","Low":"Faible",
+  "checked":"Dernière vérification","asof":"Données au","confidence":"Confiance","High":"Élevée","Medium":"Moyenne","Low":"Faible",
   "share":"{p} % de sources officielles ou primaires",
   "recorded":"La date est celle de la plus ancienne vérification enregistrée des sources ; la confiance reflète la part de sources officielles ou primaires (élevée ≥80 %, moyenne ≥50 %).",
   "git":"Aucune date de vérification des sources n’est enregistrée : la date correspond à la dernière modification enregistrée de ces données ; la confiance reflète la part de sources officielles ou primaires (élevée ≥80 %, moyenne ≥50 %).",
@@ -53,7 +53,7 @@ L = {
   "mixed":"Les dates proviennent des vérifications enregistrées des sources ou, à défaut, des modifications enregistrées des données ; la confiance reflète la part de sources officielles ou primaires (élevée ≥80 %, moyenne ≥50 %).",
   "policy":"Politique éditoriale"},
  "tr": {
-  "checked":"Son kontrol","confidence":"Güven düzeyi","High":"Yüksek","Medium":"Orta","Low":"Düşük",
+  "checked":"Son kontrol","asof":"Veri tarihi","confidence":"Güven düzeyi","High":"Yüksek","Medium":"Orta","Low":"Düşük",
   "share":"kaynakların %{p} kadarı resmî veya birincil",
   "recorded":"Tarih, kayıtlı en eski kaynak kontrolüdür; güven düzeyi resmî veya birincil kaynakların oranını yansıtır (yüksek ≥%80, orta ≥%50).",
   "git":"Kayıtlı bir kaynak kontrol tarihi yok; bu nedenle tarih, bu verilerin kaydedilen son değişikliğidir. Güven düzeyi resmî veya birincil kaynakların oranını yansıtır (yüksek ≥%80, orta ≥%50).",
@@ -61,7 +61,7 @@ L = {
   "mixed":"Tarihler kayıtlı kaynak kontrollerinden veya bunlar yoksa verilerin kaydedilen değişikliklerinden alınır; güven düzeyi resmî veya birincil kaynakların oranını yansıtır (yüksek ≥%80, orta ≥%50).",
   "policy":"Editoryal politika"},
  "ckb": {
-  "checked":"دوایین پشکنین","confidence":"ئاستی متمانە","High":"بەرز","Medium":"مامناوەند","Low":"نزم",
+  "checked":"دوایین پشکنین","asof":"زانیارییەکان بەرواری","confidence":"ئاستی متمانە","High":"بەرز","Medium":"مامناوەند","Low":"نزم",
   "share":"{p}% لە سەرچاوەکان فەرمی یان سەرەتایین",
   "recorded":"بەروارەکە کۆنترین پشکنینی تۆمارکراوی سەرچاوەکانە؛ متمانە ڕێژەی سەرچاوە فەرمی یان سەرەتاییەکان پیشان دەدات (بەرز ≥80%، مامناوەند ≥50%).",
   "git":"هیچ بەروارێکی پشکنینی سەرچاوە تۆمار نەکراوە، بۆیە بەروارەکە دوایین گۆڕانکاریی پاشەکەوتکراوی ئەم زانیارییانەیە؛ متمانە ڕێژەی سەرچاوە فەرمی یان سەرەتاییەکان پیشان دەدات (بەرز ≥80%، مامناوەند ≥50%).",
@@ -208,7 +208,7 @@ def render(proof, lang):
     return (
         '<div class="inf-data-proof" translate="no" data-checked="' + proof["date"] + '" data-confidence="' + proof["level"] +
         '" style="margin:16px 0;padding:12px 14px;border:1px solid rgba(127,127,127,.35);border-radius:8px;font-size:14px;line-height:1.6">'
-        '<strong>' + e(tr["checked"]) + ':</strong> <time datetime="' + proof["date"] + '" dir="ltr">' + proof["date"] + '</time>'
+        '<strong>' + e(tr["checked"] if proof["basis"] == "recorded" else tr["asof"]) + ':</strong> <time datetime="' + proof["date"] + '" dir="ltr">' + proof["date"] + '</time>'
         ' · <strong>' + e(tr["confidence"]) + ':</strong> ' + e(tr[proof["level"]]) + share +
         '<br><span>' + e(tr["git" if proof["basis"] == "git" else proof["basis"]]) + ' </span>'
         '<a href="' + policy + '">' + e(tr["policy"]) + '</a></div>\n'
@@ -327,9 +327,9 @@ def apply_dataset_proof(root):
                         props = ds.get("additionalProperty") or []
                         if isinstance(props, dict):
                             props = [props]
-                        props = [p for p in props if not (isinstance(p, dict) and p.get("propertyID") in ("inf-last-checked", "inf-confidence"))]
+                        props = [p for p in props if not (isinstance(p, dict) and p.get("propertyID") in ("inf-last-checked", "inf-data-as-of", "inf-confidence"))]
                         props += [
-                            {"@type":"PropertyValue","propertyID":"inf-last-checked","name":"Last checked","value":proof["date"]},
+                            {"@type":"PropertyValue","propertyID":"inf-last-checked" if proof["basis"] == "recorded" else "inf-data-as-of","name":"Last checked" if proof["basis"] == "recorded" else "Data as of","value":proof["date"]},
                             {"@type":"PropertyValue","propertyID":"inf-confidence","name":"Confidence","value":proof["level"]},
                         ]
                         if ds.get("additionalProperty") != props:
