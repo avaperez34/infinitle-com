@@ -41,6 +41,7 @@
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Request a briefing","url":"https://infinitle.com/briefing.html","isPartOf":{"@id":"https://infinitle.com/#website"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://infinitle.com/"},{"@type":"ListItem","position":2,"name":"Request a briefing","item":"https://infinitle.com/briefing.html"}]}</script>
+<script src="/assets/js/infinitle-events.js?v=20261227-mk1" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -152,6 +153,7 @@
       .then(function(r){ return r.json(); })
       .then(function(d){
         if (d && d.success) {
+          try { if (window.InfinitleBriefingSubmitted) window.InfinitleBriefingSubmitted(form); } catch (err) {}
           form.hidden = true;
           if (thanks) { thanks.textContent = "Thank you — your briefing request has been received. We reply within 2 business days."; thanks.hidden = false; }
         } else {
@@ -170,6 +172,6 @@
 <div class="foot"><div><a class="brand" href="./"><img src="assets/img/logo.svg" alt="Infinitle" width="215" height="48" loading="lazy"></a><p>The central data and knowledge network for the Gulf — specialist, verified guides, connected as one system.</p></div>
 <nav class="inf-net" aria-label="Infinitle network"><span class="inf-net-label">Infinitle network</span><ul class="inf-net-list"><li><span class="inf-net-current" aria-current="page">infinitle.com</span></li><li><a href="https://dubaiite.com/" dir="ltr">dubaiite.com</a></li><li><a href="https://internationalschools.ae/" dir="ltr">internationalschools.ae</a></li><li><a href="https://finedining.ae/" dir="ltr">finedining.ae</a></li><li><a href="https://antiaging.ae/" dir="ltr">antiaging.ae</a></li><li><a href="https://surgeons.ae/" dir="ltr">surgeons.ae</a></li><li><a href="https://gulfproperty.ae/" dir="ltr">gulfproperty.ae</a></li><li><a href="https://uaefz.ae/" dir="ltr">uaefz.ae</a></li><li><a href="https://elites.ae/" dir="ltr">elites.ae</a></li><li><a href="https://oldmoney.ae/" dir="ltr">oldmoney.ae</a></li><li><a href="https://dubaimesh.com/" dir="ltr">dubaimesh.com</a></li><li><a href="https://dubaiboutiques.com/" dir="ltr">dubaiboutiques.com</a></li><li><a href="https://dubaiguidelines.com/" dir="ltr">dubaiguidelines.com</a></li><li><a href="https://robos.ae/" dir="ltr">robos.ae</a></li><li><a href="https://embodied.ae/" dir="ltr">embodied.ae</a></li><li><a href="https://synth.ae/" dir="ltr">synth.ae</a></li><li><a href="https://ai1.ae/" dir="ltr">ai1.ae</a></li><li><a href="https://arabcamelracing.com/" dir="ltr">arabcamelracing.com</a></li><li><a href="https://middleeastagent.com/" dir="ltr">middleeastagent.com</a></li></ul></nav><nav class="inf-legal" aria-label="Legal"><a href="privacy.html">Privacy</a><span aria-hidden="true"> · </span><a href="contact.html">Contact</a></nav></div>
 <div class="fbar"><span>© 2026 Infinitle · <a href="https://x.com/infinitleagent" rel="me noopener" class="ltr">@infinitleagent</a></span>
-<span><a href="roadmap.html">Roadmap</a> · <a href="privacy.html">Privacy</a> · <a href="contact.html">Contact</a> · <a href="sitemap.html">Sitemap</a></span></div>
+<span><a href="roadmap.html">Roadmap</a> · <a href="privacy.html">Privacy</a> · <a href="contact.html">Contact</a> · <a href="sitemap.html">Sitemap</a> · <a href="editorial-policy.html">Editorial policy</a></span></div>
 </div></footer>
 </body></html>
