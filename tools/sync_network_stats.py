@@ -687,8 +687,14 @@ def hub_sitemap_pages():
             pages.append(name)
     return pages
 
+# EN-only pages: no machine-faked translations, so no FR/TR/CKB sitemap
+# entries or hreflang alternates until real translations exist.
+EN_ONLY_PAGES = {"agents.html"}
+
 def sitemap_languages(pg):
     name = pg or "index.html"
+    if name in EN_ONLY_PAGES:
+        return ["en"]
     return [lg for lg in ("en", "ar", "fr", "tr", "ckb")
             if lg == "en" or lg in ("fr", "tr", "ckb") or os.path.exists(os.path.join(ROOT, lg, name))]
 
