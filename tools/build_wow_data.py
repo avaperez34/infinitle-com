@@ -345,6 +345,22 @@ plan_data = {
     "guidelines": plan_guidelines,
     "country_setup": country_setup,
 }
+# Use the same source-verification or git dates as the specialist data pages.
+sys.path.insert(0, os.path.join(INF, ".github", "scripts"))
+from dataset_proof import specialist as _specialist, SCRIPT as _SCRIPT, datasets as _datasets
+import trust_rules as _trust_rules
+_plan_sources = {'schools': 'internationalschools-ae', 'neighborhoods': 'dubaimesh-com', 'developments': 'gulfproperty-ae', 'free_zones': 'uaefz-ae', 'dining': 'finedining-ae', 'clinics': 'antiaging-ae', 'elites': 'elites-ae', 'guidelines': 'dubaiguidelines-com'}
+_plan_proof = {}
+for _key, _repo in _plan_sources.items():
+    _root = os.path.join(REPOS, _repo)
+    with open(os.path.join(_root, "data.html"), encoding="utf-8") as _f:
+        _html = _f.read()
+    _ds = [x for _m in _SCRIPT.finditer(_html) for x in _datasets(json.loads(_m.group(2)))][0]
+    _plan_proof[_key] = _specialist(_root, _trust_rules, _repo.split("-")[0], "data.html", _ds)
+    for _row in plan_data[_key]:
+        _row["checked"] = _plan_proof[_key]["date"]
+plan_data["checked_basis"] = "mixed"
+plan_data["dataset_proof"] = _plan_proof
 open(os.path.join(DATA_DIR, "plan-data.json"), "w", encoding="utf-8").write(json.dumps(plan_data, ensure_ascii=False) + "\n")
 
 # ============================================================

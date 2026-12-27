@@ -67,7 +67,7 @@
     return '<span class="v-badge ' + cls + '">' + esc(tier || 'Official site') + '</span>';
   }
   function ledger(site, url, checked, tier) {
-    return '<div class="v-ledger"><span>' + esc(T.source) + ': <a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(site) + '</a></span> · <span>' + esc(T.checked) + ' ' + esc(checked || '2026-12-27') + '</span> · ' + badge(tier) + '</div>';
+    return '<div class="v-ledger"><span>' + esc(T.source) + ': <a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(site) + '</a></span> · <span>' + esc(T.checked) + ' ' + esc(checked || '—') + '</span> · ' + badge(tier) + '</div>';
   }
 
   // Deterministic slot extraction (EN + AR regex rules — zero LLM calls)
