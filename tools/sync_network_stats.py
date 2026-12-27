@@ -21,6 +21,15 @@ def load_stats() -> dict:
     with open(STATS_PATH, "r", encoding="utf-8") as f:
         return json.load(f)
 
+
+def sync_footer_network_list(html: str, stats: dict, ar: bool) -> str:
+    items = ['<li><span class="inf-net-current" aria-current="page">infinitle.com</span></li>']
+    for s in stats["sites"]:
+        href = f"https://{s['domain']}/ar/" if ar else f"https://{s['domain']}/"
+        items.append(f'<li><a href="{href}" dir="ltr">{s["domain"]}</a></li>')
+    ul = '<ul class="inf-net-list">' + "".join(items) + '</ul>'
+    return re.sub(r'<ul class="inf-net-list">.*?</ul>', ul, html, flags=re.S)
+
 def ensure_sync_script_tag(html: str, is_sub: bool) -> str:
     src = "../assets/js/network-stats-sync.js" if is_sub else "assets/js/network-stats-sync.js"
     tag = f'<script src="{src}" defer></script>'
@@ -109,7 +118,7 @@ def update_index_en(stats: dict):
     # P0.2, P0.3, P0.5: #network heading + date + arithmetic + all 18 cards updated
     h = re.sub(
         r'(<section id="network"[^>]*><div class="container">\s*<div class="sec-head rv"><span class="kicker">The live network</span>)<h2>.*?</h2><p>.*?</p>(</div>)',
-        rf'\1<h2><span data-stat="network_sites">{c["network_sites"]}</span> live network sites (<span data-stat="specialist_guides">{c["specialist_guides"]}</span> specialist guides + middleeastagent.com).</h2><p>Figures measured from each site’s live sitemap and the Infinitle Agent index on <span data-stat="measured_date_human">{date_h}</span>: <span data-stat="sitemap_pages_18">{fmt(sm18["total"])}</span> sitemap pages across 18 network sites in 5 languages (<span data-stat="sitemap_pages_19">{fmt(sm19["total"])}</span> including infinitle.com).</p>\2',
+        rf'\1<h2><span data-stat="network_sites">{c["network_sites"]}</span> live network sites (<span data-stat="specialist_guides">{c["specialist_guides"]}</span> specialist guides + middleeastagent.com).</h2><p>Figures measured from each site’s live sitemap and the Infinitle Agent index on <span data-stat="measured_date_human">{date_h}</span>: <span data-stat="sitemap_pages_18">{fmt(sm18["total"])}</span> sitemap pages across 18 network sites in 5 languages (<span data-stat="sitemap_pages_19">{fmt(sm19["total"])}</span> including infinitle.com). Infinitle Agent indexes <span data-stat="indexed_pages_total">{fmt(si["total_pages_all_languages"])}</span> pages across all 19 domains (+64 vs sitemaps: +102 translated FR/TR/CKB utility/archive pages not in sitemaps, minus 38 non-content EN/AR utility pages).</p>\2',
         h, count=1, flags=re.S
     )
 
@@ -186,6 +195,10 @@ def update_index_en(stats: dict):
         h, count=1
     )
 
+    # Remove stale leftover "476 pages" block after mena-map-wrap
+    h = re.sub(r'<div class="site-meta"><span class="ltr">12 countries · 17 topics · 476 pages</span></div>', '', h)
+    # Sync canonical footer list (includes dubaiite.com through middleeastagent.com)
+    h = sync_footer_network_list(h, stats, ar=False)
     h = ensure_sync_script_tag(h, False)
     with open(path, "w", encoding="utf-8") as f:
         f.write(h)
@@ -260,7 +273,7 @@ def update_index_ar(stats: dict):
 
     h = re.sub(
         r'(<section id="network"[^>]*><div class="container">\s*<div class="sec-head rv"><span class="kicker">الشبكة الحيّة</span>)<h2>.*?</h2><p>.*?</p>(</div>)',
-        rf'\1<h2><span data-stat="network_sites">{c["network_sites"]}</span> موقعاً حيّاً في الشبكة (17 دليلاً متخصصاً + middleeastagent.com).</h2><p>الأرقام مقاسة من خريطة الموقع الحيّة لكل موقع وفهرس وكيل إنفينيتل بتاريخ 27 ديسمبر 2026: <span data-stat="sitemap_pages_18">{fmt(sm18["total"])}</span> صفحة عبر 18 موقعاً بخمس لغات (<span data-stat="sitemap_pages_19">{fmt(sm19["total"])}</span> شاملة infinitle.com).</p>\2',
+        rf'\1<h2><span data-stat="network_sites">{c["network_sites"]}</span> موقعاً حيّاً في الشبكة (17 دليلاً متخصصاً + middleeastagent.com).</h2><p>الأرقام مقاسة من خريطة الموقع الحيّة لكل موقع وفهرس وكيل إنفينيتل بتاريخ 27 ديسمبر 2026: <span data-stat="sitemap_pages_18">{fmt(sm18["total"])}</span> صفحة عبر 18 موقعاً بخمس لغات (<span data-stat="sitemap_pages_19">{fmt(sm19["total"])}</span> شاملة infinitle.com). ويفهرس وكيل إنفينيتل <span data-stat="indexed_pages_total">{fmt(si["total_pages_all_languages"])}</span> صفحة عبر جميع النطاقات الـ 19 (+64 صفحة مقارنة بخرائط المواقع: +102 صفحة أرشيف وخدمات مترجمة غير مدرجة في الخرائط مقابل استثناء 38 صفحة خدمية غير محتوى).</p>\2',
         h, count=1, flags=re.S
     )
 
@@ -288,6 +301,10 @@ def update_index_ar(stats: dict):
     h = h.replace('<a class="hdr-cta" href="contact.html">اطلب إحاطة</a>', '<a class="hdr-cta" href="briefing.html">اطلب إحاطة</a>')
     h = h.replace('<a class="btn btn-p" href="contact.html">اطلب إحاطة</a>', '<a class="btn btn-p" href="briefing.html?purpose=data">اطلب إحاطة</a>')
 
+    # Remove stale leftover "476 صفحة" block after mena-map-wrap
+    h = re.sub(r'<div class="site-meta"><span>12 دولة · 17 موضوعاً · 476 صفحة</span></div>', '', h)
+    # Sync canonical footer list (includes dubaiite.com through middleeastagent.com)
+    h = sync_footer_network_list(h, stats, ar=True)
     h = ensure_sync_script_tag(h, True)
     with open(path, "w", encoding="utf-8") as f:
         f.write(h)
@@ -335,6 +352,7 @@ def update_roadmap(stats: dict, ar: bool):
         h = h.replace('<a class="btn btn-g" href="contact.html">اطلب إحاطة</a>', '<a class="btn btn-g" href="briefing.html?purpose=investor">اطلب إحاطة</a>')
         h = h.replace('<a class="btn btn-p" href="contact.html">اطلب إحاطة</a>', '<a class="btn btn-p" href="briefing.html?purpose=investor">اطلب إحاطة</a>')
 
+    h = sync_footer_network_list(h, stats, ar=ar)
     h = ensure_sync_script_tag(h, ar)
     with open(path, "w", encoding="utf-8") as f:
         f.write(h)
@@ -385,7 +403,7 @@ def update_contact_and_other_pages(stats: dict):
         f.write(ah)
 
     # advertise.html, privacy.html, sitemap.html (EN & AR): update briefing links + fix tautology in privacy.html + unify newsletter
-    for rel in ["advertise.html", "ar/advertise.html", "privacy.html", "ar/privacy.html", "sitemap.html", "ar/sitemap.html"]:
+    for rel in ["briefing.html", "ar/briefing.html", "contact.html", "ar/contact.html", "advertise.html", "ar/advertise.html", "privacy.html", "ar/privacy.html", "sitemap.html", "ar/sitemap.html"]:
         p = os.path.join(ROOT, rel)
         if not os.path.exists(p):
             continue
@@ -405,6 +423,7 @@ def update_contact_and_other_pages(stats: dict):
             )
         if rel == "privacy.html":
             txt = re.sub(r'Last updated: [^<]+</p>', f'Last updated: {stats["measured_date_human"]}.</p>', txt)
+        txt = sync_footer_network_list(txt, stats, ar=rel.startswith("ar/"))
         with open(p, "w", encoding="utf-8") as f:
             f.write(txt)
     print("Updated contact.html, ar/contact.html, advertise.html, privacy.html, sitemap.html")
