@@ -1,55 +1,59 @@
 {
   "measured_date": "2026-12-27",
   "sla_days": 90,
-  "confidence_rule": "Official = government/regulator domain (.gov.ae, khda.gov.ae, dha.gov.ae, dmcc.ae, etc.); Official site = primary entity/developer/brand website; Secondary = reputable press or Wikipedia reference; Indicative = self-reported/unconfirmed.",
+  "confidence_rule": "Official = government/regulator domain (.gov.ae, khda.gov.ae, dha.gov.ae, dmcc.ae, etc.); Official site = primary entity/developer/brand website; Secondary = press, independent guides, Wikipedia, or a third-party commercial operator, mall or developer site that is not the entity or authority itself; Indicative = self-reported, social media only, or unconfirmed.",
   "sites": {
     "internationalschools": {
       "records": 654,
-      "official_gov": 356,
-      "official_site": 298,
-      "secondary": 0,
+      "official_gov": 613,
+      "official_site": 12,
+      "secondary": 29,
       "indicative": 0,
-      "pct_official_gov": 54.4,
-      "pct_official_or_primary": 100.0,
-      "pct_checked_90d": 100.0,
-      "median_age_days": 0,
-      "checked_date": "2026-12-27"
+      "pct_official_gov": 93.7,
+      "pct_official_or_primary": 95.6,
+      "pct_checked_90d": null,
+      "checked_records": 0,
+      "median_age_days": null,
+      "checked_date": null
     },
     "gulfproperty": {
       "records": 166,
       "official_gov": 0,
-      "official_site": 149,
-      "secondary": 17,
+      "official_site": 144,
+      "secondary": 22,
       "indicative": 0,
       "pct_official_gov": 0.0,
-      "pct_official_or_primary": 89.8,
-      "pct_checked_90d": 100.0,
-      "median_age_days": 0,
-      "checked_date": "2026-12-27"
+      "pct_official_or_primary": 86.7,
+      "pct_checked_90d": null,
+      "checked_records": 0,
+      "median_age_days": null,
+      "checked_date": null
     },
     "uaefz": {
       "records": 47,
       "official_gov": 30,
-      "official_site": 17,
-      "secondary": 0,
+      "official_site": 16,
+      "secondary": 1,
       "indicative": 0,
       "pct_official_gov": 63.8,
-      "pct_official_or_primary": 100.0,
+      "pct_official_or_primary": 97.9,
       "pct_checked_90d": 100.0,
-      "median_age_days": 0,
-      "checked_date": "2026-12-27"
+      "checked_records": 47,
+      "median_age_days": 22,
+      "checked_date": "2026-12-05"
     },
     "finedining": {
       "records": 288,
       "official_gov": 0,
-      "official_site": 288,
-      "secondary": 0,
-      "indicative": 0,
+      "official_site": 181,
+      "secondary": 100,
+      "indicative": 7,
       "pct_official_gov": 0.0,
-      "pct_official_or_primary": 100.0,
-      "pct_checked_90d": 100.0,
-      "median_age_days": 0,
-      "checked_date": "2026-12-27"
+      "pct_official_or_primary": 62.8,
+      "pct_checked_90d": null,
+      "checked_records": 0,
+      "median_age_days": null,
+      "checked_date": null
     },
     "antiaging": {
       "records": 194,
@@ -60,32 +64,35 @@
       "pct_official_gov": 0.0,
       "pct_official_or_primary": 100.0,
       "pct_checked_90d": 100.0,
-      "median_age_days": 0,
-      "checked_date": "2026-12-27"
+      "checked_records": 194,
+      "median_age_days": 22,
+      "checked_date": "2026-12-05"
     },
     "surgeons": {
       "records": 182,
-      "official_gov": 83,
+      "official_gov": 82,
       "official_site": 99,
-      "secondary": 0,
+      "secondary": 1,
       "indicative": 0,
-      "pct_official_gov": 45.6,
-      "pct_official_or_primary": 100.0,
+      "pct_official_gov": 45.1,
+      "pct_official_or_primary": 99.5,
       "pct_checked_90d": 100.0,
-      "median_age_days": 0,
-      "checked_date": "2026-12-27"
+      "checked_records": 182,
+      "median_age_days": 22,
+      "checked_date": "2026-12-05"
     },
     "elites": {
       "records": 91,
-      "official_gov": 4,
-      "official_site": 87,
+      "official_gov": 5,
+      "official_site": 86,
       "secondary": 0,
       "indicative": 0,
-      "pct_official_gov": 4.4,
+      "pct_official_gov": 5.5,
       "pct_official_or_primary": 100.0,
       "pct_checked_90d": 100.0,
-      "median_age_days": 0,
-      "checked_date": "2026-12-27"
+      "checked_records": 91,
+      "median_age_days": 8,
+      "checked_date": "2026-12-19"
     }
   }
 }

@@ -4,7 +4,13 @@
   "cadence": "Monthly (baseline established 27 December 2026; historical points append each month)",
   "school_fees": {
     "title": "Infinitle UAE School Fees Index",
-    "source": "internationalschools.ae (KHDA 2024–25 / SPEA 2024–25 open tuition data; ADEK Abu Dhabi fee bands not published in open directory)",
+    "source": "internationalschools.ae (regulator open tuition data and independent guides; ADEK Abu Dhabi fee bands not published in open directory). Sources: 362 / 383 official or primary; 21 secondary",
+    "source_breakdown": {
+      "n": 383,
+      "official_or_primary": 362,
+      "secondary": 21,
+      "indicative": 0
+    },
     "total_priced_n": 383,
     "csv": "assets/data/indices/school-fees-index.csv",
     "rows": [
@@ -194,7 +200,13 @@
   },
   "property_entry": {
     "title": "Infinitle Gulf Property Entry Index",
-    "source": "gulfproperty.ae (166 tracked developments; starting prices published for n=39)",
+    "source": "gulfproperty.ae (166 tracked developments; starting prices published for n=39). Sources: 39 / 39 official or primary",
+    "source_breakdown": {
+      "n": 39,
+      "official_or_primary": 39,
+      "secondary": 0,
+      "indicative": 0
+    },
     "total_priced_n": 39,
     "csv": "assets/data/indices/property-entry-index.csv",
     "rows": [
@@ -250,7 +262,13 @@
   },
   "free_zone_setup": {
     "title": "Infinitle UAE Free Zone Setup Cost Index",
-    "source": "uaefz.ae (47 UAE free zones; published entry licence packages for n=20)",
+    "source": "uaefz.ae (47 UAE free zones; published entry licence packages for n=20). Sources: 20 / 20 official or primary",
+    "source_breakdown": {
+      "n": 20,
+      "official_or_primary": 20,
+      "secondary": 0,
+      "indicative": 0
+    },
     "total_priced_n": 20,
     "csv": "assets/data/indices/free-zone-setup-index.csv",
     "by_emirate": [
