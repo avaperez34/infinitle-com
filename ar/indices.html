@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مؤشرات إنفينيتل (الرسوم المدرسية · العقارات · المناطق الحرة) | Infinitle</title>
+<meta name="description" content="مؤشرات شهرية محسوبة مباشرة من بيانات شبكة إنفينيتل مع ملفات CSV قابلة للتحميل ورسوم قابلة للتضمين.">
+<link rel="canonical" href="https://infinitle.com/ar/indices.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f8fa;--card:#ffffff;--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--acc:#0f4c81;--acc-soft:#e8f1f8;--ok:#0f766e;--ok-bg:#e6f4f1;--warn:#92400e;--warn-bg:#fef3c7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.6}
+[dir="rtl"] body,[dir="rtl"]{font-family:'Noto Sans Arabic','Inter',sans-serif}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.top-hdr{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.top-hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:18px}
+.nav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.nav a{color:var(--muted);text-decoration:none;font-weight:500}
+.nav a:hover,.nav a.active{color:var(--acc);font-weight:600}
+.lang-switch{display:flex;gap:6px;font-size:12px}
+.lang-switch a{padding:4px 8px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted)}
+.lang-switch a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.hero{background:#fff;border-bottom:1px solid var(--line);padding:34px 0 28px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin:0 0 8px}
+h1{font-size:clamp(26px,3.6vw,38px);line-height:1.18;margin:0 0 10px;letter-spacing:-.02em}
+.lead{font-size:16px;color:var(--muted);max-width:780px;margin:0 0 16px}
+.notice{display:inline-block;background:var(--acc-soft);color:var(--acc);padding:6px 12px;border-radius:8px;font-size:13px;font-weight:600}
+main{padding:28px 0 56px}
+.p-sec{margin:0 0 30px}
+.p-sec h2{font-size:22px;margin:0 0 12px}
+.p-sec h3{font-size:17px;margin:16px 0 10px}
+.p-grid-3{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.p-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 2px rgba(15,23,42,.03)}
+.p-card h3,.p-card h4{margin:0;font-size:16px;line-height:1.35}
+.p-card a{color:var(--acc);text-decoration:none}
+.p-card a:hover{text-decoration:underline}
+.p-sub{font-size:13px;color:var(--muted);margin:0}
+.p-kpi{font-size:20px;font-weight:700;color:var(--ink)}
+.p-note{font-size:13px;color:var(--muted);margin:8px 0 14px}
+.p-gap{background:var(--warn-bg);color:var(--warn);border:1px solid #fde68a;border-radius:10px;padding:14px 16px;font-size:14px;margin:10px 0}
+.v-ledger{margin-top:auto;padding-top:8px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.v-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}
+.b-off{background:var(--ok-bg);color:var(--ok)}
+.b-site{background:var(--acc-soft);color:var(--acc)}
+.b-sec{background:var(--warn-bg);color:var(--warn)}
+.b-ind{background:#f1f5f9;color:#475569}
+.plan-box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:20px}
+.plan-form{display:flex;gap:10px;flex-wrap:wrap}
+.plan-form input[type="text"]{flex:1;min-width:260px;padding:12px 14px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px}
+.btn{background:var(--ink);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.sec{background:#fff;color:var(--ink);border:1px solid #cbd5e1}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.preset-btn{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer;color:var(--ink)}
+.preset-btn:hover{border-color:var(--acc);color:var(--acc)}
+.slot-bar{margin-top:12px;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.slot-chip{background:var(--acc-soft);color:var(--acc);padding:3px 9px;border-radius:999px;font-weight:600;font-size:12px}
+.actions-bar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 22px}
+.p-tbl{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:14px}
+.p-tbl th,.p-tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.p-tbl th{background:#f8fafc;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.p-tbl .p-tot td{background:#f1f5f9;font-weight:700}
+.lead-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:28px}
+.lead-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+.lead-grid input,.lead-grid select,.lead-grid textarea{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;font-family:inherit}
+.cov-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
+.cov-tbl{width:100%;border-collapse:collapse;font-size:12px;min-width:980px}
+.cov-tbl th,.cov-tbl td{padding:8px 9px;border:1px solid var(--line);text-align:center}
+.cov-tbl th:first-child,.cov-tbl td:first-child{text-align:start;font-weight:600;position:sticky;left:0;background:#fff;z-index:2;min-width:170px}
+.c-live{background:#e6f4f1;color:#0f766e;font-weight:700}
+.c-stub{background:#fef3c7;color:#92400e;font-weight:600}
+.c-trk{background:#f1f5f9;color:#475569}
+.bar-svg{width:100%;max-width:760px;height:auto;display:block;margin:12px 0}
+footer.site-ftr{background:#fff;border-top:1px solid var(--line);padding:26px 0;font-size:13px;color:var(--muted)}
+.inf-net-list{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.inf-net-list a{color:var(--muted);text-decoration:none}
+@media print{.top-hdr,.plan-box,.actions-bar,.lead-card,footer.site-ftr{display:none!important}body{background:#fff}.p-card{break-inside:avoid;box-shadow:none}}
+</style>
+
+</head>
+<body>
+<header class="top-hdr"><div class="wrap">
+  <a class="brand" href="index.html"><span>INFINITLE</span></a>
+  <nav class="nav" aria-label="Main"><a href="index.html" class="">الرئيسية</a><a href="plan.html" class="">خطّط لانتقالك</a><a href="indices.html" class="active">المؤشرات</a><a href="compare.html" class="">المقارنة</a><a href="coverage.html" class="">خريطة التغطية</a><a href="corrections.html" class="">سجل التصحيحات</a><a href="briefing.html" class="">طلب إحاطة</a></nav>
+  <div class="lang-switch" translate="no"><a href="../indices.html" class="">EN</a><a href="../ar/indices.html" class="on">عربي</a><a href="../fr/indices.html">FR</a><a href="../tr/indices.html">TR</a><a href="../ckb/indices.html">کوردی</a></div>
+</div></header>
+<section class="hero"><div class="wrap">
+  <p class="eyebrow">مؤشرات إنفينيتل · خط الأساس ديسمبر 2026</p>
+  <h1>مؤشرات الأسعار والتكاليف في الإمارات والخليج</h1>
+  <p class="lead">ثلاثة مؤشرات محسوبة آلياً من قواعد بيانات الشبكة مع الإفصاح الكامل عن حجم العيّنة (n=) والمنهجية وتنزيل CSV. تُضاف نقاط السلاسل التاريخية شهرياً ابتداءً من ديسمبر 2026.</p>
+  <span class="notice">خط الأساس: 27 ديسمبر 2026 · التحديث: شهري</span>
+</div></section>
+<main><div class="wrap">
+  <section class="p-sec" id="school-fees">
+    <h2>1. Infinitle UAE School Fees Index (n=383)</h2>
+    <p class="p-note">internationalschools.ae (KHDA 2024–25 / SPEA 2024–25 open tuition data; ADEK Abu Dhabi fee bands not published in open directory)</p>
+    <svg class="bar-svg" viewBox="0 0 720 360" role="img" aria-label="Infinitle Index Chart"><text x="212" y="27" text-anchor="end" font-size="12" fill="#334155">Dubai · British (n=86)</text><rect x="220" y="13" width="280" height="20" rx="4" fill="#0f4c81"/><text x="506" y="27" font-size="12" font-weight="600" fill="#0f172a">AED 34,250</text><text x="212" y="61" text-anchor="end" font-size="12" fill="#334155">Dubai · American (n=36)</text><rect x="220" y="47" width="201" height="20" rx="4" fill="#0f4c81"/><text x="427" y="61" font-size="12" font-weight="600" fill="#0f172a">AED 24,617</text><text x="212" y="95" text-anchor="end" font-size="12" fill="#334155">Sharjah · American (n=32)</text><rect x="220" y="81" width="142" height="20" rx="4" fill="#0f4c81"/><text x="368" y="95" font-size="12" font-weight="600" fill="#0f172a">AED 17,430</text><text x="212" y="129" text-anchor="end" font-size="12" fill="#334155">Dubai · Indian (n=31)</text><rect x="220" y="115" width="89" height="20" rx="4" fill="#0f4c81"/><text x="315" y="129" font-size="12" font-weight="600" fill="#0f172a">AED 10,883</text><text x="212" y="163" text-anchor="end" font-size="12" fill="#334155">Sharjah · UAE MoE (n=31)</text><rect x="220" y="149" width="46" height="20" rx="4" fill="#0f4c81"/><text x="272" y="163" font-size="12" font-weight="600" fill="#0f172a">AED 5,716</text><text x="212" y="197" text-anchor="end" font-size="12" fill="#334155">Dubai · IB (n=29)</text><rect x="220" y="183" width="390" height="20" rx="4" fill="#0f4c81"/><text x="616" y="197" font-size="12" font-weight="600" fill="#0f172a">AED 47,584</text><text x="212" y="231" text-anchor="end" font-size="12" fill="#334155">Sharjah · British (n=27)</text><rect x="220" y="217" width="112" height="20" rx="4" fill="#0f4c81"/><text x="338" y="231" font-size="12" font-weight="600" fill="#0f172a">AED 13,715</text><text x="212" y="265" text-anchor="end" font-size="12" fill="#334155">Sharjah · Indian (n=27)</text><rect x="220" y="251" width="68" height="20" rx="4" fill="#0f4c81"/><text x="294" y="265" font-size="12" font-weight="600" fill="#0f172a">AED 8,350</text><text x="212" y="299" text-anchor="end" font-size="12" fill="#334155">Ras Al Khaimah · UAE MoE (n=11</text><rect x="220" y="285" width="49" height="20" rx="4" fill="#0f4c81"/><text x="275" y="299" font-size="12" font-weight="600" fill="#0f172a">AED 6,000</text><text x="212" y="333" text-anchor="end" font-size="12" fill="#334155">Dubai · UAE MoE (n=8)</text><rect x="220" y="319" width="64" height="20" rx="4" fill="#0f4c81"/><text x="290" y="333" font-size="12" font-weight="600" fill="#0f172a">AED 7,828</text></svg>
+    <div class="actions-bar"><a class="btn" href="/assets/data/indices/school-fees-index.csv" download>تنزيل CSV</a></div>
+    <table class="p-tbl"><thead><tr><th>الإمارة</th><th>المنهج</th><th>n=</th><th>وسيط رسوم الدخول</th><th>وسيط الرسوم العليا</th></tr></thead><tbody><tr><td>Dubai</td><td>British</td><td>86</td><td><strong>AED 34,250</strong></td><td>AED 52,372</td></tr><tr><td>Dubai</td><td>American</td><td>36</td><td><strong>AED 24,617</strong></td><td>AED 43,400</td></tr><tr><td>Sharjah</td><td>American</td><td>32</td><td><strong>AED 17,430</strong></td><td>AED 31,117</td></tr><tr><td>Dubai</td><td>Indian</td><td>31</td><td><strong>AED 10,883</strong></td><td>AED 19,570</td></tr><tr><td>Sharjah</td><td>UAE MoE</td><td>31</td><td><strong>AED 5,716</strong></td><td>AED 12,090</td></tr><tr><td>Dubai</td><td>IB</td><td>29</td><td><strong>AED 47,584</strong></td><td>AED 88,658</td></tr><tr><td>Sharjah</td><td>British</td><td>27</td><td><strong>AED 13,715</strong></td><td>AED 28,600</td></tr><tr><td>Sharjah</td><td>Indian</td><td>27</td><td><strong>AED 8,350</strong></td><td>AED 13,973</td></tr><tr><td>Ras Al Khaimah</td><td>UAE MoE</td><td>11</td><td><strong>AED 6,000</strong></td><td>AED 12,000</td></tr><tr><td>Dubai</td><td>UAE MoE</td><td>8</td><td><strong>AED 7,828</strong></td><td>AED 10,944</td></tr><tr><td>Ras Al Khaimah</td><td>Indian</td><td>8</td><td><strong>AED 4,605</strong></td><td>AED 8,077</td></tr><tr><td>Dubai</td><td>French</td><td>7</td><td><strong>AED 38,875</strong></td><td>AED 63,150</td></tr><tr><td>Sharjah</td><td>Australian</td><td>6</td><td><strong>AED 23,000</strong></td><td>AED 52,740</td></tr><tr><td>Ajman</td><td>Indian</td><td>5</td><td><strong>AED 6,350</strong></td><td>AED 10,850</td></tr><tr><td>Ras Al Khaimah</td><td>British</td><td>5</td><td><strong>AED 13,600</strong></td><td>AED 26,000</td></tr><tr><td>Ajman</td><td>British</td><td>4</td><td><strong>AED 16,500</strong></td><td>AED 26,500</td></tr><tr><td>Dubai</td><td>Iranian</td><td>4</td><td><strong>AED 6,271</strong></td><td>AED 11,401</td></tr><tr><td>Fujairah</td><td>British</td><td>4</td><td><strong>AED 14,925</strong></td><td>AED 26,145</td></tr><tr><td>Ras Al Khaimah</td><td>American</td><td>4</td><td><strong>AED 17,252</strong></td><td>AED 35,475</td></tr><tr><td>Ajman</td><td>American</td><td>3</td><td><strong>AED 15,600</strong></td><td>AED 30,900</td></tr><tr><td>Fujairah</td><td>Indian</td><td>3</td><td><strong>AED 4,360</strong></td><td>AED 9,300</td></tr><tr><td>Sharjah</td><td>Pakistani</td><td>3</td><td><strong>AED 5,120</strong></td><td>AED 8,270</td></tr><tr><td>Sharjah</td><td>Philippine</td><td>3</td><td><strong>AED 4,617</strong></td><td>AED 7,470</td></tr><tr><td>Dubai</td><td>Pakistani</td><td>2</td><td><strong>AED 5,384</strong></td><td>AED 8,589</td></tr><tr><td>Dubai</td><td>Philippine</td><td>2</td><td><strong>AED 5,876</strong></td><td>AED 13,955</td></tr><tr><td>Umm Al Quwain</td><td>Indian</td><td>2</td><td><strong>AED 4,100</strong></td><td>AED 5,750</td></tr></tbody></table>
+  </section>
+  <section class="p-sec" id="property-entry">
+    <h2>2. Infinitle Gulf Property Entry Index (n=39)</h2>
+    <p class="p-note">gulfproperty.ae (166 tracked developments; starting prices published for n=39)</p>
+    <svg class="bar-svg" viewBox="0 0 720 224" role="img" aria-label="Infinitle Index Chart"><text x="212" y="27" text-anchor="end" font-size="12" fill="#334155">Dubai (UAE) (n=22)</text><rect x="220" y="13" width="131" height="20" rx="4" fill="#0f4c81"/><text x="357" y="27" font-size="12" font-weight="600" fill="#0f172a">USD 781,484</text><text x="212" y="61" text-anchor="end" font-size="12" fill="#334155">Abu Dhabi (UAE) (n=6)</text><rect x="220" y="47" width="245" height="20" rx="4" fill="#0f4c81"/><text x="471" y="61" font-size="12" font-weight="600" fill="#0f172a">USD 1,456,773</text><text x="212" y="95" text-anchor="end" font-size="12" fill="#334155">Muscat (Oman) (n=5)</text><rect x="220" y="81" width="32" height="20" rx="4" fill="#0f4c81"/><text x="258" y="95" font-size="12" font-weight="600" fill="#0f172a">USD 195,059</text><text x="212" y="129" text-anchor="end" font-size="12" fill="#334155">Sharjah (UAE) (n=3)</text><rect x="220" y="115" width="95" height="20" rx="4" fill="#0f4c81"/><text x="321" y="129" font-size="12" font-weight="600" fill="#0f172a">USD 563,649</text><text x="212" y="163" text-anchor="end" font-size="12" fill="#334155">Lusail (Qatar) (n=2)</text><rect x="220" y="149" width="89" height="20" rx="4" fill="#0f4c81"/><text x="315" y="163" font-size="12" font-weight="600" fill="#0f172a">USD 532,273</text><text x="212" y="197" text-anchor="end" font-size="12" fill="#334155">Ras Al Khaimah (UAE) (n=1)</text><rect x="220" y="183" width="390" height="20" rx="4" fill="#0f4c81"/><text x="616" y="197" font-size="12" font-weight="600" fill="#0f172a">USD 2,310,112</text></svg>
+    <div class="actions-bar"><a class="btn" href="/assets/data/indices/property-entry-index.csv" download>تنزيل CSV</a></div>
+    <table class="p-tbl"><thead><tr><th>السوق</th><th>n=</th><th>وسيط سعر الدخول (USD)</th><th>المعادل بالدرهم</th><th>النطاق</th></tr></thead><tbody><tr><td>Dubai (UAE)</td><td>22</td><td><strong>USD 781,484</strong></td><td>AED 2,870,000</td><td>USD 217,835 – 4,803,268</td></tr><tr><td>Abu Dhabi (UAE)</td><td>6</td><td><strong>USD 1,456,773</strong></td><td>AED 5,349,999</td><td>USD 544,588 – 2,368,958</td></tr><tr><td>Muscat (Oman)</td><td>5</td><td><strong>USD 195,059</strong></td><td>AED 716,354</td><td>USD 130,039 – 408,138</td></tr><tr><td>Sharjah (UAE)</td><td>3</td><td><strong>USD 563,649</strong></td><td>AED 2,070,001</td><td>USD 289,721 – 762,968</td></tr><tr><td>Lusail (Qatar)</td><td>2</td><td><strong>USD 532,273</strong></td><td>AED 1,954,773</td><td>USD 515,096 – 549,451</td></tr><tr><td>Ras Al Khaimah (UAE)</td><td>1</td><td><strong>USD 2,310,112</strong></td><td>AED 8,483,886</td><td>USD 2,310,112 – 2,310,112</td></tr></tbody></table>
+  </section>
+  <section class="p-sec" id="free-zones">
+    <h2>3. Infinitle UAE Free Zone Setup Cost Index (n=20)</h2>
+    <p class="p-note">uaefz.ae (47 UAE free zones; published entry licence packages for n=20)</p>
+    <svg class="bar-svg" viewBox="0 0 720 224" role="img" aria-label="Infinitle Index Chart"><text x="212" y="27" text-anchor="end" font-size="12" fill="#334155">Abu Dhabi (n=5)</text><rect x="220" y="13" width="4" height="20" rx="4" fill="#0f4c81"/><text x="230" y="27" font-size="12" font-weight="600" fill="#0f172a">AED 0</text><text x="212" y="61" text-anchor="end" font-size="12" fill="#334155">Ras Al Khaimah (n=3)</text><rect x="220" y="47" width="220" height="20" rx="4" fill="#0f4c81"/><text x="446" y="61" font-size="12" font-weight="600" fill="#0f172a">AED 3,250</text><text x="212" y="95" text-anchor="end" font-size="12" fill="#334155">Fujairah (n=1)</text><rect x="220" y="81" width="237" height="20" rx="4" fill="#0f4c81"/><text x="463" y="95" font-size="12" font-weight="600" fill="#0f172a">AED 3,500</text><text x="212" y="129" text-anchor="end" font-size="12" fill="#334155">Ajman (n=1)</text><rect x="220" y="115" width="339" height="20" rx="4" fill="#0f4c81"/><text x="565" y="129" font-size="12" font-weight="600" fill="#0f172a">AED 4,999</text><text x="212" y="163" text-anchor="end" font-size="12" fill="#334155">Dubai (n=7)</text><rect x="220" y="149" width="339" height="20" rx="4" fill="#0f4c81"/><text x="565" y="163" font-size="12" font-weight="600" fill="#0f172a">AED 5,000</text><text x="212" y="197" text-anchor="end" font-size="12" fill="#334155">Sharjah (n=3)</text><rect x="220" y="183" width="390" height="20" rx="4" fill="#0f4c81"/><text x="616" y="197" font-size="12" font-weight="600" fill="#0f172a">AED 5,750</text></svg>
+    <div class="actions-bar"><a class="btn" href="/assets/data/indices/free-zone-setup-index.csv" download>تنزيل CSV</a></div>
+    <table class="p-tbl"><thead><tr><th>الإمارة</th><th>n=</th><th>أقل باقة (AED)</th><th>الوسيط (AED)</th><th>الأعلى (AED)</th></tr></thead><tbody><tr><td>Abu Dhabi</td><td>5</td><td><strong>AED 0</strong></td><td>AED 7,000</td><td>AED 21,300</td></tr><tr><td>Ras Al Khaimah</td><td>3</td><td><strong>AED 3,250</strong></td><td>AED 6,000</td><td>AED 6,600</td></tr><tr><td>Fujairah</td><td>1</td><td><strong>AED 3,500</strong></td><td>AED 3,500</td><td>AED 3,500</td></tr><tr><td>Ajman</td><td>1</td><td><strong>AED 4,999</strong></td><td>AED 4,999</td><td>AED 4,999</td></tr><tr><td>Dubai</td><td>7</td><td><strong>AED 5,000</strong></td><td>AED 15,500</td><td>AED 73,450</td></tr><tr><td>Sharjah</td><td>3</td><td><strong>AED 5,750</strong></td><td>AED 5,750</td><td>AED 11,000</td></tr></tbody></table>
+  </section>
+  <section class="p-sec">
+    <h2>إفصاح المؤشرات غير السعرية وتضمين الرسوم للإعلام</h2>
+    <div class="p-gap">Fine Dining (finedining.ae), Aesthetic Clinics (antiaging.ae) and Luxury Services (elites.ae) datasets do not carry standardized numeric menu/procedure prices across all rows; rather than invent price indices, they remain tracked as verified coverage benchmarks until standardized price bands are audited.</div>
+    <p class="p-note">كود التضمين للصحافة والإعلام (مع الإشارة لمصدر إنفينيتل):</p>
+    <pre style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto;font-size:12px">&lt;iframe src=&quot;https://infinitle.com/indices.html#school-fees&quot; width=&quot;100%&quot; height=&quot;520&quot; style=&quot;border:1px solid #e2e8f0;border-radius:12px&quot; title=&quot;Infinitle UAE School Fees Index&quot;&gt;&lt;/iframe&gt;&lt;p style=&quot;font-size:12px&quot;&gt;Source: &lt;a href=&quot;https://infinitle.com/indices.html&quot;&gt;Infinitle Indices (Dec 2026 baseline)&lt;/a&gt;&lt;/p&gt;</pre>
+  </section>
+</div></main>
+<footer class="site-ftr"><div class="wrap">
+  <div><strong>Infinitle</strong> — بحث مباشر في الشبكة اليوم؛ وكيل الذكاء الاصطناعي قيد التطوير. · بيانات موثّقة المصادر عبر 18 موقعاً تخصصياً · 2026-12-27</div>
+  <ul class="inf-net-list"><li><span class="inf-net-current">infinitle.com</span></li><li><a href="https://dubaiite.com/ar/" dir="ltr">dubaiite.com</a></li><li><a href="https://internationalschools.ae/ar/" dir="ltr">internationalschools.ae</a></li><li><a href="https://finedining.ae/ar/" dir="ltr">finedining.ae</a></li><li><a href="https://antiaging.ae/ar/" dir="ltr">antiaging.ae</a></li><li><a href="https://surgeons.ae/ar/" dir="ltr">surgeons.ae</a></li><li><a href="https://gulfproperty.ae/ar/" dir="ltr">gulfproperty.ae</a></li><li><a href="https://uaefz.ae/ar/" dir="ltr">uaefz.ae</a></li><li><a href="https://elites.ae/ar/" dir="ltr">elites.ae</a></li><li><a href="https://oldmoney.ae/ar/" dir="ltr">oldmoney.ae</a></li><li><a href="https://dubaimesh.com/ar/" dir="ltr">dubaimesh.com</a></li><li><a href="https://dubaiboutiques.com/ar/" dir="ltr">dubaiboutiques.com</a></li><li><a href="https://dubaiguidelines.com/ar/" dir="ltr">dubaiguidelines.com</a></li><li><a href="https://robos.ae/ar/" dir="ltr">robos.ae</a></li><li><a href="https://embodied.ae/ar/" dir="ltr">embodied.ae</a></li><li><a href="https://synth.ae/ar/" dir="ltr">synth.ae</a></li><li><a href="https://ai1.ae/ar/" dir="ltr">ai1.ae</a></li><li><a href="https://arabcamelracing.com/ar/" dir="ltr">arabcamelracing.com</a></li><li><a href="https://middleeastagent.com/ar/" dir="ltr">middleeastagent.com</a></li></ul>
+</div></footer>
+
+</body></html>
