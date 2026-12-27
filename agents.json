@@ -50,94 +50,334 @@
   },
   "specialist_agents": [
     {
+      "id": "INF-01",
+      "name": "Infinitle Noor — Heritage Guide 1.0",
+      "codename": "Noor",
+      "specialty": "Heritage Guide",
       "domain": "dubaiite.com",
-      "role": "Heritage & flagship UAE guide",
-      "url": "https://dubaiite.com/"
+      "url": "https://dubaiite.com/",
+      "version": "1.0",
+      "languages": [
+        "en",
+        "ar",
+        "fr",
+        "tr",
+        "ckb"
+      ],
+      "status": "live-read-only",
+      "proof": "See https://infinitle.com/coverage.html"
     },
     {
+      "id": "INF-02",
+      "name": "Infinitle Ilm — International Schools 1.0",
+      "codename": "Ilm",
+      "specialty": "International Schools",
       "domain": "internationalschools.ae",
-      "role": "International schools",
-      "url": "https://internationalschools.ae/"
+      "url": "https://internationalschools.ae/",
+      "version": "1.0",
+      "languages": [
+        "en",
+        "ar",
+        "fr",
+        "tr",
+        "ckb"
+      ],
+      "status": "live-read-only",
+      "verified_scope": "33 Outstanding, 113 Very Good schools",
+      "proof_confidence": "High 95.6%"
     },
     {
+      "id": "INF-03",
+      "name": "Infinitle Dar — Property & Communities 1.0",
+      "codename": "Dar",
+      "specialty": "Property & Communities",
       "domain": "gulfproperty.ae",
-      "role": "Property & communities",
-      "url": "https://gulfproperty.ae/"
+      "url": "https://gulfproperty.ae/",
+      "version": "1.0",
+      "languages": [
+        "en",
+        "ar",
+        "fr",
+        "tr",
+        "ckb"
+      ],
+      "status": "live-read-only",
+      "proof_confidence": "High 86%"
     },
     {
+      "id": "INF-04",
+      "name": "Infinitle Safra — Fine Dining 1.0",
+      "codename": "Safra",
+      "specialty": "Fine Dining",
       "domain": "finedining.ae",
-      "role": "Fine dining",
-      "url": "https://finedining.ae/"
+      "url": "https://finedining.ae/",
+      "version": "1.0",
+      "languages": [
+        "en",
+        "ar",
+        "fr",
+        "tr",
+        "ckb"
+      ],
+      "status": "live-read-only",
+      "proof_confidence": "Medium 62.8%"
     },
     {
+      "id": "INF-05",
+      "name": "Infinitle Manatiq — Free Zones & Business Setup 1.0",
+      "codename": "Manatiq",
+      "specialty": "Free Zones & Business Setup",
       "domain": "uaefz.ae",
-      "role": "Free zones & business setup",
-      "url": "https://uaefz.ae/"
+      "url": "https://uaefz.ae/",
+      "version": "1.0",
+      "languages": [
+        "en",
+        "ar",
+        "fr",
+        "tr",
+        "ckb"
+      ],
+      "status": "live-read-only",
+      "verified_scope": "Abu Dhabi lowest entry AED 4,000; median AED 8,225, 19 priced zones",
+      "proof": "See https://infinitle.com/coverage.html"
     },
     {
+      "id": "INF-06",
+      "name": "Infinitle Shabab — Aesthetic & Longevity Clinics 1.0",
+      "codename": "Shabab",
+      "specialty": "Aesthetic & Longevity Clinics",
       "domain": "antiaging.ae",
-      "role": "Aesthetic & longevity clinics",
-      "url": "https://antiaging.ae/"
+      "url": "https://antiaging.ae/",
+      "version": "1.0",
+      "languages": [
+        "en",
+        "ar",
+        "fr",
+        "tr",
+        "ckb"
+      ],
+      "status": "live-read-only",
+      "proof": "See https://infinitle.com/coverage.html"
     },
     {
+      "id": "INF-07",
+      "name": "Infinitle Shifa — Surgeons & Healthcare 1.0",
+      "codename": "Shifa",
+      "specialty": "Surgeons & Healthcare",
       "domain": "surgeons.ae",
-      "role": "Surgeons & healthcare",
-      "url": "https://surgeons.ae/"
+      "url": "https://surgeons.ae/",
+      "version": "1.0",
+      "languages": [
+        "en",
+        "ar",
+        "fr",
+        "tr",
+        "ckb"
+      ],
+      "status": "live-read-only",
+      "proof": "See https://infinitle.com/coverage.html"
     },
     {
+      "id": "INF-08",
+      "name": "Infinitle Tharwa — Luxury & Private Services 1.0",
+      "codename": "Tharwa",
+      "specialty": "Luxury & Private Services",
       "domain": "elites.ae",
-      "role": "Luxury & private services",
-      "url": "https://elites.ae/"
+      "url": "https://elites.ae/",
+      "version": "1.0",
+      "languages": [
+        "en",
+        "ar",
+        "fr",
+        "tr",
+        "ckb"
+      ],
+      "status": "live-read-only",
+      "verified_scope": "91 entries: 85 providers + 6 official authorities",
+      "proof": "See https://infinitle.com/coverage.html"
     },
     {
+      "id": "INF-09",
+      "name": "Infinitle Mirath — Heritage & Quiet Luxury Style 1.0",
+      "codename": "Mirath",
+      "specialty": "Heritage & Quiet Luxury Style",
       "domain": "oldmoney.ae",
-      "role": "Heritage & quiet luxury style",
-      "url": "https://oldmoney.ae/"
+      "url": "https://oldmoney.ae/",
+      "version": "1.0",
+      "languages": [
+        "en",
+        "ar",
+        "fr",
+        "tr",
+        "ckb"
+      ],
+      "status": "live-read-only",
+      "proof": "See https://infinitle.com/coverage.html"
     },
     {
+      "id": "INF-10",
+      "name": "Infinitle Falak — City Neighbourhoods 1.0",
+      "codename": "Falak",
+      "specialty": "City Neighbourhoods",
       "domain": "dubaimesh.com",
-      "role": "City neighbourhoods",
-      "url": "https://dubaimesh.com/"
+      "url": "https://dubaimesh.com/",
+      "version": "1.0",
+      "languages": [
+        "en",
+        "ar",
+        "fr",
+        "tr",
+        "ckb"
+      ],
+      "status": "live-read-only",
+      "verified_scope": "18 neighbourhoods; spatial twin 544 of 1,567 in-scope places located network-wide",
+      "proof": "See https://infinitle.com/coverage.html"
     },
     {
+      "id": "INF-11",
+      "name": "Infinitle Jawhara — Boutiques & Shopping 1.0",
+      "codename": "Jawhara",
+      "specialty": "Boutiques & Shopping",
       "domain": "dubaiboutiques.com",
-      "role": "Boutiques & shopping",
-      "url": "https://dubaiboutiques.com/"
+      "url": "https://dubaiboutiques.com/",
+      "version": "1.0",
+      "languages": [
+        "en",
+        "ar",
+        "fr",
+        "tr",
+        "ckb"
+      ],
+      "status": "live-read-only",
+      "proof": "See https://infinitle.com/coverage.html"
     },
     {
+      "id": "INF-12",
+      "name": "Infinitle Dalil — Practical City Guidelines 1.0",
+      "codename": "Dalil",
+      "specialty": "Practical City Guidelines",
       "domain": "dubaiguidelines.com",
-      "role": "Practical city guidelines",
-      "url": "https://dubaiguidelines.com/"
+      "url": "https://dubaiguidelines.com/",
+      "version": "1.0",
+      "languages": [
+        "en",
+        "ar",
+        "fr",
+        "tr",
+        "ckb"
+      ],
+      "status": "live-read-only",
+      "verified_scope": "16 guides",
+      "proof": "See https://infinitle.com/coverage.html"
     },
     {
+      "id": "INF-13",
+      "name": "Infinitle Hadid — Robotics 1.0",
+      "codename": "Hadid",
+      "specialty": "Robotics",
       "domain": "robos.ae",
-      "role": "Robotics",
-      "url": "https://robos.ae/"
+      "url": "https://robos.ae/",
+      "version": "1.0",
+      "languages": [
+        "en",
+        "ar",
+        "fr",
+        "tr",
+        "ckb"
+      ],
+      "status": "live-read-only",
+      "proof": "See https://infinitle.com/coverage.html"
     },
     {
+      "id": "INF-14",
+      "name": "Infinitle Jasad — Embodied AI & Humanoids 1.0",
+      "codename": "Jasad",
+      "specialty": "Embodied AI & Humanoids",
       "domain": "embodied.ae",
-      "role": "Embodied AI & humanoids",
-      "url": "https://embodied.ae/"
+      "url": "https://embodied.ae/",
+      "version": "1.0",
+      "languages": [
+        "en",
+        "ar",
+        "fr",
+        "tr",
+        "ckb"
+      ],
+      "status": "live-read-only",
+      "proof": "See https://infinitle.com/coverage.html"
     },
     {
+      "id": "INF-15",
+      "name": "Infinitle Tarkib — Lab-Grown Diamonds 1.0",
+      "codename": "Tarkib",
+      "specialty": "Lab-Grown Diamonds",
       "domain": "synth.ae",
-      "role": "Lab-grown diamonds",
-      "url": "https://synth.ae/"
+      "url": "https://synth.ae/",
+      "version": "1.0",
+      "languages": [
+        "en",
+        "ar",
+        "fr",
+        "tr",
+        "ckb"
+      ],
+      "status": "live-read-only",
+      "proof": "See https://infinitle.com/coverage.html"
     },
     {
+      "id": "INF-16",
+      "name": "Infinitle Awwal — AI Ecosystem 1.0",
+      "codename": "Awwal",
+      "specialty": "AI Ecosystem",
       "domain": "ai1.ae",
-      "role": "AI ecosystem",
-      "url": "https://ai1.ae/"
+      "url": "https://ai1.ae/",
+      "version": "1.0",
+      "languages": [
+        "en",
+        "ar",
+        "fr",
+        "tr",
+        "ckb"
+      ],
+      "status": "live-read-only",
+      "proof": "See https://infinitle.com/coverage.html"
     },
     {
+      "id": "INF-17",
+      "name": "Infinitle Hujun — Camel Racing 1.0",
+      "codename": "Hujun",
+      "specialty": "Camel Racing",
       "domain": "arabcamelracing.com",
-      "role": "Camel racing",
-      "url": "https://arabcamelracing.com/"
+      "url": "https://arabcamelracing.com/",
+      "version": "1.0",
+      "languages": [
+        "en",
+        "ar",
+        "fr",
+        "tr",
+        "ckb"
+      ],
+      "status": "live-read-only",
+      "proof": "See https://infinitle.com/coverage.html"
     },
     {
+      "id": "INF-18",
+      "name": "Infinitle Safir — Regional Agent, 12 Countries x 17 Topics 1.0",
+      "codename": "Safir",
+      "specialty": "Regional Agent, 12 Countries x 17 Topics",
       "domain": "middleeastagent.com",
-      "role": "12 Middle East countries x 17 topics",
-      "url": "https://middleeastagent.com/"
+      "url": "https://middleeastagent.com/",
+      "version": "1.0",
+      "languages": [
+        "en",
+        "ar",
+        "fr",
+        "tr",
+        "ckb"
+      ],
+      "status": "live-read-only",
+      "verified_scope": "12 Middle East countries x 17 topics",
+      "proof": "See https://infinitle.com/coverage.html"
     }
   ],
   "rules": [
@@ -146,5 +386,20 @@
     "No record is published without a source; unverified locations are omitted, not guessed.",
     "Commercial media, advertising and lead operations begin only after the UAE entity and media/advertising licences are in place; before then, non-binding LOIs only."
   ],
-  "contact": "https://infinitle.com/partners.html"
+  "contact": "https://infinitle.com/partners.html",
+  "naming_convention": "Infinitle [Codename] — [Specialty] [Version], stable ID INF-xx. Phase 0 version 1.0 for all agents; upgrades bump version; IDs/codenames never change without Perez.",
+  "orchestrator": {
+    "id": "INF-00",
+    "name": "Infinitle Majlis Prime — Orchestrator 1.0",
+    "codename": "Majlis Prime",
+    "specialty": "Orchestrator",
+    "domain": "infinitle.com",
+    "url": "https://infinitle.com/agents.html",
+    "version": "1.0",
+    "languages": [
+      "en"
+    ],
+    "status": "demo",
+    "note": "Template over verified records; no autonomous language model claimed live."
+  }
 }
