@@ -49,7 +49,7 @@ def ledger_files(directory):
     directory = Path(directory)
     if not directory.exists():
         return []
-    return sorted(p for p in directory.glob("*.json") if re.fullmatch(r"\d{4}-\d{2}-\d{2}\.json", p.name))
+    return sorted(p for p in directory.glob("*.json") if re.fullmatch(r"(bulk-)?\d{4}-\d{2}-\d{2}(-\d+)?\.json", p.name))
 
 def pct(n, d):
     return round(100.0 * n / d, 2) if d else 0.0
@@ -122,14 +122,14 @@ def merge_corrections(*lists):
 
 def build(ledger_dir, as_of=None, corrections=None):
     files = ledger_files(ledger_dir)
-    as_of = as_of or (files[-1].stem if files else today())
+    as_of = as_of or (read_json(files[-1]).get("date") if files else today())
     days = {}
     cumulative = []
     duplicates = 0
     for p in files:
         d = read_json(p)
-        date = p.stem
-        if d.get("date") != date or not isinstance(d.get("records"), list):
+        date = d.get("date")
+        if not isinstance(date, str) or not isinstance(d.get("records"), list):
             raise ValueError(f"Invalid ledger: {p}")
         if date > as_of:
             continue
@@ -143,7 +143,13 @@ def build(ledger_dir, as_of=None, corrections=None):
             seen.add(k)
             records.append(r)
         cumulative.extend(records)
-        day = metrics(records, date)
+        if date in days:  # bulk shard of same layer: recompute day from all its records
+            records = [r for r in cumulative if r in records] or records
+            day_records = days[date].pop("_records") + records
+        else:
+            day_records = records
+        day = metrics(day_records, date)
+        day["_records"] = day_records
         day["added_today"] = {k: day[k] for k in ("muse", "grok", "other", "combined")}
         cum = collections.Counter(collector(r) for r in cumulative)
         day["cumulative"] = {
@@ -153,6 +159,7 @@ def build(ledger_dir, as_of=None, corrections=None):
         day["layers"] = len(days) + 1
         days[date] = day
 
+    for _d in days.values(): _d.pop("_records", None)
     layers = len(days)
     totals = metrics(cumulative, as_of)
     sectors, countries = coverage(cumulative)

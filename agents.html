@@ -251,7 +251,7 @@ footer.site-ftr{background:#fff;border-top:1px solid var(--line);padding:26px 0;
 <div class="vault-door" role="img" aria-label="Golden vault door of the Infinitle Data Vault"><div class="vault-ring"><div class="vault-hub">INF</div></div></div>
 <p>A simple prompt can scrape today's web. Nobody can prompt their way to <strong>dated, sourced, change-tracked history</strong>. Every day the Vault adds a layer; time is the moat.</p>
 <div class="vault-grid">
-<div class="vault-card"><b id="vault-combined-count">253</b><span id="vault-combined-label">combined ledger receipts (Muse 26 + Grok 227)</span></div>
+<div class="vault-card"><b id="vault-combined-count">11,577</b><span id="vault-combined-label">combined ledger receipts (Muse 11,350 + Grok 227) · Moat 100,000 by 2027-03-28 (Day 90) · 11.6% there · 1,112 checks/day</span></div>
 <div class="vault-card"><b>30</b>registered sources, tiers labelled</div>
 <div class="vault-card"><b>10,529</b>indexed pages baseline</div>
 <div class="vault-card"><b>544 / 1,567</b>spatial places, 1,023 unverified omitted</div>
@@ -272,7 +272,7 @@ footer.site-ftr{background:#fff;border-top:1px solid var(--line);padding:26px 0;
       var n = document.getElementById("vault-combined-count");
       var l = document.getElementById("vault-combined-label");
       if (n) n.textContent = t.combined.toLocaleString("en-US");
-      if (l) l.textContent = "combined ledger receipts (Muse " + t.muse.toLocaleString("en-US") + " + Grok " + t.grok.toLocaleString("en-US") + (t.other ? " + other " + t.other.toLocaleString("en-US") : "") + ")";
+      if (l) l.textContent = "combined ledger receipts (Muse " + t.muse.toLocaleString("en-US") + " + Grok " + t.grok.toLocaleString("en-US") + ") · Moat 100,000 by 2027-03-28 (Day 90) · " + (100*(t.muse+t.grok+(t.other||0))/100000).toFixed(1) + "% there · 1,112 checks/day";
     })
     .catch(function () {});
 })();

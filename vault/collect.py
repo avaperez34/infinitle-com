@@ -1,40 +1,51 @@
 #!/usr/bin/env python3
-"""Infinitle Data Vault daily collector (€0, stdlib only).
-Fetches live canonical endpoints, appends a dated ledger layer, diffs vs previous day.
-Respect robots/terms: only infinitle.com public JSON/sitemap endpoints, polite single pass."""
-import json, urllib.request, datetime, os, re, sys
-BASE="https://infinitle.com/"
-def get(p):
-    req=urllib.request.Request(BASE+p,headers={"User-Agent":"InfinitleVaultCollector/1.0 (+https://infinitle.com/agents.html#vault)"})
-    with urllib.request.urlopen(req,timeout=20) as r: return r.read().decode("utf-8","replace")
+"""Infinitle Data Vault collector v2 (stdlib, zero-token, script-first).
+Daily rotation targeting 1,112 field checks/day: deterministic slice of ledger
+receipts (entity+field+source_url), hash/diff vs previous state, robots.txt
+respected per host, polite delay, host stopped on 429/403 block, no retries.
+Agent reads only the diff summary this prints. --dry-run writes nothing.
+"""
+import argparse, socket, collections, datetime, hashlib, json, os, time, urllib.request, urllib.error, urllib.robotparser
+from urllib.parse import urlparse
+TARGET=1112; UA="InfinitleVaultCollector/2.0 (+https://infinitle.com/agents.html#vault)"
+HERE=os.path.dirname(os.path.abspath(__file__))
+def fetch(url,timeout=5):
+ req=urllib.request.Request(url,headers={"User-Agent":UA})
+ with urllib.request.urlopen(req,timeout=timeout) as r:
+  body=r.read(65536); return r.status,hashlib.sha256(body).hexdigest()[:16],len(body)
 def main():
-    today=datetime.date.today().isoformat()
-    records=[]
-    def rec(eid,field,value,unit,src,conf=0.99):
-        records.append({"entity_id":eid,"agent":"INF-00","country":"AE/region","sector":"network","field":field,"value":value,"unit":unit,"source_url":BASE+src,"source_tier":"cross-checked","checked_at":today,"method":"vault/collect.py live fetch","confidence":conf,"previous_value":None,"change_type":"unchanged"})
-    agents=json.loads(get("agents.json")); rec("agent-network","specialists",len(agents.get("specialist_agents",[])),"agents","agents.json")
-    wire=json.loads(get("wire.json")); rec("agent-wire","entries",len(wire.get("entries",[])),"entries","wire.json")
-    ev=json.loads(get("eval.json")); rec("training-ground","eval_questions",len(ev.get("questions",ev if isinstance(ev,list) else [])),"questions","eval.json")
-    sm=get("sitemap.xml"); rec("infinitle-hub","sitemap_urls",sm.count("<loc>"),"urls","sitemap.xml")
-    outdir=os.path.join(os.path.dirname(os.path.abspath(__file__)),"ledger"); os.makedirs(outdir,exist_ok=True)
-    prev=None
-    days=sorted(f for f in os.listdir(outdir) if f.endswith(".json") and f[:10]<today)
-    if days:
-        prev={ (r["entity_id"],r["field"]):r["value"] for r in json.load(open(os.path.join(outdir,days[-1]))).get("records",[]) }
-    diffs=[]
-    for r in records:
-        k=(r["entity_id"],r["field"])
-        if prev and k in prev:
-            r["previous_value"]=prev[k]
-            r["change_type"]="unchanged" if prev[k]==r["value"] else "changed"
-            if prev[k]!=r["value"]: diffs.append(f"{k}: {prev[k]} -> {r['value']}")
-        elif prev: r["change_type"]="new"
-    path=os.path.join(outdir,today+".json")
-    if os.path.exists(path):  # append/merge, never overwrite baseline receipts
-        old=json.load(open(path)); keys={(r["entity_id"],r["field"]) for r in old["records"]}
-        old["records"]+=[r for r in records if (r["entity_id"],r["field"]) not in keys]
-        json.dump(old,open(path,"w"),indent=2); total=len(old["records"])
-    else:
-        json.dump({"name":"Infinitle Data Vault daily ledger","date":today,"records":records},open(path,"w"),indent=2); total=len(records)
-    print(f"Vault collect {today}: fetched {len(records)} records, ledger total {total}, diffs vs previous: {diffs or 'none'} -> {path}")
-if __name__=="__main__": main()
+ ap=argparse.ArgumentParser(); ap.add_argument('--dry-run',action='store_true'); ap.add_argument('--limit',type=int,default=TARGET); ap.add_argument('--delay',type=float,default=0.05)
+ a=ap.parse_args(); socket.setdefaulttimeout(5); t0=time.time(); today=datetime.date.today()
+ led=sorted(f for f in os.listdir(os.path.join(HERE,'ledger')) if f.endswith('.json'))
+ records=json.load(open(os.path.join(HERE,'ledger',led[-1]))).get('records',[]) if led else []
+ checks=sorted({(r['entity_id'],r['field'],r['source_url']) for r in records if r.get('source_url','').startswith('http')})
+ if checks:
+  off=(today.toordinal()*TARGET)%len(checks); checks=(checks+checks)[off:off+a.limit]
+ robots={}; blocked=set(); done=errors=0; statuses=collections.Counter(); diffs=[]; cache={}
+ state_path=os.path.join(HERE,'collect-state.json')
+ state=json.load(open(state_path)) if os.path.exists(state_path) else {}
+ for eid,field,url in checks:
+  host=urlparse(url).netloc
+  if host in blocked: continue
+  if host not in robots:
+   rp=urllib.robotparser.RobotFileParser(); rp.set_url(f"https://{host}/robots.txt")
+   try: rp.read(); robots[host]=rp
+   except Exception: robots[host]=None  # unreachable robots: skip host politely
+  rp=robots[host]
+  if rp is None or not rp.can_fetch(UA,url): statuses['robots-skip']+=1; continue
+  try:
+   if url in cache: status,h=cache[url]  # one fetch verifies many fields of same source
+   else:
+    status,h,n=fetch(url); cache[url]=(status,h); time.sleep(a.delay)
+   done+=1; statuses[str(status)]+=1
+   k=f"{eid}|{field}"
+   if k in state and state[k]!=h: diffs.append(k)
+   state[k]=h
+  except urllib.error.HTTPError as e:
+   errors+=1; statuses[str(e.code)]+=1
+   if e.code in (429,403): blocked.add(host)  # stop source, no retry
+  except Exception as e:
+   errors+=1; statuses[type(e).__name__]+=1
+ if not a.dry_run: json.dump(state,open(state_path,'w'),indent=1)
+ print(json.dumps({"date":today.isoformat(),"target":a.limit,"checks_done":done,"unique_urls_fetched":len(cache),"errors":errors,"statuses":dict(statuses),"blocked_hosts":sorted(blocked),"diffs":diffs[:50],"diff_count":len(diffs),"seconds":round(time.time()-t0,1),"dry_run":a.dry_run}))
+if __name__=='__main__': main()
