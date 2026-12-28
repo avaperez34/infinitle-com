@@ -430,6 +430,888 @@
       "status": "evidenced-on-live-network",
       "cadence": "daily",
       "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-uae-central-bank",
+      "name": "United Arab Emirates official central-bank",
+      "url": "https://www.centralbank.ae",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "AE",
+      "sector": "regional",
+      "status": "candidate-unchecked-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-uae-statistics",
+      "name": "United Arab Emirates official statistics",
+      "url": "https://fcsc.gov.ae",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "AE",
+      "sector": "regional",
+      "status": "candidate-unchecked-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-saudi-arabia-government",
+      "name": "Saudi Arabia official government",
+      "url": "https://www.my.gov.sa",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "SA",
+      "sector": "regional",
+      "status": "candidate-unchecked-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-saudi-arabia-central-bank",
+      "name": "Saudi Arabia official central-bank",
+      "url": "https://www.sama.gov.sa",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "SA",
+      "sector": "regional",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-saudi-arabia-statistics",
+      "name": "Saudi Arabia official statistics",
+      "url": "https://www.stats.gov.sa",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "SA",
+      "sector": "regional",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-qatar-government",
+      "name": "Qatar official government",
+      "url": "https://hukoomi.gov.qa",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "QA",
+      "sector": "regional",
+      "status": "candidate-unchecked-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-qatar-central-bank",
+      "name": "Qatar official central-bank",
+      "url": "https://www.qcb.gov.qa",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "QA",
+      "sector": "regional",
+      "status": "candidate-unchecked-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-qatar-statistics",
+      "name": "Qatar official statistics",
+      "url": "https://www.psa.gov.qa",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "QA",
+      "sector": "regional",
+      "status": "candidate-unchecked-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-kuwait-government",
+      "name": "Kuwait official government",
+      "url": "https://www.e.gov.kw",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "KW",
+      "sector": "regional",
+      "status": "candidate-unchecked-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-kuwait-central-bank",
+      "name": "Kuwait official central-bank",
+      "url": "https://www.cbk.gov.kw",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "KW",
+      "sector": "regional",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-kuwait-statistics",
+      "name": "Kuwait official statistics",
+      "url": "https://www.csb.gov.kw",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "KW",
+      "sector": "regional",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-bahrain-government",
+      "name": "Bahrain official government",
+      "url": "https://www.bahrain.bh",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "BH",
+      "sector": "regional",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-bahrain-central-bank",
+      "name": "Bahrain official central-bank",
+      "url": "https://www.cbb.gov.bh",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "BH",
+      "sector": "regional",
+      "status": "candidate-unchecked-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-bahrain-statistics",
+      "name": "Bahrain official statistics",
+      "url": "https://www.iga.gov.bh",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "BH",
+      "sector": "regional",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-oman-government",
+      "name": "Oman official government",
+      "url": "https://www.oman.om",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "OM",
+      "sector": "regional",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-oman-central-bank",
+      "name": "Oman official central-bank",
+      "url": "https://cbo.gov.om",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "OM",
+      "sector": "regional",
+      "status": "candidate-unchecked-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-oman-statistics",
+      "name": "Oman official statistics",
+      "url": "https://www.ncsi.gov.om",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "OM",
+      "sector": "regional",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-egypt-government",
+      "name": "Egypt official government",
+      "url": "https://www.egypt.gov.eg",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "EG",
+      "sector": "regional",
+      "status": "candidate-unchecked-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-egypt-central-bank",
+      "name": "Egypt official central-bank",
+      "url": "https://www.cbe.org.eg",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "EG",
+      "sector": "regional",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-egypt-statistics",
+      "name": "Egypt official statistics",
+      "url": "https://www.capmas.gov.eg",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "EG",
+      "sector": "regional",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-jordan-government",
+      "name": "Jordan official government",
+      "url": "https://www.jordan.gov.jo",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "JO",
+      "sector": "regional",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-jordan-central-bank",
+      "name": "Jordan official central-bank",
+      "url": "https://www.cbj.gov.jo",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "JO",
+      "sector": "regional",
+      "status": "candidate-unchecked-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-jordan-statistics",
+      "name": "Jordan official statistics",
+      "url": "https://dosweb.dos.gov.jo",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "JO",
+      "sector": "regional",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-lebanon-government",
+      "name": "Lebanon official government",
+      "url": "https://www.presidency.gov.lb",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "LB",
+      "sector": "regional",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-lebanon-central-bank",
+      "name": "Lebanon official central-bank",
+      "url": "https://www.bdl.gov.lb",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "LB",
+      "sector": "regional",
+      "status": "candidate-unchecked-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-lebanon-statistics",
+      "name": "Lebanon official statistics",
+      "url": "http://www.cas.gov.lb",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "LB",
+      "sector": "regional",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-iraq-government",
+      "name": "Iraq official government",
+      "url": "https://gds.gov.iq",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "IQ",
+      "sector": "regional",
+      "status": "candidate-unchecked-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-iraq-central-bank",
+      "name": "Iraq official central-bank",
+      "url": "https://cbi.iq",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "IQ",
+      "sector": "regional",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-iraq-statistics",
+      "name": "Iraq official statistics",
+      "url": "https://cosit.gov.iq",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "IQ",
+      "sector": "regional",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-turkey-government",
+      "name": "Turkey official government",
+      "url": "https://www.turkiye.gov.tr",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "TR",
+      "sector": "regional",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-turkey-central-bank",
+      "name": "Turkey official central-bank",
+      "url": "https://www.tcmb.gov.tr",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "TR",
+      "sector": "regional",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-turkey-statistics",
+      "name": "Turkey official statistics",
+      "url": "https://www.tuik.gov.tr",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "TR",
+      "sector": "regional",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-morocco-government",
+      "name": "Morocco official government",
+      "url": "https://www.maroc.ma",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "MA",
+      "sector": "regional",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-morocco-central-bank",
+      "name": "Morocco official central-bank",
+      "url": "https://www.bkam.ma",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "MA",
+      "sector": "regional",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-morocco-statistics",
+      "name": "Morocco official statistics",
+      "url": "https://www.hcp.ma",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "MA",
+      "sector": "regional",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-iran-government",
+      "name": "Iran official government",
+      "url": "https://www.president.ir",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "IR",
+      "sector": "regional",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-iran-central-bank",
+      "name": "Iran official central-bank",
+      "url": "https://www.cbi.ir",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "IR",
+      "sector": "regional",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-iran-statistics",
+      "name": "Iran official statistics",
+      "url": "https://www.amar.org.ir",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "IR",
+      "sector": "regional",
+      "status": "candidate-unchecked-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-israel-government",
+      "name": "Israel official government",
+      "url": "https://www.gov.il",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "IL",
+      "sector": "regional",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-israel-central-bank",
+      "name": "Israel official central-bank",
+      "url": "https://www.boi.org.il",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "IL",
+      "sector": "regional",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-israel-statistics",
+      "name": "Israel official statistics",
+      "url": "https://www.cbs.gov.il",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "IL",
+      "sector": "regional",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-palestine-government",
+      "name": "Palestine official government",
+      "url": "https://www.palestinecabinet.gov.ps",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "PS",
+      "sector": "regional",
+      "status": "candidate-unchecked-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-palestine-central-bank",
+      "name": "Palestine official central-bank",
+      "url": "https://www.pma.ps",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "PS",
+      "sector": "regional",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-palestine-statistics",
+      "name": "Palestine official statistics",
+      "url": "https://www.pcbs.gov.ps",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "PS",
+      "sector": "regional",
+      "status": "candidate-unchecked-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-syria-government",
+      "name": "Syria official government",
+      "url": "https://www.mofa.gov.sy",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "SY",
+      "sector": "regional",
+      "status": "candidate-unchecked-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-syria-central-bank",
+      "name": "Syria official central-bank",
+      "url": "https://cb.gov.sy",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "SY",
+      "sector": "regional",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-syria-statistics",
+      "name": "Syria official statistics",
+      "url": "https://cbssyr.sy",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "SY",
+      "sector": "regional",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-yemen-government",
+      "name": "Yemen official government",
+      "url": "https://www.mofa-ye.org",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "YE",
+      "sector": "regional",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-yemen-central-bank",
+      "name": "Yemen official central-bank",
+      "url": "https://www.centralbank.gov.ye",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "YE",
+      "sector": "regional",
+      "status": "candidate-unchecked-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-yemen-statistics",
+      "name": "Yemen official statistics",
+      "url": "https://www.cso-ye.org",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "YE",
+      "sector": "regional",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-cyprus-government",
+      "name": "Cyprus official government",
+      "url": "https://www.gov.cy",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "CY",
+      "sector": "regional",
+      "status": "candidate-unchecked-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-cyprus-central-bank",
+      "name": "Cyprus official central-bank",
+      "url": "https://www.centralbank.cy",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "CY",
+      "sector": "regional",
+      "status": "candidate-unchecked-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-cyprus-statistics",
+      "name": "Cyprus official statistics",
+      "url": "https://www.cystat.gov.cy",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "CY",
+      "sector": "regional",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-armenia-government",
+      "name": "Armenia official government",
+      "url": "https://www.gov.am",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "AM",
+      "sector": "regional",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-armenia-central-bank",
+      "name": "Armenia official central-bank",
+      "url": "https://www.cba.am",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "AM",
+      "sector": "regional",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-armenia-statistics",
+      "name": "Armenia official statistics",
+      "url": "https://www.armstat.am",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "AM",
+      "sector": "regional",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-azerbaijan-government",
+      "name": "Azerbaijan official government",
+      "url": "https://president.az",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "AZ",
+      "sector": "regional",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-azerbaijan-central-bank",
+      "name": "Azerbaijan official central-bank",
+      "url": "https://www.cbar.az",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "AZ",
+      "sector": "regional",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-azerbaijan-statistics",
+      "name": "Azerbaijan official statistics",
+      "url": "https://www.stat.gov.az",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "AZ",
+      "sector": "regional",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-georgia-government",
+      "name": "Georgia official government",
+      "url": "https://www.gov.ge",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "GE",
+      "sector": "regional",
+      "status": "candidate-unchecked-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-georgia-central-bank",
+      "name": "Georgia official central-bank",
+      "url": "https://nbg.gov.ge",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "GE",
+      "sector": "regional",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "westasia-georgia-statistics",
+      "name": "Georgia official statistics",
+      "url": "https://www.geostat.ge",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "GE",
+      "sector": "regional",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "world-bank-api",
+      "name": "World Bank API v2",
+      "url": "https://api.worldbank.org/v2",
+      "tier": "official",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "region",
+      "sector": "regional",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Official public API; polite rate."
     }
   ]
 }
