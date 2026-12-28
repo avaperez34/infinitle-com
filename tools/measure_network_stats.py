@@ -18,7 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_PATH = os.path.join(ROOT, "assets", "data", "network-stats.json")
 META_PATH = os.path.join(ROOT, "assets", "search", "meta.json")
 
-# 17 specialist guides + middleeastagent.com = 18 network publications (+ infinitle.com hub = 19 domains)
+# 17 specialist guides + middleeastagent.com + westasia.ai = 19 network publications (+ infinitle.com hub = 20 domains)
 NETWORK_SITES = [
     {"id": "dubaiite", "domain": "dubaiite.com", "kind": "specialist_guide", "topic": "Flagship UAE & Gulf guide"},
     {"id": "internationalschools", "domain": "internationalschools.ae", "kind": "specialist_guide", "topic": "International schools"},
@@ -38,6 +38,7 @@ NETWORK_SITES = [
     {"id": "ai1", "domain": "ai1.ae", "kind": "specialist_guide", "topic": "UAE AI index"},
     {"id": "arabcamelracing", "domain": "arabcamelracing.com", "kind": "specialist_guide", "topic": "Camel racing"},
     {"id": "middleeastagent", "domain": "middleeastagent.com", "kind": "regional_guide", "topic": "12 Middle East country guides"},
+    {"id": "westasia", "domain": "westasia.ai", "kind": "regional_guide", "topic": "21 West Asia and network country guides"},
 ]
 HUB_SITE = {"id": "infinitle", "domain": "infinitle.com", "kind": "hub", "topic": "Network hub"}
 

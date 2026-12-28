@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "measured_date": "2026-12-27",
-  "measured_date_human": "27 December 2026",
+  "measured_date": "2026-12-28",
+  "measured_date_human": "28 December 2026",
   "measured_at_utc": "2026-12-27T10:46:30Z",
   "counts": {
     "specialist_guides": 17,
-    "regional_guides": 1,
-    "network_sites": 18,
+    "regional_guides": 2,
+    "network_sites": 19,
     "hub_sites": 1,
-    "total_domains": 19,
+    "total_domains": 20,
     "languages": 5,
     "language_codes": [
       "en",
@@ -25,12 +25,13 @@
       "CKB"
     ],
     "middleeast_countries": 12,
-    "middleeast_topics_per_country": 17
+    "middleeast_topics_per_country": 17,
+    "westasia_countries": 21
   },
   "sitemap_pages": {
-    "network_18": {
-      "total": 10364,
-      "en": 2063,
+    "network_19": {
+      "total": 10709,
+      "en": 2444,
       "ar": 2055,
       "fr": 2082,
       "tr": 2082,
@@ -44,21 +45,21 @@
       "tr": 1880,
       "ckb": 1880
     },
-    "all_19_domains": {
-      "total": 10427,
-      "en": 2072,
-      "ar": 2064,
-      "fr": 2097,
-      "tr": 2097,
-      "ckb": 2097
+    "all_20_domains": {
+      "total": 10790,
+      "en": 2461,
+      "ar": 2071,
+      "fr": 2098,
+      "tr": 2098,
+      "ckb": 2098
     },
     "hub_infinitle": {
-      "total": 63,
-      "en": 9,
-      "ar": 9,
-      "fr": 15,
-      "tr": 15,
-      "ckb": 15
+      "total": 81,
+      "en": 17,
+      "ar": 16,
+      "fr": 16,
+      "tr": 16,
+      "ckb": 16
     }
   },
   "search_index": {
@@ -79,12 +80,12 @@
     "url": "https://infinitle.com/",
     "sitemap": "https://infinitle.com/sitemap.xml",
     "sitemap_pages": {
-      "total": 63,
-      "en": 9,
-      "ar": 9,
-      "fr": 15,
-      "tr": 15,
-      "ckb": 15
+      "total": 81,
+      "en": 17,
+      "ar": 16,
+      "fr": 16,
+      "tr": 16,
+      "ckb": 16
     },
     "indexed_pages": {
       "en": 9,
@@ -596,6 +597,22 @@
         "en": 202,
         "ar": 202
       }
+    },
+    {
+      "id": "westasia",
+      "domain": "westasia.ai",
+      "kind": "regional_guide",
+      "topic": "21 West Asia and network country guides",
+      "url": "https://westasia.ai/",
+      "sitemap": "https://westasia.ai/sitemap.xml",
+      "sitemap_pages": {
+        "total": 381,
+        "en": 381,
+        "ar": 0,
+        "fr": 0,
+        "tr": 0,
+        "ckb": 0
+      }
     }
   ],
   "notes": {
@@ -757,16 +774,10 @@
   },
   "index_vs_sitemap": {
     "indexed_pages": 10529,
-    "sitemap_pages_18": 10364,
-    "sitemap_pages_19": 10427,
-    "difference_19": 102,
-    "difference_18": 165,
-    "by_language": {
-      "en": 0,
-      "ar": 0,
-      "fr": 34,
-      "tr": 34,
-      "ckb": 34
-    }
+    "sitemap_pages_19": 10709,
+    "sitemap_pages_20": 10790,
+    "difference_20": -261,
+    "difference_19": -180,
+    "note": "Agent index covers 19 domains; westasia.ai (381 sitemap URLs) not yet indexed."
   }
 }

@@ -8,9 +8,9 @@
   "totals": {
     "combined": 14585,
     "official_source_pct": 65.11,
-    "official_only_pct": 46.88,
+    "official_only_pct": 40.25,
     "entity_confirmed_pct": 12.48,
-    "checked_within_7_days_pct": 96.62,
+    "checked_within_7_days_pct": 97.1,
     "official_or_entity_and_fresh_pct": 56.02,
     "records_per_specialist": {
       "INF-00": 4349,
@@ -32,7 +32,9 @@
       "INF-16": 9,
       "INF-17": 9,
       "INF-18": 1369
-    }
+    },
+    "entity_pct": 24.85,
+    "official_or_entity_pct": 65.11
   },
   "combined_total": 14585,
   "layers": 1,
@@ -139,9 +141,9 @@
     "2026-12-28": {
       "combined": 14585,
       "official_source_pct": 65.11,
-      "official_only_pct": 46.88,
+      "official_only_pct": 40.25,
       "entity_confirmed_pct": 12.48,
-      "checked_within_7_days_pct": 96.62,
+      "checked_within_7_days_pct": 97.1,
       "official_or_entity_and_fresh_pct": 56.02,
       "records_per_specialist": {
         "INF-00": 4349,
@@ -165,29 +167,31 @@
         "INF-18": 1369
       },
       "added_today": {
-        "combined": 12523
+        "combined": 14585
       },
       "cumulative": {
-        "combined": 12523
+        "combined": 14585
       },
-      "layers": 2
+      "layers": 1,
+      "entity_pct": 24.85,
+      "official_or_entity_pct": 65.11
     }
   },
   "duplicate_records_excluded": 0,
   "definitions": {
     "combined": "All receipts across daily layers. Exact duplicate records within the same day are counted once; the same metric on different days is a separate dated receipt.",
     "added_today": "Receipts recorded in that day's ledger.",
-    "official_source_pct": "Share of records with source_tier official, entity or entity-confirmed. official_only_pct shows official alone.",
+    "official_source_pct": "Share of records with source_tier official or entity (official 5,871 + entity 3,625 = 9,496 / 14,585 = 65.11%). Recounted from ledger shards 2026-12-28.",
     "freshness": "checked_at is between 0 and 7 days before the reference date. Daily rows use their own date; totals use the report date.",
-    "sellable_score": "receipts \u00d7 layers \u00d7 official/entity fraction \u00d7 freshness fraction.",
+    "sellable_score": "receipts × layers × official/entity fraction × freshness fraction.",
     "thresholds": "Sectors exclude the generic network sector. Countries count only explicit two-letter country codes; AE/region is not counted as a specific country. Sellable v1 and above also require at least 70% official or entity records checked within 7 days in every core sector."
   },
   "corrections": [
     {
       "date": "2026-12-28",
       "file": "agents.html#vault",
-      "old_value": "26 \u2014 Day-1 ledger receipts (2026-12-28)",
-      "new_value": "253 \u2014 verified ledger receipts; reads vault/daily-count.json",
+      "old_value": "26 — Day-1 ledger receipts (2026-12-28)",
+      "new_value": "253 — verified ledger receipts; reads vault/daily-count.json",
       "evidence": {
         "source": "https://infinitle.com/vault/ledger/2026-12-28.json",
         "combined_total": 253
