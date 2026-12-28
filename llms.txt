@@ -1,10 +1,10 @@
 # Infinitle
 
-> Premium Gulf and Middle East information and data network: 18 specialist sites plus infinitle.com, in 5 languages (English, Arabic, French, Turkish, Kurdish). Records are proof-labelled with source, checked date and confidence. Live network search today; AI agent in development.
+> Premium Gulf and Middle East information and data network: 19 network sites (17 specialist guides + middleeastagent.com + westasia.ai) plus infinitle.com hub = 20 domains, in 5 languages (English, Arabic, French, Turkish, Kurdish). Records are proof-labelled with source, checked date and confidence. Live network search today; AI agent in development.
 
 Canonical figures measured 2026-12-27: 10,444 sitemap URLs across 19 domains before the agents page (which adds 1), 10,529 indexed search pages (2,072 English), spatial twin 544 of 1,567 in-scope places located (456 official-source pins + 88 OpenStreetMap, 1,023 unverified omitted).
 
-Sitemap correction measured 2026-12-28: 10,409 sitemap URLs across 19 domains (10,328 on 18 network sites + 81 on infinitle.com), replacing the previous 10,445 total.
+Sitemap measured 2026-12-28: 10,790 sitemap URLs across 20 domains (10,709 on 19 network sites incl. westasia.ai 381 + 81 on infinitle.com). Agent search index: 10,529 pages across 19 indexed domains; westasia.ai indexing pending.
 
 ## For AI agents
 - [Agent Network](https://infinitle.com/agents.html): Agent Majlis demo, Agent Wire, bring-your-own-agent door, roadmap.
