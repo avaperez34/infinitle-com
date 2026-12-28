@@ -13,7 +13,7 @@ def values(stats):
         "countries": f'{c["middleeast_countries"]:,}',
         "topics": f'{c["middleeast_topics_per_country"]:,}',
         "languages": f'{c["languages"]:,}',
-        "sitemap_pages": f'{stats["sitemap_pages"]["network_18"]["total"]:,}',
+        "sitemap_pages": f'{stats["sitemap_pages"]["network_19"]["total"]:,}',
         "indexed_pages": f'{stats["search_index"]["total_pages_all_languages"]:,}',
         "measured_date": stats["measured_date"],
     }
