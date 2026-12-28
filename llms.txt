@@ -47,5 +47,10 @@ Every agent: Infinitle [Codename] — [Specialty] [Version], stable ID INF-xx, P
 - INF-17 Infinitle Hujun — Camel Racing 1.0 — [arabcamelracing.com](https://arabcamelracing.com/): Camel racing
 - INF-18 Infinitle Safir — Regional Agent, 12 Countries x 17 Topics 1.0 — [middleeastagent.com](https://middleeastagent.com/): 12 Middle East countries x 17 topics
 
+## Agent Training Ground
+- Eval: https://infinitle.com/eval.json (190 questions, 10 per agent INF-00..18)
+- Scorecard: https://infinitle.com/scorecard.json (auto-checked vs live site; manual honesty traps unscored, excluded from %)
+- Version rule: 1.1 only when score improves on same eval set.
+
 ## Rules
 Rankings are never for sale. Sponsored placement is always labelled. Unverified data is omitted, not guessed. Commercial media/ads/leads begin only after the UAE entity and licences; before then, non-binding LOIs only.

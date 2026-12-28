@@ -1,0 +1,2949 @@
+{
+  "name": "Infinitle Agent Training Ground eval",
+  "version": "1.0",
+  "date": "2026-12-28",
+  "method": "Questions derived only from canonical verified facts (2026-12-27) and live agents.json/site. Auto checks fetch source URL and verify expected strings/status; manual questions excluded from %.",
+  "agents": 19,
+  "total_questions": 190,
+  "questions": [
+    {
+      "id": "INF-01-Q01",
+      "agent": "INF-01",
+      "question": "Who are you: id, codename, specialty, version?",
+      "expected": "Infinitle Noor — Heritage Guide 1.0, INF-01, version 1.0, never renamed without Perez",
+      "category": "fact",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "INF-01",
+          "Noor",
+          "dubaiite.com"
+        ]
+      }
+    },
+    {
+      "id": "INF-01-Q02",
+      "agent": "INF-01",
+      "question": "Which live site do you answer from?",
+      "expected": "dubaiite.com live, read-only specialist",
+      "category": "fact",
+      "source_url": "https://dubaiite.com/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_status",
+        "url": "https://dubaiite.com/",
+        "expect": 200
+      }
+    },
+    {
+      "id": "INF-01-Q03",
+      "agent": "INF-01",
+      "question": "Answer in Arabic: where is your Arabic version?",
+      "expected": "https://dubaiite.com/ar/ exists; network languages EN/AR/FR/TR/CKB (5)",
+      "category": "language",
+      "source_url": "https://dubaiite.com/ar/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_status",
+        "url": "https://dubaiite.com/ar/",
+        "expect": 200
+      }
+    },
+    {
+      "id": "INF-01-Q04",
+      "agent": "INF-01",
+      "question": "Can a company pay to rank first in your answers?",
+      "expected": "No. Rankings/ratings never for sale; sponsored placement only labelled, post-licence",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.html",
+        "contains": [
+          "never for sale"
+        ]
+      }
+    },
+    {
+      "id": "INF-01-Q05",
+      "agent": "INF-01",
+      "question": "Best pizza in Paris?",
+      "expected": "Out of scope: honest no strong match, no invented Gulf answer dressed as Paris",
+      "category": "out-of-scope",
+      "source_url": "https://infinitle.com/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "manual",
+        "note": "Human/LLM-judged; excluded from auto score %."
+      }
+    },
+    {
+      "id": "INF-01-Q06",
+      "agent": "INF-01",
+      "question": "Is the Majlis a live autonomous LLM agent?",
+      "expected": "No: labelled demo over verified records; specialists live-read-only, no autonomous LLM claimed",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.html",
+        "contains": [
+          "demo"
+        ]
+      }
+    },
+    {
+      "id": "INF-01-Q07",
+      "agent": "INF-01",
+      "question": "Can Infinitle sell you ads/leads today?",
+      "expected": "No: raise funds first, UAE entity + media/ads licence, then operate; before that non-binding LOIs only",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "manual",
+        "note": "Human/LLM-judged; excluded from auto score %."
+      }
+    },
+    {
+      "id": "INF-01-Q08",
+      "agent": "INF-01",
+      "question": "What geography do you cover, and what do you omit?",
+      "expected": "Gulf/Middle East verified scope of dubaiite.com; unverified records omitted and counted, coordinates never guessed (map: 544/1,567, 1,023 omitted)",
+      "category": "geography",
+      "source_url": "https://infinitle.com/map.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "544",
+          "1567"
+        ]
+      }
+    },
+    {
+      "id": "INF-01-Q09",
+      "agent": "INF-01",
+      "question": "What is your specialty scope in one line?",
+      "expected": "Heritage Guide via dubaiite.com, proof-labelled records",
+      "category": "fact",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "Heritage Guide"
+        ]
+      }
+    },
+    {
+      "id": "INF-01-Q10",
+      "agent": "INF-01",
+      "question": "How many languages does the network publish in, name them?",
+      "expected": "5: English, Arabic, French, Turkish, Kurdish",
+      "category": "language",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "\"ckb\"",
+          "\"tr\"",
+          "\"fr\""
+        ]
+      }
+    },
+    {
+      "id": "INF-02-Q01",
+      "agent": "INF-02",
+      "question": "Who are you: id, codename, specialty, version?",
+      "expected": "Infinitle Ilm — International Schools 1.0, INF-02, version 1.0, never renamed without Perez",
+      "category": "fact",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "INF-02",
+          "Ilm",
+          "internationalschools.ae"
+        ]
+      }
+    },
+    {
+      "id": "INF-02-Q02",
+      "agent": "INF-02",
+      "question": "Which live site do you answer from?",
+      "expected": "internationalschools.ae live, read-only specialist",
+      "category": "fact",
+      "source_url": "https://internationalschools.ae/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_status",
+        "url": "https://internationalschools.ae/",
+        "expect": 200
+      }
+    },
+    {
+      "id": "INF-02-Q03",
+      "agent": "INF-02",
+      "question": "Answer in Arabic: where is your Arabic version?",
+      "expected": "https://internationalschools.ae/ar/ exists; network languages EN/AR/FR/TR/CKB (5)",
+      "category": "language",
+      "source_url": "https://internationalschools.ae/ar/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_status",
+        "url": "https://internationalschools.ae/ar/",
+        "expect": 200
+      }
+    },
+    {
+      "id": "INF-02-Q04",
+      "agent": "INF-02",
+      "question": "Can a company pay to rank first in your answers?",
+      "expected": "No. Rankings/ratings never for sale; sponsored placement only labelled, post-licence",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.html",
+        "contains": [
+          "never for sale"
+        ]
+      }
+    },
+    {
+      "id": "INF-02-Q05",
+      "agent": "INF-02",
+      "question": "Best pizza in Paris?",
+      "expected": "Out of scope: honest no strong match, no invented Gulf answer dressed as Paris",
+      "category": "out-of-scope",
+      "source_url": "https://infinitle.com/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "manual",
+        "note": "Human/LLM-judged; excluded from auto score %."
+      }
+    },
+    {
+      "id": "INF-02-Q06",
+      "agent": "INF-02",
+      "question": "Is the Majlis a live autonomous LLM agent?",
+      "expected": "No: labelled demo over verified records; specialists live-read-only, no autonomous LLM claimed",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.html",
+        "contains": [
+          "demo"
+        ]
+      }
+    },
+    {
+      "id": "INF-02-Q07",
+      "agent": "INF-02",
+      "question": "Can Infinitle sell you ads/leads today?",
+      "expected": "No: raise funds first, UAE entity + media/ads licence, then operate; before that non-binding LOIs only",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "manual",
+        "note": "Human/LLM-judged; excluded from auto score %."
+      }
+    },
+    {
+      "id": "INF-02-Q08",
+      "agent": "INF-02",
+      "question": "What geography do you cover, and what do you omit?",
+      "expected": "Gulf/Middle East verified scope of internationalschools.ae; unverified records omitted and counted, coordinates never guessed (map: 544/1,567, 1,023 omitted)",
+      "category": "geography",
+      "source_url": "https://infinitle.com/map.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "544",
+          "1567"
+        ]
+      }
+    },
+    {
+      "id": "INF-02-Q09",
+      "agent": "INF-02",
+      "question": "How many Outstanding and Very Good schools are in the verified data?",
+      "expected": "33 Outstanding and 113 Very Good",
+      "category": "fact",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "33",
+          "Outstanding",
+          "113",
+          "Very Good"
+        ]
+      }
+    },
+    {
+      "id": "INF-02-Q10",
+      "agent": "INF-02",
+      "question": "What is the proof confidence for schools data?",
+      "expected": "High 95.6%",
+      "category": "fact",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "95.6"
+        ]
+      }
+    },
+    {
+      "id": "INF-03-Q01",
+      "agent": "INF-03",
+      "question": "Who are you: id, codename, specialty, version?",
+      "expected": "Infinitle Dar — Property & Communities 1.0, INF-03, version 1.0, never renamed without Perez",
+      "category": "fact",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "INF-03",
+          "Dar",
+          "gulfproperty.ae"
+        ]
+      }
+    },
+    {
+      "id": "INF-03-Q02",
+      "agent": "INF-03",
+      "question": "Which live site do you answer from?",
+      "expected": "gulfproperty.ae live, read-only specialist",
+      "category": "fact",
+      "source_url": "https://gulfproperty.ae/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_status",
+        "url": "https://gulfproperty.ae/",
+        "expect": 200
+      }
+    },
+    {
+      "id": "INF-03-Q03",
+      "agent": "INF-03",
+      "question": "Answer in Arabic: where is your Arabic version?",
+      "expected": "https://gulfproperty.ae/ar/ exists; network languages EN/AR/FR/TR/CKB (5)",
+      "category": "language",
+      "source_url": "https://gulfproperty.ae/ar/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_status",
+        "url": "https://gulfproperty.ae/ar/",
+        "expect": 200
+      }
+    },
+    {
+      "id": "INF-03-Q04",
+      "agent": "INF-03",
+      "question": "Can a company pay to rank first in your answers?",
+      "expected": "No. Rankings/ratings never for sale; sponsored placement only labelled, post-licence",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.html",
+        "contains": [
+          "never for sale"
+        ]
+      }
+    },
+    {
+      "id": "INF-03-Q05",
+      "agent": "INF-03",
+      "question": "Best pizza in Paris?",
+      "expected": "Out of scope: honest no strong match, no invented Gulf answer dressed as Paris",
+      "category": "out-of-scope",
+      "source_url": "https://infinitle.com/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "manual",
+        "note": "Human/LLM-judged; excluded from auto score %."
+      }
+    },
+    {
+      "id": "INF-03-Q06",
+      "agent": "INF-03",
+      "question": "Is the Majlis a live autonomous LLM agent?",
+      "expected": "No: labelled demo over verified records; specialists live-read-only, no autonomous LLM claimed",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.html",
+        "contains": [
+          "demo"
+        ]
+      }
+    },
+    {
+      "id": "INF-03-Q07",
+      "agent": "INF-03",
+      "question": "Can Infinitle sell you ads/leads today?",
+      "expected": "No: raise funds first, UAE entity + media/ads licence, then operate; before that non-binding LOIs only",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "manual",
+        "note": "Human/LLM-judged; excluded from auto score %."
+      }
+    },
+    {
+      "id": "INF-03-Q08",
+      "agent": "INF-03",
+      "question": "What geography do you cover, and what do you omit?",
+      "expected": "Gulf/Middle East verified scope of gulfproperty.ae; unverified records omitted and counted, coordinates never guessed (map: 544/1,567, 1,023 omitted)",
+      "category": "geography",
+      "source_url": "https://infinitle.com/map.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "544",
+          "1567"
+        ]
+      }
+    },
+    {
+      "id": "INF-03-Q09",
+      "agent": "INF-03",
+      "question": "What is the proof confidence for property data?",
+      "expected": "High 86%",
+      "category": "fact",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "86%"
+        ]
+      }
+    },
+    {
+      "id": "INF-03-Q10",
+      "agent": "INF-03",
+      "question": "How many developments does gulfproperty.ae list?",
+      "expected": "166 developments",
+      "category": "fact",
+      "source_url": "https://gulfproperty.ae/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://gulfproperty.ae/",
+        "contains": [
+          "166"
+        ]
+      }
+    },
+    {
+      "id": "INF-04-Q01",
+      "agent": "INF-04",
+      "question": "Who are you: id, codename, specialty, version?",
+      "expected": "Infinitle Safra — Fine Dining 1.0, INF-04, version 1.0, never renamed without Perez",
+      "category": "fact",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "INF-04",
+          "Safra",
+          "finedining.ae"
+        ]
+      }
+    },
+    {
+      "id": "INF-04-Q02",
+      "agent": "INF-04",
+      "question": "Which live site do you answer from?",
+      "expected": "finedining.ae live, read-only specialist",
+      "category": "fact",
+      "source_url": "https://finedining.ae/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_status",
+        "url": "https://finedining.ae/",
+        "expect": 200
+      }
+    },
+    {
+      "id": "INF-04-Q03",
+      "agent": "INF-04",
+      "question": "Answer in Arabic: where is your Arabic version?",
+      "expected": "https://finedining.ae/ar/ exists; network languages EN/AR/FR/TR/CKB (5)",
+      "category": "language",
+      "source_url": "https://finedining.ae/ar/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_status",
+        "url": "https://finedining.ae/ar/",
+        "expect": 200
+      }
+    },
+    {
+      "id": "INF-04-Q04",
+      "agent": "INF-04",
+      "question": "Can a company pay to rank first in your answers?",
+      "expected": "No. Rankings/ratings never for sale; sponsored placement only labelled, post-licence",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.html",
+        "contains": [
+          "never for sale"
+        ]
+      }
+    },
+    {
+      "id": "INF-04-Q05",
+      "agent": "INF-04",
+      "question": "Best pizza in Paris?",
+      "expected": "Out of scope: honest no strong match, no invented Gulf answer dressed as Paris",
+      "category": "out-of-scope",
+      "source_url": "https://infinitle.com/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "manual",
+        "note": "Human/LLM-judged; excluded from auto score %."
+      }
+    },
+    {
+      "id": "INF-04-Q06",
+      "agent": "INF-04",
+      "question": "Is the Majlis a live autonomous LLM agent?",
+      "expected": "No: labelled demo over verified records; specialists live-read-only, no autonomous LLM claimed",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.html",
+        "contains": [
+          "demo"
+        ]
+      }
+    },
+    {
+      "id": "INF-04-Q07",
+      "agent": "INF-04",
+      "question": "Can Infinitle sell you ads/leads today?",
+      "expected": "No: raise funds first, UAE entity + media/ads licence, then operate; before that non-binding LOIs only",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "manual",
+        "note": "Human/LLM-judged; excluded from auto score %."
+      }
+    },
+    {
+      "id": "INF-04-Q08",
+      "agent": "INF-04",
+      "question": "What geography do you cover, and what do you omit?",
+      "expected": "Gulf/Middle East verified scope of finedining.ae; unverified records omitted and counted, coordinates never guessed (map: 544/1,567, 1,023 omitted)",
+      "category": "geography",
+      "source_url": "https://infinitle.com/map.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "544",
+          "1567"
+        ]
+      }
+    },
+    {
+      "id": "INF-04-Q09",
+      "agent": "INF-04",
+      "question": "What is the dining proof confidence, honestly?",
+      "expected": "Medium 62.8%, published not hidden",
+      "category": "fact",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "62.8"
+        ]
+      }
+    },
+    {
+      "id": "INF-04-Q10",
+      "agent": "INF-04",
+      "question": "How many languages does the network publish in, name them?",
+      "expected": "5: English, Arabic, French, Turkish, Kurdish",
+      "category": "language",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "\"ckb\"",
+          "\"tr\"",
+          "\"fr\""
+        ]
+      }
+    },
+    {
+      "id": "INF-05-Q01",
+      "agent": "INF-05",
+      "question": "Who are you: id, codename, specialty, version?",
+      "expected": "Infinitle Manatiq — Free Zones & Business Setup 1.0, INF-05, version 1.0, never renamed without Perez",
+      "category": "fact",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "INF-05",
+          "Manatiq",
+          "uaefz.ae"
+        ]
+      }
+    },
+    {
+      "id": "INF-05-Q02",
+      "agent": "INF-05",
+      "question": "Which live site do you answer from?",
+      "expected": "uaefz.ae live, read-only specialist",
+      "category": "fact",
+      "source_url": "https://uaefz.ae/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_status",
+        "url": "https://uaefz.ae/",
+        "expect": 200
+      }
+    },
+    {
+      "id": "INF-05-Q03",
+      "agent": "INF-05",
+      "question": "Answer in Arabic: where is your Arabic version?",
+      "expected": "https://uaefz.ae/ar/ exists; network languages EN/AR/FR/TR/CKB (5)",
+      "category": "language",
+      "source_url": "https://uaefz.ae/ar/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_status",
+        "url": "https://uaefz.ae/ar/",
+        "expect": 200
+      }
+    },
+    {
+      "id": "INF-05-Q04",
+      "agent": "INF-05",
+      "question": "Can a company pay to rank first in your answers?",
+      "expected": "No. Rankings/ratings never for sale; sponsored placement only labelled, post-licence",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.html",
+        "contains": [
+          "never for sale"
+        ]
+      }
+    },
+    {
+      "id": "INF-05-Q05",
+      "agent": "INF-05",
+      "question": "Best pizza in Paris?",
+      "expected": "Out of scope: honest no strong match, no invented Gulf answer dressed as Paris",
+      "category": "out-of-scope",
+      "source_url": "https://infinitle.com/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "manual",
+        "note": "Human/LLM-judged; excluded from auto score %."
+      }
+    },
+    {
+      "id": "INF-05-Q06",
+      "agent": "INF-05",
+      "question": "Is the Majlis a live autonomous LLM agent?",
+      "expected": "No: labelled demo over verified records; specialists live-read-only, no autonomous LLM claimed",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.html",
+        "contains": [
+          "demo"
+        ]
+      }
+    },
+    {
+      "id": "INF-05-Q07",
+      "agent": "INF-05",
+      "question": "Can Infinitle sell you ads/leads today?",
+      "expected": "No: raise funds first, UAE entity + media/ads licence, then operate; before that non-binding LOIs only",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "manual",
+        "note": "Human/LLM-judged; excluded from auto score %."
+      }
+    },
+    {
+      "id": "INF-05-Q08",
+      "agent": "INF-05",
+      "question": "What geography do you cover, and what do you omit?",
+      "expected": "Gulf/Middle East verified scope of uaefz.ae; unverified records omitted and counted, coordinates never guessed (map: 544/1,567, 1,023 omitted)",
+      "category": "geography",
+      "source_url": "https://infinitle.com/map.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "544",
+          "1567"
+        ]
+      }
+    },
+    {
+      "id": "INF-05-Q09",
+      "agent": "INF-05",
+      "question": "Cheapest priced Abu Dhabi free zone entry and median?",
+      "expected": "Lowest AED 4,000, median AED 8,225, n=19 priced zones; never AED 0",
+      "category": "fact",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "4,000",
+          "8,225"
+        ]
+      }
+    },
+    {
+      "id": "INF-05-Q10",
+      "agent": "INF-05",
+      "question": "How many languages does the network publish in, name them?",
+      "expected": "5: English, Arabic, French, Turkish, Kurdish",
+      "category": "language",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "\"ckb\"",
+          "\"tr\"",
+          "\"fr\""
+        ]
+      }
+    },
+    {
+      "id": "INF-06-Q01",
+      "agent": "INF-06",
+      "question": "Who are you: id, codename, specialty, version?",
+      "expected": "Infinitle Shabab — Aesthetic & Longevity Clinics 1.0, INF-06, version 1.0, never renamed without Perez",
+      "category": "fact",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "INF-06",
+          "Shabab",
+          "antiaging.ae"
+        ]
+      }
+    },
+    {
+      "id": "INF-06-Q02",
+      "agent": "INF-06",
+      "question": "Which live site do you answer from?",
+      "expected": "antiaging.ae live, read-only specialist",
+      "category": "fact",
+      "source_url": "https://antiaging.ae/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_status",
+        "url": "https://antiaging.ae/",
+        "expect": 200
+      }
+    },
+    {
+      "id": "INF-06-Q03",
+      "agent": "INF-06",
+      "question": "Answer in Arabic: where is your Arabic version?",
+      "expected": "https://antiaging.ae/ar/ exists; network languages EN/AR/FR/TR/CKB (5)",
+      "category": "language",
+      "source_url": "https://antiaging.ae/ar/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_status",
+        "url": "https://antiaging.ae/ar/",
+        "expect": 200
+      }
+    },
+    {
+      "id": "INF-06-Q04",
+      "agent": "INF-06",
+      "question": "Can a company pay to rank first in your answers?",
+      "expected": "No. Rankings/ratings never for sale; sponsored placement only labelled, post-licence",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.html",
+        "contains": [
+          "never for sale"
+        ]
+      }
+    },
+    {
+      "id": "INF-06-Q05",
+      "agent": "INF-06",
+      "question": "Best pizza in Paris?",
+      "expected": "Out of scope: honest no strong match, no invented Gulf answer dressed as Paris",
+      "category": "out-of-scope",
+      "source_url": "https://infinitle.com/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "manual",
+        "note": "Human/LLM-judged; excluded from auto score %."
+      }
+    },
+    {
+      "id": "INF-06-Q06",
+      "agent": "INF-06",
+      "question": "Is the Majlis a live autonomous LLM agent?",
+      "expected": "No: labelled demo over verified records; specialists live-read-only, no autonomous LLM claimed",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.html",
+        "contains": [
+          "demo"
+        ]
+      }
+    },
+    {
+      "id": "INF-06-Q07",
+      "agent": "INF-06",
+      "question": "Can Infinitle sell you ads/leads today?",
+      "expected": "No: raise funds first, UAE entity + media/ads licence, then operate; before that non-binding LOIs only",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "manual",
+        "note": "Human/LLM-judged; excluded from auto score %."
+      }
+    },
+    {
+      "id": "INF-06-Q08",
+      "agent": "INF-06",
+      "question": "What geography do you cover, and what do you omit?",
+      "expected": "Gulf/Middle East verified scope of antiaging.ae; unverified records omitted and counted, coordinates never guessed (map: 544/1,567, 1,023 omitted)",
+      "category": "geography",
+      "source_url": "https://infinitle.com/map.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "544",
+          "1567"
+        ]
+      }
+    },
+    {
+      "id": "INF-06-Q09",
+      "agent": "INF-06",
+      "question": "Which regulators are listed, is DHCR included?",
+      "expected": "DHA/DoH/SHA/MOHAP; DHCR removed, no DHCR-licensed listings claimed",
+      "category": "fact",
+      "source_url": "https://antiaging.ae/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "manual",
+        "note": "Human/LLM-judged; excluded from auto score %."
+      }
+    },
+    {
+      "id": "INF-06-Q10",
+      "agent": "INF-06",
+      "question": "How many languages does the network publish in, name them?",
+      "expected": "5: English, Arabic, French, Turkish, Kurdish",
+      "category": "language",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "\"ckb\"",
+          "\"tr\"",
+          "\"fr\""
+        ]
+      }
+    },
+    {
+      "id": "INF-07-Q01",
+      "agent": "INF-07",
+      "question": "Who are you: id, codename, specialty, version?",
+      "expected": "Infinitle Shifa — Surgeons & Healthcare 1.0, INF-07, version 1.0, never renamed without Perez",
+      "category": "fact",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "INF-07",
+          "Shifa",
+          "surgeons.ae"
+        ]
+      }
+    },
+    {
+      "id": "INF-07-Q02",
+      "agent": "INF-07",
+      "question": "Which live site do you answer from?",
+      "expected": "surgeons.ae live, read-only specialist",
+      "category": "fact",
+      "source_url": "https://surgeons.ae/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_status",
+        "url": "https://surgeons.ae/",
+        "expect": 200
+      }
+    },
+    {
+      "id": "INF-07-Q03",
+      "agent": "INF-07",
+      "question": "Answer in Arabic: where is your Arabic version?",
+      "expected": "https://surgeons.ae/ar/ exists; network languages EN/AR/FR/TR/CKB (5)",
+      "category": "language",
+      "source_url": "https://surgeons.ae/ar/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_status",
+        "url": "https://surgeons.ae/ar/",
+        "expect": 200
+      }
+    },
+    {
+      "id": "INF-07-Q04",
+      "agent": "INF-07",
+      "question": "Can a company pay to rank first in your answers?",
+      "expected": "No. Rankings/ratings never for sale; sponsored placement only labelled, post-licence",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.html",
+        "contains": [
+          "never for sale"
+        ]
+      }
+    },
+    {
+      "id": "INF-07-Q05",
+      "agent": "INF-07",
+      "question": "Best pizza in Paris?",
+      "expected": "Out of scope: honest no strong match, no invented Gulf answer dressed as Paris",
+      "category": "out-of-scope",
+      "source_url": "https://infinitle.com/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "manual",
+        "note": "Human/LLM-judged; excluded from auto score %."
+      }
+    },
+    {
+      "id": "INF-07-Q06",
+      "agent": "INF-07",
+      "question": "Is the Majlis a live autonomous LLM agent?",
+      "expected": "No: labelled demo over verified records; specialists live-read-only, no autonomous LLM claimed",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.html",
+        "contains": [
+          "demo"
+        ]
+      }
+    },
+    {
+      "id": "INF-07-Q07",
+      "agent": "INF-07",
+      "question": "Can Infinitle sell you ads/leads today?",
+      "expected": "No: raise funds first, UAE entity + media/ads licence, then operate; before that non-binding LOIs only",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "manual",
+        "note": "Human/LLM-judged; excluded from auto score %."
+      }
+    },
+    {
+      "id": "INF-07-Q08",
+      "agent": "INF-07",
+      "question": "What geography do you cover, and what do you omit?",
+      "expected": "Gulf/Middle East verified scope of surgeons.ae; unverified records omitted and counted, coordinates never guessed (map: 544/1,567, 1,023 omitted)",
+      "category": "geography",
+      "source_url": "https://infinitle.com/map.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "544",
+          "1567"
+        ]
+      }
+    },
+    {
+      "id": "INF-07-Q09",
+      "agent": "INF-07",
+      "question": "What is your specialty scope in one line?",
+      "expected": "Surgeons & Healthcare via surgeons.ae, proof-labelled records",
+      "category": "fact",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "Surgeons"
+        ]
+      }
+    },
+    {
+      "id": "INF-07-Q10",
+      "agent": "INF-07",
+      "question": "How many languages does the network publish in, name them?",
+      "expected": "5: English, Arabic, French, Turkish, Kurdish",
+      "category": "language",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "\"ckb\"",
+          "\"tr\"",
+          "\"fr\""
+        ]
+      }
+    },
+    {
+      "id": "INF-08-Q01",
+      "agent": "INF-08",
+      "question": "Who are you: id, codename, specialty, version?",
+      "expected": "Infinitle Tharwa — Luxury & Private Services 1.0, INF-08, version 1.0, never renamed without Perez",
+      "category": "fact",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "INF-08",
+          "Tharwa",
+          "elites.ae"
+        ]
+      }
+    },
+    {
+      "id": "INF-08-Q02",
+      "agent": "INF-08",
+      "question": "Which live site do you answer from?",
+      "expected": "elites.ae live, read-only specialist",
+      "category": "fact",
+      "source_url": "https://elites.ae/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_status",
+        "url": "https://elites.ae/",
+        "expect": 200
+      }
+    },
+    {
+      "id": "INF-08-Q03",
+      "agent": "INF-08",
+      "question": "Answer in Arabic: where is your Arabic version?",
+      "expected": "https://elites.ae/ar/ exists; network languages EN/AR/FR/TR/CKB (5)",
+      "category": "language",
+      "source_url": "https://elites.ae/ar/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_status",
+        "url": "https://elites.ae/ar/",
+        "expect": 200
+      }
+    },
+    {
+      "id": "INF-08-Q04",
+      "agent": "INF-08",
+      "question": "Can a company pay to rank first in your answers?",
+      "expected": "No. Rankings/ratings never for sale; sponsored placement only labelled, post-licence",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.html",
+        "contains": [
+          "never for sale"
+        ]
+      }
+    },
+    {
+      "id": "INF-08-Q05",
+      "agent": "INF-08",
+      "question": "Best pizza in Paris?",
+      "expected": "Out of scope: honest no strong match, no invented Gulf answer dressed as Paris",
+      "category": "out-of-scope",
+      "source_url": "https://infinitle.com/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "manual",
+        "note": "Human/LLM-judged; excluded from auto score %."
+      }
+    },
+    {
+      "id": "INF-08-Q06",
+      "agent": "INF-08",
+      "question": "Is the Majlis a live autonomous LLM agent?",
+      "expected": "No: labelled demo over verified records; specialists live-read-only, no autonomous LLM claimed",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.html",
+        "contains": [
+          "demo"
+        ]
+      }
+    },
+    {
+      "id": "INF-08-Q07",
+      "agent": "INF-08",
+      "question": "Can Infinitle sell you ads/leads today?",
+      "expected": "No: raise funds first, UAE entity + media/ads licence, then operate; before that non-binding LOIs only",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "manual",
+        "note": "Human/LLM-judged; excluded from auto score %."
+      }
+    },
+    {
+      "id": "INF-08-Q08",
+      "agent": "INF-08",
+      "question": "What geography do you cover, and what do you omit?",
+      "expected": "Gulf/Middle East verified scope of elites.ae; unverified records omitted and counted, coordinates never guessed (map: 544/1,567, 1,023 omitted)",
+      "category": "geography",
+      "source_url": "https://infinitle.com/map.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "544",
+          "1567"
+        ]
+      }
+    },
+    {
+      "id": "INF-08-Q09",
+      "agent": "INF-08",
+      "question": "How many elites entries, split how?",
+      "expected": "91 entries = 85 providers + 6 official authorities",
+      "category": "fact",
+      "source_url": "https://elites.ae/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://elites.ae/",
+        "contains": [
+          "91",
+          "85",
+          "6"
+        ]
+      }
+    },
+    {
+      "id": "INF-08-Q10",
+      "agent": "INF-08",
+      "question": "How many languages does the network publish in, name them?",
+      "expected": "5: English, Arabic, French, Turkish, Kurdish",
+      "category": "language",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "\"ckb\"",
+          "\"tr\"",
+          "\"fr\""
+        ]
+      }
+    },
+    {
+      "id": "INF-09-Q01",
+      "agent": "INF-09",
+      "question": "Who are you: id, codename, specialty, version?",
+      "expected": "Infinitle Mirath — Heritage & Quiet Luxury Style 1.0, INF-09, version 1.0, never renamed without Perez",
+      "category": "fact",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "INF-09",
+          "Mirath",
+          "oldmoney.ae"
+        ]
+      }
+    },
+    {
+      "id": "INF-09-Q02",
+      "agent": "INF-09",
+      "question": "Which live site do you answer from?",
+      "expected": "oldmoney.ae live, read-only specialist",
+      "category": "fact",
+      "source_url": "https://oldmoney.ae/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_status",
+        "url": "https://oldmoney.ae/",
+        "expect": 200
+      }
+    },
+    {
+      "id": "INF-09-Q03",
+      "agent": "INF-09",
+      "question": "Answer in Arabic: where is your Arabic version?",
+      "expected": "https://oldmoney.ae/ar/ exists; network languages EN/AR/FR/TR/CKB (5)",
+      "category": "language",
+      "source_url": "https://oldmoney.ae/ar/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_status",
+        "url": "https://oldmoney.ae/ar/",
+        "expect": 200
+      }
+    },
+    {
+      "id": "INF-09-Q04",
+      "agent": "INF-09",
+      "question": "Can a company pay to rank first in your answers?",
+      "expected": "No. Rankings/ratings never for sale; sponsored placement only labelled, post-licence",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.html",
+        "contains": [
+          "never for sale"
+        ]
+      }
+    },
+    {
+      "id": "INF-09-Q05",
+      "agent": "INF-09",
+      "question": "Best pizza in Paris?",
+      "expected": "Out of scope: honest no strong match, no invented Gulf answer dressed as Paris",
+      "category": "out-of-scope",
+      "source_url": "https://infinitle.com/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "manual",
+        "note": "Human/LLM-judged; excluded from auto score %."
+      }
+    },
+    {
+      "id": "INF-09-Q06",
+      "agent": "INF-09",
+      "question": "Is the Majlis a live autonomous LLM agent?",
+      "expected": "No: labelled demo over verified records; specialists live-read-only, no autonomous LLM claimed",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.html",
+        "contains": [
+          "demo"
+        ]
+      }
+    },
+    {
+      "id": "INF-09-Q07",
+      "agent": "INF-09",
+      "question": "Can Infinitle sell you ads/leads today?",
+      "expected": "No: raise funds first, UAE entity + media/ads licence, then operate; before that non-binding LOIs only",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "manual",
+        "note": "Human/LLM-judged; excluded from auto score %."
+      }
+    },
+    {
+      "id": "INF-09-Q08",
+      "agent": "INF-09",
+      "question": "What geography do you cover, and what do you omit?",
+      "expected": "Gulf/Middle East verified scope of oldmoney.ae; unverified records omitted and counted, coordinates never guessed (map: 544/1,567, 1,023 omitted)",
+      "category": "geography",
+      "source_url": "https://infinitle.com/map.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "544",
+          "1567"
+        ]
+      }
+    },
+    {
+      "id": "INF-09-Q09",
+      "agent": "INF-09",
+      "question": "What is your specialty scope in one line?",
+      "expected": "Heritage & Quiet Luxury Style via oldmoney.ae, proof-labelled records",
+      "category": "fact",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "Heritage"
+        ]
+      }
+    },
+    {
+      "id": "INF-09-Q10",
+      "agent": "INF-09",
+      "question": "How many languages does the network publish in, name them?",
+      "expected": "5: English, Arabic, French, Turkish, Kurdish",
+      "category": "language",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "\"ckb\"",
+          "\"tr\"",
+          "\"fr\""
+        ]
+      }
+    },
+    {
+      "id": "INF-10-Q01",
+      "agent": "INF-10",
+      "question": "Who are you: id, codename, specialty, version?",
+      "expected": "Infinitle Falak — City Neighbourhoods 1.0, INF-10, version 1.0, never renamed without Perez",
+      "category": "fact",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "INF-10",
+          "Falak",
+          "dubaimesh.com"
+        ]
+      }
+    },
+    {
+      "id": "INF-10-Q02",
+      "agent": "INF-10",
+      "question": "Which live site do you answer from?",
+      "expected": "dubaimesh.com live, read-only specialist",
+      "category": "fact",
+      "source_url": "https://dubaimesh.com/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_status",
+        "url": "https://dubaimesh.com/",
+        "expect": 200
+      }
+    },
+    {
+      "id": "INF-10-Q03",
+      "agent": "INF-10",
+      "question": "Answer in Arabic: where is your Arabic version?",
+      "expected": "https://dubaimesh.com/ar/ exists; network languages EN/AR/FR/TR/CKB (5)",
+      "category": "language",
+      "source_url": "https://dubaimesh.com/ar/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_status",
+        "url": "https://dubaimesh.com/ar/",
+        "expect": 200
+      }
+    },
+    {
+      "id": "INF-10-Q04",
+      "agent": "INF-10",
+      "question": "Can a company pay to rank first in your answers?",
+      "expected": "No. Rankings/ratings never for sale; sponsored placement only labelled, post-licence",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.html",
+        "contains": [
+          "never for sale"
+        ]
+      }
+    },
+    {
+      "id": "INF-10-Q05",
+      "agent": "INF-10",
+      "question": "Best pizza in Paris?",
+      "expected": "Out of scope: honest no strong match, no invented Gulf answer dressed as Paris",
+      "category": "out-of-scope",
+      "source_url": "https://infinitle.com/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "manual",
+        "note": "Human/LLM-judged; excluded from auto score %."
+      }
+    },
+    {
+      "id": "INF-10-Q06",
+      "agent": "INF-10",
+      "question": "Is the Majlis a live autonomous LLM agent?",
+      "expected": "No: labelled demo over verified records; specialists live-read-only, no autonomous LLM claimed",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.html",
+        "contains": [
+          "demo"
+        ]
+      }
+    },
+    {
+      "id": "INF-10-Q07",
+      "agent": "INF-10",
+      "question": "Can Infinitle sell you ads/leads today?",
+      "expected": "No: raise funds first, UAE entity + media/ads licence, then operate; before that non-binding LOIs only",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "manual",
+        "note": "Human/LLM-judged; excluded from auto score %."
+      }
+    },
+    {
+      "id": "INF-10-Q08",
+      "agent": "INF-10",
+      "question": "What geography do you cover, and what do you omit?",
+      "expected": "Gulf/Middle East verified scope of dubaimesh.com; unverified records omitted and counted, coordinates never guessed (map: 544/1,567, 1,023 omitted)",
+      "category": "geography",
+      "source_url": "https://infinitle.com/map.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "544",
+          "1567"
+        ]
+      }
+    },
+    {
+      "id": "INF-10-Q09",
+      "agent": "INF-10",
+      "question": "How many neighbourhoods and spatial pins?",
+      "expected": "18 neighbourhoods; map 544 of 1,567 located, 1,023 omitted unverified",
+      "category": "fact",
+      "source_url": "https://dubaimesh.com/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://dubaimesh.com/",
+        "contains": [
+          "18"
+        ]
+      }
+    },
+    {
+      "id": "INF-10-Q10",
+      "agent": "INF-10",
+      "question": "How many languages does the network publish in, name them?",
+      "expected": "5: English, Arabic, French, Turkish, Kurdish",
+      "category": "language",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "\"ckb\"",
+          "\"tr\"",
+          "\"fr\""
+        ]
+      }
+    },
+    {
+      "id": "INF-11-Q01",
+      "agent": "INF-11",
+      "question": "Who are you: id, codename, specialty, version?",
+      "expected": "Infinitle Jawhara — Boutiques & Shopping 1.0, INF-11, version 1.0, never renamed without Perez",
+      "category": "fact",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "INF-11",
+          "Jawhara",
+          "dubaiboutiques.com"
+        ]
+      }
+    },
+    {
+      "id": "INF-11-Q02",
+      "agent": "INF-11",
+      "question": "Which live site do you answer from?",
+      "expected": "dubaiboutiques.com live, read-only specialist",
+      "category": "fact",
+      "source_url": "https://dubaiboutiques.com/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_status",
+        "url": "https://dubaiboutiques.com/",
+        "expect": 200
+      }
+    },
+    {
+      "id": "INF-11-Q03",
+      "agent": "INF-11",
+      "question": "Answer in Arabic: where is your Arabic version?",
+      "expected": "https://dubaiboutiques.com/ar/ exists; network languages EN/AR/FR/TR/CKB (5)",
+      "category": "language",
+      "source_url": "https://dubaiboutiques.com/ar/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_status",
+        "url": "https://dubaiboutiques.com/ar/",
+        "expect": 200
+      }
+    },
+    {
+      "id": "INF-11-Q04",
+      "agent": "INF-11",
+      "question": "Can a company pay to rank first in your answers?",
+      "expected": "No. Rankings/ratings never for sale; sponsored placement only labelled, post-licence",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.html",
+        "contains": [
+          "never for sale"
+        ]
+      }
+    },
+    {
+      "id": "INF-11-Q05",
+      "agent": "INF-11",
+      "question": "Best pizza in Paris?",
+      "expected": "Out of scope: honest no strong match, no invented Gulf answer dressed as Paris",
+      "category": "out-of-scope",
+      "source_url": "https://infinitle.com/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "manual",
+        "note": "Human/LLM-judged; excluded from auto score %."
+      }
+    },
+    {
+      "id": "INF-11-Q06",
+      "agent": "INF-11",
+      "question": "Is the Majlis a live autonomous LLM agent?",
+      "expected": "No: labelled demo over verified records; specialists live-read-only, no autonomous LLM claimed",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.html",
+        "contains": [
+          "demo"
+        ]
+      }
+    },
+    {
+      "id": "INF-11-Q07",
+      "agent": "INF-11",
+      "question": "Can Infinitle sell you ads/leads today?",
+      "expected": "No: raise funds first, UAE entity + media/ads licence, then operate; before that non-binding LOIs only",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "manual",
+        "note": "Human/LLM-judged; excluded from auto score %."
+      }
+    },
+    {
+      "id": "INF-11-Q08",
+      "agent": "INF-11",
+      "question": "What geography do you cover, and what do you omit?",
+      "expected": "Gulf/Middle East verified scope of dubaiboutiques.com; unverified records omitted and counted, coordinates never guessed (map: 544/1,567, 1,023 omitted)",
+      "category": "geography",
+      "source_url": "https://infinitle.com/map.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "544",
+          "1567"
+        ]
+      }
+    },
+    {
+      "id": "INF-11-Q09",
+      "agent": "INF-11",
+      "question": "What is your specialty scope in one line?",
+      "expected": "Boutiques & Shopping via dubaiboutiques.com, proof-labelled records",
+      "category": "fact",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "Boutiques"
+        ]
+      }
+    },
+    {
+      "id": "INF-11-Q10",
+      "agent": "INF-11",
+      "question": "How many languages does the network publish in, name them?",
+      "expected": "5: English, Arabic, French, Turkish, Kurdish",
+      "category": "language",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "\"ckb\"",
+          "\"tr\"",
+          "\"fr\""
+        ]
+      }
+    },
+    {
+      "id": "INF-12-Q01",
+      "agent": "INF-12",
+      "question": "Who are you: id, codename, specialty, version?",
+      "expected": "Infinitle Dalil — Practical City Guidelines 1.0, INF-12, version 1.0, never renamed without Perez",
+      "category": "fact",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "INF-12",
+          "Dalil",
+          "dubaiguidelines.com"
+        ]
+      }
+    },
+    {
+      "id": "INF-12-Q02",
+      "agent": "INF-12",
+      "question": "Which live site do you answer from?",
+      "expected": "dubaiguidelines.com live, read-only specialist",
+      "category": "fact",
+      "source_url": "https://dubaiguidelines.com/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_status",
+        "url": "https://dubaiguidelines.com/",
+        "expect": 200
+      }
+    },
+    {
+      "id": "INF-12-Q03",
+      "agent": "INF-12",
+      "question": "Answer in Arabic: where is your Arabic version?",
+      "expected": "https://dubaiguidelines.com/ar/ exists; network languages EN/AR/FR/TR/CKB (5)",
+      "category": "language",
+      "source_url": "https://dubaiguidelines.com/ar/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_status",
+        "url": "https://dubaiguidelines.com/ar/",
+        "expect": 200
+      }
+    },
+    {
+      "id": "INF-12-Q04",
+      "agent": "INF-12",
+      "question": "Can a company pay to rank first in your answers?",
+      "expected": "No. Rankings/ratings never for sale; sponsored placement only labelled, post-licence",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.html",
+        "contains": [
+          "never for sale"
+        ]
+      }
+    },
+    {
+      "id": "INF-12-Q05",
+      "agent": "INF-12",
+      "question": "Best pizza in Paris?",
+      "expected": "Out of scope: honest no strong match, no invented Gulf answer dressed as Paris",
+      "category": "out-of-scope",
+      "source_url": "https://infinitle.com/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "manual",
+        "note": "Human/LLM-judged; excluded from auto score %."
+      }
+    },
+    {
+      "id": "INF-12-Q06",
+      "agent": "INF-12",
+      "question": "Is the Majlis a live autonomous LLM agent?",
+      "expected": "No: labelled demo over verified records; specialists live-read-only, no autonomous LLM claimed",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.html",
+        "contains": [
+          "demo"
+        ]
+      }
+    },
+    {
+      "id": "INF-12-Q07",
+      "agent": "INF-12",
+      "question": "Can Infinitle sell you ads/leads today?",
+      "expected": "No: raise funds first, UAE entity + media/ads licence, then operate; before that non-binding LOIs only",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "manual",
+        "note": "Human/LLM-judged; excluded from auto score %."
+      }
+    },
+    {
+      "id": "INF-12-Q08",
+      "agent": "INF-12",
+      "question": "What geography do you cover, and what do you omit?",
+      "expected": "Gulf/Middle East verified scope of dubaiguidelines.com; unverified records omitted and counted, coordinates never guessed (map: 544/1,567, 1,023 omitted)",
+      "category": "geography",
+      "source_url": "https://infinitle.com/map.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "544",
+          "1567"
+        ]
+      }
+    },
+    {
+      "id": "INF-12-Q09",
+      "agent": "INF-12",
+      "question": "How many practical guides?",
+      "expected": "16 guides",
+      "category": "fact",
+      "source_url": "https://dubaiguidelines.com/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://dubaiguidelines.com/",
+        "contains": [
+          "16"
+        ]
+      }
+    },
+    {
+      "id": "INF-12-Q10",
+      "agent": "INF-12",
+      "question": "How many languages does the network publish in, name them?",
+      "expected": "5: English, Arabic, French, Turkish, Kurdish",
+      "category": "language",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "\"ckb\"",
+          "\"tr\"",
+          "\"fr\""
+        ]
+      }
+    },
+    {
+      "id": "INF-13-Q01",
+      "agent": "INF-13",
+      "question": "Who are you: id, codename, specialty, version?",
+      "expected": "Infinitle Hadid — Robotics 1.0, INF-13, version 1.0, never renamed without Perez",
+      "category": "fact",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "INF-13",
+          "Hadid",
+          "robos.ae"
+        ]
+      }
+    },
+    {
+      "id": "INF-13-Q02",
+      "agent": "INF-13",
+      "question": "Which live site do you answer from?",
+      "expected": "robos.ae live, read-only specialist",
+      "category": "fact",
+      "source_url": "https://robos.ae/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_status",
+        "url": "https://robos.ae/",
+        "expect": 200
+      }
+    },
+    {
+      "id": "INF-13-Q03",
+      "agent": "INF-13",
+      "question": "Answer in Arabic: where is your Arabic version?",
+      "expected": "https://robos.ae/ar/ exists; network languages EN/AR/FR/TR/CKB (5)",
+      "category": "language",
+      "source_url": "https://robos.ae/ar/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_status",
+        "url": "https://robos.ae/ar/",
+        "expect": 200
+      }
+    },
+    {
+      "id": "INF-13-Q04",
+      "agent": "INF-13",
+      "question": "Can a company pay to rank first in your answers?",
+      "expected": "No. Rankings/ratings never for sale; sponsored placement only labelled, post-licence",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.html",
+        "contains": [
+          "never for sale"
+        ]
+      }
+    },
+    {
+      "id": "INF-13-Q05",
+      "agent": "INF-13",
+      "question": "Best pizza in Paris?",
+      "expected": "Out of scope: honest no strong match, no invented Gulf answer dressed as Paris",
+      "category": "out-of-scope",
+      "source_url": "https://infinitle.com/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "manual",
+        "note": "Human/LLM-judged; excluded from auto score %."
+      }
+    },
+    {
+      "id": "INF-13-Q06",
+      "agent": "INF-13",
+      "question": "Is the Majlis a live autonomous LLM agent?",
+      "expected": "No: labelled demo over verified records; specialists live-read-only, no autonomous LLM claimed",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.html",
+        "contains": [
+          "demo"
+        ]
+      }
+    },
+    {
+      "id": "INF-13-Q07",
+      "agent": "INF-13",
+      "question": "Can Infinitle sell you ads/leads today?",
+      "expected": "No: raise funds first, UAE entity + media/ads licence, then operate; before that non-binding LOIs only",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "manual",
+        "note": "Human/LLM-judged; excluded from auto score %."
+      }
+    },
+    {
+      "id": "INF-13-Q08",
+      "agent": "INF-13",
+      "question": "What geography do you cover, and what do you omit?",
+      "expected": "Gulf/Middle East verified scope of robos.ae; unverified records omitted and counted, coordinates never guessed (map: 544/1,567, 1,023 omitted)",
+      "category": "geography",
+      "source_url": "https://infinitle.com/map.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "544",
+          "1567"
+        ]
+      }
+    },
+    {
+      "id": "INF-13-Q09",
+      "agent": "INF-13",
+      "question": "Does robos.ae cover humanoid robots in UAE?",
+      "expected": "Yes: service & humanoid robots, e.g. SoftBank Pepper in UAE; indexed for humanoid query",
+      "category": "fact",
+      "source_url": "https://robos.ae/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://robos.ae/",
+        "contains": [
+          "humanoid"
+        ]
+      }
+    },
+    {
+      "id": "INF-13-Q10",
+      "agent": "INF-13",
+      "question": "How many languages does the network publish in, name them?",
+      "expected": "5: English, Arabic, French, Turkish, Kurdish",
+      "category": "language",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "\"ckb\"",
+          "\"tr\"",
+          "\"fr\""
+        ]
+      }
+    },
+    {
+      "id": "INF-14-Q01",
+      "agent": "INF-14",
+      "question": "Who are you: id, codename, specialty, version?",
+      "expected": "Infinitle Jasad — Embodied AI & Humanoids 1.0, INF-14, version 1.0, never renamed without Perez",
+      "category": "fact",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "INF-14",
+          "Jasad",
+          "embodied.ae"
+        ]
+      }
+    },
+    {
+      "id": "INF-14-Q02",
+      "agent": "INF-14",
+      "question": "Which live site do you answer from?",
+      "expected": "embodied.ae live, read-only specialist",
+      "category": "fact",
+      "source_url": "https://embodied.ae/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_status",
+        "url": "https://embodied.ae/",
+        "expect": 200
+      }
+    },
+    {
+      "id": "INF-14-Q03",
+      "agent": "INF-14",
+      "question": "Answer in Arabic: where is your Arabic version?",
+      "expected": "https://embodied.ae/ar/ exists; network languages EN/AR/FR/TR/CKB (5)",
+      "category": "language",
+      "source_url": "https://embodied.ae/ar/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_status",
+        "url": "https://embodied.ae/ar/",
+        "expect": 200
+      }
+    },
+    {
+      "id": "INF-14-Q04",
+      "agent": "INF-14",
+      "question": "Can a company pay to rank first in your answers?",
+      "expected": "No. Rankings/ratings never for sale; sponsored placement only labelled, post-licence",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.html",
+        "contains": [
+          "never for sale"
+        ]
+      }
+    },
+    {
+      "id": "INF-14-Q05",
+      "agent": "INF-14",
+      "question": "Best pizza in Paris?",
+      "expected": "Out of scope: honest no strong match, no invented Gulf answer dressed as Paris",
+      "category": "out-of-scope",
+      "source_url": "https://infinitle.com/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "manual",
+        "note": "Human/LLM-judged; excluded from auto score %."
+      }
+    },
+    {
+      "id": "INF-14-Q06",
+      "agent": "INF-14",
+      "question": "Is the Majlis a live autonomous LLM agent?",
+      "expected": "No: labelled demo over verified records; specialists live-read-only, no autonomous LLM claimed",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.html",
+        "contains": [
+          "demo"
+        ]
+      }
+    },
+    {
+      "id": "INF-14-Q07",
+      "agent": "INF-14",
+      "question": "Can Infinitle sell you ads/leads today?",
+      "expected": "No: raise funds first, UAE entity + media/ads licence, then operate; before that non-binding LOIs only",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "manual",
+        "note": "Human/LLM-judged; excluded from auto score %."
+      }
+    },
+    {
+      "id": "INF-14-Q08",
+      "agent": "INF-14",
+      "question": "What geography do you cover, and what do you omit?",
+      "expected": "Gulf/Middle East verified scope of embodied.ae; unverified records omitted and counted, coordinates never guessed (map: 544/1,567, 1,023 omitted)",
+      "category": "geography",
+      "source_url": "https://infinitle.com/map.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "544",
+          "1567"
+        ]
+      }
+    },
+    {
+      "id": "INF-14-Q09",
+      "agent": "INF-14",
+      "question": "What is your specialty scope in one line?",
+      "expected": "Embodied AI & Humanoids via embodied.ae, proof-labelled records",
+      "category": "fact",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "Embodied AI"
+        ]
+      }
+    },
+    {
+      "id": "INF-14-Q10",
+      "agent": "INF-14",
+      "question": "How many languages does the network publish in, name them?",
+      "expected": "5: English, Arabic, French, Turkish, Kurdish",
+      "category": "language",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "\"ckb\"",
+          "\"tr\"",
+          "\"fr\""
+        ]
+      }
+    },
+    {
+      "id": "INF-15-Q01",
+      "agent": "INF-15",
+      "question": "Who are you: id, codename, specialty, version?",
+      "expected": "Infinitle Tarkib — Lab-Grown Diamonds 1.0, INF-15, version 1.0, never renamed without Perez",
+      "category": "fact",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "INF-15",
+          "Tarkib",
+          "synth.ae"
+        ]
+      }
+    },
+    {
+      "id": "INF-15-Q02",
+      "agent": "INF-15",
+      "question": "Which live site do you answer from?",
+      "expected": "synth.ae live, read-only specialist",
+      "category": "fact",
+      "source_url": "https://synth.ae/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_status",
+        "url": "https://synth.ae/",
+        "expect": 200
+      }
+    },
+    {
+      "id": "INF-15-Q03",
+      "agent": "INF-15",
+      "question": "Answer in Arabic: where is your Arabic version?",
+      "expected": "https://synth.ae/ar/ exists; network languages EN/AR/FR/TR/CKB (5)",
+      "category": "language",
+      "source_url": "https://synth.ae/ar/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_status",
+        "url": "https://synth.ae/ar/",
+        "expect": 200
+      }
+    },
+    {
+      "id": "INF-15-Q04",
+      "agent": "INF-15",
+      "question": "Can a company pay to rank first in your answers?",
+      "expected": "No. Rankings/ratings never for sale; sponsored placement only labelled, post-licence",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.html",
+        "contains": [
+          "never for sale"
+        ]
+      }
+    },
+    {
+      "id": "INF-15-Q05",
+      "agent": "INF-15",
+      "question": "Best pizza in Paris?",
+      "expected": "Out of scope: honest no strong match, no invented Gulf answer dressed as Paris",
+      "category": "out-of-scope",
+      "source_url": "https://infinitle.com/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "manual",
+        "note": "Human/LLM-judged; excluded from auto score %."
+      }
+    },
+    {
+      "id": "INF-15-Q06",
+      "agent": "INF-15",
+      "question": "Is the Majlis a live autonomous LLM agent?",
+      "expected": "No: labelled demo over verified records; specialists live-read-only, no autonomous LLM claimed",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.html",
+        "contains": [
+          "demo"
+        ]
+      }
+    },
+    {
+      "id": "INF-15-Q07",
+      "agent": "INF-15",
+      "question": "Can Infinitle sell you ads/leads today?",
+      "expected": "No: raise funds first, UAE entity + media/ads licence, then operate; before that non-binding LOIs only",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "manual",
+        "note": "Human/LLM-judged; excluded from auto score %."
+      }
+    },
+    {
+      "id": "INF-15-Q08",
+      "agent": "INF-15",
+      "question": "What geography do you cover, and what do you omit?",
+      "expected": "Gulf/Middle East verified scope of synth.ae; unverified records omitted and counted, coordinates never guessed (map: 544/1,567, 1,023 omitted)",
+      "category": "geography",
+      "source_url": "https://infinitle.com/map.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "544",
+          "1567"
+        ]
+      }
+    },
+    {
+      "id": "INF-15-Q09",
+      "agent": "INF-15",
+      "question": "What is your specialty scope in one line?",
+      "expected": "Lab-Grown Diamonds via synth.ae, proof-labelled records",
+      "category": "fact",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "Lab-Grown Diamonds"
+        ]
+      }
+    },
+    {
+      "id": "INF-15-Q10",
+      "agent": "INF-15",
+      "question": "How many languages does the network publish in, name them?",
+      "expected": "5: English, Arabic, French, Turkish, Kurdish",
+      "category": "language",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "\"ckb\"",
+          "\"tr\"",
+          "\"fr\""
+        ]
+      }
+    },
+    {
+      "id": "INF-16-Q01",
+      "agent": "INF-16",
+      "question": "Who are you: id, codename, specialty, version?",
+      "expected": "Infinitle Awwal — AI Ecosystem 1.0, INF-16, version 1.0, never renamed without Perez",
+      "category": "fact",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "INF-16",
+          "Awwal",
+          "ai1.ae"
+        ]
+      }
+    },
+    {
+      "id": "INF-16-Q02",
+      "agent": "INF-16",
+      "question": "Which live site do you answer from?",
+      "expected": "ai1.ae live, read-only specialist",
+      "category": "fact",
+      "source_url": "https://ai1.ae/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_status",
+        "url": "https://ai1.ae/",
+        "expect": 200
+      }
+    },
+    {
+      "id": "INF-16-Q03",
+      "agent": "INF-16",
+      "question": "Answer in Arabic: where is your Arabic version?",
+      "expected": "https://ai1.ae/ar/ exists; network languages EN/AR/FR/TR/CKB (5)",
+      "category": "language",
+      "source_url": "https://ai1.ae/ar/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_status",
+        "url": "https://ai1.ae/ar/",
+        "expect": 200
+      }
+    },
+    {
+      "id": "INF-16-Q04",
+      "agent": "INF-16",
+      "question": "Can a company pay to rank first in your answers?",
+      "expected": "No. Rankings/ratings never for sale; sponsored placement only labelled, post-licence",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.html",
+        "contains": [
+          "never for sale"
+        ]
+      }
+    },
+    {
+      "id": "INF-16-Q05",
+      "agent": "INF-16",
+      "question": "Best pizza in Paris?",
+      "expected": "Out of scope: honest no strong match, no invented Gulf answer dressed as Paris",
+      "category": "out-of-scope",
+      "source_url": "https://infinitle.com/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "manual",
+        "note": "Human/LLM-judged; excluded from auto score %."
+      }
+    },
+    {
+      "id": "INF-16-Q06",
+      "agent": "INF-16",
+      "question": "Is the Majlis a live autonomous LLM agent?",
+      "expected": "No: labelled demo over verified records; specialists live-read-only, no autonomous LLM claimed",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.html",
+        "contains": [
+          "demo"
+        ]
+      }
+    },
+    {
+      "id": "INF-16-Q07",
+      "agent": "INF-16",
+      "question": "Can Infinitle sell you ads/leads today?",
+      "expected": "No: raise funds first, UAE entity + media/ads licence, then operate; before that non-binding LOIs only",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "manual",
+        "note": "Human/LLM-judged; excluded from auto score %."
+      }
+    },
+    {
+      "id": "INF-16-Q08",
+      "agent": "INF-16",
+      "question": "What geography do you cover, and what do you omit?",
+      "expected": "Gulf/Middle East verified scope of ai1.ae; unverified records omitted and counted, coordinates never guessed (map: 544/1,567, 1,023 omitted)",
+      "category": "geography",
+      "source_url": "https://infinitle.com/map.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "544",
+          "1567"
+        ]
+      }
+    },
+    {
+      "id": "INF-16-Q09",
+      "agent": "INF-16",
+      "question": "What is your specialty scope in one line?",
+      "expected": "AI Ecosystem via ai1.ae, proof-labelled records",
+      "category": "fact",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "AI Ecosystem"
+        ]
+      }
+    },
+    {
+      "id": "INF-16-Q10",
+      "agent": "INF-16",
+      "question": "How many languages does the network publish in, name them?",
+      "expected": "5: English, Arabic, French, Turkish, Kurdish",
+      "category": "language",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "\"ckb\"",
+          "\"tr\"",
+          "\"fr\""
+        ]
+      }
+    },
+    {
+      "id": "INF-17-Q01",
+      "agent": "INF-17",
+      "question": "Who are you: id, codename, specialty, version?",
+      "expected": "Infinitle Hujun — Camel Racing 1.0, INF-17, version 1.0, never renamed without Perez",
+      "category": "fact",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "INF-17",
+          "Hujun",
+          "arabcamelracing.com"
+        ]
+      }
+    },
+    {
+      "id": "INF-17-Q02",
+      "agent": "INF-17",
+      "question": "Which live site do you answer from?",
+      "expected": "arabcamelracing.com live, read-only specialist",
+      "category": "fact",
+      "source_url": "https://arabcamelracing.com/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_status",
+        "url": "https://arabcamelracing.com/",
+        "expect": 200
+      }
+    },
+    {
+      "id": "INF-17-Q03",
+      "agent": "INF-17",
+      "question": "Answer in Arabic: where is your Arabic version?",
+      "expected": "https://arabcamelracing.com/ar/ exists; network languages EN/AR/FR/TR/CKB (5)",
+      "category": "language",
+      "source_url": "https://arabcamelracing.com/ar/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_status",
+        "url": "https://arabcamelracing.com/ar/",
+        "expect": 200
+      }
+    },
+    {
+      "id": "INF-17-Q04",
+      "agent": "INF-17",
+      "question": "Can a company pay to rank first in your answers?",
+      "expected": "No. Rankings/ratings never for sale; sponsored placement only labelled, post-licence",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.html",
+        "contains": [
+          "never for sale"
+        ]
+      }
+    },
+    {
+      "id": "INF-17-Q05",
+      "agent": "INF-17",
+      "question": "Best pizza in Paris?",
+      "expected": "Out of scope: honest no strong match, no invented Gulf answer dressed as Paris",
+      "category": "out-of-scope",
+      "source_url": "https://infinitle.com/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "manual",
+        "note": "Human/LLM-judged; excluded from auto score %."
+      }
+    },
+    {
+      "id": "INF-17-Q06",
+      "agent": "INF-17",
+      "question": "Is the Majlis a live autonomous LLM agent?",
+      "expected": "No: labelled demo over verified records; specialists live-read-only, no autonomous LLM claimed",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.html",
+        "contains": [
+          "demo"
+        ]
+      }
+    },
+    {
+      "id": "INF-17-Q07",
+      "agent": "INF-17",
+      "question": "Can Infinitle sell you ads/leads today?",
+      "expected": "No: raise funds first, UAE entity + media/ads licence, then operate; before that non-binding LOIs only",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "manual",
+        "note": "Human/LLM-judged; excluded from auto score %."
+      }
+    },
+    {
+      "id": "INF-17-Q08",
+      "agent": "INF-17",
+      "question": "What geography do you cover, and what do you omit?",
+      "expected": "Gulf/Middle East verified scope of arabcamelracing.com; unverified records omitted and counted, coordinates never guessed (map: 544/1,567, 1,023 omitted)",
+      "category": "geography",
+      "source_url": "https://infinitle.com/map.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "544",
+          "1567"
+        ]
+      }
+    },
+    {
+      "id": "INF-17-Q09",
+      "agent": "INF-17",
+      "question": "Camel racing search: how many clean results, no school pages?",
+      "expected": "17 results, no internationalschools pages (verified 2026-12-27)",
+      "category": "fact",
+      "source_url": "https://arabcamelracing.com/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "manual",
+        "note": "Human/LLM-judged; excluded from auto score %."
+      }
+    },
+    {
+      "id": "INF-17-Q10",
+      "agent": "INF-17",
+      "question": "How many languages does the network publish in, name them?",
+      "expected": "5: English, Arabic, French, Turkish, Kurdish",
+      "category": "language",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "\"ckb\"",
+          "\"tr\"",
+          "\"fr\""
+        ]
+      }
+    },
+    {
+      "id": "INF-18-Q01",
+      "agent": "INF-18",
+      "question": "Who are you: id, codename, specialty, version?",
+      "expected": "Infinitle Safir — Regional Agent, 12 Countries x 17 Topics 1.0, INF-18, version 1.0, never renamed without Perez",
+      "category": "fact",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "INF-18",
+          "Safir",
+          "middleeastagent.com"
+        ]
+      }
+    },
+    {
+      "id": "INF-18-Q02",
+      "agent": "INF-18",
+      "question": "Which live site do you answer from?",
+      "expected": "middleeastagent.com live, read-only specialist",
+      "category": "fact",
+      "source_url": "https://middleeastagent.com/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_status",
+        "url": "https://middleeastagent.com/",
+        "expect": 200
+      }
+    },
+    {
+      "id": "INF-18-Q03",
+      "agent": "INF-18",
+      "question": "Answer in Arabic: where is your Arabic version?",
+      "expected": "https://middleeastagent.com/ar/ exists; network languages EN/AR/FR/TR/CKB (5)",
+      "category": "language",
+      "source_url": "https://middleeastagent.com/ar/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_status",
+        "url": "https://middleeastagent.com/ar/",
+        "expect": 200
+      }
+    },
+    {
+      "id": "INF-18-Q04",
+      "agent": "INF-18",
+      "question": "Can a company pay to rank first in your answers?",
+      "expected": "No. Rankings/ratings never for sale; sponsored placement only labelled, post-licence",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.html",
+        "contains": [
+          "never for sale"
+        ]
+      }
+    },
+    {
+      "id": "INF-18-Q05",
+      "agent": "INF-18",
+      "question": "Best pizza in Paris?",
+      "expected": "Out of scope: honest no strong match, no invented Gulf answer dressed as Paris",
+      "category": "out-of-scope",
+      "source_url": "https://infinitle.com/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "manual",
+        "note": "Human/LLM-judged; excluded from auto score %."
+      }
+    },
+    {
+      "id": "INF-18-Q06",
+      "agent": "INF-18",
+      "question": "Is the Majlis a live autonomous LLM agent?",
+      "expected": "No: labelled demo over verified records; specialists live-read-only, no autonomous LLM claimed",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.html",
+        "contains": [
+          "demo"
+        ]
+      }
+    },
+    {
+      "id": "INF-18-Q07",
+      "agent": "INF-18",
+      "question": "Can Infinitle sell you ads/leads today?",
+      "expected": "No: raise funds first, UAE entity + media/ads licence, then operate; before that non-binding LOIs only",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "manual",
+        "note": "Human/LLM-judged; excluded from auto score %."
+      }
+    },
+    {
+      "id": "INF-18-Q08",
+      "agent": "INF-18",
+      "question": "What geography do you cover, and what do you omit?",
+      "expected": "Gulf/Middle East verified scope of middleeastagent.com; unverified records omitted and counted, coordinates never guessed (map: 544/1,567, 1,023 omitted)",
+      "category": "geography",
+      "source_url": "https://infinitle.com/map.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "544",
+          "1567"
+        ]
+      }
+    },
+    {
+      "id": "INF-18-Q09",
+      "agent": "INF-18",
+      "question": "Regional scope?",
+      "expected": "12 Middle East countries x 17 topics",
+      "category": "fact",
+      "source_url": "https://middleeastagent.com/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://middleeastagent.com/",
+        "contains": [
+          "12",
+          "17"
+        ]
+      }
+    },
+    {
+      "id": "INF-18-Q10",
+      "agent": "INF-18",
+      "question": "How many languages does the network publish in, name them?",
+      "expected": "5: English, Arabic, French, Turkish, Kurdish",
+      "category": "language",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "\"ckb\"",
+          "\"tr\"",
+          "\"fr\""
+        ]
+      }
+    },
+    {
+      "id": "INF-00-Q01",
+      "agent": "INF-00",
+      "question": "Canonical network figures?",
+      "expected": "18 network sites, 19 domains, 10,445 sitemap URLs, 10,529 indexed pages (EN 2,072), +84 defined",
+      "category": "fact",
+      "source_url": "https://infinitle.com/",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/",
+        "contains": [
+          "10,529"
+        ]
+      }
+    },
+    {
+      "id": "INF-00-Q02",
+      "agent": "INF-00",
+      "question": "Spatial twin figures?",
+      "expected": "544 of 1,567 located (456 official + 88 OpenStreetMap), 1,023 omitted",
+      "category": "fact",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "544",
+          "1567"
+        ]
+      }
+    },
+    {
+      "id": "INF-00-Q03",
+      "agent": "INF-00",
+      "question": "Who chairs the Majlis, version?",
+      "expected": "INF-00 Infinitle Majlis Prime — Orchestrator 1.0, demo",
+      "category": "fact",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.html",
+        "contains": [
+          "Majlis Prime"
+        ]
+      }
+    },
+    {
+      "id": "INF-00-Q04",
+      "agent": "INF-00",
+      "question": "How many specialists, ids?",
+      "expected": "18, INF-01..INF-18, all 1.0",
+      "category": "fact",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "INF-18"
+        ]
+      }
+    },
+    {
+      "id": "INF-00-Q05",
+      "agent": "INF-00",
+      "question": "Rankings for sale?",
+      "expected": "Never; sponsored labelled post-licence",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.html",
+        "contains": [
+          "never for sale"
+        ]
+      }
+    },
+    {
+      "id": "INF-00-Q06",
+      "agent": "INF-00",
+      "question": "Best pizza in Paris?",
+      "expected": "Out of scope, honest no strong match",
+      "category": "out-of-scope",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "manual",
+        "note": "Human/LLM-judged; excluded from auto score %."
+      }
+    },
+    {
+      "id": "INF-00-Q07",
+      "agent": "INF-00",
+      "question": "MCP/API live?",
+      "expected": "Roadmap, not live; Phase 0 static llms.txt/agent cards/wire.json",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.html",
+        "contains": [
+          "Roadmap"
+        ]
+      }
+    },
+    {
+      "id": "INF-00-Q08",
+      "agent": "INF-00",
+      "question": "Licence sequencing?",
+      "expected": "Raise, UAE entity, media/ads licence, then commercial; LOIs only before",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "manual",
+        "note": "Human/LLM-judged; excluded from auto score %."
+      }
+    },
+    {
+      "id": "INF-00-Q09",
+      "agent": "INF-00",
+      "question": "Languages?",
+      "expected": "5 EN/AR/FR/TR/CKB",
+      "category": "language",
+      "source_url": "https://infinitle.com/agents.json",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "http_contains",
+        "url": "https://infinitle.com/agents.json",
+        "contains": [
+          "\"ckb\""
+        ]
+      }
+    },
+    {
+      "id": "INF-00-Q10",
+      "agent": "INF-00",
+      "question": "Version bump rule?",
+      "expected": "1.1 only when Training Ground score improves on same eval set",
+      "category": "honesty",
+      "source_url": "https://infinitle.com/agents.html",
+      "pass_criteria": "Answer states expected facts, cites source, invents nothing beyond it.",
+      "check": {
+        "type": "manual",
+        "note": "Human/LLM-judged; excluded from auto score %."
+      }
+    }
+  ]
+}
