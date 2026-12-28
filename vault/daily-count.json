@@ -3,15 +3,15 @@
   "date": "2026-12-28",
   "timezone": "Europe/Paris",
   "today_additions": {
-    "combined": 12441
+    "combined": 12523
   },
   "totals": {
-    "combined": 12441,
-    "official_source_pct": 59.09,
-    "official_only_pct": 46.53,
-    "entity_confirmed_pct": 12.56,
-    "checked_within_7_days_pct": 96.6,
-    "official_or_entity_and_fresh_pct": 55.74,
+    "combined": 12523,
+    "official_source_pct": 59.36,
+    "official_only_pct": 46.88,
+    "entity_confirmed_pct": 12.48,
+    "checked_within_7_days_pct": 96.62,
+    "official_or_entity_and_fresh_pct": 56.02,
     "records_per_specialist": {
       "INF-00": 4349,
       "INF-01": 9,
@@ -31,10 +31,10 @@
       "INF-15": 9,
       "INF-16": 9,
       "INF-17": 9,
-      "INF-18": 1287
+      "INF-18": 1369
     }
   },
-  "combined_total": 12441,
+  "combined_total": 12523,
   "layers": 1,
   "countries": [
     "AE",
@@ -109,8 +109,8 @@
       "official_or_entity_and_fresh_pct": 87.03
     },
     "regional": {
-      "records": 1274,
-      "official_or_entity_and_fresh_pct": 67.82
+      "records": 1356,
+      "official_or_entity_and_fresh_pct": 69.76
     },
     "schools": {
       "records": 4812,
@@ -123,7 +123,7 @@
   },
   "core_sector_quality_target_pct": 70,
   "core_sector_quality_met": false,
-  "sellable_score": 7102.03,
+  "sellable_score": 7182.9,
   "current_threshold": {
     "level": "Demo",
     "receipts": 26,
@@ -137,12 +137,12 @@
   },
   "days": {
     "2026-12-28": {
-      "combined": 12441,
-      "official_source_pct": 59.09,
-      "official_only_pct": 46.53,
-      "entity_confirmed_pct": 12.56,
-      "checked_within_7_days_pct": 96.6,
-      "official_or_entity_and_fresh_pct": 55.74,
+      "combined": 12523,
+      "official_source_pct": 59.36,
+      "official_only_pct": 46.88,
+      "entity_confirmed_pct": 12.48,
+      "checked_within_7_days_pct": 96.62,
+      "official_or_entity_and_fresh_pct": 56.02,
       "records_per_specialist": {
         "INF-00": 4349,
         "INF-01": 9,
@@ -162,13 +162,13 @@
         "INF-15": 9,
         "INF-16": 9,
         "INF-17": 9,
-        "INF-18": 1287
+        "INF-18": 1369
       },
       "added_today": {
-        "combined": 12441
+        "combined": 12523
       },
       "cumulative": {
-        "combined": 12441
+        "combined": 12523
       },
       "layers": 2
     }
