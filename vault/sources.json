@@ -1,0 +1,435 @@
+{
+  "name": "Infinitle Data Vault source registry",
+  "version": "1.0",
+  "updated": "2026-12-28",
+  "rule": "Only sources evidenced on live network or verified 200 are active; others are candidate-unchecked and must be verified before collection. No invented URLs.",
+  "sources": [
+    {
+      "id": "khda",
+      "name": "KHDA (Dubai education regulator)",
+      "url": "https://www.khda.gov.ae",
+      "tier": "official",
+      "agents": [
+        "INF-02"
+      ],
+      "country": "AE",
+      "sector": "schools",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "dha",
+      "name": "Dubai Health Authority",
+      "url": "https://www.dha.gov.ae",
+      "tier": "official",
+      "agents": [
+        "INF-06",
+        "INF-07"
+      ],
+      "country": "AE",
+      "sector": "health",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "doh",
+      "name": "Abu Dhabi Department of Health",
+      "url": "https://www.doh.gov.ae",
+      "tier": "official",
+      "agents": [
+        "INF-06",
+        "INF-07"
+      ],
+      "country": "AE",
+      "sector": "health",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "sha",
+      "name": "Sharjah Health Authority",
+      "url": "https://sha.shj.ae",
+      "tier": "official",
+      "agents": [
+        "INF-06",
+        "INF-07"
+      ],
+      "country": "AE",
+      "sector": "health",
+      "status": "verified-200-2026-12-28",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "mohap",
+      "name": "UAE Ministry of Health and Prevention",
+      "url": "https://mohap.gov.ae",
+      "tier": "official",
+      "agents": [
+        "INF-06",
+        "INF-07"
+      ],
+      "country": "AE",
+      "sector": "health",
+      "status": "candidate-unchecked",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "uae-gov",
+      "name": "UAE Government portal u.ae",
+      "url": "https://u.ae",
+      "tier": "official",
+      "agents": [
+        "INF-08",
+        "INF-12",
+        "INF-18"
+      ],
+      "country": "AE",
+      "sector": "government",
+      "status": "candidate-unchecked",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "dmcc",
+      "name": "DMCC free zone",
+      "url": "https://www.dmcc.ae",
+      "tier": "official",
+      "agents": [
+        "INF-05"
+      ],
+      "country": "AE",
+      "sector": "free-zones",
+      "status": "candidate-unchecked",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "adgm",
+      "name": "ADGM",
+      "url": "https://www.adgm.com",
+      "tier": "official",
+      "agents": [
+        "INF-05",
+        "INF-08"
+      ],
+      "country": "AE",
+      "sector": "free-zones/finance",
+      "status": "candidate-unchecked",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "difc",
+      "name": "DIFC",
+      "url": "https://www.difc.ae",
+      "tier": "official",
+      "agents": [
+        "INF-08"
+      ],
+      "country": "AE",
+      "sector": "finance",
+      "status": "candidate-unchecked",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "dld",
+      "name": "Dubai Land Department",
+      "url": "https://www.dld.gov.ae",
+      "tier": "official",
+      "agents": [
+        "INF-03"
+      ],
+      "country": "AE",
+      "sector": "property",
+      "status": "candidate-unchecked",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "osm",
+      "name": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org",
+      "tier": "cross-checked",
+      "agents": [
+        "INF-10"
+      ],
+      "country": "AE",
+      "sector": "spatial",
+      "status": "candidate-unchecked",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "net-dubaiite.com",
+      "name": "Infinitle network: dubaiite.com",
+      "url": "https://dubaiite.com/",
+      "tier": "cross-checked",
+      "agents": [
+        "INF-01"
+      ],
+      "country": "AE/region",
+      "sector": "network",
+      "status": "evidenced-on-live-network",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "net-internationalschools.ae",
+      "name": "Infinitle network: internationalschools.ae",
+      "url": "https://internationalschools.ae/",
+      "tier": "cross-checked",
+      "agents": [
+        "INF-02"
+      ],
+      "country": "AE/region",
+      "sector": "network",
+      "status": "evidenced-on-live-network",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "net-gulfproperty.ae",
+      "name": "Infinitle network: gulfproperty.ae",
+      "url": "https://gulfproperty.ae/",
+      "tier": "cross-checked",
+      "agents": [
+        "INF-03"
+      ],
+      "country": "AE/region",
+      "sector": "network",
+      "status": "evidenced-on-live-network",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "net-finedining.ae",
+      "name": "Infinitle network: finedining.ae",
+      "url": "https://finedining.ae/",
+      "tier": "cross-checked",
+      "agents": [
+        "INF-04"
+      ],
+      "country": "AE/region",
+      "sector": "network",
+      "status": "evidenced-on-live-network",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "net-uaefz.ae",
+      "name": "Infinitle network: uaefz.ae",
+      "url": "https://uaefz.ae/",
+      "tier": "cross-checked",
+      "agents": [
+        "INF-05"
+      ],
+      "country": "AE/region",
+      "sector": "network",
+      "status": "evidenced-on-live-network",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "net-antiaging.ae",
+      "name": "Infinitle network: antiaging.ae",
+      "url": "https://antiaging.ae/",
+      "tier": "cross-checked",
+      "agents": [
+        "INF-06"
+      ],
+      "country": "AE/region",
+      "sector": "network",
+      "status": "evidenced-on-live-network",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "net-surgeons.ae",
+      "name": "Infinitle network: surgeons.ae",
+      "url": "https://surgeons.ae/",
+      "tier": "cross-checked",
+      "agents": [
+        "INF-07"
+      ],
+      "country": "AE/region",
+      "sector": "network",
+      "status": "evidenced-on-live-network",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "net-elites.ae",
+      "name": "Infinitle network: elites.ae",
+      "url": "https://elites.ae/",
+      "tier": "cross-checked",
+      "agents": [
+        "INF-08"
+      ],
+      "country": "AE/region",
+      "sector": "network",
+      "status": "evidenced-on-live-network",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "net-oldmoney.ae",
+      "name": "Infinitle network: oldmoney.ae",
+      "url": "https://oldmoney.ae/",
+      "tier": "cross-checked",
+      "agents": [
+        "INF-09"
+      ],
+      "country": "AE/region",
+      "sector": "network",
+      "status": "evidenced-on-live-network",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "net-dubaimesh.com",
+      "name": "Infinitle network: dubaimesh.com",
+      "url": "https://dubaimesh.com/",
+      "tier": "cross-checked",
+      "agents": [
+        "INF-10"
+      ],
+      "country": "AE/region",
+      "sector": "network",
+      "status": "evidenced-on-live-network",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "net-dubaiboutiques.com",
+      "name": "Infinitle network: dubaiboutiques.com",
+      "url": "https://dubaiboutiques.com/",
+      "tier": "cross-checked",
+      "agents": [
+        "INF-11"
+      ],
+      "country": "AE/region",
+      "sector": "network",
+      "status": "evidenced-on-live-network",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "net-dubaiguidelines.com",
+      "name": "Infinitle network: dubaiguidelines.com",
+      "url": "https://dubaiguidelines.com/",
+      "tier": "cross-checked",
+      "agents": [
+        "INF-12"
+      ],
+      "country": "AE/region",
+      "sector": "network",
+      "status": "evidenced-on-live-network",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "net-robos.ae",
+      "name": "Infinitle network: robos.ae",
+      "url": "https://robos.ae/",
+      "tier": "cross-checked",
+      "agents": [
+        "INF-13"
+      ],
+      "country": "AE/region",
+      "sector": "network",
+      "status": "evidenced-on-live-network",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "net-embodied.ae",
+      "name": "Infinitle network: embodied.ae",
+      "url": "https://embodied.ae/",
+      "tier": "cross-checked",
+      "agents": [
+        "INF-14"
+      ],
+      "country": "AE/region",
+      "sector": "network",
+      "status": "evidenced-on-live-network",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "net-synth.ae",
+      "name": "Infinitle network: synth.ae",
+      "url": "https://synth.ae/",
+      "tier": "cross-checked",
+      "agents": [
+        "INF-15"
+      ],
+      "country": "AE/region",
+      "sector": "network",
+      "status": "evidenced-on-live-network",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "net-ai1.ae",
+      "name": "Infinitle network: ai1.ae",
+      "url": "https://ai1.ae/",
+      "tier": "cross-checked",
+      "agents": [
+        "INF-16"
+      ],
+      "country": "AE/region",
+      "sector": "network",
+      "status": "evidenced-on-live-network",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "net-arabcamelracing.com",
+      "name": "Infinitle network: arabcamelracing.com",
+      "url": "https://arabcamelracing.com/",
+      "tier": "cross-checked",
+      "agents": [
+        "INF-17"
+      ],
+      "country": "AE/region",
+      "sector": "network",
+      "status": "evidenced-on-live-network",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "net-middleeastagent.com",
+      "name": "Infinitle network: middleeastagent.com",
+      "url": "https://middleeastagent.com/",
+      "tier": "cross-checked",
+      "agents": [
+        "INF-18"
+      ],
+      "country": "AE/region",
+      "sector": "network",
+      "status": "evidenced-on-live-network",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "hub",
+      "name": "Infinitle hub endpoints",
+      "url": "https://infinitle.com/agents.json",
+      "tier": "cross-checked",
+      "agents": [
+        "INF-00"
+      ],
+      "country": "AE/region",
+      "sector": "network",
+      "status": "evidenced-on-live-network",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    }
+  ]
+}

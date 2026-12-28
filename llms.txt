@@ -52,5 +52,13 @@ Every agent: Infinitle [Codename] — [Specialty] [Version], stable ID INF-xx, P
 - Scorecard: https://infinitle.com/scorecard.json (auto-checked vs live site; manual honesty traps unscored, excluded from %)
 - Version rule: 1.1 only when score improves on same eval set.
 
+## Data Vault (Golden Vault)
+- Page: https://infinitle.com/agents.html#vault
+- Schema: https://infinitle.com/vault/schema.json
+- Sources: https://infinitle.com/vault/sources.json
+- Ledger Day 1: https://infinitle.com/vault/ledger/2026-12-28.json (26 receipts)
+- Collector: https://infinitle.com/vault/collect.py
+- Free: current verified facts. Paid on request after UAE entity + licences (LOIs now): history, export, API/MCP, alerts.
+
 ## Rules
 Rankings are never for sale. Sponsored placement is always labelled. Unverified data is omitted, not guessed. Commercial media/ads/leads begin only after the UAE entity and licences; before then, non-binding LOIs only.
