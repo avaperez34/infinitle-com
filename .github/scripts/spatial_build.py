@@ -44,6 +44,29 @@ CSS = """
 @media(max-width:760px){.sp-grid{grid-template-columns:1fr}#sp-canvas{height:420px}.sp-bar>*{width:100%}.sp-form input{flex:1;min-width:0}}
 """
 
+
+def wa_section():
+    data=json.loads((HERE/"westasia-pins.json").read_text(encoding="utf-8"))
+    opts="".join('<option value="'+c+'">'+E(v["name"])+" — "+str(len(v["pins"]))+' neighbourhood pins</option>' for c,v in data.items())
+    blocks=""
+    for c,v in data.items():
+        extra="UAE also has the detailed 544-pin verified entity view above." if c=="uae" else 'See full guide: <a href="https://westasia.ai/'+c+'-neighbourhoods.html#map">'+E(v["name"])+' on westasia.ai</a>.'
+        blocks+=('<div class="wa-country" data-c="'+c+'"'+("" if c=="uae" else " hidden")+'>'
+        '<section class="p-sec"><div class="wa-map"><h3>'+E(v["name"])+' neighbourhood map</h3>'
+        '<p>'+str(len(v["pins"]))+' verified neighbourhood pins in '+E(v["name"])+'. Coordinates from the OpenStreetMap registry object for each named place, checked 2026-12-28. No guessed coordinates. '+extra+'</p>'
+        '<div style="position:relative"><div class="wa-map-box" role="application" aria-label="'+E(v["name"])+' neighbourhood map" style="position:relative;height:380px;overflow:hidden;border-radius:16px;border:1px solid #d7e1ee;background:#e8eff8;touch-action:none"></div>'
+        '<button type="button" class="wa-zin" aria-label="Zoom in" style="position:absolute;right:10px;top:10px;width:38px;height:38px;border-radius:10px;border:1px solid #ccc;background:#fff;font-size:20px;cursor:pointer">+</button>'
+        '<button type="button" class="wa-zout" aria-label="Zoom out" style="position:absolute;right:10px;top:54px;width:38px;height:38px;border-radius:10px;border:1px solid #ccc;background:#fff;font-size:20px;cursor:pointer">-</button></div>'
+        '<p class="wa-map-info">Select a pin or a neighbourhood below.</p><div class="wa-map-list"></div>'
+        '<script type="application/json">'+json.dumps(v["pins"],ensure_ascii=False).replace("<",chr(92)+"u003c")+'</script>'
+        '</div></section></div>')
+    return ('<section class="p-sec" id="westasia-map" translate="no"><h2>Neighbourhood maps - all 21 WestAsia countries</h2>'
+      '<p>252 verified neighbourhood pins across 21 countries (12 per country), coordinates from OpenStreetMap registry objects, checked 2026-12-28. No guessed coordinates.</p>'
+      '<label>Country <select id="wa-country-select" style="padding:10px;border-radius:10px;font-size:16px">'+opts+'</select></label>'
+      +blocks+'</section>'
+      '<script src="/assets/js/wa-map.js" defer></script>'
+      "<script>document.getElementById('wa-country-select').addEventListener('change',function(){var v=this.value;document.querySelectorAll('.wa-country').forEach(function(b){b.hidden=b.dataset.c!==v});window.dispatchEvent(new Event('resize'))});</script>")
+
 def build_page(root, lang, T, data):
     base = root if lang == "en" else root / lang
     template = (base / "corrections.html").read_text(encoding="utf-8")
@@ -103,7 +126,7 @@ def build_page(root, lang, T, data):
       '<section class="p-sec"><h2>'+E(T['table'])+'</h2><div class="sp-tablewrap"><table><thead><tr>'+''.join('<th>'+E(T[k])+'</th>' for k in ['site','category','located','total','omitted'])+'</tr></thead><tbody id="sp-table">'+rows+'</tbody></table></div>',
       '<p class="sp-small">'+E(T['license'])+' <a href="'+data['license']+'">CC BY-NC 4.0</a>. '+E(T['osm'])+' <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>.</p>',
       '<p><a href="'+prefix+'/plan.html">'+E(T['plan'])+'</a> · <a href="https://dubaimesh.com/'+langpath+'neighborhood/downtown-dubai.html">'+E(T['guide'])+'</a></p></section>',
-      '</div></main>',footer,
+      wa_section(),'</div></main>',footer,
       '<script type="application/json" id="spatial-i18n">'+json.dumps(js,ensure_ascii=False).replace('<',chr(92)+'u003c')+'</script>',
       '<script src="/assets/js/infinitle-events.js?v=20261227-mk1" defer></script>',
       '<script src="/assets/js/spatial-map.js?v=20261227-map1" defer></script>',
