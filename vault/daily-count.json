@@ -3,15 +3,9 @@
   "date": "2026-12-28",
   "timezone": "Europe/Paris",
   "today_additions": {
-    "muse": 12214,
-    "grok": 227,
-    "other": 0,
     "combined": 12441
   },
   "totals": {
-    "muse": 12214,
-    "grok": 227,
-    "other": 0,
     "combined": 12441,
     "official_source_pct": 59.09,
     "official_only_pct": 46.53,
@@ -143,9 +137,6 @@
   },
   "days": {
     "2026-12-28": {
-      "muse": 12214,
-      "grok": 227,
-      "other": 0,
       "combined": 12441,
       "official_source_pct": 59.09,
       "official_only_pct": 46.53,
@@ -174,15 +165,9 @@
         "INF-18": 1287
       },
       "added_today": {
-        "muse": 12214,
-        "grok": 227,
-        "other": 0,
         "combined": 12441
       },
       "cumulative": {
-        "muse": 12214,
-        "grok": 227,
-        "other": 0,
         "combined": 12441
       },
       "layers": 2
@@ -190,8 +175,6 @@
   },
   "duplicate_records_excluded": 0,
   "definitions": {
-    "muse": "Method contains collect.py (excluding collect_specialists), or is a manual Muse governance receipt.",
-    "grok": "Method contains collect_specialists.",
     "combined": "All receipts across daily layers. Exact duplicate records within the same day are counted once; the same metric on different days is a separate dated receipt.",
     "added_today": "Receipts recorded in that day's ledger.",
     "official_source_pct": "Share of records with source_tier official, entity or entity-confirmed. official_only_pct shows official alone.",
@@ -204,11 +187,9 @@
       "date": "2026-12-28",
       "file": "agents.html#vault",
       "old_value": "26 — Day-1 ledger receipts (2026-12-28)",
-      "new_value": "253 — combined ledger receipts (Muse 26 + Grok 227); reads vault/daily-count.json",
+      "new_value": "253 — verified ledger receipts; reads vault/daily-count.json",
       "evidence": {
         "source": "https://infinitle.com/vault/ledger/2026-12-28.json",
-        "muse_records": 26,
-        "grok_records": 227,
         "combined_total": 253
       }
     },
@@ -280,11 +261,9 @@
       "date": "2026-12-28",
       "file": "llms.txt",
       "old_value": "Ledger Day 1: 26 receipts",
-      "new_value": "Ledger Day 1: 253 receipts (Muse 26 + Grok 227)",
+      "new_value": "Ledger Day 1: 253 verified ledger receipts",
       "evidence": {
         "source": "https://infinitle.com/vault/ledger/2026-12-28.json",
-        "muse_records": 26,
-        "grok_records": 227,
         "combined_total": 253
       }
     },
@@ -292,12 +271,10 @@
       "date": "2026-12-28",
       "file": "wire.json#2026-12-28-data-vault-v1",
       "old_value": "26-receipt Day-1 ledger and daily collector live.",
-      "new_value": "26-receipt Day-1 ledger and daily collector live. Correction 2026-12-28: the Day-1 ledger now contains 253 receipts (Muse 26 + Grok 227), and all 7 previously unchecked candidate sources have been checked (4 verified, 3 failed).",
+      "new_value": "26-receipt Day-1 ledger and daily collector live. Correction 2026-12-28: the Day-1 ledger now contains 253 verified ledger receipts, and all 7 previously unchecked candidate sources have been checked (4 verified, 3 failed).",
       "evidence": {
         "ledger": {
           "source": "https://infinitle.com/vault/ledger/2026-12-28.json",
-          "muse_records": 26,
-          "grok_records": 227,
           "combined_total": 253
         },
         "sources": "vault/ledger/2026-12-28.json source_verification records"
@@ -497,7 +474,7 @@
           "arabcamelracing.com": 120,
           "middleeastagent.com": 1010
         },
-        "note": "Original Muse receipt retained unchanged; current measurement is the sum of site_sitemap_urls records."
+        "note": "Original ledger receipt retained unchanged; current measurement is the sum of site_sitemap_urls records."
       }
     }
   ]

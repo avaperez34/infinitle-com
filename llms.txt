@@ -58,7 +58,7 @@ Every agent: Infinitle [Codename] — [Specialty] [Version], stable ID INF-xx, P
 - Page: https://infinitle.com/agents.html#vault
 - Schema: https://infinitle.com/vault/schema.json
 - Sources: https://infinitle.com/vault/sources.json
-- Ledger Day 1: https://infinitle.com/vault/ledger/2026-12-28.json (253 receipts: Muse 26 + Grok 227)
+- Ledger Day 1: https://infinitle.com/vault/ledger/2026-12-28.json (253 verified ledger receipts)
 - Combined daily count: https://infinitle.com/vault/daily-count.json
 - Collector: https://infinitle.com/vault/collect.py
 - Free: current verified facts. Paid on request after UAE entity + licences (LOIs now): history, export, API/MCP, alerts.
