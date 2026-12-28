@@ -14,7 +14,7 @@
       ],
       "country": "AE",
       "sector": "schools",
-      "status": "verified-200-2026-12-28",
+      "status": "unverified-robots-403-2026-12-28",
       "cadence": "daily",
       "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
     },
@@ -74,7 +74,7 @@
       ],
       "country": "AE",
       "sector": "health",
-      "status": "candidate-unchecked",
+      "status": "failed-tls-2026-12-28",
       "cadence": "daily",
       "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
     },
@@ -90,7 +90,7 @@
       ],
       "country": "AE",
       "sector": "government",
-      "status": "candidate-unchecked",
+      "status": "verified-200-2026-12-28",
       "cadence": "daily",
       "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
     },
@@ -104,7 +104,7 @@
       ],
       "country": "AE",
       "sector": "free-zones",
-      "status": "candidate-unchecked",
+      "status": "verified-200-2026-12-28",
       "cadence": "daily",
       "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
     },
@@ -119,7 +119,7 @@
       ],
       "country": "AE",
       "sector": "free-zones/finance",
-      "status": "candidate-unchecked",
+      "status": "verified-200-2026-12-28",
       "cadence": "daily",
       "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
     },
@@ -133,7 +133,7 @@
       ],
       "country": "AE",
       "sector": "finance",
-      "status": "candidate-unchecked",
+      "status": "failed-429-2026-12-28",
       "cadence": "daily",
       "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
     },
@@ -147,7 +147,7 @@
       ],
       "country": "AE",
       "sector": "property",
-      "status": "candidate-unchecked",
+      "status": "failed-tls-2026-12-28",
       "cadence": "daily",
       "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
     },
@@ -161,7 +161,7 @@
       ],
       "country": "AE",
       "sector": "spatial",
-      "status": "candidate-unchecked",
+      "status": "verified-200-2026-12-28",
       "cadence": "daily",
       "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
     },
