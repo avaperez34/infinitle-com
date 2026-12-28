@@ -1,0 +1,472 @@
+{
+  "name": "Infinitle Data Vault combined daily count",
+  "date": "2026-12-28",
+  "timezone": "Europe/Paris",
+  "today_additions": {
+    "muse": 26,
+    "grok": 227,
+    "other": 0,
+    "combined": 253
+  },
+  "totals": {
+    "muse": 26,
+    "grok": 227,
+    "other": 0,
+    "combined": 253,
+    "official_source_pct": 88.54,
+    "official_only_pct": 11.07,
+    "entity_confirmed_pct": 77.47,
+    "checked_within_7_days_pct": 100.0,
+    "official_or_entity_and_fresh_pct": 88.54,
+    "records_per_specialist": {
+      "INF-00": 22,
+      "INF-01": 9,
+      "INF-02": 16,
+      "INF-03": 13,
+      "INF-04": 12,
+      "INF-05": 20,
+      "INF-06": 18,
+      "INF-07": 18,
+      "INF-08": 18,
+      "INF-09": 11,
+      "INF-10": 16,
+      "INF-11": 9,
+      "INF-12": 11,
+      "INF-13": 9,
+      "INF-14": 9,
+      "INF-15": 9,
+      "INF-16": 9,
+      "INF-17": 9,
+      "INF-18": 15
+    }
+  },
+  "combined_total": 253,
+  "layers": 1,
+  "countries": [
+    "AE"
+  ],
+  "core_sectors": {
+    "agents": {
+      "records": 2,
+      "official_or_entity_and_fresh_pct": 0.0
+    },
+    "dining": {
+      "records": 1,
+      "official_or_entity_and_fresh_pct": 0.0
+    },
+    "finance": {
+      "records": 1,
+      "official_or_entity_and_fresh_pct": 0.0
+    },
+    "free-zones": {
+      "records": 5,
+      "official_or_entity_and_fresh_pct": 40.0
+    },
+    "free-zones/finance": {
+      "records": 4,
+      "official_or_entity_and_fresh_pct": 100.0
+    },
+    "government": {
+      "records": 6,
+      "official_or_entity_and_fresh_pct": 100.0
+    },
+    "health": {
+      "records": 14,
+      "official_or_entity_and_fresh_pct": 85.71
+    },
+    "luxury-services": {
+      "records": 2,
+      "official_or_entity_and_fresh_pct": 50.0
+    },
+    "property": {
+      "records": 2,
+      "official_or_entity_and_fresh_pct": 0.0
+    },
+    "regional": {
+      "records": 2,
+      "official_or_entity_and_fresh_pct": 0.0
+    },
+    "schools": {
+      "records": 3,
+      "official_or_entity_and_fresh_pct": 66.67
+    },
+    "spatial": {
+      "records": 7,
+      "official_or_entity_and_fresh_pct": 14.29
+    }
+  },
+  "core_sector_quality_target_pct": 70,
+  "core_sector_quality_met": false,
+  "sellable_score": 224.0,
+  "current_threshold": {
+    "level": "Demo",
+    "receipts": 26,
+    "layers": 1
+  },
+  "next_threshold": {
+    "level": "Pilot",
+    "receipts": 1000,
+    "layers": 7,
+    "sectors": 3
+  },
+  "days": {
+    "2026-12-28": {
+      "muse": 26,
+      "grok": 227,
+      "other": 0,
+      "combined": 253,
+      "official_source_pct": 88.54,
+      "official_only_pct": 11.07,
+      "entity_confirmed_pct": 77.47,
+      "checked_within_7_days_pct": 100.0,
+      "official_or_entity_and_fresh_pct": 88.54,
+      "records_per_specialist": {
+        "INF-00": 22,
+        "INF-01": 9,
+        "INF-02": 16,
+        "INF-03": 13,
+        "INF-04": 12,
+        "INF-05": 20,
+        "INF-06": 18,
+        "INF-07": 18,
+        "INF-08": 18,
+        "INF-09": 11,
+        "INF-10": 16,
+        "INF-11": 9,
+        "INF-12": 11,
+        "INF-13": 9,
+        "INF-14": 9,
+        "INF-15": 9,
+        "INF-16": 9,
+        "INF-17": 9,
+        "INF-18": 15
+      },
+      "added_today": {
+        "muse": 26,
+        "grok": 227,
+        "other": 0,
+        "combined": 253
+      },
+      "cumulative": {
+        "muse": 26,
+        "grok": 227,
+        "other": 0,
+        "combined": 253
+      },
+      "layers": 1
+    }
+  },
+  "duplicate_records_excluded": 0,
+  "definitions": {
+    "muse": "Method contains collect.py (excluding collect_specialists), or is a manual Muse governance receipt.",
+    "grok": "Method contains collect_specialists.",
+    "combined": "All receipts across daily layers. Exact duplicate records within the same day are counted once; the same metric on different days is a separate dated receipt.",
+    "added_today": "Receipts recorded in that day's ledger.",
+    "official_source_pct": "Share of records with source_tier official, entity or entity-confirmed. official_only_pct shows official alone.",
+    "freshness": "checked_at is between 0 and 7 days before the reference date. Daily rows use their own date; totals use the report date.",
+    "sellable_score": "receipts × layers × official/entity fraction × freshness fraction.",
+    "thresholds": "Sectors exclude the generic network sector. Countries count only explicit two-letter country codes; AE/region is not counted as a specific country. Sellable v1 and above also require at least 70% official or entity records checked within 7 days in every core sector."
+  },
+  "corrections": [
+    {
+      "date": "2026-12-28",
+      "file": "agents.html#vault",
+      "old_value": "26 — Day-1 ledger receipts (2026-12-28)",
+      "new_value": "253 — combined ledger receipts (Muse 26 + Grok 227); reads vault/daily-count.json",
+      "evidence": {
+        "source": "https://infinitle.com/vault/ledger/2026-12-28.json",
+        "muse_records": 26,
+        "grok_records": 227,
+        "combined_total": 253
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "file": "agents.html",
+      "old_value": "10,445 sitemap URLs (stated 2026-12-27)",
+      "new_value": "Added correction: 10,409 sitemap URLs measured 2026-12-28",
+      "evidence": {
+        "measured": "2026-12-28",
+        "method": "Counted <url><loc> entries in all 19 live sitemaps; all returned HTTP 200; all 10,409 URLs unique. Matches site_sitemap_urls in vault/ledger/2026-12-28.json.",
+        "total": 10409,
+        "per_domain": {
+          "infinitle.com": 81,
+          "dubaiite.com": 75,
+          "internationalschools.ae": 3303,
+          "gulfproperty.ae": 863,
+          "finedining.ae": 1476,
+          "uaefz.ae": 318,
+          "antiaging.ae": 1091,
+          "surgeons.ae": 1006,
+          "elites.ae": 150,
+          "oldmoney.ae": 116,
+          "dubaimesh.com": 125,
+          "dubaiboutiques.com": 100,
+          "dubaiguidelines.com": 115,
+          "robos.ae": 130,
+          "embodied.ae": 120,
+          "synth.ae": 100,
+          "ai1.ae": 110,
+          "arabcamelracing.com": 120,
+          "middleeastagent.com": 1010
+        }
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "file": "llms.txt",
+      "old_value": "10,444 sitemap URLs before the agents page (which adds 1, implying 10,445)",
+      "new_value": "Added correction: 10,409 sitemap URLs measured 2026-12-28",
+      "evidence": {
+        "measured": "2026-12-28",
+        "method": "Counted <url><loc> entries in all 19 live sitemaps; all returned HTTP 200; all 10,409 URLs unique. Matches site_sitemap_urls in vault/ledger/2026-12-28.json.",
+        "total": 10409,
+        "per_domain": {
+          "infinitle.com": 81,
+          "dubaiite.com": 75,
+          "internationalschools.ae": 3303,
+          "gulfproperty.ae": 863,
+          "finedining.ae": 1476,
+          "uaefz.ae": 318,
+          "antiaging.ae": 1091,
+          "surgeons.ae": 1006,
+          "elites.ae": 150,
+          "oldmoney.ae": 116,
+          "dubaimesh.com": 125,
+          "dubaiboutiques.com": 100,
+          "dubaiguidelines.com": 115,
+          "robos.ae": 130,
+          "embodied.ae": 120,
+          "synth.ae": 100,
+          "ai1.ae": 110,
+          "arabcamelracing.com": 120,
+          "middleeastagent.com": 1010
+        }
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "file": "llms.txt",
+      "old_value": "Ledger Day 1: 26 receipts",
+      "new_value": "Ledger Day 1: 253 receipts (Muse 26 + Grok 227)",
+      "evidence": {
+        "source": "https://infinitle.com/vault/ledger/2026-12-28.json",
+        "muse_records": 26,
+        "grok_records": 227,
+        "combined_total": 253
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "file": "wire.json#2026-12-28-data-vault-v1",
+      "old_value": "26-receipt Day-1 ledger and daily collector live.",
+      "new_value": "26-receipt Day-1 ledger and daily collector live. Correction 2026-12-28: the Day-1 ledger now contains 253 receipts (Muse 26 + Grok 227), and all 7 previously unchecked candidate sources have been checked (4 verified, 3 failed).",
+      "evidence": {
+        "ledger": {
+          "source": "https://infinitle.com/vault/ledger/2026-12-28.json",
+          "muse_records": 26,
+          "grok_records": 227,
+          "combined_total": 253
+        },
+        "sources": "vault/ledger/2026-12-28.json source_verification records"
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "file": "wire.json#2026-12-27-sitemap-parity",
+      "old_value": "10,445 sitemap URLs (stated 2026-12-27)",
+      "new_value": "Added correction: 10,409 sitemap URLs measured 2026-12-28",
+      "evidence": {
+        "measured": "2026-12-28",
+        "method": "Counted <url><loc> entries in all 19 live sitemaps; all returned HTTP 200; all 10,409 URLs unique. Matches site_sitemap_urls in vault/ledger/2026-12-28.json.",
+        "total": 10409,
+        "per_domain": {
+          "infinitle.com": 81,
+          "dubaiite.com": 75,
+          "internationalschools.ae": 3303,
+          "gulfproperty.ae": 863,
+          "finedining.ae": 1476,
+          "uaefz.ae": 318,
+          "antiaging.ae": 1091,
+          "surgeons.ae": 1006,
+          "elites.ae": 150,
+          "oldmoney.ae": 116,
+          "dubaimesh.com": 125,
+          "dubaiboutiques.com": 100,
+          "dubaiguidelines.com": 115,
+          "robos.ae": 130,
+          "embodied.ae": 120,
+          "synth.ae": 100,
+          "ai1.ae": 110,
+          "arabcamelracing.com": 120,
+          "middleeastagent.com": 1010
+        }
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "file": "vault/sources.json#khda",
+      "old_value": "verified-200-2026-12-28",
+      "new_value": "unverified-robots-403-2026-12-28",
+      "evidence": {
+        "source_url": "https://www.khda.gov.ae",
+        "checked_at": "2026-12-28",
+        "result": {
+          "status": "failed",
+          "http_status": null,
+          "robots": "unknown; skipped (robots.txt HTTP 403)",
+          "robots_http_status": 403,
+          "error": "robots: unknown; skipped (robots.txt HTTP 403)"
+        }
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "file": "vault/sources.json#mohap",
+      "old_value": "candidate-unchecked",
+      "new_value": "failed-tls-2026-12-28",
+      "evidence": {
+        "source_url": "https://mohap.gov.ae",
+        "checked_at": "2026-12-28",
+        "result": {
+          "status": "failed",
+          "http_status": null,
+          "robots": "unknown; skipped (robots.txt HTTP None, URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1029)>)",
+          "robots_http_status": null,
+          "error": "robots: unknown; skipped (robots.txt HTTP None, URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1029)>)"
+        }
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "file": "vault/sources.json#uae-gov",
+      "old_value": "candidate-unchecked",
+      "new_value": "verified-200-2026-12-28",
+      "evidence": {
+        "source_url": "https://u.ae",
+        "checked_at": "2026-12-28",
+        "result": {
+          "status": "verified",
+          "http_status": 200,
+          "robots": "allowed (robots.txt absent: HTTP 404)",
+          "robots_http_status": 404
+        }
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "file": "vault/sources.json#dmcc",
+      "old_value": "candidate-unchecked",
+      "new_value": "verified-200-2026-12-28",
+      "evidence": {
+        "source_url": "https://www.dmcc.ae",
+        "checked_at": "2026-12-28",
+        "result": {
+          "status": "verified",
+          "http_status": 200,
+          "robots": "allowed",
+          "robots_http_status": 200
+        }
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "file": "vault/sources.json#adgm",
+      "old_value": "candidate-unchecked",
+      "new_value": "verified-200-2026-12-28",
+      "evidence": {
+        "source_url": "https://www.adgm.com",
+        "checked_at": "2026-12-28",
+        "result": {
+          "status": "verified",
+          "http_status": 200,
+          "robots": "allowed",
+          "robots_http_status": 200
+        }
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "file": "vault/sources.json#difc",
+      "old_value": "candidate-unchecked",
+      "new_value": "failed-429-2026-12-28",
+      "evidence": {
+        "source_url": "https://www.difc.ae",
+        "checked_at": "2026-12-28",
+        "result": {
+          "status": "failed",
+          "http_status": 429,
+          "robots": "allowed",
+          "error": "HTTP 429 rate limited; stopped",
+          "robots_http_status": 200
+        }
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "file": "vault/sources.json#dld",
+      "old_value": "candidate-unchecked",
+      "new_value": "failed-tls-2026-12-28",
+      "evidence": {
+        "source_url": "https://www.dld.gov.ae",
+        "checked_at": "2026-12-28",
+        "result": {
+          "status": "failed",
+          "http_status": null,
+          "robots": "unknown; skipped (robots.txt HTTP None, URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1029)>)",
+          "robots_http_status": null,
+          "error": "robots: unknown; skipped (robots.txt HTTP None, URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1029)>)"
+        }
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "file": "vault/sources.json#osm",
+      "old_value": "candidate-unchecked",
+      "new_value": "verified-200-2026-12-28",
+      "evidence": {
+        "source_url": "https://www.openstreetmap.org",
+        "checked_at": "2026-12-28",
+        "result": {
+          "status": "verified",
+          "http_status": 200,
+          "robots": "allowed",
+          "robots_http_status": 200
+        }
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "file": "vault/ledger/2026-12-28.json#infinitle-network/sitemap_urls_all_domains",
+      "old_value": 10445,
+      "new_value": 10409,
+      "evidence": {
+        "measured": "2026-12-28",
+        "method": "Counted <url><loc> entries in all 19 live sitemaps; all returned HTTP 200; all 10,409 URLs unique. Matches site_sitemap_urls in vault/ledger/2026-12-28.json.",
+        "total": 10409,
+        "per_domain": {
+          "infinitle.com": 81,
+          "dubaiite.com": 75,
+          "internationalschools.ae": 3303,
+          "gulfproperty.ae": 863,
+          "finedining.ae": 1476,
+          "uaefz.ae": 318,
+          "antiaging.ae": 1091,
+          "surgeons.ae": 1006,
+          "elites.ae": 150,
+          "oldmoney.ae": 116,
+          "dubaimesh.com": 125,
+          "dubaiboutiques.com": 100,
+          "dubaiguidelines.com": 115,
+          "robos.ae": 130,
+          "embodied.ae": 120,
+          "synth.ae": 100,
+          "ai1.ae": 110,
+          "arabcamelracing.com": 120,
+          "middleeastagent.com": 1010
+        },
+        "note": "Original Muse receipt retained unchanged; current measurement is the sum of site_sitemap_urls records."
+      }
+    }
+  ]
+}
