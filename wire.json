@@ -9,7 +9,7 @@
       "date": "2026-12-28",
       "type": "verified_change",
       "title": "Infinitle Data Vault v1 published: Golden Vault, Day-1 ledger",
-      "detail": "Schema, 30-source registry (tiers labelled, candidates marked unchecked), 26-receipt Day-1 ledger and daily collector live. Correction 2026-12-28: the Day-1 ledger now contains 253 receipts (Muse 26 + Grok 227), and all 7 previously unchecked candidate sources have been checked (4 verified, 3 failed). Free current facts; history/export/API paid on request after UAE entity and licences, LOIs now.",
+      "detail": "Schema, 30-source registry (tiers labelled, candidates marked unchecked), 26-receipt Day-1 ledger and daily collector live. Correction 2026-12-28: the Day-1 ledger now contains 253 verified ledger receipts, and all 7 previously unchecked candidate sources have been checked (4 verified, 3 failed). Free current facts; history/export/API paid on request after UAE entity and licences, LOIs now.",
       "source": "https://infinitle.com/agents.html#vault",
       "confidence": "high",
       "author": {
