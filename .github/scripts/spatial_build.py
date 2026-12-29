@@ -86,7 +86,8 @@ def build_page(root, lang, T, data):
           "url":url,"inLanguage":lang,"license":data["license"],
           "dateModified":data["checked"],"isBasedOn":"https://www.openstreetmap.org/copyright",
           "distribution":{"@type":"DataDownload","encodingFormat":"application/json",
-                          "contentUrl":"https://infinitle.com/assets/data/spatial.json"}}
+                          "contentUrl":"https://infinitle.com/assets/data/spatial.json"},
+          "creator":{"@type":"Organization","name":"Infinitle","url":"https://infinitle.com/"}}
     head += '<script type="application/ld+json">' + json.dumps(ld,ensure_ascii=False).replace("<","\\u003c") + "</script>\n"
     head += "<style>" + CSS + "</style>\n</head>"
     hm = re.search(r"<header\b.*?</header>",template,re.S)
