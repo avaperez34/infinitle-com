@@ -247,6 +247,26 @@ UAE_TOPIC_MAP = {
     "camel-racing": ("https://arabcamelracing.com/", 8, "Camel racing tracks across 8 countries; UAE/Saudi/Qatar festival calendars.", "مضامير سباقات الهجن في 8 دول وجداول المهرجانات."),
 }
 
+_COVERAGE_PAGE_CACHE = {}
+
+def coverage_page_exists(url):
+    """True unless the live page is confirmed missing (HTTP 404/410). Network errors keep the link."""
+    if url in _COVERAGE_PAGE_CACHE:
+        return _COVERAGE_PAGE_CACHE[url]
+    import urllib.request, urllib.error
+    ok = True
+    try:
+        req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "InfinitleCoverageCheck/1.0"})
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            ok = resp.status == 200
+    except urllib.error.HTTPError as e:
+        ok = e.code not in (404, 410)
+    except Exception:
+        ok = True
+    _COVERAGE_PAGE_CACHE[url] = ok
+    return ok
+
+
 countries_matrix = []
 # Add UAE first
 uae_cells = {}
@@ -292,10 +312,12 @@ for fn in sorted(os.listdir(MEA_DIR)):
             status = "live"
         else:
             status = "stub"
+        cell_url = f"https://middleeastagent.com/{cslug}/{slug}.html"
         cells[slug] = {
             "status": status,
             "records": len(entries),
-            "url": f"https://middleeastagent.com/{cslug}/{slug}.html",
+            # Only link a topic page that exists and has records; empty cells (0 records) have no page on middleeastagent.com.
+            "url": cell_url if (len(entries) > 0 and coverage_page_exists(cell_url)) else None,
             "summary_en": blurb_en[:240],
             "summary_ar": blurb_ar[:240],
             "facts_en": [str(f)[:180] for f in facts_en[:3]],

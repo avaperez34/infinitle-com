@@ -141,7 +141,7 @@ footer.site-ftr{background:#fff;border-top:1px solid var(--line);padding:26px 0;
         var sum = isAr ? (cell.summary_ar || cell.summary_en || '—') : (cell.summary_en || '—');
         var st = cell.status || 'stub';
         var bCls = st === 'live' ? 'b-off' : (st === 'status_tracker' ? 'b-ind' : 'b-sec');
-        return '<td><span class="v-badge ' + bCls + '">' + esc(st) + ' (' + (cell.records||0) + ')</span><div style="margin-top:6px;font-size:13px">' + esc(sum) + '</div><div style="margin-top:4px;font-size:12px"><a href="' + esc(cell.url||'#') + '" target="_blank" rel="noopener">' + (isAr ? 'المصدر ↗' : 'Source guide ↗') + '</a></div></td>';
+        return '<td><span class="v-badge ' + bCls + '">' + esc(st) + ' (' + (cell.records||0) + ')</span><div style="margin-top:6px;font-size:13px">' + esc(sum) + '</div><div style="margin-top:4px;font-size:12px">' + (cell.url ? '<a href="' + esc(cell.url) + '" target="_blank" rel="noopener">' + (isAr ? 'المصدر ↗' : 'Source guide ↗') + '</a>' : '') + '</div></td>';
       }).join('');
       return '<tr><td><strong>' + esc(isAr ? tp.name_ar : tp.name_en) + '</strong></td>' + tds + '</tr>';
     }).join('');
