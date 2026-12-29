@@ -270,14 +270,6 @@
     line.appendChild(a);
     $('sp-excluded').textContent=fmt(T.excluded,{n:v.total-v.located});
     $('sp-scope').textContent=view==='downtown'?T.downtownScope:T.uaeScope;
-    var tb=$('sp-table');tb.replaceChildren();
-    v.coverage.forEach(function(c){
-      var tr=el('tr');
-      var td=el('td');td.appendChild(link(c.site,'https://'+c.site+'/'+(lang==='en'?'':lang+'/')));
-      tr.appendChild(td);tr.appendChild(el('td',T.categories[c.category]));
-      tr.appendChild(el('td',String(c.located)));tr.appendChild(el('td',String(c.total)));
-      tr.appendChild(el('td',String(c.total-c.located)));tb.appendChild(tr);
-    });
   }
   function setView(v,initial){
     view=v;selected=null;listLimit=60;query='';$('sp-search').value='';
