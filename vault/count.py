@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Count Infinitle Data Vault receipts from Muse and Grok (stdlib only)."""
+"""Count Infinitle Data Vault receipts (stdlib only).
+
+Public output carries combined totals only. The per-collector split is kept
+only in a private box-only file and is never published."""
 import argparse, collections, datetime, json, os, re
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -56,13 +59,23 @@ def write_json(path, obj):
 def canonical(r):
     return json.dumps(r, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
 
+# Internal collector split. Used only for the private box attribution file.
+BASE_COLLECTOR = "base_collector"
+SPECIALIST_COLLECTOR = "specialist_collector"
+
 def collector(r):
     method = str(r.get("method", ""))
+    low = method.lower()
     if "collect_specialists" in method:
-        return "grok"
-    if "collect.py" in method or "muse" in method.lower() or "infinitle verification check" in method.lower() or method.startswith("Daily script "):
-        return "muse"
+        return SPECIALIST_COLLECTOR
+    if ("collect.py" in method or "infinitle governance check" in low
+            or "infinitle verification check" in low or method.startswith("Daily script ")):
+        return BASE_COLLECTOR
     return "other"
+
+def public_metrics(m):
+    """Drop the internal collector split from a metrics block."""
+    return {k: v for k, v in m.items() if k not in (BASE_COLLECTOR, SPECIALIST_COLLECTOR, "other")}
 
 def ledger_sort_key(path):
     m = ANY_LEDGER_RE.match(path.name)
@@ -107,8 +120,8 @@ def metrics(records, as_of):
         a = r.get("agent", "unknown")
         specialists[a] = specialists.get(a, 0) + 1
     return {
-        "muse": c["muse"],
-        "grok": c["grok"],
+        BASE_COLLECTOR: c[BASE_COLLECTOR],
+        SPECIALIST_COLLECTOR: c[SPECIALIST_COLLECTOR],
         "other": c["other"],
         "combined": n,
         "official_source_pct": pct(trusted, n),
@@ -287,16 +300,10 @@ def build(ledger_dir, as_of=None, corrections=None):
                     daily_records.append(r)
         cumulative.extend(day_records)
         day = metrics(day_records, date)
-        day["added_today"] = {k: day[k] for k in ("muse", "grok", "other", "combined")}
-        cum = collections.Counter(collector(r) for r in cumulative)
-        day["cumulative"] = {
-            "muse": cum["muse"],
-            "grok": cum["grok"],
-            "other": cum["other"],
-            "combined": len(cumulative),
-        }
+        day["added_today"] = {"combined": day["combined"]}
+        day["cumulative"] = {"combined": len(cumulative)}
         day["layers"] = len(days) + 1
-        days[date] = day
+        days[date] = public_metrics(day)
 
     layers = len(days)
     totals = metrics(cumulative, as_of)
@@ -327,7 +334,7 @@ def build(ledger_dir, as_of=None, corrections=None):
             break
 
     today_day = days.get(as_of)
-    added = today_day["added_today"] if today_day else {"muse": 0, "grok": 0, "other": 0, "combined": 0}
+    added = today_day["added_today"] if today_day else {"combined": 0}
     score = (honest_total * layers *
              (sum(r.get("source_tier") in TRUSTED for r in cumulative) / len(cumulative) if cumulative else 0) *
              (sum(is_fresh(r, as_of) for r in cumulative) / len(cumulative) if cumulative else 0))
@@ -336,7 +343,7 @@ def build(ledger_dir, as_of=None, corrections=None):
         "date": as_of,
         "timezone": "Europe/Paris",
         "today_additions": added,
-        "totals": totals,
+        "totals": public_metrics(totals),
         "combined_total": len(cumulative),
         "honest_total": honest_total,
         "layers": layers,
@@ -349,18 +356,9 @@ def build(ledger_dir, as_of=None, corrections=None):
         "next_threshold": next_level,
         "days": days,
         "duplicate_records_excluded": duplicates + moat_audit["near_padding_repeated_entity_listings"],
-        "attribution": {
-            "muse": "Method contains collect.py, Muse governance, or starts with 'Daily script '.",
-            "grok": "Method contains collect_specialists.",
-            "other": "Receipts whose method names neither collector (e.g. westasia.ai shards).",
-            "today": {k: added[k] for k in ("muse", "grok", "other")},
-            "total": {k: totals[k] for k in ("muse", "grok", "other")},
-        },
         "backfill": backfill,
         "moat_audit": moat_audit,
         "definitions": {
-            "muse": "Method contains collect.py (excluding collect_specialists), Muse governance, or starts with 'Daily script '.",
-            "grok": "Method contains collect_specialists.",
             "combined": "All stored receipts across dated layers and bulk shards. Exact duplicates within the same day are counted once; repeated entity listings and receipts citing spam_or_parked_source domains are excluded from honest_total and moat_audit.",
             "added_today": "Receipts recorded in that day's ledger.",
             "official_source_pct": "Share of records with source_tier official, entity or entity-confirmed. official_only_pct shows official alone.",
@@ -494,8 +492,8 @@ def restore_integrity(root, vault_dir):
             restored_days[date] = {
                 "remote_file_missing": remote_text is None,
                 "restored_records": len(lost),
-                "muse": sum(collector(r) == "muse" for r in lost),
-                "grok": sum(collector(r) == "grok" for r in lost),
+                BASE_COLLECTOR: sum(collector(r) == BASE_COLLECTOR for r in lost),
+                SPECIALIST_COLLECTOR: sum(collector(r) == SPECIALIST_COLLECTOR for r in lost),
                 "records": [{"entity_id": r.get("entity_id"), "field": r.get("field"), "agent": r.get("agent")} for r in lost],
             }
     return restored_days
@@ -523,7 +521,7 @@ def main():
     args = ap.parse_args()
     result = generate(args.vault_dir, as_of=args.date, output=args.output)
     t = result["totals"]
-    print(f"Vault count {result['date']}: Muse {t['muse']} + Grok {t['grok']} + other {t['other']} = {t['combined']} (honest {result['honest_total']}); layers {result['layers']}")
+    print(f"Vault count {result['date']}: combined {t['combined']} (honest {result['honest_total']}); layers {result['layers']}")
 
 if __name__ == "__main__":
     main()

@@ -59,13 +59,13 @@ def save_json(path, obj):
     cs.write_atomic(str(path), json.dumps(obj, indent=2, ensure_ascii=False) + "\n")
 
 def run_base(work, date):
-    """Run Muse's unchanged collector in an isolated directory and retain only its new records."""
+    """Run the unchanged base collector in an isolated directory and retain only its new records."""
     v = work / "vault"
     f = cs.Fetcher()
     for p in ("agents.json", "wire.json", "eval.json", "sitemap.xml"):
         ok, why = f.allowed(cs.urllib.parse.urljoin("https://infinitle.com/", p))
         if not ok:
-            return "Muse collector skipped: robots.txt for %s: %s" % (p, why)
+            return "Base collector skipped: robots.txt for %s: %s" % (p, why)
     path = v / "ledger" / (date + ".json")
     original = cs.read_text(str(path)) if path.exists() else None
     with tempfile.TemporaryDirectory(prefix="infinitle-base-") as td:
@@ -76,10 +76,10 @@ def run_base(work, date):
             p = subprocess.run([sys.executable, str(tmp / "collect.py")], env=env,
                                text=True, capture_output=True, timeout=150)
         except subprocess.TimeoutExpired:
-            return "Muse collector timed out; specialist collection continued"
+            return "Base collector timed out; specialist collection continued"
         print(p.stdout, end="")
         if p.returncode:
-            return "Muse collector failed; specialist collection continued: " + p.stderr.strip()[-1000:]
+            return "Base collector failed; specialist collection continued: " + p.stderr.strip()[-1000:]
         result = json.loads(cs.read_text(str(tmp / "ledger" / (date + ".json"))))
     old = json.loads(original)["records"] if original is not None else []
     seen = {cs.key(r) for r in old}
@@ -244,7 +244,7 @@ def main():
                 "old_value": "remote ledger missing %d receipt(s)" % info["restored_records"],
                 "new_value": "restored %d receipt(s) from box copy" % info["restored_records"],
                 "evidence": {"base_commit": head, "remote_file_missing": info["remote_file_missing"],
-                             "muse": info["muse"], "grok": info["grok"]},
+                             "base_collector": info["base_collector"], "specialist_collector": info["specialist_collector"]},
             }])
         # Start from the remote correction log plus local corrections.
         if (v / "daily-count.json").exists():
@@ -254,6 +254,11 @@ def main():
             count_output.unlink()
         daily_count = vc.generate(v, as_of=date, output=count_output, extra_corrections=corrections)
         shutil.copyfile(count_output, local_count)
+        private_attr = Path("/workspace/infinitle-vault/private/attribution.py")
+        if private_attr.exists():
+            subprocess.run([sys.executable, str(private_attr), "--vault-dir", str(v),
+                            "--date", date, "--public-count", str(count_output),
+                            "--public-count", str(local_count)], check=False)
         vc.save_backups(ROOT, v)
         push_files.append({"path": "vault/daily-count.json", "local_file": str(count_output)})
         summary["integrity"] = integrity

@@ -3,15 +3,9 @@
   "date": "2026-12-29",
   "timezone": "Europe/Paris",
   "today_additions": {
-    "muse": 1121,
-    "grok": 333,
-    "other": 0,
     "combined": 1454
   },
   "totals": {
-    "muse": 12471,
-    "grok": 560,
-    "other": 3008,
     "combined": 16039,
     "official_source_pct": 67.8,
     "official_only_pct": 43.35,
@@ -197,9 +191,6 @@
   },
   "days": {
     "2026-12-28": {
-      "muse": 11350,
-      "grok": 227,
-      "other": 3008,
       "combined": 14585,
       "official_source_pct": 65.11,
       "official_only_pct": 40.25,
@@ -229,23 +220,14 @@
         "INF-19": 0
       },
       "added_today": {
-        "muse": 11350,
-        "grok": 227,
-        "other": 3008,
         "combined": 14585
       },
       "cumulative": {
-        "muse": 11350,
-        "grok": 227,
-        "other": 3008,
         "combined": 14585
       },
       "layers": 1
     },
     "2026-12-29": {
-      "muse": 1121,
-      "grok": 333,
-      "other": 0,
       "combined": 1454,
       "official_source_pct": 94.84,
       "official_only_pct": 74.42,
@@ -275,36 +257,15 @@
         "INF-19": 8
       },
       "added_today": {
-        "muse": 1121,
-        "grok": 333,
-        "other": 0,
         "combined": 1454
       },
       "cumulative": {
-        "muse": 12471,
-        "grok": 560,
-        "other": 3008,
         "combined": 16039
       },
       "layers": 2
     }
   },
   "duplicate_records_excluded": 945,
-  "attribution": {
-    "muse": "Method contains collect.py, Muse governance, or starts with 'Daily script '.",
-    "grok": "Method contains collect_specialists.",
-    "other": "Receipts whose method names neither collector (e.g. westasia.ai shards).",
-    "today": {
-      "muse": 1121,
-      "grok": 333,
-      "other": 0
-    },
-    "total": {
-      "muse": 12471,
-      "grok": 560,
-      "other": 3008
-    }
-  },
   "backfill": {
     "bulk_shard_receipts": 14332,
     "bulk_convert_receipts": 11324,
@@ -362,8 +323,6 @@
     "pace": "on pace"
   },
   "definitions": {
-    "muse": "Method contains collect.py (excluding collect_specialists), Muse governance, or starts with 'Daily script '.",
-    "grok": "Method contains collect_specialists.",
     "combined": "All stored receipts across dated layers and bulk shards. Exact duplicates within the same day are counted once; repeated entity listings and receipts citing spam_or_parked_source domains are excluded from honest_total and moat_audit.",
     "added_today": "Receipts recorded in that day's ledger.",
     "official_source_pct": "Share of records with source_tier official, entity or entity-confirmed. official_only_pct shows official alone.",
@@ -691,12 +650,10 @@
         "dec_28_receipts": 14585,
         "dec_29_receipts": 1454,
         "today_by_collector": {
-          "muse": 1121,
-          "grok": 333,
           "other": 0,
           "combined": 1454
         },
-        "note": "Bulk shards are dated 2026-12-28. Recounted in date order and restored Muse/Grok split and repeated-listing exclusions. No receipts changed."
+        "note": "Bulk shards are dated 2026-12-28. Recounted in date order and restored collector split and repeated-listing exclusions. No receipts changed."
       }
     },
     {
