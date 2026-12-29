@@ -38,9 +38,6 @@ CSS = """
 #sp-list{list-style:none;padding:0;margin:0 0 10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px}
 .sp-item{width:100%;display:flex;align-items:center;gap:8px;text-align:start;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:9px;color:#111827}
 .sp-item[aria-current=true]{border-color:#0f6e8c;background:#ecf7fa}
-.sp-tablewrap{overflow-x:auto}
-#spatial-app table{width:100%;border-collapse:collapse;font-size:14px}
-#spatial-app th,#spatial-app td{padding:9px;border-bottom:1px solid #e2e8f0;text-align:start}
 @media(max-width:760px){.sp-grid{grid-template-columns:1fr}#sp-canvas{height:420px}.sp-bar>*{width:100%}.sp-form input{flex:1;min-width:0}}
 """
 
@@ -124,7 +121,7 @@ def build_page(root, lang, T, data):
       '</div><p class="sp-attr">'+E(T['attribution'])+': © <a href="https://www.openstreetmap.org/copyright" dir="ltr">OpenStreetMap contributors</a></p></div>',
       '<aside id="sp-card" aria-live="polite"><p>'+E(T['select'])+'</p></aside></div>',
       '<section class="sp-listbox"><h2>'+E(T['list'])+'</h2><p id="sp-count" class="sp-small" aria-live="polite"></p><ul id="sp-list"></ul><button type="button" class="sp-btn" id="sp-more" hidden>'+E(T['more'])+'</button></section>',
-      '<section class="p-sec"><h2>'+E(T['table'])+'</h2><div class="sp-tablewrap"><table><thead><tr>'+''.join('<th>'+E(T[k])+'</th>' for k in ['site','category','located','total','omitted'])+'</tr></thead><tbody id="sp-table">'+rows+'</tbody></table></div>',
+      '<section class="p-sec">',
       '<p class="sp-small">'+E(T['license'])+' <a href="'+data['license']+'">CC BY-NC 4.0</a>. '+E(T['osm'])+' <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>.</p>',
       '<p><a href="'+prefix+'/plan.html">'+E(T['plan'])+'</a> · <a href="https://dubaimesh.com/'+langpath+'neighborhood/downtown-dubai.html">'+E(T['guide'])+'</a></p></section>',
       wa_section(),'</div></main>',footer,
