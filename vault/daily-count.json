@@ -1,43 +1,43 @@
 {
   "name": "Infinitle Data Vault combined daily count",
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "timezone": "Europe/Paris",
   "today_additions": {
-    "combined": 14585
+    "combined": 1121
   },
   "totals": {
-    "combined": 14585,
-    "official_source_pct": 65.11,
-    "official_only_pct": 40.25,
-    "entity_confirmed_pct": 12.48,
-    "checked_within_7_days_pct": 97.1,
-    "official_or_entity_and_fresh_pct": 56.02,
+    "combined": 15706,
+    "official_source_pct": 67.34,
+    "official_only_pct": 43.67,
+    "entity_confirmed_pct": 23.67,
+    "checked_within_7_days_pct": 97.31,
+    "official_or_entity_and_fresh_pct": 64.68,
     "records_per_specialist": {
-      "INF-00": 4349,
-      "INF-01": 9,
-      "INF-02": 4825,
-      "INF-03": 1214,
-      "INF-04": 114,
-      "INF-05": 292,
-      "INF-06": 71,
-      "INF-07": 18,
-      "INF-08": 114,
-      "INF-09": 11,
-      "INF-10": 70,
-      "INF-11": 9,
-      "INF-12": 13,
-      "INF-13": 9,
-      "INF-14": 9,
-      "INF-15": 9,
-      "INF-16": 9,
-      "INF-17": 9,
-      "INF-18": 1369
+      "INF-00": 4351,
+      "INF-01": 11,
+      "INF-02": 4967,
+      "INF-03": 1216,
+      "INF-04": 116,
+      "INF-05": 298,
+      "INF-06": 79,
+      "INF-07": 20,
+      "INF-08": 118,
+      "INF-09": 13,
+      "INF-10": 74,
+      "INF-11": 11,
+      "INF-12": 15,
+      "INF-13": 11,
+      "INF-14": 11,
+      "INF-15": 11,
+      "INF-16": 11,
+      "INF-17": 11,
+      "INF-18": 4362
     },
-    "entity_pct": 24.85,
-    "official_or_entity_pct": 65.11
+    "entity_pct": 23.67,
+    "official_or_entity_pct": 67.34
   },
-  "combined_total": 14585,
-  "layers": 1,
+  "combined_total": 15706,
+  "layers": 2,
   "countries": [
     "AE",
     "AM",
@@ -62,9 +62,21 @@
     "YE"
   ],
   "core_sectors": {
+    "aesthetics": {
+      "records": 97,
+      "official_or_entity_and_fresh_pct": 100.0
+    },
     "agents": {
       "records": 2,
       "official_or_entity_and_fresh_pct": 0.0
+    },
+    "boutiques": {
+      "records": 125,
+      "official_or_entity_and_fresh_pct": 100.0
+    },
+    "camel-racing": {
+      "records": 1,
+      "official_or_entity_and_fresh_pct": 100.0
     },
     "city-guidelines": {
       "records": 2,
@@ -78,54 +90,94 @@
       "records": 103,
       "official_or_entity_and_fresh_pct": 79.61
     },
+    "embodied-ai": {
+      "records": 169,
+      "official_or_entity_and_fresh_pct": 100.0
+    },
     "finance": {
       "records": 1,
       "official_or_entity_and_fresh_pct": 0.0
     },
-    "free-zones": {
-      "records": 277,
-      "official_or_entity_and_fresh_pct": 0.72
-    },
-    "free-zones/finance": {
-      "records": 4,
+    "fine-dining": {
+      "records": 193,
       "official_or_entity_and_fresh_pct": 100.0
     },
-    "government": {
+    "free-zones": {
+      "records": 288,
+      "official_or_entity_and_fresh_pct": 4.51
+    },
+    "free-zones/finance": {
       "records": 6,
       "official_or_entity_and_fresh_pct": 100.0
     },
+    "government": {
+      "records": 8,
+      "official_or_entity_and_fresh_pct": 100.0
+    },
+    "guidelines": {
+      "records": 118,
+      "official_or_entity_and_fresh_pct": 100.0
+    },
     "health": {
-      "records": 67,
-      "official_or_entity_and_fresh_pct": 17.91
+      "records": 210,
+      "official_or_entity_and_fresh_pct": 73.81
     },
     "indices": {
       "records": 15,
       "official_or_entity_and_fresh_pct": 0.0
     },
+    "international-schools": {
+      "records": 172,
+      "official_or_entity_and_fresh_pct": 100.0
+    },
+    "lab-diamonds": {
+      "records": 125,
+      "official_or_entity_and_fresh_pct": 100.0
+    },
+    "local-heritage": {
+      "records": 118,
+      "official_or_entity_and_fresh_pct": 100.0
+    },
     "luxury-services": {
-      "records": 98,
-      "official_or_entity_and_fresh_pct": 1.02
+      "records": 320,
+      "official_or_entity_and_fresh_pct": 69.69
+    },
+    "neighbourhoods": {
+      "records": 3,
+      "official_or_entity_and_fresh_pct": 100.0
+    },
+    "old-money": {
+      "records": 232,
+      "official_or_entity_and_fresh_pct": 100.0
     },
     "property": {
-      "records": 1203,
-      "official_or_entity_and_fresh_pct": 87.03
+      "records": 1206,
+      "official_or_entity_and_fresh_pct": 87.06
     },
     "regional": {
-      "records": 1356,
-      "official_or_entity_and_fresh_pct": 69.76
+      "records": 1432,
+      "official_or_entity_and_fresh_pct": 71.37
+    },
+    "robotics": {
+      "records": 169,
+      "official_or_entity_and_fresh_pct": 100.0
     },
     "schools": {
-      "records": 4812,
-      "official_or_entity_and_fresh_pct": 59.04
+      "records": 4814,
+      "official_or_entity_and_fresh_pct": 59.06
+    },
+    "sovereign-ai": {
+      "records": 169,
+      "official_or_entity_and_fresh_pct": 100.0
     },
     "spatial": {
-      "records": 2183,
-      "official_or_entity_and_fresh_pct": 83.6
+      "records": 2185,
+      "official_or_entity_and_fresh_pct": 83.52
     }
   },
   "core_sector_quality_target_pct": 70,
   "core_sector_quality_met": false,
-  "sellable_score": 7182.9,
+  "sellable_score": 20583.83,
   "current_threshold": {
     "level": "Demo",
     "receipts": 26,
@@ -142,9 +194,9 @@
       "combined": 14585,
       "official_source_pct": 65.11,
       "official_only_pct": 40.25,
-      "entity_confirmed_pct": 12.48,
+      "entity_confirmed_pct": 24.85,
       "checked_within_7_days_pct": 97.1,
-      "official_or_entity_and_fresh_pct": 56.02,
+      "official_or_entity_and_fresh_pct": 62.24,
       "records_per_specialist": {
         "INF-00": 4349,
         "INF-01": 9,
@@ -164,17 +216,55 @@
         "INF-15": 9,
         "INF-16": 9,
         "INF-17": 9,
-        "INF-18": 1369
+        "INF-18": 3431
       },
+      "entity_pct": 24.85,
+      "official_or_entity_pct": 65.11,
       "added_today": {
         "combined": 14585
       },
       "cumulative": {
-        "combined": 14585
+        "combined": 15706
       },
-      "layers": 1,
-      "entity_pct": 24.85,
-      "official_or_entity_pct": 65.11
+      "layers": 1
+    },
+    "2026-12-29": {
+      "combined": 1121,
+      "official_source_pct": 96.43,
+      "official_only_pct": 88.14,
+      "entity_confirmed_pct": 8.3,
+      "checked_within_7_days_pct": 100.0,
+      "official_or_entity_and_fresh_pct": 96.43,
+      "records_per_specialist": {
+        "INF-00": 2,
+        "INF-01": 2,
+        "INF-02": 142,
+        "INF-03": 2,
+        "INF-04": 2,
+        "INF-05": 6,
+        "INF-06": 8,
+        "INF-07": 2,
+        "INF-08": 4,
+        "INF-09": 2,
+        "INF-10": 4,
+        "INF-11": 2,
+        "INF-12": 2,
+        "INF-13": 2,
+        "INF-14": 2,
+        "INF-15": 2,
+        "INF-16": 2,
+        "INF-17": 2,
+        "INF-18": 931
+      },
+      "entity_pct": 8.3,
+      "official_or_entity_pct": 96.43,
+      "added_today": {
+        "combined": 1121
+      },
+      "cumulative": {
+        "combined": 1374
+      },
+      "layers": 2
     }
   },
   "duplicate_records_excluded": 0,
