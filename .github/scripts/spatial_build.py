@@ -47,11 +47,10 @@ CSS = """
 
 def wa_section():
     data=json.loads((HERE/"westasia-pins.json").read_text(encoding="utf-8"))
-    opts="".join('<option value="'+c+'">'+E(v["name"])+" — "+str(len(v["pins"]))+' neighbourhood pins</option>' for c,v in data.items())
     blocks=""
     for c,v in data.items():
-        extra="UAE also has the detailed 544-pin verified entity view above." if c=="uae" else 'See full guide: <a href="https://westasia.ai/'+c+'-neighbourhoods.html#map">'+E(v["name"])+' on westasia.ai</a>.'
-        blocks+=('<div class="wa-country" data-c="'+c+'"'+("" if c=="uae" else " hidden")+'>'
+        extra="UAE also has the detailed 544-pin verified entity view (All verified locations in the UAE above)." if c=="uae" else 'See full guide: <a href="https://westasia.ai/'+c+'-neighbourhoods.html#map">'+E(v["name"])+' on westasia.ai</a>.'
+        blocks+=('<div class="wa-country" data-c="'+c+'" hidden>'
         '<section class="p-sec"><div class="wa-map"><h3>'+E(v["name"])+' neighbourhood map</h3>'
         '<p>'+str(len(v["pins"]))+' verified neighbourhood pins in '+E(v["name"])+'. Coordinates from the OpenStreetMap registry object for each named place, checked 2026-12-28. No guessed coordinates. '+extra+'</p>'
         '<div style="position:relative"><div class="wa-map-box" role="application" aria-label="'+E(v["name"])+' neighbourhood map" style="position:relative;height:380px;overflow:hidden;border-radius:16px;border:1px solid #d7e1ee;background:#e8eff8;touch-action:none"></div>'
@@ -60,12 +59,14 @@ def wa_section():
         '<p class="wa-map-info">Select a pin or a neighbourhood below.</p><div class="wa-map-list"></div>'
         '<script type="application/json">'+json.dumps(v["pins"],ensure_ascii=False).replace("<",chr(92)+"u003c")+'</script>'
         '</div></section></div>')
-    return ('<section class="p-sec" id="westasia-map" translate="no"><h2>Neighbourhood maps - all 21 WestAsia countries</h2>'
-      '<p>252 verified neighbourhood pins across 21 countries (12 per country), coordinates from OpenStreetMap registry objects, checked 2026-12-28. No guessed coordinates.</p>'
-      '<label>Country <select id="wa-country-select" style="padding:10px;border-radius:10px;font-size:16px">'+opts+'</select></label>'
+    return ('<section class="p-sec" id="westasia-map" translate="no" hidden><h2>Neighbourhood maps - all 21 WestAsia countries</h2>'
+      '<p>252 verified neighbourhood pins across 21 countries (12 per country), coordinates from OpenStreetMap registry objects, checked 2026-12-28. No guessed coordinates. Choose a country in the Area selector above.</p>'
       +blocks+'</section>'
       '<script src="/assets/js/wa-map.js" defer></script>'
-      "<script>document.getElementById('wa-country-select').addEventListener('change',function(){var v=this.value;document.querySelectorAll('.wa-country').forEach(function(b){b.hidden=b.dataset.c!==v});window.dispatchEvent(new Event('resize'))});</script>")
+      "<script>(function(){var sel=document.getElementById('sp-view'),sec=document.getElementById('westasia-map');function apply(){var v=sel.value,wa=v.indexOf('wa-')===0;sec.hidden=!wa;document.querySelectorAll('.wa-country').forEach(function(b){b.hidden=!(wa&&b.dataset.c===v.slice(3))});['sp-layers'].forEach(function(id){var e=document.getElementById(id);if(e&&e.closest('fieldset'))e.closest('fieldset').hidden=wa});document.querySelectorAll('.sp-grid,.sp-listbox,#sp-form').forEach(function(e){e.hidden=wa});var cov=document.getElementById('sp-coverage'),sc=document.getElementById('sp-scope');if(wa){var name=sel.options[sel.selectedIndex].textContent;cov.textContent=name+' — verified neighbourhood pins';sc.textContent='Neighbourhood pins only for this country (12 verified). Detailed entity layers are available in the UAE views.'}if(wa)window.dispatchEvent(new Event('resize'))}sel.addEventListener('change',apply);var q=new URLSearchParams(location.search).get('view');if(q&&sel.querySelector('option[value=\"'+q+'\"]')){sel.value=q}apply()})();</script>")
+def wa_options():
+    data=json.loads((HERE/"westasia-pins.json").read_text(encoding="utf-8"))
+    return "".join('<option value="wa-'+c+'">'+E(v["name"])+" — "+str(len(v["pins"]))+' neighbourhood pins</option>' for c,v in data.items())
 
 def build_page(root, lang, T, data):
     base = root if lang == "en" else root / lang
@@ -111,7 +112,7 @@ def build_page(root, lang, T, data):
       '<main><div class="wrap" id="spatial-app" translate="no">',
       '<p class="sp-coverage" id="sp-coverage"><a href="'+prefix+'/editorial-policy.html#location-method">'+E(cov)+'</a></p>',
       '<p class="sp-small"><span id="sp-excluded">'+E(T['excluded'].format(n=v['total']-v['located']))+'</span> '+E(T['sourceNote'])+'</p>',
-      '<div class="sp-bar"><div><label for="sp-view">'+E(T['view'])+'</label><select id="sp-view"><option value="downtown">'+E(T['downtown'])+'</option><option value="uae">'+E(T['uae'])+'</option></select></div>',
+      '<div class="sp-bar"><div><label for="sp-view">'+E(T['view'])+'</label><select id="sp-view"><option value="downtown">'+E(T['downtown'])+'</option><option value="uae">'+E(T['uae'])+'</option>'+wa_options()+'</select></div>',
       '<div><form id="sp-form"><label for="sp-search">'+E(T['search'])+'</label><div class="sp-form"><input type="search" id="sp-search" placeholder="'+E(T['placeholder'])+'"><button class="sp-btn" type="submit">'+E(T['go'])+'</button></div></form></div></div>',
       '<p class="sp-small" id="sp-scope">'+E(T['downtownScope'])+'</p>',
       '<fieldset class="sp-layers"><legend>'+E(T['layers'])+'</legend><div id="sp-layers" style="display:contents"></div></fieldset>',
