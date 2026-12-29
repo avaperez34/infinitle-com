@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Count Infinitle Data Vault verified ledger receipts (stdlib only)."""
+"""Count Infinitle Data Vault receipts from Muse and Grok (stdlib only)."""
 import argparse, collections, datetime, json, os, re
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -12,6 +12,28 @@ THRESHOLDS = [
     {"level": "Category king", "receipts": 1000000, "layers": 365},
 ]
 TRUSTED = {"official", "entity", "entity-confirmed"}
+DAILY_RE = re.compile(r"^\d{4}-\d{2}-\d{2}\.json$")
+ANY_LEDGER_RE = re.compile(r"^(?:bulk-)?(\d{4}-\d{2}-\d{2})(?:-\d+)?\.json$")
+URL_RE = re.compile(r"^https?://[^\s]+$")
+# Source domains verified on 2026-12-29 as parked (for-sale redirect) or hijacked (casino/slot spam).
+# Receipts citing them stay in the ledger but are excluded from the honest count.
+SPAM_OR_PARKED_DOMAINS = {
+    "astoriabaku.com": "parked: HTTP 302 to hugedomains.com domain_profile (domain for sale)",
+    "gdolphin.com": "parked: HTTP 302 to hugedomains.com domain_profile (domain for sale)",
+    "cairokitchen.com": "parked: HTTP 302 to hugedomains.com domain_profile (domain for sale)",
+    "astghikmc.am": "hijacked: serves a Vavada casino mirror page",
+    "theemptyquarter.com": "hijacked: redirects to a slot-gambling spam site (Maxwin77)",
+    "crownhotelbaku.com": "hijacked: HTTP redirect to kastexpo.org, a Mostbet casino/betting site",
+}
+
+def source_domain(r):
+    url = r.get("source_url")
+    if not isinstance(url, str):
+        return ""
+    m = re.match(r"^https?://([^/?#]+)", url.strip(), re.I)
+    host = m.group(1).lower() if m else ""
+    host = host.split("@")[-1].split(":")[0]
+    return host[4:] if host.startswith("www.") else host
 
 def today():
     return datetime.datetime.now(ZoneInfo("Europe/Paris")).date().isoformat()
@@ -34,12 +56,32 @@ def write_json(path, obj):
 def canonical(r):
     return json.dumps(r, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
 
+def collector(r):
+    method = str(r.get("method", ""))
+    if "collect_specialists" in method:
+        return "grok"
+    if "collect.py" in method or "muse" in method.lower() or "infinitle verification check" in method.lower() or method.startswith("Daily script "):
+        return "muse"
+    return "other"
+
+def ledger_sort_key(path):
+    m = ANY_LEDGER_RE.match(path.name)
+    date_part = m.group(1) if m else ""
+    is_bulk = 1 if path.name.startswith("bulk-") else 0
+    return (date_part, is_bulk, path.name)
+
+def daily_ledger_files(directory):
+    directory = Path(directory)
+    if not directory.exists():
+        return []
+    return sorted(p for p in directory.glob("*.json") if DAILY_RE.match(p.name))
 
 def ledger_files(directory):
     directory = Path(directory)
     if not directory.exists():
         return []
-    return sorted(p for p in directory.glob("*.json") if re.fullmatch(r"(bulk-)?\d{4}-\d{2}-\d{2}(-\d+)?\.json", p.name))
+    files = [p for p in directory.glob("*.json") if ANY_LEDGER_RE.match(p.name)]
+    return sorted(files, key=ledger_sort_key)
 
 def pct(n, d):
     return round(100.0 * n / d, 2) if d else 0.0
@@ -54,16 +96,20 @@ def is_fresh(r, as_of):
 
 def metrics(records, as_of):
     n = len(records)
+    c = collections.Counter(collector(r) for r in records)
     official = sum(r.get("source_tier") == "official" for r in records)
     entity = sum(r.get("source_tier") in ("entity", "entity-confirmed") for r in records)
     trusted = official + entity
     fresh = sum(is_fresh(r, as_of) for r in records)
     both = sum(r.get("source_tier") in TRUSTED and is_fresh(r, as_of) for r in records)
-    specialists = {f"INF-{i:02d}": 0 for i in range(19)}
+    specialists = {f"INF-{i:02d}": 0 for i in range(20)}
     for r in records:
         a = r.get("agent", "unknown")
         specialists[a] = specialists.get(a, 0) + 1
     return {
+        "muse": c["muse"],
+        "grok": c["grok"],
+        "other": c["other"],
         "combined": n,
         "official_source_pct": pct(trusted, n),
         "official_only_pct": pct(official, n),
@@ -74,7 +120,6 @@ def metrics(records, as_of):
     }
 
 def coverage(records):
-    # Use the latest observation of each metric for current coverage.
     latest = {}
     for r in records:
         latest[(r.get("agent"), r.get("entity_id"), r.get("field"))] = r
@@ -106,42 +151,153 @@ def merge_corrections(*lists):
                 out.append(item)
     return out
 
+def compute_moat_audit(cumulative, bulk_records, daily_records, today_count, layers, as_of, official_pct, fresh_pct):
+    exact_seen = set()
+    exact_dups = 0
+    for r in cumulative:
+        ek = (
+            r.get("entity_id"),
+            r.get("field"),
+            json.dumps(r.get("value"), sort_keys=True, ensure_ascii=False),
+            r.get("source_url"),
+            str(r.get("checked_at", ""))[:10],
+        )
+        if ek in exact_seen:
+            exact_dups += 1
+        else:
+            exact_seen.add(ek)
+
+    # Repeated entity listings stored under different category entity_ids on the same date.
+    repeated_seen = set()
+    repeated_idx = set()
+    for idx, r in enumerate(cumulative):
+        method = str(r.get("method", ""))
+        if r.get("field") in ("entity_listing", "listed_entity", "name") or "named entity with official website" in method:
+            rk = (
+                r.get("field"),
+                json.dumps(r.get("value"), sort_keys=True, ensure_ascii=False),
+                r.get("source_url"),
+                str(r.get("checked_at", ""))[:10],
+            )
+            if rk in repeated_seen:
+                repeated_idx.add(idx)
+            else:
+                repeated_seen.add(rk)
+
+    malformed_idx = {
+        idx for idx, r in enumerate(cumulative)
+        if not isinstance(r.get("source_url"), str) or not URL_RE.match(r["source_url"])
+    }
+    malformed_non_repeated = malformed_idx - repeated_idx
+
+    spam_idx = {idx for idx, r in enumerate(cumulative) if source_domain(r) in SPAM_OR_PARKED_DOMAINS}
+    # Only receipts not already excluded as repeated listings reduce the honest count further.
+    spam_not_repeated = spam_idx - repeated_idx
+    spam_by_domain = collections.Counter(source_domain(cumulative[idx]) for idx in spam_idx)
+
+    total_stored = len(cumulative)
+    honest_excl_rep = total_stored - exact_dups - len(repeated_idx) - len(spam_not_repeated)
+    honest_excl_all = honest_excl_rep - len(malformed_non_repeated)
+
+    target_date = datetime.date(2027, 3, 28)
+    try:
+        ref_date = datetime.date.fromisoformat(as_of)
+    except ValueError:
+        ref_date = datetime.date.today()
+    days_remaining = max(1, (target_date - ref_date).days)
+    per_day_needed = round(max(0, 100000 - honest_excl_rep) / days_remaining, 1)
+
+    bulk_convert = sum("bulk-convert" in str(r.get("method", "")) for r in bulk_records)
+    westasia_shards = len(bulk_records) - bulk_convert
+
+    backfill = {
+        "bulk_shard_receipts": len(bulk_records),
+        "bulk_convert_receipts": bulk_convert,
+        "westasia_shard_receipts": westasia_shards,
+        "live_daily_ledger_receipts": len(daily_records),
+        "note": "Bulk shards are dated 2026-12-28 and count as receipts in that one layer. They do not add layers. Only dated daily ledger days add layers.",
+    }
+    moat_audit = {
+        "as_of": as_of,
+        "target_date": target_date.isoformat(),
+        "target_receipts": 100000,
+        "target_layers": 90,
+        "ledger_receipts": total_stored,
+        "exact_duplicates": exact_dups,
+        "near_padding_repeated_entity_listings": len(repeated_idx),
+        "malformed_source_url": len(malformed_idx),
+        "malformed_source_url_not_already_in_repeated_listings": len(malformed_non_repeated),
+        "spam_or_parked_source": len(spam_idx),
+        "spam_or_parked_source_not_already_in_repeated_listings": len(spam_not_repeated),
+        "spam_or_parked_source_by_domain": {d: {"receipts": spam_by_domain.get(d, 0), "evidence": SPAM_OR_PARKED_DOMAINS[d]} for d in sorted(SPAM_OR_PARKED_DOMAINS)},
+        "spam_or_parked_source_exclusion": "spam_or_parked_source: receipts whose source_url domain is parked or hijacked (listed by domain) are excluded from honest_receipts_excluding_duplicates_and_repeated_listings unless already excluded as repeated listings.",
+        "honest_receipts_excluding_duplicates_and_repeated_listings": honest_excl_rep,
+        "honest_receipts_also_excluding_remaining_malformed_sources": honest_excl_all,
+        "layers": layers,
+        "official_or_entity_pct": official_pct,
+        "official_target_pct": 70,
+        "checked_within_7_days_pct": fresh_pct,
+        "receipts_per_day_needed_after_today": per_day_needed,
+        "days_remaining_after_today_through_target": days_remaining,
+        "pace": "on pace" if today_count >= per_day_needed else "behind on receipts at today's live daily rate; layers can still reach 90 if each remaining day adds one dated layer",
+    }
+    return backfill, moat_audit
+
 def build(ledger_dir, as_of=None, corrections=None):
     files = ledger_files(ledger_dir)
-    as_of = as_of or (read_json(files[-1]).get("date") if files else today())
-    days = {}
-    cumulative = []
-    duplicates = 0
+    if not as_of:
+        dates_found = [ANY_LEDGER_RE.match(p.name).group(1) for p in files if ANY_LEDGER_RE.match(p.name)]
+        as_of = max(dates_found) if dates_found else today()
+
+    # Group files by chronological date so bulk shards for a day stay inside that day's layer.
+    by_date = collections.OrderedDict()
     for p in files:
         d = read_json(p)
+        m = ANY_LEDGER_RE.match(p.name)
         date = d.get("date")
         if not isinstance(date, str) or not isinstance(d.get("records"), list):
             raise ValueError(f"Invalid ledger: {p}")
+        if m and date != m.group(1):
+            raise ValueError(f"Ledger date mismatch: {p} ({date})")
         if date > as_of:
             continue
+        by_date.setdefault(date, []).append((p, d["records"]))
+
+    days = {}
+    cumulative = []
+    bulk_records = []
+    daily_records = []
+    duplicates = 0
+
+    for date in sorted(by_date.keys()):
         seen = set()
-        records = []
-        for r in d["records"]:
-            k = canonical(r)
-            if k in seen:
-                duplicates += 1
-                continue
-            seen.add(k)
-            records.append(r)
-        cumulative.extend(records)
-        if date in days:  # bulk shard of same layer: recompute day from all its records
-            records = [r for r in cumulative if r in records] or records
-            day_records = days[date].pop("_records") + records
-        else:
-            day_records = records
+        day_records = []
+        for p, recs in by_date[date]:
+            is_bulk = p.name.startswith("bulk-")
+            for r in recs:
+                k = canonical(r)
+                if k in seen:
+                    duplicates += 1
+                    continue
+                seen.add(k)
+                day_records.append(r)
+                if is_bulk:
+                    bulk_records.append(r)
+                else:
+                    daily_records.append(r)
+        cumulative.extend(day_records)
         day = metrics(day_records, date)
-        day["_records"] = day_records
-        day["added_today"] = {"combined": day["combined"]}
-        day["cumulative"] = {"combined": len(cumulative)}
+        day["added_today"] = {k: day[k] for k in ("muse", "grok", "other", "combined")}
+        cum = collections.Counter(collector(r) for r in cumulative)
+        day["cumulative"] = {
+            "muse": cum["muse"],
+            "grok": cum["grok"],
+            "other": cum["other"],
+            "combined": len(cumulative),
+        }
         day["layers"] = len(days) + 1
         days[date] = day
 
-    for _d in days.values(): _d.pop("_records", None)
     layers = len(days)
     totals = metrics(cumulative, as_of)
     sectors, countries = coverage(cumulative)
@@ -152,10 +308,18 @@ def build(ledger_dir, as_of=None, corrections=None):
         core_quality[s] = {"records": len(rs), "official_or_entity_and_fresh_pct": pct(good, len(rs))}
     quality = bool(core_quality) and all(v["official_or_entity_and_fresh_pct"] >= 70 for v in core_quality.values())
 
+    today_day = days.get(as_of)
+    today_added_count = today_day["added_today"]["combined"] if today_day else 0
+    backfill, moat_audit = compute_moat_audit(
+        cumulative, bulk_records, daily_records, today_added_count, layers, as_of,
+        totals["official_source_pct"], totals["checked_within_7_days_pct"],
+    )
+    honest_total = moat_audit["honest_receipts_excluding_duplicates_and_repeated_listings"]
+
     current = None
     next_level = THRESHOLDS[0]
     for i, t in enumerate(THRESHOLDS):
-        if meets(t, len(cumulative), layers, len(core), len(countries), quality):
+        if meets(t, honest_total, layers, len(core), len(countries), quality):
             current = t
             next_level = THRESHOLDS[i + 1] if i + 1 < len(THRESHOLDS) else None
         else:
@@ -163,8 +327,8 @@ def build(ledger_dir, as_of=None, corrections=None):
             break
 
     today_day = days.get(as_of)
-    added = today_day["added_today"] if today_day else {"combined": 0}
-    score = (len(cumulative) * layers *
+    added = today_day["added_today"] if today_day else {"muse": 0, "grok": 0, "other": 0, "combined": 0}
+    score = (honest_total * layers *
              (sum(r.get("source_tier") in TRUSTED for r in cumulative) / len(cumulative) if cumulative else 0) *
              (sum(is_fresh(r, as_of) for r in cumulative) / len(cumulative) if cumulative else 0))
     return {
@@ -174,6 +338,7 @@ def build(ledger_dir, as_of=None, corrections=None):
         "today_additions": added,
         "totals": totals,
         "combined_total": len(cumulative),
+        "honest_total": honest_total,
         "layers": layers,
         "countries": countries,
         "core_sectors": core_quality,
@@ -183,13 +348,24 @@ def build(ledger_dir, as_of=None, corrections=None):
         "current_threshold": current,
         "next_threshold": next_level,
         "days": days,
-        "duplicate_records_excluded": duplicates,
+        "duplicate_records_excluded": duplicates + moat_audit["near_padding_repeated_entity_listings"],
+        "attribution": {
+            "muse": "Method contains collect.py, Muse governance, or starts with 'Daily script '.",
+            "grok": "Method contains collect_specialists.",
+            "other": "Receipts whose method names neither collector (e.g. westasia.ai shards).",
+            "today": {k: added[k] for k in ("muse", "grok", "other")},
+            "total": {k: totals[k] for k in ("muse", "grok", "other")},
+        },
+        "backfill": backfill,
+        "moat_audit": moat_audit,
         "definitions": {
-            "combined": "All receipts across daily layers. Exact duplicate records within the same day are counted once; the same metric on different days is a separate dated receipt.",
+            "muse": "Method contains collect.py (excluding collect_specialists), Muse governance, or starts with 'Daily script '.",
+            "grok": "Method contains collect_specialists.",
+            "combined": "All stored receipts across dated layers and bulk shards. Exact duplicates within the same day are counted once; repeated entity listings and receipts citing spam_or_parked_source domains are excluded from honest_total and moat_audit.",
             "added_today": "Receipts recorded in that day's ledger.",
             "official_source_pct": "Share of records with source_tier official, entity or entity-confirmed. official_only_pct shows official alone.",
             "freshness": "checked_at is between 0 and 7 days before the reference date. Daily rows use their own date; totals use the report date.",
-            "sellable_score": "receipts × layers × official/entity fraction × freshness fraction.",
+            "sellable_score": "honest_total × layers × official/entity fraction × freshness fraction.",
             "thresholds": "Sectors exclude the generic network sector. Countries count only explicit two-letter country codes; AE/region is not counted as a specific country. Sellable v1 and above also require at least 70% official or entity records checked within 7 days in every core sector.",
         },
         "corrections": merge_corrections(corrections or []),
@@ -198,11 +374,6 @@ def build(ledger_dir, as_of=None, corrections=None):
 def generate(vault_dir, as_of=None, output=None, extra_corrections=None):
     vault_dir = Path(vault_dir)
     output = Path(output) if output else vault_dir / "daily-count.json"
-    existing = []
-    for p in {vault_dir / "daily-count.json", output}:
-        if p.exists():
-            existing.append(read_json(p).get("corrections", []))
-    # Deterministic order: vault file first, then output.
     ordered = []
     for p in (vault_dir / "daily-count.json", output):
         if p.exists():
@@ -212,12 +383,22 @@ def generate(vault_dir, as_of=None, output=None, extra_corrections=None):
     write_json(output, result)
     return result
 
+def receipt_identity(r):
+    return (
+        r.get("agent"),
+        r.get("entity_id"),
+        r.get("field"),
+        json.dumps(r.get("value"), sort_keys=True, ensure_ascii=False),
+        r.get("source_url"),
+        str(r.get("checked_at", ""))[:10],
+    )
+
 def missing_records(remote_records, local_records):
-    """Return local receipts absent from remote, preserving the original local receipts."""
-    present = {canonical(r) for r in remote_records}
+    """Return local receipts absent from remote, matching by receipt identity so metadata rewording doesn't duplicate."""
+    present = {receipt_identity(r) for r in remote_records}
     missing = []
     for r in local_records:
-        k = canonical(r)
+        k = receipt_identity(r)
         if k not in present:
             present.add(k)
             missing.append(r)
@@ -264,19 +445,19 @@ def append_restored(remote_text, restored, date, local_text=None):
     return result
 
 def local_copies(root):
-    """Find durable backups and earlier run outputs on the box."""
+    """Find durable backups and earlier run outputs on the box (dated daily ledgers only)."""
     root = Path(root)
     copies = collections.defaultdict(list)
-    for p in ledger_files(root / "vault" / "ledger"):
+    for p in daily_ledger_files(root / "vault" / "ledger"):
         copies[p.stem].append(p)
     for folder in ("output", "archive"):
         base = root / folder
         if base.exists():
             for p in sorted(base.glob("*/*.json")):
-                if re.fullmatch(r"\d{4}-\d{2}-\d{2}\.json", p.name):
+                if DAILY_RE.match(p.name):
                     copies[p.stem].append(p)
             for p in sorted(base.glob("*/restored/*.json")):
-                if re.fullmatch(r"\d{4}-\d{2}-\d{2}\.json", p.name):
+                if DAILY_RE.match(p.name):
                     copies[p.stem].append(p)
     base = root / "baseline"
     if base.exists():
@@ -313,20 +494,21 @@ def restore_integrity(root, vault_dir):
             restored_days[date] = {
                 "remote_file_missing": remote_text is None,
                 "restored_records": len(lost),
+                "muse": sum(collector(r) == "muse" for r in lost),
+                "grok": sum(collector(r) == "grok" for r in lost),
                 "records": [{"entity_id": r.get("entity_id"), "field": r.get("field"), "agent": r.get("agent")} for r in lost],
             }
     return restored_days
 
 def save_backups(root, vault_dir):
-    """Keep a cumulative box copy; never replace it with a smaller history."""
+    """Keep a cumulative box copy of dated daily ledgers; never replace with a smaller history."""
     backup = Path(root) / "vault" / "ledger"
     backup.mkdir(parents=True, exist_ok=True)
-    for p in ledger_files(Path(vault_dir) / "ledger"):
+    for p in daily_ledger_files(Path(vault_dir) / "ledger"):
         dest = backup / p.name
         text = p.read_text(encoding="utf-8")
         if dest.exists():
             old = dest.read_text(encoding="utf-8")
-            # Preserve backup records even if the incoming snapshot lacks them.
             lost = missing_records(json.loads(text)["records"], json.loads(old)["records"])
             if lost:
                 text = append_restored(text, lost, p.stem, old)
@@ -341,7 +523,7 @@ def main():
     args = ap.parse_args()
     result = generate(args.vault_dir, as_of=args.date, output=args.output)
     t = result["totals"]
-    print(f"Vault count {result['date']}: {t['combined']} verified ledger receipts; layers {result['layers']}")
+    print(f"Vault count {result['date']}: Muse {t['muse']} + Grok {t['grok']} + other {t['other']} = {t['combined']} (honest {result['honest_total']}); layers {result['layers']}")
 
 if __name__ == "__main__":
     main()

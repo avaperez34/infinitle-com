@@ -1302,7 +1302,7 @@
     {
       "id": "world-bank-api",
       "name": "World Bank API v2",
-      "url": "https://api.worldbank.org/v2",
+      "url": "https://api.worldbank.org/v2/country?format=json",
       "tier": "official",
       "agents": [
         "INF-18"

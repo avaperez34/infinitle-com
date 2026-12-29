@@ -42,7 +42,7 @@
     }
   },
   "combined_total": 16039,
-  "honest_total": 15094,
+  "honest_total": 15088,
   "layers": 2,
   "countries": [
     "AE",
@@ -183,7 +183,7 @@
   },
   "core_sector_quality_target_pct": 70,
   "core_sector_quality_met": false,
-  "sellable_score": 19928.69,
+  "sellable_score": 19920.77,
   "current_threshold": {
     "level": "Demo",
     "receipts": 26,
@@ -322,20 +322,49 @@
     "near_padding_repeated_entity_listings": 945,
     "malformed_source_url": 82,
     "malformed_source_url_not_already_in_repeated_listings": 46,
-    "honest_receipts_excluding_duplicates_and_repeated_listings": 15094,
-    "honest_receipts_also_excluding_remaining_malformed_sources": 15048,
+    "spam_or_parked_source": 10,
+    "spam_or_parked_source_not_already_in_repeated_listings": 6,
+    "spam_or_parked_source_by_domain": {
+      "astghikmc.am": {
+        "receipts": 1,
+        "evidence": "hijacked: serves a Vavada casino mirror page"
+      },
+      "astoriabaku.com": {
+        "receipts": 1,
+        "evidence": "parked: HTTP 302 to hugedomains.com domain_profile (domain for sale)"
+      },
+      "cairokitchen.com": {
+        "receipts": 1,
+        "evidence": "parked: HTTP 302 to hugedomains.com domain_profile (domain for sale)"
+      },
+      "crownhotelbaku.com": {
+        "receipts": 2,
+        "evidence": "hijacked: HTTP redirect to kastexpo.org, a Mostbet casino/betting site"
+      },
+      "gdolphin.com": {
+        "receipts": 3,
+        "evidence": "parked: HTTP 302 to hugedomains.com domain_profile (domain for sale)"
+      },
+      "theemptyquarter.com": {
+        "receipts": 2,
+        "evidence": "hijacked: redirects to a slot-gambling spam site (Maxwin77)"
+      }
+    },
+    "spam_or_parked_source_exclusion": "spam_or_parked_source: receipts whose source_url domain is parked or hijacked (listed by domain) are excluded from honest_receipts_excluding_duplicates_and_repeated_listings unless already excluded as repeated listings.",
+    "honest_receipts_excluding_duplicates_and_repeated_listings": 15088,
+    "honest_receipts_also_excluding_remaining_malformed_sources": 15042,
     "layers": 2,
     "official_or_entity_pct": 67.8,
     "official_target_pct": 70,
     "checked_within_7_days_pct": 97.36,
-    "receipts_per_day_needed_after_today": 954.0,
+    "receipts_per_day_needed_after_today": 954.1,
     "days_remaining_after_today_through_target": 89,
     "pace": "on pace"
   },
   "definitions": {
     "muse": "Method contains collect.py (excluding collect_specialists), Muse governance, or starts with 'Daily script '.",
     "grok": "Method contains collect_specialists.",
-    "combined": "All stored receipts across dated layers and bulk shards. Exact duplicates within the same day are counted once; repeated entity listings are excluded from honest_total and moat_audit.",
+    "combined": "All stored receipts across dated layers and bulk shards. Exact duplicates within the same day are counted once; repeated entity listings and receipts citing spam_or_parked_source domains are excluded from honest_total and moat_audit.",
     "added_today": "Receipts recorded in that day's ledger.",
     "official_source_pct": "Share of records with source_tier official, entity or entity-confirmed. official_only_pct shows official alone.",
     "freshness": "checked_at is between 0 and 7 days before the reference date. Daily rows use their own date; totals use the report date.",
@@ -668,6 +697,49 @@
           "combined": 1454
         },
         "note": "Bulk shards are dated 2026-12-28. Recounted in date order and restored Muse/Grok split and repeated-listing exclusions. No receipts changed."
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "file": "vault/count.py#spam_or_parked_source",
+      "old_value": {
+        "honest_total": 15094
+      },
+      "new_value": {
+        "honest_total": 15088,
+        "spam_or_parked_source": 10,
+        "spam_or_parked_source_not_already_in_repeated_listings": 6
+      },
+      "evidence": {
+        "ledger": "vault/ledger/bulk-2026-12-28-11.json (receipts kept; none deleted or edited)",
+        "checked_at": "2026-12-29",
+        "domains": {
+          "astoriabaku.com": "HTTP 302 Location https://www.hugedomains.com/domain_profile.cfm?d=astoriabaku.com (parked, for sale); 1 receipt",
+          "gdolphin.com": "HTTP 302 Location https://www.hugedomains.com/domain_profile.cfm?d=gdolphin.com (parked, for sale); 3 receipts, 2 already excluded as repeated listings",
+          "cairokitchen.com": "HTTP 302 Location https://www.hugedomains.com/domain_profile.cfm?d=cairokitchen.com (parked, for sale); 1 receipt",
+          "astghikmc.am": "HTTP 200 page title 'Вавада Казино зеркало 2026 – вход на БК Vavada Casino' (casino); 1 receipt",
+          "theemptyquarter.com": "redirects to https://www.fixchocolatedesserts.com/index.html, title 'Maxwin77 : Situs ... Slot Gacor' (slot spam); 2 receipts, 1 already excluded as repeated listing",
+          "crownhotelbaku.com": "HTTP redirect to https://kastexpo.org/, title 'Mostbet AZ Resmi Giriş ... Casino' (casino/betting); 2 receipts, 1 already excluded as repeated listing"
+        },
+        "note": "Exclusion spam_or_parked_source is applied in vault/count.py by domain. 4 of the 10 receipts were already excluded as repeated entity listings, so honest_total falls by 6."
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "file": "vault/sources.json#world-bank-api",
+      "old_value": {
+        "url": "https://api.worldbank.org/v2",
+        "status": "verified-200-2026-12-28"
+      },
+      "new_value": {
+        "url": "https://api.worldbank.org/v2/country?format=json",
+        "status": "verified-200-2026-12-28"
+      },
+      "evidence": {
+        "checked_at": "2026-12-29",
+        "https://api.worldbank.org/v2": "HTTP 404",
+        "https://api.worldbank.org/v2/country?format=json": "HTTP 200, JSON country list (page 1 of 6, total 296)",
+        "note": "The API itself still works; only the bare /v2 root returns 404, so the URL was corrected and the verified status kept."
       }
     }
   ]

@@ -23,6 +23,8 @@ SITES = {
     "INF-15": "synth.ae", "INF-16": "ai1.ae", "INF-17": "arabcamelracing.com",
     "INF-18": "middleeastagent.com",
 }
+# Sites that publish /dataset.csv (HTTP 200 on 2026-12-29). Other network sites return 404.
+DATASET_CSV_SITES = {"internationalschools.ae", "uaefz.ae", "middleeastagent.com"}
 # Known public JSON endpoints; additional ones are discovered from each data page.
 KNOWN_JSON = {
     "antiaging.ae": [("data/clinics.json", "clinics")],
@@ -461,7 +463,8 @@ def collect(sources, schema, date, workers=6, delay=1.0):
                 info["problems"].append("%s: invalid sitemap: %s" % (sm_url, e))
 
         data_url = base + "data.html"
-        data = get(data_url)
+        # infinitle.com has no /data.html (HTTP 404); do not probe it there.
+        data = get(data_url) if domain != "infinitle.com" else {"status": None, "error": "skipped: no data page on infinitle.com"}
         data_page = None
         if data["status"] is not None:
             reachable = ok(data) and is_html(data)
@@ -475,8 +478,12 @@ def collect(sources, schema, date, workers=6, delay=1.0):
                     add("site_data_page_last_modified", data["headers"]["last-modified"], "http_date", data_url)
 
         csv_url = base + "dataset.csv"
-        cr = get(csv_url)
-        status("site_dataset_csv_http_status", cr, csv_url)
+        # /dataset.csv exists only on these sites (checked 2026-12-29); elsewhere it returns HTTP 404.
+        if domain in DATASET_CSV_SITES:
+            cr = get(csv_url)
+            status("site_dataset_csv_http_status", cr, csv_url)
+        else:
+            cr = {"status": None, "error": "skipped: site has no dataset.csv"}
         if ok(cr):
             try:
                 if is_html(cr):
