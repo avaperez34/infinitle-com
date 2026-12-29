@@ -3,9 +3,15 @@
   "date": "2026-12-29",
   "timezone": "Europe/Paris",
   "today_additions": {
+    "muse": 1121,
+    "grok": 333,
+    "other": 0,
     "combined": 1454
   },
   "totals": {
+    "muse": 12471,
+    "grok": 560,
+    "other": 3008,
     "combined": 16039,
     "official_source_pct": 67.8,
     "official_only_pct": 43.35,
@@ -33,11 +39,10 @@
       "INF-17": 20,
       "INF-18": 4475,
       "INF-19": 8
-    },
-    "entity_pct": 24.45,
-    "official_or_entity_pct": 67.8
+    }
   },
   "combined_total": 16039,
+  "honest_total": 15094,
   "layers": 2,
   "countries": [
     "AE",
@@ -178,7 +183,7 @@
   },
   "core_sector_quality_target_pct": 70,
   "core_sector_quality_met": false,
-  "sellable_score": 21174.71,
+  "sellable_score": 19928.69,
   "current_threshold": {
     "level": "Demo",
     "receipts": 26,
@@ -192,6 +197,9 @@
   },
   "days": {
     "2026-12-28": {
+      "muse": 11350,
+      "grok": 227,
+      "other": 3008,
       "combined": 14585,
       "official_source_pct": 65.11,
       "official_only_pct": 40.25,
@@ -217,19 +225,27 @@
         "INF-15": 9,
         "INF-16": 9,
         "INF-17": 9,
-        "INF-18": 3431
+        "INF-18": 3431,
+        "INF-19": 0
       },
-      "entity_pct": 24.85,
-      "official_or_entity_pct": 65.11,
       "added_today": {
+        "muse": 11350,
+        "grok": 227,
+        "other": 3008,
         "combined": 14585
       },
       "cumulative": {
-        "combined": 16039
+        "muse": 11350,
+        "grok": 227,
+        "other": 3008,
+        "combined": 14585
       },
       "layers": 1
     },
     "2026-12-29": {
+      "muse": 1121,
+      "grok": 333,
+      "other": 0,
       "combined": 1454,
       "official_source_pct": 94.84,
       "official_only_pct": 74.42,
@@ -258,24 +274,72 @@
         "INF-18": 1044,
         "INF-19": 8
       },
-      "entity_pct": 20.43,
-      "official_or_entity_pct": 94.84,
       "added_today": {
+        "muse": 1121,
+        "grok": 333,
+        "other": 0,
         "combined": 1454
       },
       "cumulative": {
-        "combined": 1707
+        "muse": 12471,
+        "grok": 560,
+        "other": 3008,
+        "combined": 16039
       },
       "layers": 2
     }
   },
-  "duplicate_records_excluded": 0,
+  "duplicate_records_excluded": 945,
+  "attribution": {
+    "muse": "Method contains collect.py, Muse governance, or starts with 'Daily script '.",
+    "grok": "Method contains collect_specialists.",
+    "other": "Receipts whose method names neither collector (e.g. westasia.ai shards).",
+    "today": {
+      "muse": 1121,
+      "grok": 333,
+      "other": 0
+    },
+    "total": {
+      "muse": 12471,
+      "grok": 560,
+      "other": 3008
+    }
+  },
+  "backfill": {
+    "bulk_shard_receipts": 14332,
+    "bulk_convert_receipts": 11324,
+    "westasia_shard_receipts": 3008,
+    "live_daily_ledger_receipts": 1707,
+    "note": "Bulk shards are dated 2026-12-28 and count as receipts in that one layer. They do not add layers. Only dated daily ledger days add layers."
+  },
+  "moat_audit": {
+    "as_of": "2026-12-29",
+    "target_date": "2027-03-28",
+    "target_receipts": 100000,
+    "target_layers": 90,
+    "ledger_receipts": 16039,
+    "exact_duplicates": 0,
+    "near_padding_repeated_entity_listings": 945,
+    "malformed_source_url": 82,
+    "malformed_source_url_not_already_in_repeated_listings": 46,
+    "honest_receipts_excluding_duplicates_and_repeated_listings": 15094,
+    "honest_receipts_also_excluding_remaining_malformed_sources": 15048,
+    "layers": 2,
+    "official_or_entity_pct": 67.8,
+    "official_target_pct": 70,
+    "checked_within_7_days_pct": 97.36,
+    "receipts_per_day_needed_after_today": 954.0,
+    "days_remaining_after_today_through_target": 89,
+    "pace": "on pace"
+  },
   "definitions": {
-    "combined": "All receipts across daily layers. Exact duplicate records within the same day are counted once; the same metric on different days is a separate dated receipt.",
+    "muse": "Method contains collect.py (excluding collect_specialists), Muse governance, or starts with 'Daily script '.",
+    "grok": "Method contains collect_specialists.",
+    "combined": "All stored receipts across dated layers and bulk shards. Exact duplicates within the same day are counted once; repeated entity listings are excluded from honest_total and moat_audit.",
     "added_today": "Receipts recorded in that day's ledger.",
     "official_source_pct": "Share of records with source_tier official, entity or entity-confirmed. official_only_pct shows official alone.",
     "freshness": "checked_at is between 0 and 7 days before the reference date. Daily rows use their own date; totals use the report date.",
-    "sellable_score": "receipts × layers × official/entity fraction × freshness fraction.",
+    "sellable_score": "honest_total × layers × official/entity fraction × freshness fraction.",
     "thresholds": "Sectors exclude the generic network sector. Countries count only explicit two-letter country codes; AE/region is not counted as a specific country. Sellable v1 and above also require at least 70% official or entity records checked within 7 days in every core sector."
   },
   "corrections": [
@@ -571,6 +635,39 @@
           "middleeastagent.com": 1010
         },
         "note": "Original ledger receipt retained unchanged; current measurement is the sum of site_sitemap_urls records."
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "file": "vault/daily-count.json",
+      "old_value": {
+        "cumulative_2026-12-28": {
+          "combined": 16039
+        },
+        "cumulative_2026-12-29": {
+          "combined": 1707
+        },
+        "duplicate_records_excluded": 0,
+        "sellable_score": 21174.71
+      },
+      "new_value": {
+        "cumulative_2026-12-28": 14585,
+        "cumulative_2026-12-29": 1454,
+        "duplicate_records_excluded": 945,
+        "honest_total": 15094,
+        "sellable_score": 19928.69
+      },
+      "evidence": {
+        "base_commit": "7d2497f73df13ba5f53e10c873c2cc3bf3a8b229",
+        "dec_28_receipts": 14585,
+        "dec_29_receipts": 1454,
+        "today_by_collector": {
+          "muse": 1121,
+          "grok": 333,
+          "other": 0,
+          "combined": 1454
+        },
+        "note": "Bulk shards are dated 2026-12-28. Recounted in date order and restored Muse/Grok split and repeated-listing exclusions. No receipts changed."
       }
     }
   ]
