@@ -3,45 +3,41 @@
   "date": "2026-12-29",
   "timezone": "Europe/Paris",
   "today_additions": {
-    "muse": 0,
-    "grok": 333,
-    "other": 0,
-    "combined": 333
+    "combined": 1454
   },
   "totals": {
-    "combined": 14918,
-    "official_source_pct": 65.65,
-    "official_only_pct": 39.99,
-    "entity_confirmed_pct": 25.67,
-    "checked_within_7_days_pct": 97.16,
-    "official_or_entity_and_fresh_pct": 62.85,
+    "combined": 16039,
+    "official_source_pct": 67.8,
+    "official_only_pct": 43.35,
+    "entity_confirmed_pct": 24.45,
+    "checked_within_7_days_pct": 97.36,
+    "official_or_entity_and_fresh_pct": 65.2,
     "records_per_specialist": {
-      "INF-00": 4361,
-      "INF-01": 18,
-      "INF-02": 4839,
-      "INF-03": 1226,
-      "INF-04": 125,
-      "INF-05": 309,
-      "INF-06": 89,
-      "INF-07": 36,
-      "INF-08": 129,
-      "INF-09": 22,
-      "INF-10": 81,
-      "INF-11": 18,
-      "INF-12": 23,
-      "INF-13": 18,
-      "INF-14": 18,
-      "INF-15": 18,
-      "INF-16": 18,
-      "INF-17": 18,
-      "INF-18": 3544,
+      "INF-00": 4363,
+      "INF-01": 20,
+      "INF-02": 4981,
+      "INF-03": 1228,
+      "INF-04": 127,
+      "INF-05": 315,
+      "INF-06": 97,
+      "INF-07": 38,
+      "INF-08": 133,
+      "INF-09": 24,
+      "INF-10": 85,
+      "INF-11": 20,
+      "INF-12": 25,
+      "INF-13": 20,
+      "INF-14": 20,
+      "INF-15": 20,
+      "INF-16": 20,
+      "INF-17": 20,
+      "INF-18": 4475,
       "INF-19": 8
     },
-    "muse": 11350,
-    "grok": 560,
-    "other": 3008
+    "entity_pct": 24.45,
+    "official_or_entity_pct": 67.8
   },
-  "combined_total": 14918,
+  "combined_total": 16039,
   "layers": 2,
   "countries": [
     "AE",
@@ -108,24 +104,24 @@
       "official_or_entity_and_fresh_pct": 100.0
     },
     "free-zones": {
-      "records": 286,
-      "official_or_entity_and_fresh_pct": 3.85
+      "records": 288,
+      "official_or_entity_and_fresh_pct": 4.51
     },
     "free-zones/finance": {
-      "records": 4,
+      "records": 6,
       "official_or_entity_and_fresh_pct": 100.0
     },
     "government": {
-      "records": 6,
-      "official_or_entity_and_fresh_pct": 50.0
+      "records": 8,
+      "official_or_entity_and_fresh_pct": 62.5
     },
     "guidelines": {
       "records": 118,
       "official_or_entity_and_fresh_pct": 100.0
     },
     "health": {
-      "records": 204,
-      "official_or_entity_and_fresh_pct": 73.04
+      "records": 210,
+      "official_or_entity_and_fresh_pct": 73.81
     },
     "indices": {
       "records": 15,
@@ -160,29 +156,29 @@
       "official_or_entity_and_fresh_pct": 87.06
     },
     "regional": {
-      "records": 1457,
-      "official_or_entity_and_fresh_pct": 70.14
+      "records": 1533,
+      "official_or_entity_and_fresh_pct": 71.62
     },
     "robotics": {
       "records": 169,
       "official_or_entity_and_fresh_pct": 100.0
     },
     "schools": {
-      "records": 4812,
-      "official_or_entity_and_fresh_pct": 59.04
+      "records": 4814,
+      "official_or_entity_and_fresh_pct": 59.06
     },
     "sovereign-ai": {
       "records": 169,
       "official_or_entity_and_fresh_pct": 100.0
     },
     "spatial": {
-      "records": 2183,
-      "official_or_entity_and_fresh_pct": 83.6
+      "records": 2185,
+      "official_or_entity_and_fresh_pct": 83.52
     }
   },
   "core_sector_quality_target_pct": 70,
   "core_sector_quality_met": false,
-  "sellable_score": 19032.58,
+  "sellable_score": 21174.71,
   "current_threshold": {
     "level": "Demo",
     "receipts": 26,
@@ -223,48 +219,52 @@
         "INF-17": 9,
         "INF-18": 3431
       },
+      "entity_pct": 24.85,
+      "official_or_entity_pct": 65.11,
       "added_today": {
         "combined": 14585
       },
       "cumulative": {
-        "combined": 14585
+        "combined": 16039
       },
       "layers": 1
     },
     "2026-12-29": {
-      "combined": 333,
-      "official_source_pct": 89.49,
-      "official_only_pct": 28.23,
-      "entity_confirmed_pct": 61.26,
+      "combined": 1454,
+      "official_source_pct": 94.84,
+      "official_only_pct": 74.42,
+      "entity_confirmed_pct": 20.43,
       "checked_within_7_days_pct": 100.0,
-      "official_or_entity_and_fresh_pct": 89.49,
+      "official_or_entity_and_fresh_pct": 94.84,
       "records_per_specialist": {
-        "INF-00": 12,
-        "INF-01": 9,
-        "INF-02": 14,
-        "INF-03": 12,
-        "INF-04": 11,
-        "INF-05": 17,
-        "INF-06": 18,
-        "INF-07": 18,
-        "INF-08": 15,
-        "INF-09": 11,
-        "INF-10": 11,
-        "INF-11": 9,
-        "INF-12": 10,
-        "INF-13": 9,
-        "INF-14": 9,
-        "INF-15": 9,
-        "INF-16": 9,
-        "INF-17": 9,
-        "INF-18": 113,
+        "INF-00": 14,
+        "INF-01": 11,
+        "INF-02": 156,
+        "INF-03": 14,
+        "INF-04": 13,
+        "INF-05": 23,
+        "INF-06": 26,
+        "INF-07": 20,
+        "INF-08": 19,
+        "INF-09": 13,
+        "INF-10": 15,
+        "INF-11": 11,
+        "INF-12": 12,
+        "INF-13": 11,
+        "INF-14": 11,
+        "INF-15": 11,
+        "INF-16": 11,
+        "INF-17": 11,
+        "INF-18": 1044,
         "INF-19": 8
       },
+      "entity_pct": 20.43,
+      "official_or_entity_pct": 94.84,
       "added_today": {
-        "combined": 333
+        "combined": 1454
       },
       "cumulative": {
-        "combined": 14918
+        "combined": 1707
       },
       "layers": 2
     }
@@ -573,48 +573,5 @@
         "note": "Original ledger receipt retained unchanged; current measurement is the sum of site_sitemap_urls records."
       }
     }
-  ],
-  "attribution": {
-    "muse": "method contains collect.py, or Muse governance / Infinitle verification check. Includes 11,324 bulk-convert receipts.",
-    "grok": "method contains collect_specialists.",
-    "other": "westasia.ai accelerator and entity-listing receipts whose method names neither collector.",
-    "today": {
-      "muse": 0,
-      "grok": 333,
-      "other": 0
-    },
-    "total": {
-      "muse": 11350,
-      "grok": 560,
-      "other": 3008
-    }
-  },
-  "backfill": {
-    "bulk_shard_receipts": 14332,
-    "bulk_convert_receipts": 11324,
-    "westasia_shard_receipts": 3008,
-    "live_daily_ledger_receipts": 586,
-    "note": "Bulk shards are dated 2026-12-28 and count as receipts in that one layer. They do not add layers. Only dated daily ledger days add layers."
-  },
-  "moat_audit": {
-    "as_of": "2026-12-29",
-    "target_date": "2027-03-28",
-    "target_receipts": 100000,
-    "target_layers": 90,
-    "ledger_receipts": 14918,
-    "exact_duplicates": 0,
-    "near_padding_repeated_entity_listings": 940,
-    "malformed_source_url": 81,
-    "malformed_source_url_not_already_in_repeated_listings": 45,
-    "honest_receipts_excluding_duplicates_and_repeated_listings": 13978,
-    "honest_receipts_also_excluding_remaining_malformed_sources": 13933,
-    "layers": 2,
-    "official_or_entity_pct": 65.65,
-    "official_target_pct": 70,
-    "checked_within_7_days_pct": 97.16,
-    "receipts_per_day_needed_after_today_on_honest_13978": 966.5,
-    "days_remaining_after_today_through_target": 89,
-    "pace": "behind on receipts at the live daily rate; layers can still reach 90 if each remaining day adds one dated layer",
-    "note": "Repeated listings are the same entity name, source and date stored under different category entity_ids in bulk-2026-12-28-11.json. Malformed source_url means a bare domain, a domain with a leading direction mark, or an email address rather than an http(s) URL. Neither group was deleted."
-  }
+  ]
 }
