@@ -304,7 +304,7 @@
     mode=mode==='3d'?'2d':'3d';if(mode==='2d')cam.angle=0;
     syncMode();schedule();track('spatial_mode_change',{mode:mode});
   });
-  $('sp-view').addEventListener('change',function(){setView(this.value,false);});
+  $('sp-view').addEventListener('change',function(){if(this.value.indexOf('wa-')===0)return;setView(this.value,false);});
   $('sp-more').addEventListener('click',function(){listLimit+=60;renderList();});
   $('sp-search').addEventListener('input',function(){query=this.value;listLimit=60;if(data)renderList();});
   $('sp-form').addEventListener('submit',function(e){
@@ -372,7 +372,7 @@
   }).then(function(d){
     data=d;d.points.forEach(function(p){byKey[p.key]=p;});
     var params=new URLSearchParams(location.search);
-    var initial=params.get('view')==='uae'?'uae':'downtown';
+    var initial=params.get('view')==='uae'?'uae':'downtown';if((params.get('view')||'').indexOf('wa-')===0){/* country view handled by selector script */}
     resize();setView(initial,true);
     var q=params.get('q');
     if(q){query=q;$('sp-search').value=q;renderList();}
