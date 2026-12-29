@@ -40,7 +40,9 @@ def sync_media_kit():
         rows = []
         for s in stats["sites"]:
             domain = html.escape(s["domain"])
-            href = f"https://{domain}/" + ("ar/" if lang == "ar" else "")
+            by_lang = s.get("sitemap_pages") if isinstance(s.get("sitemap_pages"), dict) else {}
+            has_ar = "ar" not in by_lang or bool(by_lang.get("ar"))
+            href = f"https://{domain}/" + ("ar/" if lang == "ar" and has_ar else "")
             rows.append(f'<tr><td><a href="{href}" dir="ltr">{domain}</a></td><td data-mk-stat="site_{html.escape(s["id"])}" dir="ltr">{s["sitemap_pages"]["total"]:,}</td></tr>')
         h = re.sub(r'(<tbody id="mk-sites">).*?(</tbody>)', lambda m: m.group(1) + "".join(rows) + m.group(2), h, flags=re.S)
         with open(p, "w", encoding="utf-8") as f:

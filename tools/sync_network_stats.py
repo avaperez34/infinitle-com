@@ -201,10 +201,20 @@ def load_stats() -> dict:
         return refresh_index_stats(json.load(f))
 
 
+def domain_has_lang(site: dict, lang: str) -> bool:
+    """A domain has a language version only if its sitemap lists pages in that language (westasia.ai is English-only)."""
+    if lang == "en":
+        return True
+    by_lang = site.get("sitemap_pages") if isinstance(site.get("sitemap_pages"), dict) else {}
+    if not isinstance(by_lang, dict) or lang not in by_lang:
+        return True
+    return bool(by_lang.get(lang))
+
+
 def sync_footer_network_list(html: str, stats: dict, ar: bool) -> str:
     items = ['<li><span class="inf-net-current" aria-current="page">infinitle.com</span></li>']
     for s in stats["sites"]:
-        href = f"https://{s['domain']}/ar/" if ar else f"https://{s['domain']}/"
+        href = f"https://{s['domain']}/ar/" if ar and domain_has_lang(s, "ar") else f"https://{s['domain']}/"
         items.append(f'<li><a href="{href}" dir="ltr">{s["domain"]}</a></li>')
     ul = '<ul class="inf-net-list">' + "".join(items) + '</ul>'
     return re.sub(r'<ul class="inf-net-list">.*?</ul>', ul, html, flags=re.S)
@@ -658,8 +668,8 @@ def update_network_json(stats: dict):
                 "id": s["id"],
                 "name": s["domain"],
                 "url": s["url"],
-                "arabic_url": s["url"] + "ar/",
-                "languages": ["en", "ar", "fr", "tr", "ckb"],
+                "arabic_url": s["url"] + "ar/" if domain_has_lang(s, "ar") else s["url"],
+                "languages": [lc for lc in ("en", "ar", "fr", "tr", "ckb") if domain_has_lang(s, lc)],
                 "topic": s["topic"],
                 "sitemap_pages": s["sitemap_pages"]["total"],
                 "sitemap_pages_by_lang": s["sitemap_pages"],

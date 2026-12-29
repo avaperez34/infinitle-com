@@ -371,13 +371,20 @@ def ensure_hub_chrome(root):
                     '<img src="/assets/img/mark.svg" alt="Infinitle Agent" width="36" height="29">'
                     '<span>Infinitle Agent</span></a>')
 
+            # Languages each network domain actually publishes (from sitemap counts); westasia.ai is English-only.
+            domain_langs = {}
+            for x in stats["sites"]:
+                by_lang = x.get("sitemap_pages") if isinstance(x.get("sitemap_pages"), dict) else {}
+                domain_langs[x["domain"]] = {lc for lc in labels if lc == "en" or by_lang.get(lc, 0)}
+
             def network():
                 items = []
                 for domain in domains:
                     if domain == "infinitle.com":
                         items.append('<li><span class="inf-net-current" aria-current="page">infinitle.com</span></li>')
                     else:
-                        href = "https://" + domain + "/" + ("" if lang == "en" else lang + "/")
+                        has_lang = lang == "en" or lang in domain_langs.get(domain, set(labels))
+                        href = "https://" + domain + "/" + ("" if not has_lang or lang == "en" else lang + "/")
                         items.append('<li><a href="' + href + '" dir="ltr">' + domain + '</a></li>')
                 return ('<nav class="inf-net" aria-label="' + network_labels[lang] + '"><ul class="inf-net-list" '
                         'style="display:flex;flex-wrap:wrap;gap:8px 16px;list-style:none;padding:0">' +
