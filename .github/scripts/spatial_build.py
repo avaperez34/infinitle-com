@@ -11,7 +11,11 @@ CSS = """
 #spatial-app [hidden]{display:none!important}
 .sp-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:14px}
 .sp-bar label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
-#spatial-app select,#spatial-app input[type=search]{font:inherit;padding:9px 11px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#111827;max-width:100%}
+#spatial-app input[type=search]{font:inherit;padding:9px 11px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#111827;max-width:100%}/* Infinitle selector colours — purple/orange infinity logo on navy text */
+select{appearance:none!important;-webkit-appearance:none!important;background-color:#fff!important;background-image:linear-gradient(90deg,rgba(124,58,237,.12),rgba(249,115,22,.12)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%237c3aed' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 12px center!important;background-size:100% 100%,14px 9px!important;border:2px solid #7c3aed!important;border-radius:12px!important;color:#0b1f4b!important;font-weight:600!important;min-height:48px;padding:10px 38px 10px 14px!important;box-shadow:inset 0 -3px 0 #f97316!important;cursor:pointer}
+select:focus{outline:3px solid rgba(249,115,22,.5)!important;outline-offset:1px;border-color:#f97316!important}
+select option{color:#0b1f4b;background:#fff;font-weight:500}
+[dir="rtl"] select{background-position:left 12px center!important;padding:10px 14px 10px 38px!important}
 #spatial-app button{font:inherit;cursor:pointer}
 .sp-form{display:flex;gap:6px;flex-wrap:wrap}
 .sp-btn,#sp-card .sp-primary{display:inline-block;border:1px solid #cbd5e1;background:#fff;color:#111827;border-radius:8px;padding:8px 12px;text-decoration:none;font-size:14px}
