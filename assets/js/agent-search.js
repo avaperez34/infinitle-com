@@ -21,7 +21,7 @@
       allSites: 'All sites',
       resultsCount: function (n, s) { return n + (n === 1 ? ' result' : ' results') + ' across ' + s + (s === 1 ? ' site' : ' sites'); },
       resultsInSite: function (n, name) { return n + (n === 1 ? ' result' : ' results') + ' in ' + name; },
-      noResults: 'No strong matches in the Infinitle network for this query. Infinitle covers the UAE, Gulf, and 12 Middle East countries — try one of the suggested queries above.',
+      noResults: 'No strong matches in the Infinitle network for this query. Infinitle covers the UAE, Gulf, and 21 West Asia and Middle East countries — try one of the suggested queries above.',
       showMore: 'Show more results',
       openPage: 'Open page ↗',
       deepLoaded: 'Full page snippets loaded for this site',
@@ -175,7 +175,7 @@
    've veya ile icin da iyi bir bu rehber لە بۆ بە یان باشترین').split(' ').forEach(function (w) { if (w) STOP_WORDS[w] = 1; });
 
   var GEO_WORDS = Object.create(null);
-  ('dubai uae emirates abu dhabi sharjah ajman ras khaimah fujairah umm quwain gulf gcc middle east mena khda adek spea dha doh ' +
+  ('dubai uae emirates abu dhabi sharjah ajman ras khaimah fujairah umm quwain gulf gcc middle east mena khda adek spea dha doh israel iran palestine syria yemen cyprus armenia azerbaijan georgia lebanon jordan iraq turkey morocco egypt qatar kuwait oman bahrain saudi arabia tel aviv jaffa jerusalem haifa tehran ramallah beirut damascus baghdad amman cairo istanbul riyadh doha muscat manama sanaa nicosia yerevan baku tbilisi casablanca west asia ' +
    'دبي الامارات ابوظبي الشارقه الخليج الشرق الاوسط').split(' ').forEach(function (w) { if (w) GEO_WORDS[w] = 1; });
 
   var OUT_OF_SCOPE_CITIES = Object.create(null);
@@ -332,9 +332,30 @@
       .catch(function () { delete state.shards[shardKey]; });
   }
 
+
+  var SYNONYMS = {
+    'اسرائيل':['israel'],'إسرائيل':['israel'],'ايران':['iran'],'إيران':['iran'],'فلسطين':['palestine'],'لبنان':['lebanon'],'سوريا':['syria'],'اليمن':['yemen'],'قبرص':['cyprus'],'ارمينيا':['armenia'],'أرمينيا':['armenia'],'اذربيجان':['azerbaijan'],'أذربيجان':['azerbaijan'],'جورجيا':['georgia'],'القدس':['jerusalem'],'بيروت':['beirut'],'طهران':['tehran'],'دمشق':['damascus'],'بغداد':['baghdad'],'عمان':['amman'],'القاهره':['cairo'],'اسطنبول':['istanbul'],'الرياض':['riyadh'],'الدوحه':['doha'],'مسقط':['muscat'],'المنامه':['manama'],'صنعاء':['sanaa'],'نيقوسيا':['nicosia'],'يريفان':['yerevan'],'باكو':['baku'],'تبليسي':['tbilisi'],'طعام':['food','dining','restaurant'],'مطعم':['restaurant','dining'],'مطاعم':['restaurants','dining'],'مدرسه':['school','schools'],'مدارس':['schools'],'مستشفى':['hospital','health'],'عقار':['property'],'عقارات':['property'],'منطقه':['zone','zones'],'مناطق':['zones'],
+    food:['dining','restaurant','restaurants','cuisine'], eat:['dining','restaurant','restaurants'], eating:['dining','restaurant'],
+    restaurant:['dining','restaurants','food'], restaurants:['dining','restaurant','food'],
+    school:['schools','education'], schools:['school','education'], hospital:['hospitals','health','clinic'], hospitals:['hospital','health'],
+    clinic:['clinics','health','aesthetics'], doctor:['doctors','health','surgeons'],
+    property:['properties','real','estate','apartments','villas'], house:['property','villa','apartment'], home:['property','neighbourhoods'],
+    zone:['zones','free','neighbourhoods','districts'], zones:['zone','free','neighbourhoods'],
+    shopping:['boutiques','shops','retail'], shop:['boutiques','shopping'], hotel:['hotels','luxury'], hotels:['hotel','luxury'],
+    museum:['heritage','culture','museums'], beach:['neighbourhoods','heritage'], visa:['guidelines','residency'],
+    business:['free','zones','setup','company'], company:['free','zones','business'], job:['guidelines','business'],
+    diamond:['diamonds','lab'], robot:['robots','robotics','humanoid'], camel:['camels','racing'],
+    tel:['aviv'], jaffa:['tel','aviv'], tehran:['iran'], jerusalem:['israel','palestine'], ramallah:['palestine'],
+    beirut:['lebanon'], damascus:['syria'], baghdad:['iraq'], amman:['jordan'], cairo:['egypt'], istanbul:['turkey'],
+    riyadh:['saudi','arabia'], doha:['qatar'], muscat:['oman'], manama:['bahrain'], sanaa:['yemen'],
+    nicosia:['cyprus'], yerevan:['armenia'], baku:['azerbaijan'], tbilisi:['georgia'], casablanca:['morocco']
+  };
+
   function expandToken(qTok) {
     var hits = [];
     if (state.tokenMap[qTok]) hits.push({ tok: qTok, w: 1.0 });
+    var syns = SYNONYMS[qTok] || [];
+    for (var si2 = 0; si2 < syns.length; si2++) if (state.tokenMap[syns[si2]]) hits.push({ tok: syns[si2], w: 0.85 });
     var vocab = state.vocab;
     var qLen = qTok.length;
     var isAr = /[\u0600-\u06FF]/.test(qTok);
@@ -377,7 +398,7 @@
     ] },
     { site: 'uaefz', terms: ['free zone','free zones','freezone','business license','trade license','منطقه حره','مناطق حره','المنطقه الحره','zone franche','zones franches','serbest bolge','ناوچەی ئازاد'] },
     { site: 'gulfproperty', terms: ['property','properties','off plan','real estate','apartment','apartments','villa','villas','عقار','عقارات','العقارات','immobilier','appartement','emlak','gayrimenkul','خانووبەرە'] },
-    { site: 'finedining', terms: ['restaurant','restaurants','fine dining','michelin','مطعم','مطاعم','المطاعم','restoran','restoranlar','چێشتخانە','ڕیستۆرانت'] },
+    { site: 'finedining', terms: ['food','eat','eating','cuisine','restaurant','restaurants','fine dining','michelin','مطعم','مطاعم','المطاعم','restoran','restoranlar','چێشتخانە','ڕیستۆرانت'] },
     { site: 'surgeons', terms: ['surgeon','surgeons','hospital','hospitals','جراح','جراحين','مستشفى','مستشفيات','chirurgien','hopital','cerrah','hastane','نەخۆشخانە','نەشتەرگەر'] },
     { site: 'antiaging', terms: ['botox','anti aging','aesthetic clinic','aesthetic clinics','تجميل','التجميل','medecine esthetique','estetik klinik','جوانکاری'] },
     { site: 'robos', terms: ['robot','robots','robotics','humanoid','روبوت','روبوتات','robotique','robotik','ڕۆبۆت'] },
