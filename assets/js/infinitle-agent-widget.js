@@ -106,9 +106,9 @@
 
   var I18N = LANG === 'ar' ? {
     brandName: 'Infinitle Agent',
-    brandSub: 'بحث مباشر اليوم؛ وكيل ذكاء اصطناعي قيد التطوير · 19 نطاقاً',
+    brandSub: 'بحث مباشر اليوم؛ وكيل ذكاء اصطناعي قيد التطوير · 20 نطاقاً',
     placeholder: 'ابحث في جميع مواقع شبكة إنفينيتل (المدارس، الألماس، اليخوت، العقارات، الروبوتات…)',
-    placeholderCompact: 'ابحث في جميع النطاقات الـ 19 لشبكة إنفينيتل…',
+    placeholderCompact: 'ابحث في شبكة إنفينيتل…',
     searchBtn: 'بحث',
     clearLabel: 'مسح البحث',
     closeBtn: 'إغلاق',
@@ -127,9 +127,9 @@
     readyMeta: function (docs, sites) { return 'مفهرس: ' + docs.toLocaleString('ar-EG') + ' صفحة عبر ' + sites + ' موقعاً'; }
   } : {
     brandName: 'Infinitle Agent',
-    brandSub: 'Live network search today; AI agent in development · 19 domains',
-    placeholder: 'Search all 19 Infinitle domains (schools, diamonds, superyachts, free zones, clinics, Middle East…)',
-    placeholderCompact: 'Search all 19 Infinitle domains…',
+    brandSub: 'Live network search today; AI agent in development · 20 domains',
+    placeholder: 'Search the Infinitle network (schools, diamonds, superyachts, free zones, clinics, Middle East…)',
+    placeholderCompact: 'Search the Infinitle network…',
     searchBtn: 'Search',
     clearLabel: 'Clear search',
     closeBtn: 'Close',
@@ -151,9 +151,9 @@
   var EXTRA_I18N = {
     fr: {
       brandName: 'Infinitle Agent',
-      brandSub: 'Recherche directe aujourd’hui ; agent IA en développement · 19 domaines',
-      placeholder: 'Rechercher dans les 19 domaines Infinitle (écoles, restaurants, hôpitaux, immobilier…)',
-      placeholderCompact: 'Rechercher dans les 19 domaines du réseau Infinitle…',
+      brandSub: 'Recherche directe aujourd’hui ; agent IA en développement · 20 domaines',
+      placeholder: 'Rechercher dans le réseau Infinitle (écoles, restaurants, hôpitaux, immobilier…)',
+      placeholderCompact: 'Rechercher dans le réseau Infinitle…',
       searchBtn: 'Rechercher',
       clearLabel: 'Effacer la recherche',
       closeBtn: 'Fermer',
@@ -175,9 +175,9 @@
     },
     tr: {
       brandName: 'Infinitle Agent',
-      brandSub: 'Bugün canlı ağ araması; yapay zekâ ajanı geliştiriliyor · 19 alan adı',
-      placeholder: '19 Infinitle alan adında arayın (okullar, restoranlar, hastaneler, emlak…)',
-      placeholderCompact: '19 Infinitle alan adında arayın…',
+      brandSub: 'Bugün canlı ağ araması; yapay zekâ ajanı geliştiriliyor · 20 alan adı',
+      placeholder: 'Infinitle ağında arayın (okullar, restoranlar, hastaneler, emlak…)',
+      placeholderCompact: 'Infinitle ağında arayın…',
       searchBtn: 'Ara',
       clearLabel: 'Aramayı temizle',
       closeBtn: 'Kapat',
@@ -199,9 +199,9 @@
     },
     ckb: {
       brandName: 'Infinitle Agent',
-      brandSub: 'گەڕانی ڕاستەوخۆ ئەمڕۆ؛ بریکاری ژیریی دەستکرد لە پەرەپێداندایە · 19 دۆمەین',
+      brandSub: 'گەڕانی ڕاستەوخۆ ئەمڕۆ؛ بریکاری ژیریی دەستکرد لە پەرەپێداندایە · 20 دۆمەین',
       placeholder: 'لە هەموو ماڵپەڕەکانی Infinitle بگەڕێ (قوتابخانە، چێشتخانە، نەخۆشخانە، خانووبەرە…)',
-      placeholderCompact: 'لە هەموو ١٩ دۆمەینی تۆڕی Infinitle بگەڕێ…',
+      placeholderCompact: 'لە تۆڕی Infinitle بگەڕێ…',
       searchBtn: 'گەڕان',
       clearLabel: 'سڕینەوەی گەڕان',
       closeBtn: 'داخستن',

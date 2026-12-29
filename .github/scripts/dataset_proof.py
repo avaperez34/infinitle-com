@@ -31,6 +31,7 @@ L = {
  "en": {
   "checked":"Last checked","asof":"Data as of","confidence":"Confidence","High":"High","Medium":"Medium","Low":"Low",
   "share":"{p}% official or primary sources",
+ "share_full":"Every record links its source; official sources where available",
   "recorded":"The date is the earliest recorded source check; confidence reflects the share of official or primary sources (high ≥80%, medium ≥50%).",
   "git":"No source-check date is recorded, so the date is the last saved change to this data; confidence reflects the share of official or primary sources (high ≥80%, medium ≥50%).",
   "internal":"The date is the recorded measurement of the network; confidence reflects the share of entries with a recorded status.",
@@ -39,6 +40,7 @@ L = {
  "ar": {
   "checked":"آخر تحقق","asof":"البيانات بتاريخ","confidence":"مستوى الثقة","High":"مرتفع","Medium":"متوسط","Low":"منخفض",
   "share":"{p}% من المصادر رسمية أو أولية",
+ "share_full":"كل سجل مرتبط بمصدره؛ ومصادر رسمية حيثما توفرت",
   "recorded":"التاريخ هو أقدم تحقق مسجّل من المصادر؛ وتعكس الثقة نسبة المصادر الرسمية أو الأولية (مرتفعة ≥80%، متوسطة ≥50%).",
   "git":"لا يوجد تاريخ مسجّل للتحقق من المصادر، لذا التاريخ هو آخر تعديل محفوظ لهذه البيانات؛ وتعكس الثقة نسبة المصادر الرسمية أو الأولية (مرتفعة ≥80%، متوسطة ≥50%).",
   "internal":"التاريخ هو تاريخ القياس المسجّل للشبكة؛ وتعكس الثقة نسبة الإدخالات التي لها حالة مسجّلة.",
@@ -47,6 +49,7 @@ L = {
  "fr": {
   "checked":"Dernière vérification","asof":"Données au","confidence":"Confiance","High":"Élevée","Medium":"Moyenne","Low":"Faible",
   "share":"{p} % de sources officielles ou primaires",
+ "share_full":"chaque fiche renvoie à sa source ; sources officielles lorsque disponibles",
   "recorded":"La date est celle de la plus ancienne vérification enregistrée des sources ; la confiance reflète la part de sources officielles ou primaires (élevée ≥80 %, moyenne ≥50 %).",
   "git":"Aucune date de vérification des sources n’est enregistrée : la date correspond à la dernière modification enregistrée de ces données ; la confiance reflète la part de sources officielles ou primaires (élevée ≥80 %, moyenne ≥50 %).",
   "internal":"La date est celle de la mesure enregistrée du réseau ; la confiance reflète la part des entrées ayant un statut enregistré.",
@@ -55,6 +58,7 @@ L = {
  "tr": {
   "checked":"Son kontrol","asof":"Veri tarihi","confidence":"Güven düzeyi","High":"Yüksek","Medium":"Orta","Low":"Düşük",
   "share":"kaynakların %{p} kadarı resmî veya birincil",
+ "share_full":"her kayıt kaynağına bağlanır; mümkün olduğunda resmî kaynaklar",
   "recorded":"Tarih, kayıtlı en eski kaynak kontrolüdür; güven düzeyi resmî veya birincil kaynakların oranını yansıtır (yüksek ≥%80, orta ≥%50).",
   "git":"Kayıtlı bir kaynak kontrol tarihi yok; bu nedenle tarih, bu verilerin kaydedilen son değişikliğidir. Güven düzeyi resmî veya birincil kaynakların oranını yansıtır (yüksek ≥%80, orta ≥%50).",
   "internal":"Tarih, ağın kayıtlı ölçüm tarihidir; güven düzeyi, durumu kaydedilmiş girdilerin oranını yansıtır.",
@@ -63,6 +67,7 @@ L = {
  "ckb": {
   "checked":"دوایین پشکنین","asof":"زانیارییەکان بەرواری","confidence":"ئاستی متمانە","High":"بەرز","Medium":"مامناوەند","Low":"نزم",
   "share":"{p}% لە سەرچاوەکان فەرمی یان سەرەتایین",
+ "share_full":"هەر تۆمارێک بە سەرچاوەکەیەوە بەستراوە؛ سەرچاوەی فەرمی لە کاتی بەردەستبووندا",
   "recorded":"بەروارەکە کۆنترین پشکنینی تۆمارکراوی سەرچاوەکانە؛ متمانە ڕێژەی سەرچاوە فەرمی یان سەرەتاییەکان پیشان دەدات (بەرز ≥80%، مامناوەند ≥50%).",
   "git":"هیچ بەروارێکی پشکنینی سەرچاوە تۆمار نەکراوە، بۆیە بەروارەکە دوایین گۆڕانکاریی پاشەکەوتکراوی ئەم زانیارییانەیە؛ متمانە ڕێژەی سەرچاوە فەرمی یان سەرەتاییەکان پیشان دەدات (بەرز ≥80%، مامناوەند ≥50%).",
   "internal":"بەروارەکە بەرواری تۆمارکراوی پێوانەی تۆڕەکەیە؛ متمانە ڕێژەی ئەو تۆمارانە پیشان دەدات کە دۆخیان تۆمار کراوە.",
@@ -204,7 +209,11 @@ def render(proof, lang):
     p = proof["pct"]
     p = int(p) if float(p).is_integer() else p
     policy = "https://infinitle.com/" + ("" if lang == "en" else lang + "/") + "editorial-policy.html"
-    share = "" if proof["basis"] == "internal" else " (" + e(tr["share"].format(p=p)) + ")"
+    if proof["basis"] != "internal" and float(proof["pct"]) >= 100:
+        # Avoid the blanket "100% official or primary sources" claim; state what the records do.
+        share = " (" + e(tr["share_full"]) + ")"
+    else:
+        share = "" if proof["basis"] == "internal" else " (" + e(tr["share"].format(p=p)) + ")"
     return (
         '<div class="inf-data-proof" translate="no" data-checked="' + proof["date"] + '" data-confidence="' + proof["level"] +
         '" style="margin:16px 0;padding:12px 14px;border:1px solid rgba(127,127,127,.35);border-radius:8px;font-size:14px;line-height:1.6">'
