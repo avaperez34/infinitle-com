@@ -1,1 +1,105 @@
-{"checked_at":"2026-12-30","jobs":[{"city":"Beirut, Lebanon","closes":"2027-01-03","org":"UN ESCWA","posted":"2026-12-27","source":"UN Careers","title":"Editorial Assistant (Bilingual Cross Checking)","url":"https://careers.un.org/jobSearchDescription/291104?language=en"},{"city":"Beirut, Lebanon","closes":"2027-01-03","org":"UN ESCWA","posted":"2026-12-27","source":"UN Careers","title":"Inequality Expert and Speaker","url":"https://careers.un.org/jobSearchDescription/291137?language=en"},{"city":"Beirut, Lebanon","closes":"2027-01-05","org":"UN Resident Coordinator System","posted":"2026-12-22","source":"UN Careers","title":"Communication and Digital Media Intern","url":"https://careers.un.org/jobSearchDescription/290866?language=en"},{"city":"Beirut, Lebanon","closes":"2026-12-31","org":"UN Environment Programme","posted":"2026-12-15","source":"UN Careers","title":"National Coordination Consultant","url":"https://careers.un.org/jobSearchDescription/290455?language=en"},{"city":"Amman, Jordan","closes":"2026-12-31","org":"UN Volunteers","posted":"2026-12-21","source":"UN Jordan","title":"AI and Digital Transformation Associate (Arab States, remote)","url":"https://jordan.un.org/en/jobs"},{"city":"Dubai, UAE","closes":"rolling","org":"Emirates","posted":"rolling","source":"Emirates Group Careers (official)","title":"Cabin Crew Opportunities","url":"https://www.emiratesgroupcareers.com/cabin-crew/"},{"city":"Doha, Qatar","closes":"2027-01-03","org":"Qatar Airways Group","posted":"2026-12-26","source":"Qatar Airways Careers (official)","title":"Housekeeping Attendant — Dhiafatina Airport Hotel","url":"https://careers.qatarairways.com/global/SearchJobs/?jobId=78366&jobRecordsPerPage=6&jobOffset=78"},{"city":"Doha, Qatar","closes":"2027-01-02","org":"Qatar Airways","posted":"2026-12-19","source":"Qatar Airways Careers (official)","title":"Flight Planning Systems Specialist","url":"https://careers.qatarairways.com/global/SearchJobs/?jobId=78366&jobRecordsPerPage=6&jobOffset=78"},{"city":"Doha, Qatar","closes":"2026-12-31","org":"Qatar Airways Group","posted":"2026-12-02","source":"Qatar Airways Careers (official)","title":"Food and Beverage Supervisor — Qatar Duty Free","url":"https://careers.qatarairways.com/global/SearchJobs/?jobId=78366&jobRecordsPerPage=6&jobOffset=78"},{"city":"Doha, Qatar","closes":"2026-12-31","org":"Qatar Airways","posted":"2026-09-09","source":"Qatar Airways Careers (official)","title":"Graduate Development Programme","url":"https://careers.qatarairways.com/global/SearchJobs/?jobId=78366&jobRecordsPerPage=6&jobOffset=78"}],"note":"Top West Asia job offers from verified strong sources only (UN Careers, official employer careers portals). No invented jobs. Apply only on the official source page; real employers never charge a fee to apply. Listings close on the date shown; check the source before applying."}
+{
+ "checked_at": "2026-12-30",
+ "jobs": [
+  {
+   "city": "Beirut, Lebanon",
+   "closes": "2027-01-03",
+   "org": "UN ESCWA",
+   "posted": "2026-12-27",
+   "source": "UN Careers",
+   "title": "Editorial Assistant (Bilingual Cross Checking)",
+   "url": "https://careers.un.org/jobSearchDescription/291104?language=en"
+  },
+  {
+   "city": "Beirut, Lebanon",
+   "closes": "2027-01-03",
+   "org": "UN ESCWA",
+   "posted": "2026-12-27",
+   "source": "UN Careers",
+   "title": "Inequality Expert and Speaker",
+   "url": "https://careers.un.org/jobSearchDescription/291137?language=en"
+  },
+  {
+   "city": "Beirut, Lebanon",
+   "closes": "2027-01-05",
+   "org": "UN Resident Coordinator System",
+   "posted": "2026-12-22",
+   "source": "UN Careers",
+   "title": "Communication and Digital Media Intern",
+   "url": "https://careers.un.org/jobSearchDescription/290866?language=en"
+  },
+  {
+   "city": "Beirut, Lebanon",
+   "closes": "2026-12-31",
+   "org": "UN Environment Programme",
+   "posted": "2026-12-15",
+   "source": "UN Careers",
+   "title": "National Coordination Consultant",
+   "url": "https://careers.un.org/jobSearchDescription/290455?language=en"
+  },
+  {
+   "city": "Dubai, UAE",
+   "closes": "rolling",
+   "org": "Emirates",
+   "posted": "rolling",
+   "source": "Emirates Group Careers (official)",
+   "title": "Cabin Crew Opportunities",
+   "url": "https://www.emiratesgroupcareers.com/cabin-crew/"
+  },
+  {
+   "title": "Risk Management Officer, P3",
+   "org": "UNRWA",
+   "city": "Amman, Jordan",
+   "posted": "2026-12-20",
+   "closes": "2027-01-10",
+   "source": "UN Careers",
+   "url": "https://careers.un.org/jobSearchDescription/290844"
+  },
+  {
+   "title": "Intern — Urban Planning and Housing",
+   "org": "UN-Habitat",
+   "city": "Amman, Jordan",
+   "posted": "2026-12-20",
+   "closes": "2027-01-04",
+   "source": "UN Careers",
+   "url": "https://careers.un.org/jobSearchDescription/290107"
+  },
+  {
+   "title": "Flight Planning System Specialist",
+   "org": "Qatar Airways",
+   "city": "Doha, Qatar",
+   "posted": "2026-12-19",
+   "closes": "2027-01-02",
+   "source": "Qatar Airways Careers (official)",
+   "url": "https://careers.qatarairways.com/global/JobDetail/Flight-Planning-System-Specialist/70580"
+  },
+  {
+   "title": "Administration Officer",
+   "org": "Qatar Airways",
+   "city": "Doha, Qatar",
+   "posted": "2026-12-03",
+   "closes": "2027-01-03",
+   "source": "Qatar Airways Careers (official)",
+   "url": "https://careers.qatarairways.com/global/JobDetail/Administration-Officer/70349"
+  },
+  {
+   "title": "Qatar Executive — Executive Cabin Crew",
+   "org": "Qatar Airways Group",
+   "city": "Doha, Qatar",
+   "posted": "2026-12-14",
+   "closes": "2027-01-05",
+   "source": "Qatar Airways Careers (official)",
+   "url": "https://careers.qatarairways.com/global/JobDetail/70543"
+  },
+  {
+   "title": "Technology Services Controller (MCX & Telecom)",
+   "org": "Hamad International Airport",
+   "city": "Doha, Qatar",
+   "posted": "2026-11-04",
+   "closes": "2027-01-06",
+   "source": "Qatar Airways Careers (official)",
+   "url": "https://careers.qatarairways.com/global/JobDetail/Technology-Services-Controller-MCX-Telecom/68805"
+  }
+ ],
+ "note": "Top West Asia job offers from verified strong sources only (UN Careers, official employer careers portals). No invented jobs. Apply only on the official source page; real employers never charge a fee to apply. Listings close on the date shown; check the source before applying."
+}

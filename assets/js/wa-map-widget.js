@@ -49,7 +49,7 @@ window.addEventListener('resize',function(){if(pins.length)draw()});
       +'.inf-jobs a{color:#fff;text-decoration:none}.inf-jobs a b{color:#7dd3fc}.inf-jobs a:hover{text-decoration:underline}'
       +'.inf-jobs .apply{color:#fbbf24;font-weight:700}'
       +'.inf-jobs-x{flex:0 0 auto;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;width:30px;height:30px;cursor:pointer;font-size:15px}'
-      +'@media(prefers-reduced-motion:reduce){.inf-jobs-track{animation:none}.inf-jobs-view{overflow-x:auto}}';
+      +'@media(max-width:640px){.inf-jobs-tag{font-size:12px}.inf-jobs-meta{display:none}.inf-jobs-in{gap:7px;padding:6px 8px}}@media(prefers-reduced-motion:reduce){.inf-jobs-track{animation:none}.inf-jobs-view{overflow-x:auto}}';
     document.head.appendChild(style);
     function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
     var items=jobs.map(function(j){
@@ -60,7 +60,7 @@ window.addEventListener('resize',function(){if(pins.length)draw()});
     bar.className='inf-jobs';bar.setAttribute('role','region');bar.setAttribute('aria-label',L.t);
     bar.innerHTML='<div class="inf-jobs-in"><span class="inf-jobs-tag">💼 '+L.t+'</span>'
       +'<div class="inf-jobs-view"><div class="inf-jobs-track">'+items+items+'</div></div>'
-      +'<span style="flex:0 0 auto;opacity:.75;font-size:12px">'+L.v+' · '+esc(d.checked_at)+'</span>'
+      +'<span class="inf-jobs-meta" style="flex:0 0 auto;opacity:.75;font-size:12px">'+L.v+' · '+esc(d.checked_at)+'</span>'
       +'<button type="button" class="inf-jobs-x" aria-label="Close jobs">×</button></div>';
     document.body.insertBefore(bar,document.body.firstChild);
     bar.querySelector('.inf-jobs-x').addEventListener('click',function(){bar.remove();try{sessionStorage.setItem('inf-jobs-closed','1');}catch(e){}});
