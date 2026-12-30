@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "since": "2026-12-27",
-  "agent_queries": 20,
+  "agent_queries": 24,
   "plans_generated": 2,
   "leads_by_category": {
     "all": 0
