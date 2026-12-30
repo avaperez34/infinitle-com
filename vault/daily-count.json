@@ -3,40 +3,40 @@
   "date": "2026-12-30",
   "timezone": "Europe/Paris",
   "today_additions": {
-    "combined": 316
+    "combined": 1428
   },
   "totals": {
-    "combined": 16355,
-    "official_source_pct": 68.22,
-    "official_only_pct": 43.11,
-    "entity_confirmed_pct": 25.11,
-    "checked_within_7_days_pct": 97.41,
-    "official_or_entity_and_fresh_pct": 65.67,
+    "combined": 17467,
+    "official_source_pct": 70.02,
+    "official_only_pct": 46.37,
+    "entity_confirmed_pct": 23.65,
+    "checked_within_7_days_pct": 97.58,
+    "official_or_entity_and_fresh_pct": 67.62,
     "records_per_specialist": {
-      "INF-00": 4372,
-      "INF-01": 28,
-      "INF-02": 4995,
-      "INF-03": 1239,
-      "INF-04": 137,
-      "INF-05": 332,
-      "INF-06": 114,
-      "INF-07": 55,
-      "INF-08": 147,
-      "INF-09": 34,
-      "INF-10": 95,
-      "INF-11": 28,
-      "INF-12": 34,
-      "INF-13": 28,
-      "INF-14": 28,
-      "INF-15": 28,
-      "INF-16": 28,
-      "INF-17": 28,
-      "INF-18": 4590,
+      "INF-00": 4374,
+      "INF-01": 30,
+      "INF-02": 5137,
+      "INF-03": 1241,
+      "INF-04": 139,
+      "INF-05": 338,
+      "INF-06": 122,
+      "INF-07": 57,
+      "INF-08": 151,
+      "INF-09": 36,
+      "INF-10": 99,
+      "INF-11": 30,
+      "INF-12": 36,
+      "INF-13": 30,
+      "INF-14": 30,
+      "INF-15": 30,
+      "INF-16": 30,
+      "INF-17": 30,
+      "INF-18": 5512,
       "INF-19": 15
     }
   },
-  "combined_total": 16355,
-  "honest_total": 15404,
+  "combined_total": 17467,
+  "honest_total": 16516,
   "layers": 3,
   "countries": [
     "AE",
@@ -155,8 +155,8 @@
       "official_or_entity_and_fresh_pct": 87.06
     },
     "regional": {
-      "records": 1536,
-      "official_or_entity_and_fresh_pct": 71.81
+      "records": 1540,
+      "official_or_entity_and_fresh_pct": 71.88
     },
     "robotics": {
       "records": 169,
@@ -177,7 +177,7 @@
   },
   "core_sector_quality_target_pct": 70,
   "core_sector_quality_met": false,
-  "sellable_score": 30712.16,
+  "sellable_score": 33852.24,
   "current_threshold": {
     "level": "Demo",
     "receipts": 26,
@@ -265,39 +265,39 @@
       "layers": 2
     },
     "2026-12-30": {
-      "combined": 316,
-      "official_source_pct": 89.56,
-      "official_only_pct": 31.01,
-      "entity_confirmed_pct": 58.54,
+      "combined": 1428,
+      "official_source_pct": 94.89,
+      "official_only_pct": 80.25,
+      "entity_confirmed_pct": 14.64,
       "checked_within_7_days_pct": 100.0,
-      "official_or_entity_and_fresh_pct": 89.56,
+      "official_or_entity_and_fresh_pct": 94.89,
       "records_per_specialist": {
-        "INF-00": 9,
-        "INF-01": 8,
-        "INF-02": 14,
-        "INF-03": 11,
-        "INF-04": 10,
-        "INF-05": 17,
-        "INF-06": 17,
-        "INF-07": 17,
-        "INF-08": 14,
-        "INF-09": 10,
-        "INF-10": 10,
-        "INF-11": 8,
-        "INF-12": 9,
-        "INF-13": 8,
-        "INF-14": 8,
-        "INF-15": 8,
-        "INF-16": 8,
-        "INF-17": 8,
-        "INF-18": 115,
+        "INF-00": 11,
+        "INF-01": 10,
+        "INF-02": 156,
+        "INF-03": 13,
+        "INF-04": 12,
+        "INF-05": 23,
+        "INF-06": 25,
+        "INF-07": 19,
+        "INF-08": 18,
+        "INF-09": 12,
+        "INF-10": 14,
+        "INF-11": 10,
+        "INF-12": 11,
+        "INF-13": 10,
+        "INF-14": 10,
+        "INF-15": 10,
+        "INF-16": 10,
+        "INF-17": 10,
+        "INF-18": 1037,
         "INF-19": 7
       },
       "added_today": {
-        "combined": 316
+        "combined": 1428
       },
       "cumulative": {
-        "combined": 16355
+        "combined": 17467
       },
       "layers": 3
     }
@@ -307,7 +307,7 @@
     "bulk_shard_receipts": 14332,
     "bulk_convert_receipts": 11324,
     "westasia_shard_receipts": 3008,
-    "live_daily_ledger_receipts": 2023,
+    "live_daily_ledger_receipts": 3135,
     "note": "Bulk shards are dated 2026-12-28 and count as receipts in that one layer. They do not add layers. Only dated daily ledger days add layers."
   },
   "moat_audit": {
@@ -315,7 +315,7 @@
     "target_date": "2027-03-28",
     "target_receipts": 100000,
     "target_layers": 90,
-    "ledger_receipts": 16355,
+    "ledger_receipts": 17467,
     "exact_duplicates": 0,
     "near_padding_repeated_entity_listings": 945,
     "malformed_source_url": 82,
@@ -349,15 +349,15 @@
       }
     },
     "spam_or_parked_source_exclusion": "spam_or_parked_source: receipts whose source_url domain is parked or hijacked (listed by domain) are excluded from honest_receipts_excluding_duplicates_and_repeated_listings unless already excluded as repeated listings.",
-    "honest_receipts_excluding_duplicates_and_repeated_listings": 15404,
-    "honest_receipts_also_excluding_remaining_malformed_sources": 15358,
+    "honest_receipts_excluding_duplicates_and_repeated_listings": 16516,
+    "honest_receipts_also_excluding_remaining_malformed_sources": 16470,
     "layers": 3,
-    "official_or_entity_pct": 68.22,
+    "official_or_entity_pct": 70.02,
     "official_target_pct": 70,
-    "checked_within_7_days_pct": 97.41,
-    "receipts_per_day_needed_after_today": 961.3,
+    "checked_within_7_days_pct": 97.58,
+    "receipts_per_day_needed_after_today": 948.7,
     "days_remaining_after_today_through_target": 88,
-    "pace": "behind on receipts at today's live daily rate; layers can still reach 90 if each remaining day adds one dated layer"
+    "pace": "on pace"
   },
   "definitions": {
     "combined": "All stored receipts across dated layers and bulk shards. Exact duplicates within the same day are counted once; repeated entity listings and receipts citing spam_or_parked_source domains are excluded from honest_total and moat_audit.",
