@@ -21,3 +21,49 @@ mount.querySelector('#wa-w-zout').onclick=function(){if(z>3){cx/=2;cy/=2;z--;dra
 var drag=null;box.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,cx,cy]});box.addEventListener('pointermove',e=>{if(drag){cx=drag[2]-(e.clientX-drag[0]);cy=drag[3]-(e.clientY-drag[1]);draw()}});box.addEventListener('pointerup',()=>drag=null);
 window.addEventListener('resize',function(){if(pins.length)draw()});
 })();
+
+/* Infinitle Jobs Ticker — top West Asia job offers, verified strong sources only.
+   Data: https://infinitle.com/assets/jobs.json (dated, official apply links).
+   Light: transform-only marquee, pause on hover/focus/touch, reduced-motion = static scroll. */
+(function(){
+  if(window.__INFINITLE_JOBS_TICKER__)return;window.__INFINITLE_JOBS_TICKER__=true;
+  try{if(sessionStorage.getItem('inf-jobs-closed')==='1')return;}catch(e){}
+  var lang=(document.documentElement.lang||'en').toLowerCase().split('-')[0];
+  var L={en:{t:'Top jobs — West Asia',a:'Apply',c:'closes',v:'verified sources'},ar:{t:'أفضل الوظائف — غرب آسيا',a:'قدّم الآن',c:'يُغلق',v:'مصادر موثّقة'},fr:{t:'Top emplois — Asie de l’Ouest',a:'Postuler',c:'clôture',v:'sources vérifiées'},tr:{t:'Öne çıkan işler — Batı Asya',a:'Başvur',c:'son tarih',v:'doğrulanmış kaynaklar'},ckb:{t:'باشترین کارەکان — ڕۆژئاوای ئاسیا',a:'داواکاری',c:'داخستن',v:'سەرچاوەی پشتڕاستکراو'}}[lang]||null;
+  if(!L)L={t:'Top jobs — West Asia',a:'Apply',c:'closes',v:'verified sources'};
+  fetch('https://infinitle.com/assets/jobs.json').then(function(r){return r.json();}).then(function(d){
+    if(!d||!d.jobs||!d.jobs.length)return;
+    var today=new Date().toISOString().slice(0,10);
+    var jobs=d.jobs.filter(function(j){return j.closes==='rolling'||j.closes>=today;});
+    if(!jobs.length)return;
+    var style=document.createElement('style');
+    style.textContent='.inf-jobs{position:relative;z-index:60;background:#0b1f4b;color:#fff;font-family:system-ui,sans-serif;font-size:14px;line-height:1.35;border-bottom:2px solid #f97316}'
+      +'.inf-jobs-in{display:flex;align-items:center;gap:10px;max-width:1200px;margin:0 auto;padding:7px 12px}'
+      +'.inf-jobs-tag{flex:0 0 auto;font-weight:800;color:#fbbf24;white-space:nowrap}'
+      +'.inf-jobs-view{flex:1 1 auto;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}'
+      +'.inf-jobs-track{display:inline-flex;gap:34px;white-space:nowrap;will-change:transform;animation:inf-jobs-scroll 55s linear infinite;padding-inline-start:12px}'
+      +'.inf-jobs:hover .inf-jobs-track,.inf-jobs:focus-within .inf-jobs-track,.inf-jobs.paused .inf-jobs-track{animation-play-state:paused}'
+      +'@keyframes inf-jobs-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}'
+      +'[dir=rtl] .inf-jobs-track{animation-name:inf-jobs-scroll-rtl}'
+      +'@keyframes inf-jobs-scroll-rtl{from{transform:translateX(0)}to{transform:translateX(50%)}}'
+      +'.inf-jobs a{color:#fff;text-decoration:none}.inf-jobs a b{color:#7dd3fc}.inf-jobs a:hover{text-decoration:underline}'
+      +'.inf-jobs .apply{color:#fbbf24;font-weight:700}'
+      +'.inf-jobs-x{flex:0 0 auto;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;width:30px;height:30px;cursor:pointer;font-size:15px}'
+      +'@media(prefers-reduced-motion:reduce){.inf-jobs-track{animation:none}.inf-jobs-view{overflow-x:auto}}';
+    document.head.appendChild(style);
+    function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+    var items=jobs.map(function(j){
+      var close=j.closes==='rolling'?'':(' · '+L.c+' '+esc(j.closes));
+      return '<a href="'+esc(j.url)+'" target="_blank" rel="noopener"><b>'+esc(j.title)+'</b> — '+esc(j.org)+' · '+esc(j.city)+close+' · <span class="apply">'+L.a+' ↗</span></a>';
+    }).join('');
+    var bar=document.createElement('div');
+    bar.className='inf-jobs';bar.setAttribute('role','region');bar.setAttribute('aria-label',L.t);
+    bar.innerHTML='<div class="inf-jobs-in"><span class="inf-jobs-tag">💼 '+L.t+'</span>'
+      +'<div class="inf-jobs-view"><div class="inf-jobs-track">'+items+items+'</div></div>'
+      +'<span style="flex:0 0 auto;opacity:.75;font-size:12px">'+L.v+' · '+esc(d.checked_at)+'</span>'
+      +'<button type="button" class="inf-jobs-x" aria-label="Close jobs">×</button></div>';
+    document.body.insertBefore(bar,document.body.firstChild);
+    bar.querySelector('.inf-jobs-x').addEventListener('click',function(){bar.remove();try{sessionStorage.setItem('inf-jobs-closed','1');}catch(e){}});
+    bar.addEventListener('touchstart',function(){bar.classList.add('paused');},{passive:true});
+  }).catch(function(){});
+})();
