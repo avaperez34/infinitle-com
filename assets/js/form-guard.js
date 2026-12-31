@@ -39,8 +39,21 @@
       honey.autocomplete = "off";
       f.appendChild(honey);
     }
+    if (!document.getElementById("inf-form-guard-css")) {
+      var st = document.createElement("style");
+      st.id = "inf-form-guard-css";
+      st.textContent = ".h-captcha{max-width:100%;overflow:hidden}.h-captcha iframe{max-width:100%}";
+      document.head.appendChild(st);
+    }
     var box = f.querySelector('input[name="not_robot"]');
     if (box) {
+      var honeyAncestor = box.closest(".adv-honey,.honey,.hp,.nl-honey,.inf-honey,[aria-hidden='true']");
+      if (honeyAncestor && honeyAncestor !== f) {
+        var wrapEl = box.closest("label");
+        var capEl = f.querySelector(".h-captcha");
+        honeyAncestor.after(capEl || wrapEl);
+        if (capEl && wrapEl) capEl.before(wrapEl);
+      }
       var existingSpan = box.closest("label") && box.closest("label").querySelector("span");
       if (existingSpan) existingSpan.textContent = label;
     }
