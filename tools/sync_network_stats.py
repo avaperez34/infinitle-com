@@ -486,7 +486,7 @@ def update_index_ar(stats: dict):
     model_agent_html = (
         '<div class="model-divider">طبقة البحث الموحّدة</div>'
         '<div class="model-agent"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/><circle cx="12" cy="12" r="2.5"/></svg></div>'
-        f'<div><h3>وكيل إنفينيتل</h3><p>بحث مباشر عبر <span data-stat="indexed_sites">{si["sites_indexed"]}</span> نطاقاً مفهرساً من أصل 20 (19 موقعاً في الشبكة + infinitle.com؛ فهرسة westasia.ai قيد الانتظار) وفي <span data-stat="indexed_pages_total">{fmt(si["total_pages_all_languages"])}</span> صفحة مفهرسة بخمس لغات. <strong>بحث مباشر عبر الشبكة اليوم؛ ووكيل ذكاء اصطناعي قيد التطوير.</strong></p><a class="ag-inline" href="#agent">افتح وكيل إنفينيتل ↑</a></div></div>'
+        f'<div><h3>وكيل إنفينيتل</h3><p>بحث مباشر عبر <span data-stat="indexed_sites">{si["sites_indexed"]}</span> نطاقاً مفهرساً من أصل 20 (19 موقعاً في الشبكة + infinitle.com) وفي <span data-stat="indexed_pages_total">{fmt(si["total_pages_all_languages"])}</span> صفحة مفهرسة بخمس لغات. <strong>بحث مباشر عبر الشبكة اليوم؛ ووكيل ذكاء اصطناعي قيد التطوير.</strong></p><a class="ag-inline" href="#agent">افتح وكيل إنفينيتل ↑</a></div></div>'
     )
     h = re.sub(
         r'(?:<div class="model-divider">.*?</div>\s*)?<div class="model-agent">[\s\S]*?</a></div></div>',
