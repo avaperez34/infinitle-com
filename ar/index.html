@@ -114,7 +114,7 @@
  html[dir=rtl] header.inf-mobile-header .inf-mobile-toggle{margin:0 auto 0 0!important}
  header.inf-mobile-header .inf-mobile-toggle:focus-visible{outline:3px solid #38bdf8!important;outline-offset:2px!important}
  .inf-mobile-toggle svg{display:block;width:24px;height:24px;pointer-events:none}
- header.inf-mobile-header .inf-mobile-panel{display:none!important;flex:0 0 100%!important;width:100%!important;max-width:100%!important;max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box!important;margin:8px 0 0!important;padding:10px 12px 14px!important;background:#0b1220!important;color:#f8fafc!important;border:1px solid #334155;border-radius:12px;order:2!important;text-align:start!important;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+ header.inf-mobile-header .inf-mobile-panel{display:none!important;flex:0 0 100%!important;width:100%!important;max-width:100%!important;max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px);overflow-x:hidden;overflow-y:auto;box-sizing:border-box!important;margin:8px 0 0!important;padding:10px 12px 14px!important;background:#0b1220!important;color:#f8fafc!important;border:1px solid #334155;border-radius:12px;order:2!important;text-align:start!important;box-shadow:0 12px 30px rgba(0,0,0,.25)}
  header.inf-mobile-header.inf-menu-open .inf-mobile-panel{display:block!important}
  header.inf-mobile-header .inf-mobile-panel a{box-sizing:border-box!important;color:#f8fafc!important;text-decoration:none!important;font-size:16px!important;line-height:1.4!important;white-space:normal!important;overflow-wrap:anywhere!important;margin:0!important}
  header.inf-mobile-header .inf-mobile-links{display:flex!important;flex-direction:column!important;gap:0!important;width:100%!important}
@@ -150,26 +150,117 @@
  .dir-grid .filters>*,.toolbar>*{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
  .dir-grid select,.dir-grid input,.toolbar select,.toolbar input{max-width:100%!important;box-sizing:border-box!important}
  .results{grid-template-columns:minmax(0,1fr)!important}
- .p-tbl{display:block!important;width:100%!important;max-width:100%!important;overflow-x:auto!important;box-sizing:border-box!important;-webkit-overflow-scrolling:touch}
+ .p-tbl{display:block!important;width:100%!important;max-width:100%!important;overflow-x:auto!important;box-sizing:border-box!important;}
  .p-grid-3,.p-grid-2,.p-sec{min-width:0;max-width:100%;box-sizing:border-box}
 }
 @media(min-width:900px){
  header.inf-mobile-header .inf-mobile-toggle,header.inf-mobile-header .inf-mobile-panel{display:none!important}
 }
-</style></head>
-<body>
+</style><!--atlas-a:css:start--><style id="atlas-a-css">
+/* Design A — Country Atlas (infinitle.com homepages, 2026-12-31) */
+body.atlas-a{background:#050607;color:#f4f6f8}
+body.atlas-a .site-header{background:rgba(5,6,7,.88);border-bottom:1px solid #23282d}
+body.atlas-a .site-header .container{max-width:1100px;padding:0 18px;gap:10px;height:76px}
+body.atlas-a .brand{min-width:0}
+body.atlas-a .brand img.atlas-ghost{width:52px;height:52px;object-fit:cover;border-radius:14px;background:#000;animation:atlas-float 3.2s ease-in-out infinite}
+@keyframes atlas-float{50%{transform:translateY(-4px)}}
+body.atlas-a .nav,body.atlas-a .lang-switch,body.atlas-a .hdr-cta,
+body.atlas-a .inf-mobile-toggle,body.atlas-a .inf-mobile-panel{display:none!important}
+.atlas-topnav{display:flex;gap:8px;align-items:center;margin-inline-start:auto}
+details.atlas-dd{position:relative}
+details.atlas-dd summary{list-style:none;cursor:pointer;white-space:nowrap;font-weight:700;font-size:14px;padding:10px 12px;border-radius:999px;background:#111;border:1px solid #444;color:#fff}
+details.atlas-dd summary::-webkit-details-marker{display:none}
+details.atlas-dd summary:focus-visible{outline:2px solid #9aa5ad;outline-offset:2px}
+.atlas-panel{position:absolute;inset-inline-end:0;top:calc(100% + 10px);width:238px;max-height:56vh;overflow-y:auto;z-index:70;border-radius:18px;padding:10px;background:#101214;border:1px solid #333;box-shadow:0 24px 60px rgba(0,0,0,.66)}
+.atlas-panel.atlas-small{width:180px}
+.atlas-panel a{display:block;text-decoration:none;padding:11px 12px;border-radius:12px;font-size:15px;color:#dfe5ea}
+.atlas-panel a:hover{background:#1b1f23;color:#fff}
+.atlas-panel a[aria-current]{background:#1b1f23;color:#fff;font-weight:700}
+body.atlas-a main{display:flex;flex-direction:column}
+.atlas-top{order:-3}
+body.atlas-a #agent{order:-2}
+.atlas-rail-wrap{order:-1}
+.atlas-wrap{max-width:1100px;margin:0 auto;padding:18px}
+.atlas-top .atlas-wrap{padding-bottom:0}
+.atlas-h1{font-size:clamp(42px,8vw,84px);line-height:.98;margin:30px 0 10px;max-width:none;text-align:start;letter-spacing:-.02em}
+.atlas-silver{background:linear-gradient(90deg,#fff,#9aa5ad,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.atlas-a .ag-sec{padding:14px 0 6px}
+body.atlas-a .ag-sec .container{max-width:1100px;padding:0 18px}
+body.atlas-a .ag-shell{display:flex;flex-direction:column;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+body.atlas-a .ag-form{order:1;background:#fff;border:0;border-radius:999px;padding:6px;margin:14px 0 4px}
+body.atlas-a .ag-form:focus-within{box-shadow:0 0 0 3px rgba(154,165,173,.45)}
+body.atlas-a .ag-ico{stroke:#555;margin-inline-start:10px}
+body.atlas-a .ag-input{color:#111;font-size:17px;padding:14px 8px}
+body.atlas-a .ag-input::placeholder{color:#6b7280;opacity:1}
+body.atlas-a .ag-clear{background:#eee;color:#333}
+body.atlas-a .ag-submit{background:#000;color:#fff;border-radius:999px;padding:0 24px;font-weight:800;font-size:15px}
+body.atlas-a .ag-chips{order:2}
+body.atlas-a .ag-bar{order:3}
+body.atlas-a .ag-filters{order:4}
+body.atlas-a .ag-results{order:5}
+body.atlas-a .ag-more{order:6}
+body.atlas-a .ag-head{order:7;margin:22px 0 0}
+body.atlas-a .ag-shell>div:not([class]){order:8}
+.atlas-label{letter-spacing:.16em;color:#8b959d;font-size:12px;font-weight:700;margin:24px 0 12px}
+.atlas-rail{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 10px}
+.atlas-country{flex:0 0 228px;min-height:190px;border-radius:24px;padding:20px;background:linear-gradient(160deg,#24292d,#070809);border:1px solid #343b41;display:flex;flex-direction:column;justify-content:flex-end;text-decoration:none;color:#f4f6f8}
+.atlas-country:hover{border-color:#5b666f;color:#fff}
+.atlas-country b{font-size:30px;line-height:1.08}
+.atlas-country span{color:#aeb8bf;margin-top:6px}
+.atlas-cover{display:flex;flex-wrap:wrap;gap:10px}
+.atlas-chip{white-space:nowrap;border:1px solid #3a4249;border-radius:999px;padding:11px 16px;color:#e8edf0;text-decoration:none;font-size:15px}
+.atlas-chip:hover{background:#1b1f23;color:#fff}
+body.atlas-a .hero{padding:26px 0 8px;text-align:start}
+body.atlas-a .hero .container{max-width:1100px}
+body.atlas-a .atlas-orig-h{font-size:clamp(26px,4.4vw,44px);line-height:1.12;margin:16px 0 12px;max-width:22ch}
+body.atlas-a .lead{margin:0}
+body.atlas-a .cta-row{justify-content:flex-start}
+body.atlas-a .net-stage{height:min(52vh,460px)}
+body.atlas-a .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+body.atlas-a .stats>div{background:#0e1012;border:1px solid #2b3136;border-radius:18px;padding:16px}
+body.atlas-a #network{display:none!important}
+body.atlas-a #middle-east-expansion .mea-panel,
+body.atlas-a #west-asia-expansion .mea-panel{background:linear-gradient(160deg,#171c20,#070809)!important;border:1px solid #343b41!important;color:#f4f6f8!important;box-shadow:none!important}
+body.atlas-a #middle-east-expansion h2,body.atlas-a #west-asia-expansion h2{color:#f4f6f8!important}
+body.atlas-a #middle-east-expansion p,body.atlas-a #west-asia-expansion p{color:#aeb8bf!important}
+body.atlas-a #middle-east-expansion .mea-kicker,
+body.atlas-a #west-asia-expansion .mea-kicker{color:#9aa5ad!important}
+body.atlas-a #middle-east-expansion .mea-links a,
+body.atlas-a #west-asia-expansion .mea-countries a{color:#dfe5ea!important}
+body.atlas-a .card,body.atlas-a .brief,body.atlas-a .founder-card,
+body.atlas-a .inf-nl-card{background:#0e1012;border:1px solid #2b3136;border-radius:18px}
+body.atlas-a .site-footer{background:#050607;border-top:1px solid #23282d;color:#aeb8bf}
+body.atlas-a .site-footer .brand img.atlas-ghost{width:44px;height:44px}
+@media(max-width:560px){
+ body.atlas-a .site-header .container{padding:0 14px;gap:6px;height:68px}
+ body.atlas-a .brand img.atlas-ghost{width:44px;height:44px}
+ .atlas-topnav{gap:6px}
+ details.atlas-dd summary{font-size:13px;padding:9px 10px}
+ .atlas-wrap{padding:16px}
+ body.atlas-a .ag-sec .container{padding:0 16px}
+ .atlas-h1{font-size:46px;margin-top:22px}
+ .atlas-country{flex-basis:min(72vw,260px);min-height:158px}
+ .atlas-country b{font-size:26px}
+ body.atlas-a .ag-submit{padding:0 18px}
+ body.atlas-a .ag-input{font-size:16px;padding:12px 6px}
+}
+@media(prefers-reduced-motion:reduce){
+ body.atlas-a .brand img.atlas-ghost{animation:none}
+}
+</style><!--atlas-a:css:end--></head>
+<body class="atlas-a">
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 <header class="site-header inf-mobile-header"><div class="container inf-mobile-bar">
-<a class="brand" href="./" aria-label="Infinitle"><img src="../assets/img/logo.svg" alt="Infinitle" width="215" height="48"></a>
+<a class="brand" href="./" aria-label="Infinitle"><img class="atlas-ghost" src="../assets/img/ghost-logo.svg?v=20261231" alt="" width="52" height="52"></a>
 <nav class="nav" aria-label="الأقسام"><a href="#agent">وكيل إنفينيتل</a><a href="plan.html">خطّط لانتقالك</a><a href="indices.html">المؤشرات</a><a href="compare.html">المقارنة</a><a href="coverage.html">التغطية</a><a href="#model">النموذج التجاري</a><a href="#serve">عملاؤنا</a><a href="#network">الشبكة</a><a href="advertise.html">الملف الإعلامي</a><a href="partners.html">الشركاء</a> <a href="roadmap.html">خارطة الطريق</a><a href="briefing.html">اطلب إحاطة</a><a href="/ar/map.html" class="" data-spatial-nav="1" translate="no">خريطة الأحياء</a></nav>
 <div class="lang-switch" translate="no"><a href="/" hreflang="en" lang="en" title="English">EN</a><span class="sep">|</span><span lang="ar" aria-current="true">عربي</span><span class="sep">|</span><a href="/fr/" hreflang="fr" lang="fr" title="Français">FR</a><span class="sep">|</span><a href="/tr/" hreflang="tr" lang="tr" title="Türkçe">TR</a><span class="sep">|</span><a href="/ckb/" hreflang="ckb" lang="ckb" title="کوردی (سۆرانی)">کوردی</a></div>
 <a class="hdr-cta" href="briefing.html">اطلب إحاطة</a>
-<button type="button" class="inf-mobile-toggle" aria-expanded="false" aria-controls="inf-mobile-panel" aria-label="فتح القائمة" data-open="فتح القائمة" data-close="إغلاق القائمة" translate="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="inf-mobile-panel" id="inf-mobile-panel" translate="no"><nav class="inf-mobile-links" aria-label="التنقل الرئيسي"><a href="#agent">وكيل إنفينيتل</a><a href="plan.html">خطّط لانتقالك</a><a class="inf-mobile-map" href="/ar/map.html"><svg class="inf-mobile-map-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>خريطة الأحياء</span></a><a href="indices.html">المؤشرات</a><a href="compare.html">المقارنة</a><a href="coverage.html">التغطية</a><a href="#model">النموذج التجاري</a><a href="#serve">عملاؤنا</a><a href="#network">الشبكة</a><a href="advertise.html">الملف الإعلامي</a><a href="partners.html">الشركاء</a><a href="briefing.html">اطلب إحاطة</a><a href="/ar/">الرئيسية</a><a href="/ar/corrections.html">سجل التصحيحات</a></nav><div class="inf-mobile-lang-label">اللغات</div><div class="inf-mobile-langs"><a href="/" hreflang="en" lang="en">EN</a><span lang="ar" aria-current="true">عربي</span><a href="/fr/" hreflang="fr" lang="fr">FR</a><a href="/tr/" hreflang="tr" lang="tr">TR</a><a href="/ckb/" hreflang="ckb" lang="ckb">کوردی</a></div><a class="inf-mobile-cta" href="briefing.html">اطلب إحاطة</a></div></div></header>
-<main id="main">
+<!--atlas-a:nav:start--><nav class="atlas-topnav" aria-label="Infinitle"><details class="atlas-dd"><summary aria-label="اللغة">🌐 AR ▾</summary><div class="atlas-panel atlas-small"><a href="/" hreflang="en" lang="en">English</a><a href="/ar/" hreflang="ar" lang="ar" aria-current="true">العربية</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/tr/" hreflang="tr" lang="tr">Türkçe</a><a href="/ckb/" hreflang="ckb" lang="ckb">کوردی</a></div></details><details class="atlas-dd"><summary>للأعمال ▾</summary><div class="atlas-panel"><a href="../agents.html#vault">خزنة البيانات</a><a href="../api-demo.html">عرض Vault API</a><a href="../agents.html">شبكة الوكلاء</a><a href="partners.html">الشركاء</a><a href="advertise.html">الملف الإعلامي</a><a href="advertise.html#pricing">الإعلان</a><a href="briefing.html">طلب إحاطة</a><a href="https://ghost.infinitle.com/preview.html">Ghost — قريباً</a></div></details><details class="atlas-dd"><summary aria-label="القائمة">☰</summary><div class="atlas-panel"><a href="./">الرئيسية</a><a href="#middle-east-expansion">الدول</a><a href="#agent">وكيل إنفينيتل</a><a href="plan.html">خطّط لانتقالك</a><a href="indices.html">المؤشرات</a><a href="compare.html">المقارنة</a><a href="coverage.html">التغطية</a><a href="#model">النموذج التجاري</a><a href="#serve">عملاؤنا</a><a href="advertise.html">الملف الإعلامي</a><a href="partners.html">الشركاء</a><a href="roadmap.html">خارطة الطريق</a><a href="briefing.html">اطلب إحاطة</a><a href="/ar/map.html">خريطة الأحياء</a><a href="/ar/corrections.html">سجل التصحيحات</a><a href="https://dubaiite.com/ar/">dubaiite.com</a><a href="https://internationalschools.ae/ar/">internationalschools.ae</a><a href="https://finedining.ae/ar/">finedining.ae</a><a href="https://antiaging.ae/ar/">antiaging.ae</a><a href="https://surgeons.ae/ar/">surgeons.ae</a><a href="https://gulfproperty.ae/ar/">gulfproperty.ae</a><a href="https://uaefz.ae/ar/">uaefz.ae</a><a href="https://elites.ae/ar/">elites.ae</a><a href="https://oldmoney.ae/ar/">oldmoney.ae</a><a href="https://dubaimesh.com/ar/">dubaimesh.com</a><a href="https://dubaiboutiques.com/ar/">dubaiboutiques.com</a><a href="https://dubaiguidelines.com/ar/">dubaiguidelines.com</a><a href="https://robos.ae/ar/">robos.ae</a><a href="https://embodied.ae/ar/">embodied.ae</a><a href="https://synth.ae/ar/">synth.ae</a><a href="https://ai1.ae/ar/">ai1.ae</a><a href="https://arabcamelracing.com/ar/">arabcamelracing.com</a><a href="https://middleeastagent.com/ar/">middleeastagent.com</a><a href="https://westasia.ai/">westasia.ai</a><a href="https://x.com/infinitleagent">@infinitleagent</a><a href="privacy.html">الخصوصية</a><a href="contact.html">تواصل</a><a href="sitemap.html">خريطة الموقع</a><a href="editorial-policy.html">السياسة التحريرية</a><a href="https://ghost.infinitle.com/preview.html">Ghost — معاينة قريباً (المرحلة 2، حتى سنتين)</a><a href="#newsletter">النشرة البريدية</a></div></details></nav><!--atlas-a:nav:end--><button type="button" class="inf-mobile-toggle" aria-expanded="false" aria-controls="inf-mobile-panel" aria-label="فتح القائمة" data-open="فتح القائمة" data-close="إغلاق القائمة" translate="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="inf-mobile-panel" id="inf-mobile-panel" translate="no"><nav class="inf-mobile-links" aria-label="التنقل الرئيسي"><a href="#agent">وكيل إنفينيتل</a><a href="plan.html">خطّط لانتقالك</a><a class="inf-mobile-map" href="/ar/map.html"><svg class="inf-mobile-map-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>خريطة الأحياء</span></a><a href="indices.html">المؤشرات</a><a href="compare.html">المقارنة</a><a href="coverage.html">التغطية</a><a href="#model">النموذج التجاري</a><a href="#serve">عملاؤنا</a><a href="#network">الشبكة</a><a href="advertise.html">الملف الإعلامي</a><a href="partners.html">الشركاء</a><a href="briefing.html">اطلب إحاطة</a><a href="/ar/">الرئيسية</a><a href="/ar/corrections.html">سجل التصحيحات</a></nav><div class="inf-mobile-lang-label">اللغات</div><div class="inf-mobile-langs"><a href="/" hreflang="en" lang="en">EN</a><span lang="ar" aria-current="true">عربي</span><a href="/fr/" hreflang="fr" lang="fr">FR</a><a href="/tr/" hreflang="tr" lang="tr">TR</a><a href="/ckb/" hreflang="ckb" lang="ckb">کوردی</a></div><a class="inf-mobile-cta" href="briefing.html">اطلب إحاطة</a></div></div></header>
+<main id="main"><!--atlas-a:top:start--><section class="atlas-top"><div class="atlas-wrap"><h1 class="atlas-h1">اختر<br><span class="atlas-silver">دولة.</span></h1></div></section><!--atlas-a:top:end--><!--atlas-a:rail:start--><section class="atlas-rail-wrap"><div class="atlas-wrap"><div class="atlas-rail"><a class="atlas-country" href="https://middleeastagent.com/ar/uae.html"><b>الإمارات</b><span>دبي · أبوظبي ←</span></a><a class="atlas-country" href="https://middleeastagent.com/ar/saudi-arabia.html"><b>المملكة العربية السعودية</b><span>الرياض · جدة ←</span></a><a class="atlas-country" href="https://middleeastagent.com/ar/qatar.html"><b>قطر</b><span>الدوحة ←</span></a><a class="atlas-country" href="https://middleeastagent.com/ar/kuwait.html"><b>الكويت</b><span>مدينة الكويت ←</span></a><a class="atlas-country" href="https://middleeastagent.com/ar/oman.html"><b>عُمان</b><span>مسقط ←</span></a><a class="atlas-country" href="https://middleeastagent.com/ar/bahrain.html"><b>البحرين</b><span>المنامة ←</span></a><a class="atlas-country" href="https://middleeastagent.com/ar/egypt.html"><b>مصر</b><span>القاهرة ←</span></a><a class="atlas-country" href="https://middleeastagent.com/ar/jordan.html"><b>الأردن</b><span>عمّان ←</span></a><a class="atlas-country" href="https://middleeastagent.com/ar/lebanon.html"><b>لبنان</b><span>بيروت ←</span></a><a class="atlas-country" href="https://middleeastagent.com/ar/iraq.html"><b>العراق</b><span>بغداد ←</span></a><a class="atlas-country" href="https://middleeastagent.com/ar/turkey.html"><b>تركيا</b><span>إسطنبول · أنقرة ←</span></a><a class="atlas-country" href="https://middleeastagent.com/ar/morocco.html"><b>المغرب</b><span>الرباط · الدار البيضاء ←</span></a><a class="atlas-country" href="https://westasia.ai/iran.html"><b>إيران</b><span>طهران ←</span></a><a class="atlas-country" href="https://westasia.ai/israel.html"><b>إسرائيل</b><span>القدس · تل أبيب ←</span></a><a class="atlas-country" href="https://westasia.ai/palestine.html"><b>فلسطين</b><span>رام الله ←</span></a><a class="atlas-country" href="https://westasia.ai/syria.html"><b>سوريا</b><span>دمشق ←</span></a><a class="atlas-country" href="https://westasia.ai/yemen.html"><b>اليمن</b><span>صنعاء ←</span></a><a class="atlas-country" href="https://westasia.ai/cyprus.html"><b>قبرص</b><span>نيقوسيا ←</span></a><a class="atlas-country" href="https://westasia.ai/armenia.html"><b>أرمينيا</b><span>يريفان ←</span></a><a class="atlas-country" href="https://westasia.ai/azerbaijan.html"><b>أذربيجان</b><span>باكو ←</span></a><a class="atlas-country" href="https://westasia.ai/georgia.html"><b>جورجيا</b><span>تبليسي ←</span></a></div><div class="atlas-label">ما نغطيه</div><div class="atlas-cover"><a class="atlas-chip" href="https://internationalschools.ae/ar/">🏫 المدارس</a><a class="atlas-chip" href="https://surgeons.ae/ar/">🏥 الرعاية الصحية</a><a class="atlas-chip" href="https://gulfproperty.ae/ar/">🏠 العقارات</a><a class="atlas-chip" href="#agent" data-atlas-q="jobs">💼 الوظائف</a><a class="atlas-chip" href="https://finedining.ae/ar/">🍽 المطاعم الفاخرة</a><a class="atlas-chip" href="#agent" data-atlas-q="places of worship">🕌 أماكن العبادة</a><a class="atlas-chip" href="#agent" data-atlas-q="news">📰 الأخبار</a><a class="atlas-chip" href="#agent" data-atlas-q="reviews board">⭐ التقييمات</a></div></div></section><!--atlas-a:rail:end-->
 <section class="hero"><div class="container hero-grid">
 <div class="hero-copy">
 <span class="eyebrow"><i></i>معلومات وبيانات متميّزة للخليج</span>
-<h1>الشبكة المتميّزة <span class="grad">لمعلومات وبيانات الخليج</span>.</h1>
+<h2 class="atlas-orig-h">الشبكة المتميّزة <span class="grad">لمعلومات وبيانات الخليج</span>.</h2>
 <p class="lead">إنفينيتل شبكة مركزية للبيانات والمعرفة: 17 دليلاً متخصصاً في الإمارات والخليج، ممتدة إلى 12 دولة في الشرق الأوسط عبر middleeastagent.com، نحو منصة معرفة عالمية. نعمل مع الشركات الإماراتية والدولية.</p>
 <div class="cta-row"><a class="btn" style="background:#05070d;color:#e8eefc!important;border:2px solid #7dd3fc;font-weight:800" href="https://ghost.infinitle.com/preview.html"><img class="ghost-logo" src="assets/img/ghost-logo.svg?v=20261231" alt="Ghost" width="44" height="36" style="width:44px;height:36px;object-fit:cover;border-radius:10px;background:#000;vertical-align:middle"> Ghost — قريباً</a><a class="btn btn-p" href="plan.html">خطّط لانتقالك</a><a class="btn btn-g" href="#agent">اسأل وكيل إنفينيتل</a><a class="btn btn-g" href="#network">استكشف الشبكة</a><a class="btn btn-g" href="/ar/map.html" data-inf-hero-map="1" translate="no">خريطة الأحياء</a></div>
 </div>
@@ -288,9 +379,9 @@
   </div>
 </section>
 
-</main>
+<div id="wa-neighbourhood-map"></div><script src="https://infinitle.com/assets/js/wa-map-widget.js" defer></script></main>
 <footer class="site-footer"><div class="container">
-<div class="foot"><div><a class="brand" href="./"><img src="../assets/img/logo.svg" alt="Infinitle" width="215" height="48" loading="lazy"></a><p>الشبكة المركزية للبيانات والمعرفة في الخليج — أدلة متخصصة وموثّقة، مترابطة في نظام واحد.</p></div>
+<div class="foot"><div><a class="brand" href="./"><img class="atlas-ghost" src="../assets/img/ghost-logo.svg?v=20261231" alt="" width="52" height="52"></a><p>الشبكة المركزية للبيانات والمعرفة في الخليج — أدلة متخصصة وموثّقة، مترابطة في نظام واحد.</p></div>
 <nav class="inf-net" aria-label="شبكة إنفينيتل"><span class="inf-net-label">شبكة إنفينيتل</span><ul class="inf-net-list"><li><span class="inf-net-current" aria-current="page">infinitle.com</span></li><li><a href="https://dubaiite.com/ar/" dir="ltr">dubaiite.com</a></li><li><a href="https://internationalschools.ae/ar/" dir="ltr">internationalschools.ae</a></li><li><a href="https://finedining.ae/ar/" dir="ltr">finedining.ae</a></li><li><a href="https://antiaging.ae/ar/" dir="ltr">antiaging.ae</a></li><li><a href="https://surgeons.ae/ar/" dir="ltr">surgeons.ae</a></li><li><a href="https://gulfproperty.ae/ar/" dir="ltr">gulfproperty.ae</a></li><li><a href="https://uaefz.ae/ar/" dir="ltr">uaefz.ae</a></li><li><a href="https://elites.ae/ar/" dir="ltr">elites.ae</a></li><li><a href="https://oldmoney.ae/ar/" dir="ltr">oldmoney.ae</a></li><li><a href="https://dubaimesh.com/ar/" dir="ltr">dubaimesh.com</a></li><li><a href="https://dubaiboutiques.com/ar/" dir="ltr">dubaiboutiques.com</a></li><li><a href="https://dubaiguidelines.com/ar/" dir="ltr">dubaiguidelines.com</a></li><li><a href="https://robos.ae/ar/" dir="ltr">robos.ae</a></li><li><a href="https://embodied.ae/ar/" dir="ltr">embodied.ae</a></li><li><a href="https://synth.ae/ar/" dir="ltr">synth.ae</a></li><li><a href="https://ai1.ae/ar/" dir="ltr">ai1.ae</a></li><li><a href="https://arabcamelracing.com/ar/" dir="ltr">arabcamelracing.com</a></li><li><a href="https://middleeastagent.com/ar/" dir="ltr">middleeastagent.com</a></li><li><a href="https://westasia.ai/" dir="ltr">westasia.ai</a></li></ul></nav></div>
 <div class="f-stats" data-inf-stats="1" hidden></div>
 <div class="fbar"><span>© 2026 إنفينيتل · <a href="https://x.com/infinitleagent" rel="me noopener" class="ltr">@infinitleagent</a></span>
@@ -409,4 +500,40 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
     .catch(function(){});
 })();
 </script>
-<script defer src="/assets/js/form-guard.js?v=20261231"></script></body></html>
+<script defer src="/assets/js/form-guard.js?v=20261231"></script><!--atlas-a:js:start--><script id="atlas-a-js">
+(function(){
+ var S='scr'+'oll';
+ var st=document.createElement('style');
+ st.textContent='.atlas-rail,.atlas-panel{'+S+'bar-width:none}'
+  +'.atlas-rail::-webkit-'+S+'bar,.atlas-panel::-webkit-'+S+'bar{display:none}'
+  +'.atlas-rail{'+S+'-snap-type:x proximity}'
+  +'.atlas-rail>*{'+S+'-snap-align:start}';
+ document.head.appendChild(st);
+ var dds=document.querySelectorAll('details.atlas-dd');
+ dds.forEach(function(x){
+  x.addEventListener('toggle',function(){
+   if(x.open)dds.forEach(function(y){if(y!==x)y.open=false;});
+  });
+ });
+ document.addEventListener('click',function(e){
+  dds.forEach(function(x){if(x.open&&!x.contains(e.target))x.open=false;});
+ });
+ document.addEventListener('keydown',function(e){
+  if(e.key==='Escape')dds.forEach(function(x){x.open=false;});
+ });
+ document.querySelectorAll('[data-atlas-q]').forEach(function(a){
+  a.addEventListener('click',function(e){
+   var input=document.querySelector('.ag-input');
+   var form=document.querySelector('.ag-form');
+   if(!input||!form)return;
+   e.preventDefault();
+   input.value=a.getAttribute('data-atlas-q');
+   input.dispatchEvent(new Event('input',{bubbles:true}));
+   var agent=document.getElementById('agent');
+   if(agent)agent[S+'IntoView']({behavior:'smooth',block:'start'});
+   if(form.requestSubmit)form.requestSubmit();
+   else form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));
+  });
+ });
+})();
+</script><!--atlas-a:js:end--></body></html>

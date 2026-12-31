@@ -610,6 +610,15 @@ def main():
 
     apply_logo_removal_sweep(ROOT)
     apply_ghost_icons_sweep(ROOT)
+    # Design A (Country Atlas) homepages, Perez-approved 2026-12-31.
+    # Runs last so FR/TR/CKB mirrors generated above get the design in
+    # their own language; idempotent, design-only, no href removed.
+    import sys as _atlas_sys
+    _atlas_dir = os.path.join(str(ROOT), ".github", "scripts")
+    if _atlas_dir not in _atlas_sys.path:
+        _atlas_sys.path.insert(0, _atlas_dir)
+    from atlas_home import apply_atlas_home
+    apply_atlas_home(ROOT)
     print(f"infinitle.com: processed {total} pages across 5 languages.")
 
 if __name__ == "__main__":
