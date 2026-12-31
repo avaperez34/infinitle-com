@@ -225,16 +225,7 @@
   if (EXTRA_I18N[LANG]) I18N = EXTRA_I18N[LANG];
 
   // Exact Infinitle infinity-loop mark from infinitle.com/assets/img/logo.svg
-  var LOGO_SVG =
-    '<svg class="iaw-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 48" aria-hidden="true">' +
-    '<defs><linearGradient id="iawG" x1="0" y1="0" x2="1" y2="0">' +
-    '<stop offset="0" stop-color="#38E1FF"/><stop offset=".55" stop-color="#7FA8FF"/><stop offset="1" stop-color="#E8C26A"/>' +
-    '</linearGradient></defs>' +
-    '<path d="M56 24L55.83 25.69 55.35 27.31 54.57 28.79 53.54 30.09 52.31 31.17 50.95 32.02 49.5 32.63 48.01 33.01 46.52 33.18 45.05 33.16 43.62 32.98 42.26 32.67 40.95 32.23 39.71 31.71 38.54 31.1 37.43 30.43 36.37 29.72 35.37 28.96 34.41 28.17 33.48 27.36 32.59 26.54 31.71 25.7 30.85 24.85 30 24 29.15 23.15 28.29 22.3 27.41 21.46 26.52 20.64 25.59 19.83 24.63 19.04 23.63 18.28 22.57 17.57 21.46 16.9 20.29 16.29 19.05 15.77 17.74 15.33 16.38 15.02 14.95 14.84 13.48 14.82 11.99 14.99 10.5 15.37 9.05 15.98 7.69 16.83 6.46 17.91 5.43 19.21 4.65 20.69 4.17 22.31 4 24 4.17 25.69 4.65 27.31 5.43 28.79 6.46 30.09 7.69 31.17 9.05 32.02 10.5 32.63 11.99 33.01 13.48 33.18 14.95 33.16 16.38 32.98 17.74 32.67 19.05 32.23 20.29 31.71 21.46 31.1 22.57 30.43 23.63 29.72 24.63 28.96 25.59 28.17 26.52 27.36 27.41 26.54 28.29 25.7 29.15 24.85 30 24 30.85 23.15 31.71 22.3 32.59 21.46 33.48 20.64 34.41 19.83 35.37 19.04 36.37 18.28 37.43 17.57 38.54 16.9 39.71 16.29 40.95 15.77 42.26 15.33 43.62 15.02 45.05 14.84 46.52 14.82 48.01 14.99 49.5 15.37 50.95 15.98 52.31 16.83 53.54 17.91 54.57 19.21 55.35 20.69 55.83 22.31 56 24Z" fill="none" stroke="url(#iawG)" stroke-width="3.6" stroke-linejoin="round"/>' +
-    '<rect x="27.4" y="21.4" width="5.2" height="5.2" rx="0.94" transform="rotate(45 30 24)" fill="#F2F6FF"/>' +
-    '<rect x="53.79" y="21.79" width="4.42" height="4.42" rx="0.8" transform="rotate(45 56 24)" fill="#38E1FF"/>' +
-    '<rect x="1.79" y="21.79" width="4.42" height="4.42" rx="0.8" transform="rotate(45 4 24)" fill="#E8C26A"/>' +
-    '</svg>';
+  var LOGO_SVG = '<img class="iaw-logo-svg ghost-logo" src="https://infinitle.com/assets/img/ghost-logo.svg?v=20261231" alt="" aria-hidden="true">';
 
   function ensureCss() {
     var links = document.querySelectorAll('link[rel="stylesheet"]');
@@ -1567,3 +1558,6 @@
 
 /* Infinitle form guard loader: I'm not a robot + hCaptcha on Web3Forms */
 (function(){if(window.__infFormGuard)return;function go(){if(document.querySelector('form[action*="api.web3forms.com"],form input[name="access_key"]')){var s=document.createElement('script');s.src='https://infinitle.com/assets/js/form-guard.js?v=20261231';s.defer=true;document.head.appendChild(s);}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();
+
+/* Ghost logo swap: header/agent logos network-wide */
+(function(){function go(){document.querySelectorAll('img.brand-logo,img[src*="infinitle-badger"],img[src*="/mark.svg"],.brand img[src*="logo.svg"]').forEach(function(im){if(im.src.indexOf('ghost-logo')>-1)return;var p=im.closest('picture');if(p)p.querySelectorAll('source').forEach(function(x){x.remove()});im.removeAttribute('srcset');im.src='https://infinitle.com/assets/img/ghost-logo.svg?v=20261231';im.classList.add('ghost-logo');});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();
