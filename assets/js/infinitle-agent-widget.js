@@ -224,7 +224,7 @@
   };
   if (EXTRA_I18N[LANG]) I18N = EXTRA_I18N[LANG];
 
-  // Exact Infinitle infinity-loop mark from infinitle.com/assets/img/logo.svg
+  // Perez Ghost logo (black/silver/white) — floating agent button + drawer
   var LOGO_SVG = '<img class="iaw-logo-svg ghost-logo" src="https://infinitle.com/assets/img/ghost-logo.svg?v=20261231" alt="" aria-hidden="true">';
 
   function ensureCss() {
@@ -1265,7 +1265,7 @@
   }
 
 
-  var MASK_IMG_URL = HUB_ORIGIN + '/assets/img/infinitle-mask.svg';
+  var MASK_IMG_URL = HUB_ORIGIN + '/assets/img/ghost-logo.svg?v=20261231';
 
   function mountMaskBadge() {
     if (!document.body) return;
@@ -1559,5 +1559,5 @@
 /* Infinitle form guard loader: I'm not a robot + hCaptcha on Web3Forms */
 (function(){if(window.__infFormGuard)return;function go(){if(document.querySelector('form[action*="api.web3forms.com"],form input[name="access_key"]')){var s=document.createElement('script');s.src='https://infinitle.com/assets/js/form-guard.js?v=20261231';s.defer=true;document.head.appendChild(s);}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();
 
-/* Ghost logo swap: header/agent logos network-wide */
-(function(){function go(){document.querySelectorAll('img.brand-logo,img[src*="infinitle-badger"],img[src*="/mark.svg"],.brand img[src*="logo.svg"]').forEach(function(im){if(im.src.indexOf('ghost-logo')>-1)return;var p=im.closest('picture');if(p)p.querySelectorAll('source').forEach(function(x){x.remove()});im.removeAttribute('srcset');im.src='https://infinitle.com/assets/img/ghost-logo.svg?v=20261231';im.classList.add('ghost-logo');});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();
+/* Perez 2026-12-31: simply remove old top-left logo everywhere (text brand remains); floating button is Ghost above. */
+(function(){function go(){document.querySelectorAll('img.brand-logo,img[src*="infinitle-badger"],img[src*="infinitle-mask"]').forEach(function(im){var p=im.closest('picture');(p||im).remove();});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();

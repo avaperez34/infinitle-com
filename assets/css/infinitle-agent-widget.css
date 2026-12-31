@@ -700,3 +700,11 @@ select option{color:#0b1f4b;background:#fff;font-weight:500}
 @media (prefers-reduced-motion:reduce){.brand-logo,.iaw-logo-svg,.ghost-logo,.brand img{animation:none!important}}
 
 .iaw-logo-svg{width:40px!important;height:32px!important;object-fit:cover;border-radius:9px;background:#000}
+
+/* Perez 2026-12-31: old top-left logo removed; floating button = Ghost on black, light float */
+.brand-logo{display:none!important}
+.iaw-mask-fab{background:#000!important;color:#fff!important;box-shadow:0 6px 24px rgba(0,0,0,.45),0 0 0 2px rgba(255,255,255,.85)!important}
+.iaw-mask-fab:hover{color:#fff!important}
+.iaw-mask-spin img{width:44px!important;height:36px!important;object-fit:cover;border-radius:10px;background:#000;animation:ghostFloat 3.2s ease-in-out infinite!important}
+.iaw-mask-fab:hover .iaw-mask-spin img{animation:ghostFloat 3.2s ease-in-out infinite!important}
+@media (prefers-reduced-motion:reduce){.iaw-mask-spin img,.iaw-mask-fab:hover .iaw-mask-spin img{animation:none!important}}
