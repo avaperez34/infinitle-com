@@ -98,3 +98,73 @@ body :where(blockquote){background:#101010!important;color:#e6e6e6!important;bor
 body :focus-visible{outline:2px solid #ffffff!important;outline-offset:2px!important}
 body ::selection{background:#c0c6ce!important;color:#000000!important}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}body *,body *::before,body *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Ghost contrast fix 2026-12-31 (Perez): no white/light pills with light text,
+   no dark text on dark. Design-only; high specificity so it also beats older
+   inline <style id="ghost-black"> copies and page-level light styles. */
+html body .pill,html body .chip,html body .tag,html body .badge,html body .cat,
+html body [class*="-pill"],html body [class*="pill-"],html body .lockpill,
+html body [class*="-chip"],html body [class*="chip-"],html body [class*="badge"],
+html body [class*="-tag"],html body [class*="tag-"],html body .meta-pill,
+html body .data-meta>span,html body .data-meta>a,html body .meta>span,html body .meta>a,
+html body .meta-pills>*,html body .f-net li a,html body .f-net li span,
+html body .langs a,html body .langs span,html body .lang-switch a,html body .lang-switch span,
+html body .inf-mobile-langs a,html body .inf-mobile-langs span,html body .lang-group span,
+html body .atlas-chip,html body .site-tag,html body .ag-badge,html body .tab,
+html body .slot-row,html body .slot-chip,html body .mea-badge-sq,html body .tile-badge,
+html body .notice,html body .v-badge,html body .b-off,html body .b-site,html body .b-sec,html body .b-ind,
+html body .c-live,html body .c-stub,html body .c-trk,html body .preset-btn{background:#161a1f!important;background-image:none!important;color:#e8edf2!important;border:1px solid #3a4249!important;box-shadow:none!important}
+html body .pill *,html body .chip a,html body .tag *,html body .badge *,html body .cat *,
+html body [class*="-pill"] *,html body [class*="badge"] *,html body .data-meta>span *,
+html body .meta>span *,html body .notice *,html body .slot-chip *{color:#e8edf2!important}
+html body a.pill:hover,html body a.chip:hover,html body button.chip:hover,html body .preset-btn:hover,
+html body .langs a:hover,html body .lang-switch a:hover,html body .f-net li a:hover{background:#232a31!important;color:#ffffff!important;border-color:#5a6570!important}
+html body .pill.active,html body .chip.active,html body .tag.active,html body .tab.active,
+html body .filter-pill.active,html body .chip-btn.active,html body .ag-pill.is-on,
+html body .iaw-chip.is-active,html body .lang-switch a.on,html body .langs a.on,
+html body [aria-current="page"],html body [aria-selected="true"]{background:#f5f5f5!important;background-image:none!important;color:#000000!important;border-color:#f5f5f5!important}
+html body .pill.active *,html body .chip.active *,html body .tab.active *,
+html body [aria-current="page"] *,html body [aria-selected="true"] *{color:#000000!important}
+html body table td a,html body table th a,html body .data-table a,html body .p-tbl a,html body .cov-tbl a{background:#161a1f!important;background-image:none!important;color:#e8edf2!important;border:1px solid #3a4249!important}
+html body table td a:hover,html body table th a:hover,html body .data-table a:hover{background:#232a31!important;color:#ffffff!important;border-color:#5a6570!important}
+html body button,html body .btn,html body .button,html body [class*="-btn"],html body .btn-g,html body .btn-ghost,
+html body .mea-btn,html body .mea-btn.alt,html body .btn.sec,html body .sp-btn,html body .data-callout a,
+html body .nl-row button,html body .f-nl button{background:#161a1f!important;background-image:none!important;color:#e8edf2!important;border:1px solid #3a4249!important;box-shadow:none!important}
+html body button:hover,html body .btn:hover,html body [class*="-btn"]:hover,html body .mea-btn:hover{background:#232a31!important;color:#ffffff!important;border-color:#5a6570!important}
+html body .btn-primary,html body .btn-p,html body .primary,html body .mea-btn.primary,
+html body button[type="submit"],html body input[type="submit"]{background:#f5f5f5!important;background-image:none!important;color:#000000!important;border-color:#f5f5f5!important}
+html body .btn-primary:hover,html body .btn-p:hover,html body button[type="submit"]:hover{background:#ffffff!important;color:#000000!important}
+/* Plan my move: never a white button/section on the black design */
+html body a.btn[href*="plan.html"],html body a[href*="plan.html"].btn-p{background:#161a1f!important;background-image:none!important;color:#e8edf2!important;border:1px solid #3a4249!important}
+html body a.btn[href*="plan.html"]:hover{background:#232a31!important;color:#ffffff!important;border-color:#5a6570!important}
+html body .plan-box,html body .plan-form,html body .lead-card,html body .p-card,html body .cov-wrap,
+html body .about,html body .net-tile,html body .search,html body .ag-form,html body .data-table-wrap,
+html body .data-card,html body .f-founder,html body .founder-about,html body .f-stats,html body .tray,
+html body .mea-credits li,html body .mea-facts li,html body .mea-sources li,html body .p-gap{background:#12161a!important;background-image:none!important;color:#e8edf2!important;border-color:#3a4249!important;box-shadow:none!important}
+html body .p-tbl .p-tot td,html body .cov-tbl th,html body .cov-tbl td,html body .cov-tbl th:first-child,html body .cov-tbl td:first-child{background:#161a1f!important;color:#e8edf2!important;border-color:#3a4249!important}
+html body .muted,html body .meta,html body .small,html body .lead,html body .lede,html body .sub,
+html body .hint,html body .desc,html body .description,html body .caption,html body .eyebrow,
+html body .kicker,html body .breadcrumb,html body .crumbs,html body .crumbs a,html body .data-meta,
+html body .data-count,html body .data-kpi span,html body .data-card p,html body .data-card li,
+html body .data-callout span,html body .nl-box p,html body .f-nl-copy,html body .nl-consent,
+html body .p-sub,html body .p-note,html body .slot-bar,html body .v-ledger,html body .ag-chips-lbl,
+html body .iaw-card-desc,html body .iaw-card-meta,html body .nw small,html body .nw-card small,
+html body small,html body figcaption,html body .f-about,html body .src-org{color:#aeb8c2!important}
+html body .data-kpi b,html body .data-callout strong,html body .nl-box h2,html body .f-nl-copy strong,
+html body .nw-card h3,html body .nw-card a,html body .p-kpi{color:#ffffff!important}
+html body input,html body select,html body textarea,html body .ag-input,html body .iaw-input,
+html body .plan-form input,html body .lead-grid input,html body .lead-grid select,html body .lead-grid textarea,
+html body .data-tools input,html body .nl-row input,html body .f-nl input{background:#161a1f!important;background-image:none!important;color:#e8edf2!important;border:1px solid #3a4249!important;caret-color:#e8edf2!important}
+html body input::placeholder,html body textarea::placeholder{color:#aeb8c2!important;opacity:1!important}
+html body select option{background:#161a1f!important;color:#e8edf2!important}
+/* Golden Vault: gold button keeps gold bg + dark text; vault text stays light on dark */
+html body a.btn[href*="#vault"],html body a[href="#vault"]{background:linear-gradient(135deg,#f6d365,#d4af37 55%,#b8860b)!important;color:#231a00!important;border:2px solid #8a6508!important}
+html body .fbar a[href*="#vault"],html body footer a[href*="#vault"]{background:transparent!important;background-image:none!important;color:#e8c766!important;border:0!important}
+html body .vault,html body [class*="vault"] .vault-card{background:#171106!important;background-image:none!important;color:#f5e6b8!important;border-color:#c9a227!important}
+html body .vault h2,html body .vault h3,html body .vault-card b,html body .vault strong,html body .vault b{color:#ffd95e!important}
+html body .vault p,html body .vault li,html body .vault td,html body .vault-card,html body .vault-card p{color:#f0dfae!important}
+html body .vault .p-sub{color:#e8c766!important}
+html body .vault a,html body .vault code{color:#ffe9a3!important;background:rgba(0,0,0,.35)!important}
+/* Briefing CTA: dark pill, light text (never white / white-on-white) */
+html body a.btn[href*="briefing"],html body .hdr-cta,html body .inf-mobile-cta,html body .inf-contact-btn{background:#161a1f!important;background-image:none!important;color:#e8edf2!important;border:1px solid #3a4249!important;box-shadow:none!important}
+html body a.btn[href*="briefing"]:hover,html body .hdr-cta:hover,html body .inf-mobile-cta:hover{background:#232a31!important;color:#ffffff!important;border-color:#5a6570!important}
