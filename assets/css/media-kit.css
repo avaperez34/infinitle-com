@@ -168,3 +168,49 @@ html body .vault a,html body .vault code{color:#ffe9a3!important;background:rgba
 /* Briefing CTA: dark pill, light text (never white / white-on-white) */
 html body a.btn[href*="briefing"],html body .hdr-cta,html body .inf-mobile-cta,html body .inf-contact-btn{background:#161a1f!important;background-image:none!important;color:#e8edf2!important;border:1px solid #3a4249!important;box-shadow:none!important}
 html body a.btn[href*="briefing"]:hover,html body .hdr-cta:hover,html body .inf-mobile-cta:hover{background:#232a31!important;color:#ffffff!important;border-color:#5a6570!important}
+
+/* Ghost pill/inline sweep 2026-12-31 (Perez): advertise white pills (.tags li,
+   .lead-cats li) + every remaining tag/chip/pill list and inline white/light
+   background network-wide goes dark with light readable text. Design-only,
+   appended after the white-card sweep. */
+html body .tags li,html body .tags a,html body ul.tags>*,html body [class*="tags"] li,
+html body [class*="tags"] a,html body .lead-cats li,html body .lead-cats a,
+html body [class*="lead-cat"] li,html body .segments li,html body [class*="segment"] li,
+html body .choices label,html body .mk .tags li,html body .mk .lead-cats li,
+html body .mk .choices label,html body .chips>*,html body [class*="chips"]>*,
+html body .pills>*,html body [class*="pills"]>*,html body .badges>*,
+html body [class*="badges"]>*,html body .mk .kpi,html body .mk .status,html body .mk .label,
+html body .mk form.mk-form,html body .mk .msg.err{background:#161a1f!important;background-image:none!important;color:#e8edf2!important;border:1px solid #3a4249!important;box-shadow:none!important}
+html body .tags li *,html body .lead-cats li *,html body .choices label *,
+html body .chips>* *,html body .pills>* *,html body .mk .kpi *,
+html body .mk .status *{color:#e8edf2!important}
+html body .mk .kpi b,html body .mk .status h2{color:#ffffff!important}
+html body .mk .kpi>span,html body .mk .kpi b.pending{color:#aeb8c2!important}
+html body .tags a:hover,html body .lead-cats a:hover,html body .chips a:hover,
+html body .pills a:hover{background:#232a31!important;color:#ffffff!important;border-color:#5a6570!important}
+/* Inline white/light backgrounds on any element (span/a/li/p/td/button/pre/code
+   included, not only div/section): dark bg + light text. Images, iframes,
+   canvas, svg and the gold vault CTA keep their own colours. */
+html body [style*="background:#fff"]:not(img):not(iframe):not(canvas):not(svg):not([href*="#vault"]),
+html body [style*="background: #fff"]:not(img):not(iframe):not(canvas):not(svg):not([href*="#vault"]),
+html body [style*="background:#ffffff"]:not(img):not(iframe):not(canvas):not(svg),
+html body [style*="background: #ffffff"]:not(img):not(iframe):not(canvas):not(svg),
+html body [style*="background:white"]:not(img):not(iframe):not(canvas):not(svg),
+html body [style*="background: white"]:not(img):not(iframe):not(canvas):not(svg),
+html body [style*="background-color:#fff"]:not(img):not(iframe):not(canvas):not(svg),
+html body [style*="background-color: #fff"]:not(img):not(iframe):not(canvas):not(svg),
+html body [style*="background-color:white"]:not(img):not(iframe):not(canvas):not(svg),
+html body [style*="background-color: white"]:not(img):not(iframe):not(canvas):not(svg),
+html body [style*="background:#f8fafc"]:not(img):not(iframe):not(canvas):not(svg),
+html body [style*="background: #f8fafc"]:not(img):not(iframe):not(canvas):not(svg),
+html body [style*="background:#f1f5f9"]:not(img):not(iframe):not(canvas):not(svg),
+html body [style*="background:#f5f5f5"]:not(img):not(iframe):not(canvas):not(svg),
+html body [style*="background:#fafafa"]:not(img):not(iframe):not(canvas):not(svg),
+html body [style*="background:#fef"]:not(img):not(iframe):not(canvas):not(svg),
+html body [style*="background-color:#f8fafc"]:not(img):not(iframe):not(canvas):not(svg),
+html body [style*="background-color:#f1f5f9"]:not(img):not(iframe):not(canvas):not(svg),
+html body [style*="background-color:#f5f5f5"]:not(img):not(iframe):not(canvas):not(svg),
+html body [style*="background:rgb(255"]:not(img):not(iframe):not(canvas):not(svg),
+html body [style*="background-color:rgb(255"]:not(img):not(iframe):not(canvas):not(svg){background:#161a1f!important;background-image:none!important;color:#e8edf2!important;border-color:#3a4249!important;box-shadow:none!important}
+html body [style*="background:#fff"] *,html body [style*="background:white"] *,
+html body [style*="background:#f8fafc"] *{color:#e8edf2!important}
