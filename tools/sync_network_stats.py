@@ -154,10 +154,10 @@ def render_index_figures(h, stats, lang):
         lambda m: m.group(1) + fmt(si["total_pages_all_languages"]) + m.group(2), h)
     paragraphs = {
         "en": "Figures measured from each site’s live sitemap and the Infinitle Agent index on {date}: {s18} sitemap pages across {n18} network sites in 5 languages ({s19} including infinitle.com). Infinitle Agent indexes {total} pages across {sites} indexed domains of {n19} total {rec}.",
-        "ar": "الأرقام مقاسة من خريطة الموقع الحيّة لكل موقع وفهرس وكيل إنفينيتل بتاريخ {date}: {s18} صفحة عبر {n18} موقعاً بخمس لغات ({s19} شاملة infinitle.com). ويفهرس وكيل إنفينيتل {total} صفحة عبر {sites} نطاقاً مفهرساً من أصل {n19} (فهرسة westasia.ai قيد الانتظار) {rec}.",
-        "fr": "Chiffres mesurés à partir du sitemap en ligne de chaque site et de l’index d’Infinitle Agent le {date} : {s18} pages dans les sitemaps de {n18} sites du réseau en 5 langues ({s19} en incluant infinitle.com). Infinitle Agent indexe {total} pages sur {sites} domaines indexés sur {n19} au total (indexation de westasia.ai en attente) {rec}.",
-        "tr": "Rakamlar {date} tarihinde her sitenin canlı site haritasından ve Infinitle Agent dizininden ölçülmüştür: {n18} ağ sitesinde 5 dilde {s18} site haritası sayfası (infinitle.com dahil {s19}). Infinitle Agent, toplam {n19} alan adından {sites} dizine eklenmiş alanda {total} sayfayı dizine eklemiştir (westasia.ai dizine eklenmesi bekleniyor) {rec}.",
-        "ckb": "ژمارەکان لە {date} لە نەخشەی ڕاستەوخۆی هەر سایتێک و پێڕستی Infinitle Agent وەرگیراون: {s18} پەڕە لە نەخشەی {n18} سایتی تۆڕەکە بە 5 زمان ({s19} لەگەڵ infinitle.com). Infinitle Agent {total} پەڕەی لە {sites} دۆمەینی پێڕستکراو لە کۆی {n19} پێڕست کردووە (پێڕستکردنی westasia.ai چاوەڕوانە) {rec}.",
+        "ar": "الأرقام مقاسة من خريطة الموقع الحيّة لكل موقع وفهرس وكيل إنفينيتل بتاريخ {date}: {s18} صفحة عبر {n18} موقعاً بخمس لغات ({s19} شاملة infinitle.com). ويفهرس وكيل إنفينيتل {total} صفحة عبر {sites} نطاقاً مفهرساً من أصل {n19} {rec}.",
+        "fr": "Chiffres mesurés à partir du sitemap en ligne de chaque site et de l’index d’Infinitle Agent le {date} : {s18} pages dans les sitemaps de {n18} sites du réseau en 5 langues ({s19} en incluant infinitle.com). Infinitle Agent indexe {total} pages sur {sites} domaines indexés sur {n19} au total {rec}.",
+        "tr": "Rakamlar {date} tarihinde her sitenin canlı site haritasından ve Infinitle Agent dizininden ölçülmüştür: {n18} ağ sitesinde 5 dilde {s18} site haritası sayfası (infinitle.com dahil {s19}). Infinitle Agent, toplam {n19} alan adından {sites} dizine eklenmiş alanda {total} sayfayı dizine eklemiştir {rec}.",
+        "ckb": "ژمارەکان لە {date} لە نەخشەی ڕاستەوخۆی هەر سایتێک و پێڕستی Infinitle Agent وەرگیراون: {s18} پەڕە لە نەخشەی {n18} سایتی تۆڕەکە بە 5 زمان ({s19} لەگەڵ infinitle.com). Infinitle Agent {total} پەڕەی لە {sites} دۆمەینی پێڕستکراو لە کۆی {n19} پێڕست کردووە {rec}.",
     }
     def span(key, value):
         return '<span data-stat="' + key + '">' + html.escape(str(value), quote=False) + '</span>'
@@ -216,7 +216,7 @@ def sync_footer_network_list(html: str, stats: dict, ar: bool) -> str:
     for s in stats["sites"]:
         href = f"https://{s['domain']}/ar/" if ar and domain_has_lang(s, "ar") else f"https://{s['domain']}/"
         items.append(f'<li><a href="{href}" dir="ltr">{s["domain"]}</a></li>')
-    items.append('<li><a href="https://ghost.infinitle.com/preview.html" dir="ltr">\U0001f47b ghost.infinitle.com</a></li>')
+    items.append('<li><a href="https://ghost.infinitle.com/preview.html" dir="ltr"><img src="/assets/img/ghost-logo.svg?v=20261231" alt="" width="20" height="20" style="vertical-align:-4px;border-radius:5px;background:#000"> ghost.infinitle.com</a></li>')
     ul = '<ul class="inf-net-list">' + "".join(items) + '</ul>'
     return re.sub(r'<ul class="inf-net-list">.*?</ul>', ul, html, flags=re.S)
 
@@ -511,7 +511,7 @@ def update_index_ar(stats: dict):
     h = re.sub(r'<script type="application/json" id="net-data">(.*?)</script>', repl_net_data, h, count=1, flags=re.S)
 
     agent_p = (
-        f'<p>بحث مباشر عبر الشبكة اليوم؛ ووكيل ذكاء اصطناعي قيد التطوير. يبحث في <span data-stat="indexed_pages_total">{fmt(si["total_pages_all_languages"])}</span> صفحة مفهرسة عبر <span data-stat="indexed_sites">{si["sites_indexed"]}</span> نطاقاً مفهرساً من أصل 20 (فهرسة westasia.ai قيد الانتظار) بخمس لغات (<span data-stat="indexed_pages_en">{fmt(si["en"])}</span> بالإنجليزية و<span data-stat="indexed_pages_ar">{fmt(si["ar"])}</span> بالعربية) — المدارس والعقارات والمطاعم والمناطق الحرة والعيادات والروبوتات و12 دولة في الشرق الأوسط.</p>'
+        f'<p>بحث مباشر عبر الشبكة اليوم؛ ووكيل ذكاء اصطناعي قيد التطوير. يبحث في <span data-stat="indexed_pages_total">{fmt(si["total_pages_all_languages"])}</span> صفحة مفهرسة عبر <span data-stat="indexed_sites">{si["sites_indexed"]}</span> نطاقاً مفهرساً من أصل 20 بخمس لغات (<span data-stat="indexed_pages_en">{fmt(si["en"])}</span> بالإنجليزية و<span data-stat="indexed_pages_ar">{fmt(si["ar"])}</span> بالعربية) — المدارس والعقارات والمطاعم والمناطق الحرة والعيادات والروبوتات و12 دولة في الشرق الأوسط.</p>'
     )
     h = re.sub(
         r'(<section id="agent"[\s\S]*?<h2>اسأل وكيل إنفينيتل</h2>\s*)<p>[\s\S]*?</p>',
@@ -537,7 +537,7 @@ def update_index_ar(stats: dict):
 
     h = re.sub(
         r'(<section id="network"[^>]*><div class="container">\s*<div class="sec-head rv"><span class="kicker">الشبكة الحيّة</span>)<h2>.*?</h2><p>.*?</p>(</div>)',
-        rf'\1<h2><span data-stat="network_sites">{c["network_sites"]}</span> موقعاً حيّاً في الشبكة (17 دليلاً متخصصاً + middleeastagent.com + westasia.ai).</h2><p>الأرقام مقاسة من خريطة الموقع الحيّة لكل موقع وفهرس وكيل إنفينيتل بتاريخ 27 ديسمبر 2026: <span data-stat="sitemap_pages_19">{fmt(sm18["total"])}</span> صفحة عبر 19 موقعاً بخمس لغات (<span data-stat="sitemap_pages_20">{fmt(sm19["total"])}</span> شاملة infinitle.com). ويفهرس وكيل إنفينيتل <span data-stat="indexed_pages_total">{fmt(si["total_pages_all_languages"])}</span> صفحة عبر 19 نطاقاً مفهرساً من أصل 20 (فهرسة westasia.ai قيد الانتظار) <span data-stat="index_reconciliation" translate="no">{reconciliation_text(stats, "ar")}</span>.</p>\2',
+        rf'\1<h2><span data-stat="network_sites">{c["network_sites"]}</span> موقعاً حيّاً في الشبكة (17 دليلاً متخصصاً + middleeastagent.com + westasia.ai).</h2><p>الأرقام مقاسة من خريطة الموقع الحيّة لكل موقع وفهرس وكيل إنفينيتل بتاريخ 27 ديسمبر 2026: <span data-stat="sitemap_pages_19">{fmt(sm18["total"])}</span> صفحة عبر 19 موقعاً بخمس لغات (<span data-stat="sitemap_pages_20">{fmt(sm19["total"])}</span> شاملة infinitle.com). ويفهرس وكيل إنفينيتل <span data-stat="indexed_pages_total">{fmt(si["total_pages_all_languages"])}</span> صفحة عبر 20 نطاقاً مفهرساً من أصل 20 <span data-stat="index_reconciliation" translate="no">{reconciliation_text(stats, "ar")}</span>.</p>\2',
         h, count=1, flags=re.S
     )
 
@@ -604,7 +604,7 @@ def update_roadmap(stats: dict, ar: bool):
         h = h.replace('<a class="btn btn-p" href="contact.html">Request a briefing</a>', '<a class="btn btn-p" href="briefing.html?purpose=investor">Request a briefing</a>')
     else:
         agent_p = (
-            f'<p>بحث مباشر عبر الشبكة اليوم؛ ووكيل ذكاء اصطناعي قيد التطوير. يبحث في <span data-stat="indexed_pages_total">{fmt(si["total_pages_all_languages"])}</span> صفحة مفهرسة عبر <span data-stat="indexed_sites">{si["sites_indexed"]}</span> نطاقاً مفهرساً من أصل 20 (فهرسة westasia.ai قيد الانتظار) بخمس لغات (<span data-stat="indexed_pages_ar">{fmt(si["ar"])}</span> بالعربية).</p>'
+            f'<p>بحث مباشر عبر الشبكة اليوم؛ ووكيل ذكاء اصطناعي قيد التطوير. يبحث في <span data-stat="indexed_pages_total">{fmt(si["total_pages_all_languages"])}</span> صفحة مفهرسة عبر <span data-stat="indexed_sites">{si["sites_indexed"]}</span> نطاقاً مفهرساً من أصل 20 بخمس لغات (<span data-stat="indexed_pages_ar">{fmt(si["ar"])}</span> بالعربية).</p>'
         )
         h = re.sub(r'(<section id="agent"[\s\S]*?<h2>اسأل وكيل إنفينيتل</h2>\s*)<p>[\s\S]*?</p>', r'\1' + agent_p, h, count=1)
         h = re.sub(
