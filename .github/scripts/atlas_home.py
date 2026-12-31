@@ -257,6 +257,8 @@ body.atlas-a .site-footer .brand img.atlas-ghost{width:44px;height:44px}
 @media(prefers-reduced-motion:reduce){
  body.atlas-a .brand img.atlas-ghost{animation:none}
 }
+/* Ghost black */header,.site-header,.inf-mobile-header,.inf-mobile-bar{background:#000!important;color:#fff!important;border-color:#2e2e2e!important}.inf-mobile-panel,.menu-panel{background:#0d0d0d!important;color:#f5f5f5!important;border-color:#3a3a3a!important}.inf-mobile-panel a,.inf-mobile-langs a{color:#f0f0f0!important;border-color:#2e2e2e!important}.inf-mobile-map,.inf-mobile-cta{background:#f5f5f5!important;color:#000!important}
+
 """
 
 # Built with concatenation so the visible page never carries the word
