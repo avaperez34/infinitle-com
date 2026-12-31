@@ -113,7 +113,7 @@ def apply_seo_indexing(root, domain=None):
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             f"<title>{t[2]} | {domain}</title>"
             '<meta name="robots" content="noindex,follow">'
-            '<link rel="icon" href="/favicon.svg" type="image/svg+xml">'
+            '<link rel="icon" type="image/png" sizes="512x512" href="/assets/img/ghost-logo-512.png"><link rel="icon" href="/favicon.svg" type="image/svg+xml">'
             "<style>body{margin:0;background:#fff;color:#172033;font-family:system-ui,sans-serif}"
             "main{max-width:720px;margin:80px auto;padding:32px 20px}"
             "section{border:1px solid #e2e8f0;border-top:4px solid #1F4E8C;padding:32px}"

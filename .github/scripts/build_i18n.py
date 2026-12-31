@@ -30,14 +30,12 @@ def apply_ghost_icons_sweep(root):
             _fp = _os.path.join(_base, _name)
             _h = open(_fp, encoding="utf-8", errors="replace").read()
             _nh = _h
-            _nh = _re.sub(r'<link[^>]+rel="(?:shortcut )?icon"[^>]*>',
-                          '<link rel="icon" type="image/png" sizes="512x512" href="' + _fav + '">', _nh, flags=_re.I)
-            if 'rel="icon"' not in _nh and "</head>" in _nh:
-                _nh = _nh.replace("</head>", '<link rel="icon" type="image/png" sizes="512x512" href="' + _fav + '">\n</head>', 1)
-            _nh = _re.sub(r'<link[^>]+rel="apple-touch-icon"[^>]*>',
-                          '<link rel="apple-touch-icon" href="' + _apple + '">', _nh, flags=_re.I)
-            if 'apple-touch-icon' not in _nh and "</head>" in _nh:
-                _nh = _nh.replace("</head>", '<link rel="apple-touch-icon" href="' + _apple + '">\n</head>', 1)
+            # Google favicon = square PNG first (SVG not accepted by Google Search), SVG second, apple-touch 180.
+            _nh = _re.sub(r'<link[^>]+rel="(?:shortcut icon|icon|apple-touch-icon)"[^>]*>\n?', '', _nh, flags=_re.I)
+            if "</head>" in _nh:
+                _nh = _nh.replace("</head>", '<link rel="icon" type="image/png" sizes="512x512" href="/assets/img/ghost-logo-512.png">\n'
+                                  '<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
+                                  '<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">\n</head>', 1)
             _nh = _re.sub(r'(<meta[^>]+(?:property="og:image"|name="twitter:image")[^>]+content=")[^"]*(")',
                           lambda m: m.group(1) + _og + m.group(2), _nh, flags=_re.I)
             _nh = _re.sub(r'(<meta[^>]+content=")[^"]*("[^>]+(?:property="og:image"|name="twitter:image"))',
