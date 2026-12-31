@@ -386,6 +386,7 @@ def ensure_hub_chrome(root):
                         has_lang = lang == "en" or lang in domain_langs.get(domain, set(labels))
                         href = "https://" + domain + "/" + ("" if not has_lang or lang == "en" else lang + "/")
                         items.append('<li><a href="' + href + '" dir="ltr">' + domain + '</a></li>')
+                items.append('<li><a href="https://ghost.infinitle.com/preview.html" dir="ltr">\U0001f47b ghost.infinitle.com</a></li>')
                 return ('<nav class="inf-net" aria-label="' + network_labels[lang] + '"><ul class="inf-net-list" '
                         'style="display:flex;flex-wrap:wrap;gap:8px 16px;list-style:none;padding:0">' +
                         "".join(items) + "</ul></nav>")
@@ -422,6 +423,16 @@ def ensure_hub_chrome(root):
             elif "</footer>" in h:
                 h = h.replace("</footer>", _cov + "</footer>", 1)
 
+            # Ghost preview: generator-surviving hero (homepage) + footer link (every hub page)
+            _ghost_labels = {"en": "\U0001f47b Ghost preview \u2014 coming soon (Phase 2, up to 2 years)", "ar": "\U0001f47b Ghost \u2014 \u0645\u0639\u0627\u064a\u0646\u0629 \u0642\u0631\u064a\u0628\u0627\u064b (\u0627\u0644\u0645\u0631\u062d\u0644\u0629 2\u060c \u062d\u062a\u0649 \u0633\u0646\u062a\u064a\u0646)", "fr": "\U0001f47b Ghost \u2014 aper\u00e7u, bient\u00f4t (Phase 2, jusqu\u2019\u00e0 2 ans)", "tr": "\U0001f47b Ghost \u00f6nizleme \u2014 yak\u0131nda (Faz 2, 2 y\u0131la kadar)", "ckb": "\U0001f47b Ghost \u2014 \u067e\u06ce\u0634\u0628\u06cc\u0646\u06cc\u0646\u060c \u0628\u06d5\u0645 \u0632\u0648\u0648\u0627\u0646\u06d5 (\u0642\u06c6\u0646\u0627\u063a\u06cc 2\u060c \u062a\u0627 2 \u0633\u0627\u06b5)"}
+            _gl = _ghost_labels.get(lang, _ghost_labels["en"])
+            if "ghost.infinitle.com/preview.html" not in h and "ghost/preview.html" not in h.split("</footer>")[0].split("<footer")[-1]:
+                _glink = '<p style="padding:0 20px 12px"><a href="https://ghost.infinitle.com/preview.html" style="font-weight:800">' + _gl + '</a></p>'
+                if "</footer>" in h:
+                    h = h.replace("</footer>", _glink + "</footer>", 1)
+            if path.name == "index.html" and "Ghost \u2014 coming soon" not in h and "Ghost" not in h.split('class="cta-row"')[1].split("</div>")[0] if 'class="cta-row"' in h else False:
+                _gbtn = '<a class="btn" style="background:#05070d;color:#e8eefc!important;border:2px solid #7dd3fc;font-weight:800" href="https://ghost.infinitle.com/preview.html">\U0001f47b Ghost \u2014 coming soon</a>'
+                h = h.replace('<div class="cta-row">', '<div class="cta-row">' + _gbtn, 1)
             if path.name in ("plan.html", "compare.html"):
                 h = h.replace('/assets/js/plan-engine.js?v=20261227-mk1', '/assets/js/plan-engine.js?v=20261227-r6')
                 if lang != "en" and "assets/js/tools-i18n.js" not in h:

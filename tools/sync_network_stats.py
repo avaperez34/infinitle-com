@@ -216,6 +216,7 @@ def sync_footer_network_list(html: str, stats: dict, ar: bool) -> str:
     for s in stats["sites"]:
         href = f"https://{s['domain']}/ar/" if ar and domain_has_lang(s, "ar") else f"https://{s['domain']}/"
         items.append(f'<li><a href="{href}" dir="ltr">{s["domain"]}</a></li>')
+    items.append('<li><a href="https://ghost.infinitle.com/preview.html" dir="ltr">\U0001f47b ghost.infinitle.com</a></li>')
     ul = '<ul class="inf-net-list">' + "".join(items) + '</ul>'
     return re.sub(r'<ul class="inf-net-list">.*?</ul>', ul, html, flags=re.S)
 

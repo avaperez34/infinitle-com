@@ -234,7 +234,7 @@ def transform(h,domain,lang,rel):
 def apply_mobile_nav(root,domain):
  root=Path(root)
  for base,dirs,files in os.walk(root):
-  dirs[:]=[d for d in dirs if d not in ('.git','.github','notrack','node_modules','assets')]
+  dirs[:]=[d for d in dirs if d not in ('.git','.github','notrack','node_modules','assets','ghost')]
   for f in files:
    if not f.endswith('.html') or f.startswith('google'):continue
    p=Path(base)/f
