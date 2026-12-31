@@ -807,6 +807,14 @@ def main():
     apply_footer_coverage(ROOT, stats)
     update_network_json(stats)
     update_sitemap_xml(stats)
+    # Design A (Country Atlas) homepages survive a stats sync too.
+    _atlas_dir = os.path.join(ROOT, ".github", "scripts")
+    if os.path.exists(os.path.join(_atlas_dir, "atlas_home.py")):
+        import sys as _atlas_sys
+        if _atlas_dir not in _atlas_sys.path:
+            _atlas_sys.path.insert(0, _atlas_dir)
+        from atlas_home import apply_atlas_home
+        apply_atlas_home(ROOT)
     print("Done syncing canonical stats across infinitle.com.")
 
 if __name__ == "__main__":

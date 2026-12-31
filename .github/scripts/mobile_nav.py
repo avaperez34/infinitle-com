@@ -39,7 +39,7 @@ CSS="""
  html[dir=rtl] header.inf-mobile-header .inf-mobile-toggle{margin:0 auto 0 0!important}
  header.inf-mobile-header .inf-mobile-toggle:focus-visible{outline:3px solid #38bdf8!important;outline-offset:2px!important}
  .inf-mobile-toggle svg{display:block;width:24px;height:24px;pointer-events:none}
- header.inf-mobile-header .inf-mobile-panel{display:none!important;flex:0 0 100%!important;width:100%!important;max-width:100%!important;max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box!important;margin:8px 0 0!important;padding:10px 12px 14px!important;background:#0b1220!important;color:#f8fafc!important;border:1px solid #334155;border-radius:12px;order:2!important;text-align:start!important;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+ header.inf-mobile-header .inf-mobile-panel{display:none!important;flex:0 0 100%!important;width:100%!important;max-width:100%!important;max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px);overflow-x:hidden;overflow-y:auto;box-sizing:border-box!important;margin:8px 0 0!important;padding:10px 12px 14px!important;background:#0b1220!important;color:#f8fafc!important;border:1px solid #334155;border-radius:12px;order:2!important;text-align:start!important;box-shadow:0 12px 30px rgba(0,0,0,.25)}
  header.inf-mobile-header.inf-menu-open .inf-mobile-panel{display:block!important}
  header.inf-mobile-header .inf-mobile-panel a{box-sizing:border-box!important;color:#f8fafc!important;text-decoration:none!important;font-size:16px!important;line-height:1.4!important;white-space:normal!important;overflow-wrap:anywhere!important;margin:0!important}
  header.inf-mobile-header .inf-mobile-links{display:flex!important;flex-direction:column!important;gap:0!important;width:100%!important}
@@ -75,7 +75,7 @@ CSS="""
  .dir-grid .filters>*,.toolbar>*{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
  .dir-grid select,.dir-grid input,.toolbar select,.toolbar input{max-width:100%!important;box-sizing:border-box!important}
  .results{grid-template-columns:minmax(0,1fr)!important}
- .p-tbl{display:block!important;width:100%!important;max-width:100%!important;overflow-x:auto!important;box-sizing:border-box!important;-webkit-overflow-scrolling:touch}
+ .p-tbl{display:block!important;width:100%!important;max-width:100%!important;overflow-x:auto!important;box-sizing:border-box!important;}
  .p-grid-3,.p-grid-2,.p-sec{min-width:0;max-width:100%;box-sizing:border-box}
 }
 @media(min-width:900px){
