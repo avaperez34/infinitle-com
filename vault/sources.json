@@ -1312,6 +1312,132 @@
       "status": "verified-200-2026-12-28",
       "cadence": "daily",
       "robots_terms": "Official public API; polite rate."
+    },
+    {
+      "id": "fr-insee",
+      "name": "INSEE (France statistics)",
+      "url": "https://www.insee.fr",
+      "tier": "official",
+      "agents": [
+        "INF-00"
+      ],
+      "country": "FR",
+      "sector": "regional",
+      "status": "verified-200-2026-12-31",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "fr-banque-france",
+      "name": "Banque de France",
+      "url": "https://www.banque-france.fr",
+      "tier": "official",
+      "agents": [
+        "INF-00"
+      ],
+      "country": "FR",
+      "sector": "finance",
+      "status": "verified-200-2026-12-31",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "fr-businessfrance",
+      "name": "Business France",
+      "url": "https://www.businessfrance.fr",
+      "tier": "official",
+      "agents": [
+        "INF-00"
+      ],
+      "country": "FR",
+      "sector": "government",
+      "status": "verified-200-2026-12-31",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "fr-douane",
+      "name": "Douane francaise",
+      "url": "https://www.douane.gouv.fr",
+      "tier": "official",
+      "agents": [
+        "INF-00"
+      ],
+      "country": "FR",
+      "sector": "government",
+      "status": "verified-200-2026-12-31",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "fr-data-gouv",
+      "name": "data.gouv.fr (open data)",
+      "url": "https://www.data.gouv.fr",
+      "tier": "official",
+      "agents": [
+        "INF-00"
+      ],
+      "country": "FR",
+      "sector": "regional",
+      "status": "verified-200-2026-12-31",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "tr-tcmb",
+      "name": "Central Bank of Turkiye (TCMB)",
+      "url": "https://www.tcmb.gov.tr",
+      "tier": "official",
+      "agents": [
+        "INF-00"
+      ],
+      "country": "TR",
+      "sector": "finance",
+      "status": "verified-200-2026-12-31",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "tr-invest",
+      "name": "Investment Office of Turkiye",
+      "url": "https://www.invest.gov.tr",
+      "tier": "official",
+      "agents": [
+        "INF-00"
+      ],
+      "country": "TR",
+      "sector": "government",
+      "status": "verified-200-2026-12-31",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "tr-hazine",
+      "name": "Ministry of Treasury and Finance (Turkiye)",
+      "url": "https://www.hmb.gov.tr",
+      "tier": "official",
+      "agents": [
+        "INF-00"
+      ],
+      "country": "TR",
+      "sector": "finance",
+      "status": "verified-200-2026-12-31",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "tr-deik",
+      "name": "DEIK Foreign Economic Relations Board (Turkiye)",
+      "url": "https://www.deik.org.tr",
+      "tier": "official",
+      "agents": [
+        "INF-00"
+      ],
+      "country": "TR",
+      "sector": "government",
+      "status": "verified-200-2026-12-31",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
     }
   ]
 }

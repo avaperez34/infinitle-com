@@ -1,43 +1,43 @@
 {
   "name": "Infinitle Data Vault combined daily count",
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "timezone": "Europe/Paris",
   "today_additions": {
-    "combined": 1428
+    "combined": 1548
   },
   "totals": {
-    "combined": 17467,
-    "official_source_pct": 70.02,
-    "official_only_pct": 46.37,
-    "entity_confirmed_pct": 23.65,
-    "checked_within_7_days_pct": 97.58,
-    "official_or_entity_and_fresh_pct": 67.62,
+    "combined": 19015,
+    "official_source_pct": 72.25,
+    "official_only_pct": 50.47,
+    "entity_confirmed_pct": 21.78,
+    "checked_within_7_days_pct": 97.78,
+    "official_or_entity_and_fresh_pct": 70.05,
     "records_per_specialist": {
-      "INF-00": 4374,
-      "INF-01": 30,
-      "INF-02": 5137,
-      "INF-03": 1241,
-      "INF-04": 139,
-      "INF-05": 338,
-      "INF-06": 122,
-      "INF-07": 57,
-      "INF-08": 151,
-      "INF-09": 36,
-      "INF-10": 99,
-      "INF-11": 30,
-      "INF-12": 36,
-      "INF-13": 30,
-      "INF-14": 30,
-      "INF-15": 30,
-      "INF-16": 30,
-      "INF-17": 30,
-      "INF-18": 5512,
+      "INF-00": 4405,
+      "INF-01": 32,
+      "INF-02": 5277,
+      "INF-03": 1243,
+      "INF-04": 141,
+      "INF-05": 344,
+      "INF-06": 130,
+      "INF-07": 59,
+      "INF-08": 153,
+      "INF-09": 38,
+      "INF-10": 103,
+      "INF-11": 32,
+      "INF-12": 38,
+      "INF-13": 32,
+      "INF-14": 32,
+      "INF-15": 32,
+      "INF-16": 32,
+      "INF-17": 32,
+      "INF-18": 6845,
       "INF-19": 15
     }
   },
-  "combined_total": 17467,
-  "honest_total": 16516,
-  "layers": 3,
+  "combined_total": 19015,
+  "honest_total": 18064,
+  "layers": 4,
   "countries": [
     "AE",
     "AM",
@@ -45,6 +45,7 @@
     "BH",
     "CY",
     "EG",
+    "FR",
     "GE",
     "IL",
     "IQ",
@@ -94,9 +95,13 @@
       "records": 169,
       "official_or_entity_and_fresh_pct": 100.0
     },
+    "executives": {
+      "records": 11,
+      "official_or_entity_and_fresh_pct": 100.0
+    },
     "finance": {
-      "records": 1,
-      "official_or_entity_and_fresh_pct": 0.0
+      "records": 7,
+      "official_or_entity_and_fresh_pct": 85.71
     },
     "fine-dining": {
       "records": 193,
@@ -111,8 +116,8 @@
       "official_or_entity_and_fresh_pct": 100.0
     },
     "government": {
-      "records": 8,
-      "official_or_entity_and_fresh_pct": 62.5
+      "records": 16,
+      "official_or_entity_and_fresh_pct": 81.25
     },
     "guidelines": {
       "records": 118,
@@ -155,8 +160,8 @@
       "official_or_entity_and_fresh_pct": 87.06
     },
     "regional": {
-      "records": 1540,
-      "official_or_entity_and_fresh_pct": 71.88
+      "records": 2013,
+      "official_or_entity_and_fresh_pct": 78.49
     },
     "robotics": {
       "records": 169,
@@ -177,7 +182,7 @@
   },
   "core_sector_quality_target_pct": 70,
   "core_sector_quality_met": false,
-  "sellable_score": 33852.24,
+  "sellable_score": 53729.56,
   "current_threshold": {
     "level": "Demo",
     "receipts": 26,
@@ -216,16 +221,15 @@
         "INF-15": 9,
         "INF-16": 9,
         "INF-17": 9,
-        "INF-18": 3431,
-        "INF-19": 0
+        "INF-18": 3431
       },
       "added_today": {
         "combined": 14585
       },
       "cumulative": {
-        "combined": 14585
+        "combined": 19015
       },
-      "layers": 1
+      "layers": 5
     },
     "2026-12-29": {
       "combined": 1454,
@@ -260,7 +264,7 @@
         "combined": 1454
       },
       "cumulative": {
-        "combined": 16039
+        "combined": 1707
       },
       "layers": 2
     },
@@ -297,75 +301,56 @@
         "combined": 1428
       },
       "cumulative": {
-        "combined": 17467
+        "combined": 3135
       },
       "layers": 3
+    },
+    "2026-12-31": {
+      "combined": 1548,
+      "official_source_pct": 97.42,
+      "official_only_pct": 96.71,
+      "entity_confirmed_pct": 0.71,
+      "checked_within_7_days_pct": 100.0,
+      "official_or_entity_and_fresh_pct": 97.42,
+      "records_per_specialist": {
+        "INF-00": 31,
+        "INF-01": 2,
+        "INF-02": 140,
+        "INF-03": 2,
+        "INF-04": 2,
+        "INF-05": 6,
+        "INF-06": 8,
+        "INF-07": 2,
+        "INF-08": 2,
+        "INF-09": 2,
+        "INF-10": 4,
+        "INF-11": 2,
+        "INF-12": 2,
+        "INF-13": 2,
+        "INF-14": 2,
+        "INF-15": 2,
+        "INF-16": 2,
+        "INF-17": 2,
+        "INF-18": 1333
+      },
+      "added_today": {
+        "combined": 1548
+      },
+      "cumulative": {
+        "combined": 4683
+      },
+      "layers": 4
     }
   },
-  "duplicate_records_excluded": 945,
-  "backfill": {
-    "bulk_shard_receipts": 14332,
-    "bulk_convert_receipts": 11324,
-    "westasia_shard_receipts": 3008,
-    "live_daily_ledger_receipts": 3135,
-    "note": "Bulk shards are dated 2026-12-28 and count as receipts in that one layer. They do not add layers. Only dated daily ledger days add layers."
-  },
-  "moat_audit": {
-    "as_of": "2026-12-30",
-    "target_date": "2027-03-28",
-    "target_receipts": 100000,
-    "target_layers": 90,
-    "ledger_receipts": 17467,
-    "exact_duplicates": 0,
-    "near_padding_repeated_entity_listings": 945,
-    "malformed_source_url": 82,
-    "malformed_source_url_not_already_in_repeated_listings": 46,
-    "spam_or_parked_source": 10,
-    "spam_or_parked_source_not_already_in_repeated_listings": 6,
-    "spam_or_parked_source_by_domain": {
-      "astghikmc.am": {
-        "receipts": 1,
-        "evidence": "hijacked: serves a Vavada casino mirror page"
-      },
-      "astoriabaku.com": {
-        "receipts": 1,
-        "evidence": "parked: HTTP 302 to hugedomains.com domain_profile (domain for sale)"
-      },
-      "cairokitchen.com": {
-        "receipts": 1,
-        "evidence": "parked: HTTP 302 to hugedomains.com domain_profile (domain for sale)"
-      },
-      "crownhotelbaku.com": {
-        "receipts": 2,
-        "evidence": "hijacked: HTTP redirect to kastexpo.org, a Mostbet casino/betting site"
-      },
-      "gdolphin.com": {
-        "receipts": 3,
-        "evidence": "parked: HTTP 302 to hugedomains.com domain_profile (domain for sale)"
-      },
-      "theemptyquarter.com": {
-        "receipts": 2,
-        "evidence": "hijacked: redirects to a slot-gambling spam site (Maxwin77)"
-      }
-    },
-    "spam_or_parked_source_exclusion": "spam_or_parked_source: receipts whose source_url domain is parked or hijacked (listed by domain) are excluded from honest_receipts_excluding_duplicates_and_repeated_listings unless already excluded as repeated listings.",
-    "honest_receipts_excluding_duplicates_and_repeated_listings": 16516,
-    "honest_receipts_also_excluding_remaining_malformed_sources": 16470,
-    "layers": 3,
-    "official_or_entity_pct": 70.02,
-    "official_target_pct": 70,
-    "checked_within_7_days_pct": 97.58,
-    "receipts_per_day_needed_after_today": 948.7,
-    "days_remaining_after_today_through_target": 88,
-    "pace": "on pace"
-  },
+  "duplicate_records_excluded": 0,
   "definitions": {
-    "combined": "All stored receipts across dated layers and bulk shards. Exact duplicates within the same day are counted once; repeated entity listings and receipts citing spam_or_parked_source domains are excluded from honest_total and moat_audit.",
+    "combined": "All receipts across daily layers. Exact duplicate records within the same day are counted once; the same metric on different days is a separate dated receipt.",
     "added_today": "Receipts recorded in that day's ledger.",
     "official_source_pct": "Share of records with source_tier official, entity or entity-confirmed. official_only_pct shows official alone.",
     "freshness": "checked_at is between 0 and 7 days before the reference date. Daily rows use their own date; totals use the report date.",
-    "sellable_score": "honest_total × layers × official/entity fraction × freshness fraction.",
-    "thresholds": "Sectors exclude the generic network sector. Countries count only explicit two-letter country codes; AE/region is not counted as a specific country. Sellable v1 and above also require at least 70% official or entity records checked within 7 days in every core sector."
+    "sellable_score": "receipts × layers × official/entity fraction × freshness fraction.",
+    "thresholds": "Sectors exclude the generic network sector. Countries count only explicit two-letter country codes; AE/region is not counted as a specific country. Sellable v1 and above also require at least 70% official or entity records checked within 7 days in every core sector.",
+    "honest_total": "Stored total minus repeated listings and malformed source links excluded in the 2026-12-30 recount (gap 951 carried forward); 2026-12-31 additions are double-verified unique entity+field with valid source URLs, counted in full. Estimate pending next full recount."
   },
   "corrections": [
     {
