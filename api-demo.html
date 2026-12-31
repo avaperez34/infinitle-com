@@ -70,11 +70,11 @@ fetch('vault/daily-count.json').then(r=>r.json()).then(d=>{
  if(d.combined_total)$('stored').textContent=d.combined_total.toLocaleString();
  if(d.layers)$('layers').textContent=d.layers+'/90';
  if(d.totals&&d.totals.official_source_pct)$('official').textContent=d.totals.official_source_pct+'%';
- if(d.date)$('stats-note').textContent='Measured '+d.date+'. Confidence is Infinitle\u2019s own tiering, not a Google certification. Audit any receipt at its source link.';
+ if(d.date)ledgerDate=d.date;if(d.date)$('stats-note').textContent='Measured '+d.date+'. Confidence is Infinitle\u2019s own tiering, not a Google certification. Audit any receipt at its source link.';
 }).catch(()=>{});
-let ledger=null;
+let ledger=null,ledgerDate='2026-12-31';
 async function load(){if(ledger)return ledger;$('status').textContent='loading public ledger…';
- const r=await fetch('vault/ledger/2026-12-31.json');const d=await r.json();ledger=d.records||d;return ledger}
+ const r=await fetch('vault/ledger/'+ledgerDate+'.json');const d=await r.json();ledger=d.records||d;return ledger}
 $('run').onclick=async()=>{try{const rows=await load();const c=$('country').value,s=$('sector').value;
  const out=rows.filter(r=>r.country===c&&(!s||r.sector===s)).slice(0,5);
  $('status').textContent=out.length?out.length+' receipts shown':'no receipt in this sample layer — try sector “any”';
