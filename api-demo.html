@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Infinitle Vault API — Demo & Waitlist</title><meta name="description" content="Demo of the Infinitle Vault API: verified West Asia data receipts with source, checked date and confidence. Waitlist and non-binding LOI only — no sale yet.">
+<!-- Google tag (gtag.js) --><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-VZ3S67BTJV');var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-VZ3S67BTJV';document.head.appendChild(s);</script>
+<style>body{margin:0;font-family:system-ui,Arial;background:#07122e;color:#eef2ff}main{max-width:980px;margin:auto;padding:28px 18px 60px}a{color:#ffc95c}.hero{padding:34px 0}.eyebrow{color:#ffc95c;font-weight:800;letter-spacing:.08em}h1{font-size:clamp(34px,6vw,62px);line-height:1.02;margin:12px 0}.lead{color:#c3cee6;font-size:19px;max-width:760px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.card{background:#0d1d47;border:1px solid #29407c;border-radius:16px;padding:18px}.big{font-size:34px;font-weight:900;color:#ffc95c}button,.btn{background:linear-gradient(135deg,#f6d365,#d4af37);color:#231a00;border:0;border-radius:999px;padding:12px 18px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}select,input,textarea{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #405a9c;background:#fff;color:#111;margin:6px 0 12px}pre{background:#020817;border:1px solid #29407c;border-radius:14px;padding:16px;overflow:auto;white-space:pre-wrap;word-break:break-word}.receipt{border-top:1px solid #29407c;padding:12px 0}.muted{color:#aebadd}.warn{background:#3a2a05;border:1px solid #d4af37;border-radius:14px;padding:16px}code{color:#ffd97a}.h-captcha{max-width:100%;overflow:hidden}</style></head>
+<body><main>
+<p><a href="/">← Infinitle</a> · <a href="agents.html#vault">Golden Vault</a></p>
+<section class="hero"><span class="eyebrow">🏦 INFINITLE VAULT API · DEMO</span>
+<h1>Verified West Asia data, with the receipt attached.</h1>
+<p class="lead">Query schools, clinics, property, jobs, prices and rules across 21 countries. Every answer carries its source link, checked date, source tier and confidence — so your agent never has to invent.</p>
+<p><a class="btn" href="#try">Try live sample queries</a> <a class="btn" href="#waitlist">Join waitlist / LOI</a></p></section>
+
+<div class="grid" id="stats"><div class="card"><div class="big" id="honest">18,064</div>honest verified receipts</div>
+<div class="card"><div class="big" id="stored">19,015</div>stored receipts</div>
+<div class="card"><div class="big" id="layers">4/90</div>history layers</div>
+<div class="card"><div class="big" id="official">72.25%</div>official + entity sources</div></div>
+<p class="muted" id="stats-note">Measured 2026-12-31. Confidence is Infinitle's own tiering, not a Google certification. Audit any receipt at its source link.</p>
+
+<section id="try"><h2>Live sample queries</h2>
+<p class="muted">Runs in your browser against the public Vault ledger (free static demo — no key, no sale). Pick a country and sector:</p>
+<div class="grid"><label>Country<select id="country"><option>AE</option><option>SA</option><option>QA</option><option>KW</option><option>OM</option><option>BH</option><option>EG</option><option>JO</option><option>LB</option><option>IQ</option><option>TR</option><option>MA</option><option>IR</option><option>IL</option><option>PS</option><option>SY</option><option>YE</option><option>CY</option><option>AM</option><option>AZ</option><option>GE</option></select></label>
+<label>Sector<select id="sector"><option value="">any</option><option>regional</option><option>education</option><option>healthcare</option><option>property</option><option>dining</option><option>free-zones</option><option>executives</option></select></label></div>
+<button id="run">Run query →</button> <span class="muted" id="status"></span>
+<div id="results"></div>
+<h3>Example response</h3><pre id="example">GET /v1/receipts?country=AE&amp;sector=regional&amp;limit=3
+{
+  "data": [{
+    "entity_id": "westasia-are", "country": "AE", "sector": "regional",
+    "field": "worldbank_AG.LND.TOTL.K2", "value": 71020,
+    "unit": "Land area (sq. km) (2024)",
+    "source_url": "https://api.worldbank.org/v2/country/ARE/indicator/AG.LND.TOTL.K2",
+    "source_tier": "official", "checked_at": "2026-12-31", "confidence": 0.95
+  }]
+}</pre></section>
+
+<section><h2>Planned endpoints (docs preview)</h2><div class="grid">
+<div class="card"><code>GET /v1/receipts</code><p>Filter by country, sector, field, tier, freshness.</p></div>
+<div class="card"><code>GET /v1/entities/{id}</code><p>One entity, all verified fields + history layers.</p></div>
+<div class="card"><code>GET /v1/changes</code><p>What changed since a date — previous value included.</p></div>
+<div class="card"><code>GET /v1/coverage</code><p>Countries, sectors, counts, official %, freshness.</p></div>
+<div class="card"><code>POST /v1/ask</code><p>Agent question → answer composed only from receipts, or “not verified”.</p></div>
+<div class="card"><code>Webhooks</code><p>Alerts when a tracked field changes. Paid plans, after launch.</p></div></div>
+<p>Public today: <a href="vault/daily-count.json">vault/daily-count.json</a> · <a href="vault/schema.json">vault/schema.json</a> · <a href="vault/sources.json">vault/sources.json</a></p></section>
+
+<section><h2>Indicative pricing — waitlist only</h2><div class="grid">
+<div class="card"><h3>Explorer</h3><div class="big">$0</div><p>Demo queries, coverage, sample receipts.</p></div>
+<div class="card"><h3>Builder</h3><div class="big">~$49/mo</div><p>API key, daily receipts, changes feed. Indicative.</p></div>
+<div class="card"><h3>Pro / Agent</h3><div class="big">~$199/mo</div><p>History layers, webhooks, ask endpoint, SLA. Indicative.</p></div>
+<div class="card"><h3>Enterprise</h3><div class="big">LOI</div><p>Bulk export, custom sectors, audit sample.</p></div></div>
+<p class="warn"><strong>No sale yet.</strong> Paid access starts only after our UAE entity and licences are in place. Joining the waitlist or signing a non-binding LOI costs nothing, reserves founding pricing discussion, and creates no obligation. Rankings are never for sale.</p></section>
+
+<section id="waitlist"><h2>Join the waitlist / request an LOI</h2>
+<form method="POST" action="https://api.web3forms.com/submit">
+<input type="hidden" name="access_key" value="cd554eef-a021-4449-85c1-b8b4f5ebd660">
+<input type="hidden" name="subject" value="Vault API waitlist / LOI request">
+<input type="hidden" name="from_name" value="Infinitle Vault API demo">
+<input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+<label>Name<input name="name" required autocomplete="name"></label>
+<label>Work email<input type="email" name="email" required autocomplete="email"></label>
+<label>Company / agent<input name="company"></label>
+<label>What data do you need?<textarea name="message" rows="4" placeholder="Countries, sectors, volume, use case"></textarea></label>
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="not_robot" required style="width:auto"> I'm not a robot</label>
+<div class="h-captcha" data-captcha="true"></div>
+<button type="submit">Join waitlist →</button></form>
+<p class="muted">We reply with the founding-partner LOI. No payment, no obligation.</p></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+fetch('vault/daily-count.json').then(r=>r.json()).then(d=>{
+ if(d.honest_total)$('honest').textContent=d.honest_total.toLocaleString();
+ if(d.combined_total)$('stored').textContent=d.combined_total.toLocaleString();
+ if(d.layers)$('layers').textContent=d.layers+'/90';
+ if(d.totals&&d.totals.official_source_pct)$('official').textContent=d.totals.official_source_pct+'%';
+ if(d.date)$('stats-note').textContent='Measured '+d.date+'. Confidence is Infinitle\u2019s own tiering, not a Google certification. Audit any receipt at its source link.';
+}).catch(()=>{});
+let ledger=null;
+async function load(){if(ledger)return ledger;$('status').textContent='loading public ledger…';
+ const r=await fetch('vault/ledger/2026-12-31.json');const d=await r.json();ledger=d.records||d;return ledger}
+$('run').onclick=async()=>{try{const rows=await load();const c=$('country').value,s=$('sector').value;
+ const out=rows.filter(r=>r.country===c&&(!s||r.sector===s)).slice(0,5);
+ $('status').textContent=out.length?out.length+' receipts shown':'no receipt in this sample layer — try sector “any”';
+ $('results').innerHTML=out.map(r=>'<div class="receipt"><strong>'+String(r.value).slice(0,140)+'</strong> <span class="muted">'+(r.unit||'')+'</span><br><span class="muted">'+r.country+' · '+r.sector+' · '+r.field+' · tier: '+r.source_tier+' · confidence: '+r.confidence+' · checked: '+r.checked_at+'</span><br><a href="'+r.source_url+'" target="_blank" rel="noopener">Verify at source ↗</a></div>').join('');
+ $('example').textContent='GET /v1/receipts?country='+c+(s?'&sector='+s:'')+'&limit=5\n'+JSON.stringify({data:out.map(({creator,...r})=>r)},null,2);
+}catch(e){$('status').textContent='ledger unavailable right now — example below still shows the format'}};
+document.querySelector('form').addEventListener('focusin',()=>{if(!window.__hc){window.__hc=1;const sc=document.createElement('script');sc.src='https://web3forms.com/client/script.js';sc.async=1;document.body.appendChild(sc)}},{once:true});
+</script></body></html>
