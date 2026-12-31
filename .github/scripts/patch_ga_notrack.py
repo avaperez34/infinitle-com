@@ -101,7 +101,8 @@ def is_notrack_page(path: Path, root: Path) -> bool:
         parts = path.resolve().relative_to(root.resolve()).parts
     except ValueError:
         parts = path.parts
-    return "notrack" in parts
+    # Ghost messaging app: no analytics/tracking injection, ever (privacy).
+    return "notrack" in parts or (bool(parts) and parts[0] == "ghost")
 
 
 def install_gtag(root: Path, mid: str) -> int:
