@@ -1,4 +1,4 @@
-# 👻 Ghost — private messaging (private beta, unaudited)
+# <img src="logo.svg" alt="Ghost logo" width="32" height="32"> Ghost — private messaging (private beta, unaudited)
 
 Real working E2E-encrypted messenger core for private-beta testing. No phone
 number, no account server, keys never leave the device. **Unaudited crypto,
