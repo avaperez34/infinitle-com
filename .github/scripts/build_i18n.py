@@ -749,6 +749,7 @@ def ensure_hub_chrome(root):
                 tag = ('<script defer src="https://infinitle.com/assets/js/infinitle-agent-widget.js?v=20261231-ghost2" '
                        'data-site="infinitle" data-lang="' + lang + '"></script>')
                 h = h.replace("</body>", tag + "</body>", 1)
+            h = h.replace('18 Infinitle sites glowing', '19 Infinitle sites glowing').replace('مواقع شبكة Infinitle الـ 18', 'مواقع شبكة Infinitle الـ 19').replace(' (فهرسة westasia.ai قيد الانتظار)', '').replace('مواقع إنفينيتل الـ 18', 'مواقع إنفينيتل الـ 19')
             h = h.replace('\U0001f47b ', '<img src="/assets/img/ghost-logo.svg?v=20261231" alt="" width="20" height="20" style="vertical-align:-4px;border-radius:5px;background:#000"> ').replace('\U0001f47b', '<img src="/assets/img/ghost-logo.svg?v=20261231" alt="" width="20" height="20" style="vertical-align:-4px;border-radius:5px;background:#000">')
             if h != original:
                 path.write_text(h, encoding="utf-8")
