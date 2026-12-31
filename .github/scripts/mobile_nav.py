@@ -28,7 +28,7 @@ CSS="""
 @media(max-width:899.98px){
  header.inf-mobile-header{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;height:auto!important;min-height:0!important;padding:0!important;margin-inline:0!important;z-index:1000!important}
  header.inf-mobile-header>.inf-mobile-bar{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;gap:0!important;width:100%!important;max-width:100%!important;min-width:0!important;height:auto!important;min-height:60px!important;margin:0!important;padding:8px 14px!important;box-sizing:border-box!important;overflow:visible!important}
- header.inf-mobile-header>.inf-mobile-bar>*:not(.brand):not(.inf-mobile-toggle):not(.inf-mobile-panel){display:none!important}
+ header.inf-mobile-header>.inf-mobile-bar>*:not(.brand):not(.inf-mobile-toggle):not(.inf-mobile-panel):not(.atlas-topnav):not(.inf-visible-bar){display:none!important}
  header.inf-mobile-header .brand{display:flex!important;align-items:center!important;flex:0 1 auto!important;min-width:0!important;max-width:calc(100% - 60px)!important;margin:0!important;order:0!important}
  header.inf-mobile-header .brand img{max-width:100%!important;max-height:40px!important;object-fit:contain!important;object-position:left center}
  html[dir=rtl] header.inf-mobile-header .brand img{object-position:right center}
@@ -113,7 +113,11 @@ JS="""
 """
 
 def transform(h,domain,lang,rel):
- if 'data-inf-mobile="1"' in h:return h
+ if 'data-inf-mobile="1"' in h:
+  # Refresh the shared mobile CSS on already-marked pages so CSS fixes
+  # (e.g. header-bar exemptions) reach homepages/agents.html on deploy.
+  return re.sub(r'(<style id="inf-mobile-nav-css"[^>]*>).*?(</style>)',
+                lambda m:m.group(1)+CSS+m.group(2),h,count=1,flags=re.S)
  t=L[lang]
  prefix='' if lang=='en' else '/'+lang
  hm=re.search(r'<header\b[^>]*>.*?</header>',h,re.S|re.I)
