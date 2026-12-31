@@ -307,3 +307,12 @@ html[lang=ar] .ag-form{padding:6px 14px 6px 8px}
 .form-privacy{margin:14px 0 0;font-size:13px;line-height:1.55;color:var(--mut)}
 .form-alt-route{margin:22px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
 .site-mea .nums{margin-top:14px}
+
+/* Ghost logo (Perez) — black/silver/white, light float animation */
+@keyframes ghostFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-3px) rotate(2deg)}}
+.brand-logo,.iaw-logo-svg,.ghost-logo,.brand img[src*="logo.svg"],.brand img[src*="ghost"],img[src*="mark.svg"]{animation:ghostFloat 3.2s ease-in-out infinite;will-change:transform}
+.brand-logo,.ghost-logo{width:44px!important;height:36px!important;object-fit:cover;border-radius:10px;background:#000;flex:none}
+@media (prefers-reduced-motion:reduce){.brand-logo,.iaw-logo-svg,.ghost-logo,.brand img{animation:none!important}}
+
+.brand img{width:56px!important;height:42px!important;object-fit:cover;border-radius:12px;background:#000}
+.foot .brand img{width:48px!important;height:36px!important}

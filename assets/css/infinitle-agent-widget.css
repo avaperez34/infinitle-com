@@ -692,3 +692,11 @@ select{appearance:none!important;-webkit-appearance:none!important;background-co
 select:focus{outline:3px solid rgba(249,115,22,.5)!important;outline-offset:1px;border-color:#f97316!important}
 select option{color:#0b1f4b;background:#fff;font-weight:500}
 [dir="rtl"] select{background-position:left 12px center!important;padding:10px 14px 10px 38px!important}
+
+/* Ghost logo (Perez) — black/silver/white, light float animation */
+@keyframes ghostFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-3px) rotate(2deg)}}
+.brand-logo,.iaw-logo-svg,.ghost-logo,.brand img[src*="logo.svg"],.brand img[src*="ghost"],img[src*="mark.svg"]{animation:ghostFloat 3.2s ease-in-out infinite;will-change:transform}
+.brand-logo,.ghost-logo{width:44px!important;height:36px!important;object-fit:cover;border-radius:10px;background:#000;flex:none}
+@media (prefers-reduced-motion:reduce){.brand-logo,.iaw-logo-svg,.ghost-logo,.brand img{animation:none!important}}
+
+.iaw-logo-svg{width:40px!important;height:32px!important;object-fit:cover;border-radius:9px;background:#000}
