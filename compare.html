@@ -108,7 +108,7 @@ footer.site-ftr{background:#fff;border-top:1px solid var(--line);padding:26px 0;
       <input type="hidden" name="access_key" value="cd554eef-a021-4449-85c1-b8b4f5ebd660">
       <input type="hidden" name="subject" value="Infinitle Compare Engine Lead">
       <input type="hidden" name="from_name" value="Infinitle Compare Engine">
-      <input type="checkbox" name="botcheck" style="display:none">
+      <input type="checkbox" name="botcheck" style="display:none"><label class="inf-not-robot" style="display:flex;gap:8px;align-items:center;font-size:14px;margin:10px 0;cursor:pointer"><input type="checkbox" name="not_robot" value="yes" required> <span>I'm not a robot</span></label><div class="h-captcha" data-captcha="true"></div>
       <div class="lead-grid">
         <input type="text" name="name" required placeholder="Your name">
         <input type="email" name="email" required placeholder="Email">
@@ -159,4 +159,4 @@ footer.site-ftr{background:#fff;border-top:1px solid var(--line);padding:26px 0;
   ['cmp-c1','cmp-c2','cmp-c3'].forEach(function(id){ document.getElementById(id).addEventListener('change', render); });
 })();
 </script>
-</body></html>
+<script defer src="/assets/js/form-guard.js?v=20261231"></script></body></html>
