@@ -708,3 +708,14 @@ select option{color:#0b1f4b;background:#fff;font-weight:500}
 .iaw-mask-spin img{width:44px!important;height:36px!important;object-fit:cover;border-radius:10px;background:#000;animation:ghostFloat 3.2s ease-in-out infinite!important}
 .iaw-mask-fab:hover .iaw-mask-spin img{animation:ghostFloat 3.2s ease-in-out infinite!important}
 @media (prefers-reduced-motion:reduce){.iaw-mask-spin img,.iaw-mask-fab:hover .iaw-mask-spin img{animation:none!important}}
+/* Ghost black 2026-12-31 (widget-scoped only) */
+.iaw-bar,.iaw-bridge,.iaw-panel,.iaw-drawer{background:#000!important;background-image:none!important;color:#f5f5f5!important;border-color:#333!important}
+.iaw-card{background:#121212!important;color:#f0f0f0!important;border-color:#333!important}
+.iaw-card-title,.iaw-brand,.iaw-brand-name,.iaw-bridge-title{color:#fff!important}
+.iaw-card-desc,.iaw-card-meta,.iaw-brand-sub,.iaw-status,.iaw-empty{color:#b8bcc2!important}
+.iaw-chip,.iaw-site-pill{background:#1a1a1a!important;color:#e8ecf1!important;border:1px solid #454545!important}
+.iaw-chip.is-active{background:#f5f5f5!important;color:#000!important}
+.iaw-input{background:#111!important;color:#fff!important;border:1px solid #4a4a4a!important}
+.iaw-submit,.iaw-more{background:#f5f5f5!important;color:#000!important;border-color:#f5f5f5!important}
+.iaw-bar :focus-visible,.iaw-panel :focus-visible{outline:2px solid #fff!important;outline-offset:2px!important}
+@media (prefers-reduced-motion:reduce){.iaw-bar *,.iaw-panel *{animation-duration:.01ms!important;transition-duration:.01ms!important}}

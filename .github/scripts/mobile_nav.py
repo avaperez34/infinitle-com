@@ -81,6 +81,8 @@ CSS="""
 @media(min-width:900px){
  header.inf-mobile-header .inf-mobile-toggle,header.inf-mobile-header .inf-mobile-panel{display:none!important}
 }
+/* Ghost black */header,.site-header,.inf-mobile-header,.inf-mobile-bar{background:#000!important;color:#fff!important;border-color:#2e2e2e!important}.inf-mobile-panel,.menu-panel{background:#0d0d0d!important;color:#f5f5f5!important;border-color:#3a3a3a!important}.inf-mobile-panel a,.inf-mobile-langs a{color:#f0f0f0!important;border-color:#2e2e2e!important}.inf-mobile-map,.inf-mobile-cta{background:#f5f5f5!important;color:#000!important}
+
 """
 
 JS="""
