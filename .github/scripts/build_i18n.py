@@ -11,6 +11,37 @@ import hashlib, html, json, os, re
 from html.parser import HTMLParser
 
 ROOT = os.getcwd()
+
+def apply_logo_removal_sweep(root):
+    """Perez 2026-12-31: simply remove the old top-left header logo everywhere
+    (text brand remains), strip badger srcset/source residuals from static
+    pages the generator does not rebuild, Ghost in footer network heading,
+    and bump the agent widget version so phones drop the cached infinity
+    floating button. Runs last at deploy; Analytics untouched."""
+    import os as _os, re as _re
+    _ghost = ('<img class="ghost-logo" src="https://infinitle.com/assets/img/ghost-logo.svg?v=20261231" '
+              'alt="" width="44" height="36" style="width:44px;height:36px;object-fit:cover;'
+              'border-radius:10px;background:#000;vertical-align:middle">')
+    for _base, _dirs, _files in _os.walk(root):
+        _dirs[:] = [d for d in _dirs if d not in (".git", ".github", "notrack", "node_modules")]
+        for _name in _files:
+            if not _name.endswith(".html"):
+                continue
+            _fp = _os.path.join(_base, _name)
+            _h = open(_fp, encoding="utf-8", errors="replace").read()
+            _nh = _re.sub(r'<picture>(?:(?!</picture>).)*?(?:brand-logo|infinitle-badger)(?:(?!</picture>).)*?</picture>', '', _h, flags=_re.S | _re.I)
+            _nh = _re.sub(r'<img[^>]*class="[^"]*brand-logo[^"]*"[^>]*>', '', _nh, flags=_re.I)
+            _nh = _re.sub(r'<img[^>]*infinitle-badger[^>]*>', '', _nh, flags=_re.I)
+            _nh = _re.sub(r'<source[^>]*infinitle-badger[^>]*>', '', _nh, flags=_re.I)
+            _nh = _re.sub(r'(<div class="f-net-h">)<svg.*?</svg>', lambda m: m.group(1) + _ghost, _nh, flags=_re.S | _re.I)
+            _nh = _nh.replace('infinitle-agent-widget.css?v=20261227-mobile1', 'infinitle-agent-widget.css?v=20261231-ghost2')
+            _nh = _nh.replace('infinitle-agent-widget.css?v=20261231-ghost&', 'infinitle-agent-widget.css?v=20261231-ghost2&')
+            _nh = _nh.replace('infinitle-agent-widget.js?v=20261227-r6', 'infinitle-agent-widget.js?v=20261231-ghost2')
+            _nh = _nh.replace('infinitle-agent-widget.js?v=20261231-ghost"', 'infinitle-agent-widget.js?v=20261231-ghost2"')
+            if _nh != _h:
+                open(_fp, "w", encoding="utf-8").write(_nh)
+
+
 DOMAIN = "infinitle.com"
 LANGS = [
     ("en", "EN", "English"),
@@ -438,7 +469,7 @@ def ensure_hub_chrome(root):
                 if lang != "en" and "assets/js/tools-i18n.js" not in h:
                     h = h.replace("</body>", '<script src="/assets/js/tools-i18n.js?v=20261227-r5" defer></script></body>', 1)
             if "infinitle-agent-widget.js" not in h and "agent-search.js" not in h:
-                tag = ('<script defer src="https://infinitle.com/assets/js/infinitle-agent-widget.js?v=20261227-r6" '
+                tag = ('<script defer src="https://infinitle.com/assets/js/infinitle-agent-widget.js?v=20261231-ghost2" '
                        'data-site="infinitle" data-lang="' + lang + '"></script>')
                 h = h.replace("</body>", tag + "</body>", 1)
             if h != original:
@@ -529,6 +560,7 @@ def main():
     from seo_indexing import apply_seo_indexing
     apply_seo_indexing(ROOT, "infinitle.com")
 
+    apply_logo_removal_sweep(ROOT)
     print(f"infinitle.com: processed {total} pages across 5 languages.")
 
 if __name__ == "__main__":
