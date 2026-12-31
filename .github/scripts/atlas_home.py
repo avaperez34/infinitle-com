@@ -219,6 +219,7 @@ body.atlas-a .net-stage{height:min(52vh,460px)}
 body.atlas-a .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
 body.atlas-a .stats>div{background:#0e1012;border:1px solid #2b3136;border-radius:18px;padding:16px}
 body.atlas-a #network{display:none!important}
+body.atlas-a #west-asia-expansion,body.atlas-a #middle-east-expansion{scroll-margin-top:96px}
 body.atlas-a #middle-east-expansion .mea-panel,
 body.atlas-a #west-asia-expansion .mea-panel{background:linear-gradient(160deg,#171c20,#070809)!important;border:1px solid #343b41!important;color:#f4f6f8!important;box-shadow:none!important}
 body.atlas-a #middle-east-expansion h2,body.atlas-a #west-asia-expansion h2{color:#f4f6f8!important}
@@ -505,6 +506,14 @@ def transform(page, lang):
         page = re.sub(r"<h1[^>]*>(.*?)</h1>",
                       r'<h2 class="atlas-orig-h">\1</h2>',
                       page, count=1, flags=re.S)
+
+    # #network (website list) is hidden by this design, so every link
+    # that pointed at it (hero "Explore the network", original nav)
+    # must land on the visible countries panel instead of nowhere.
+    countries_anchor = ("#west-asia-expansion"
+                        if 'id="west-asia-expansion"' in page
+                        else "#middle-east-expansion")
+    page = page.replace('href="#network"', 'href="%s"' % countries_anchor)
 
     nav = build_menus(page, lang, prefix)
     anchor = '<button type="button" class="inf-mobile-toggle"'
