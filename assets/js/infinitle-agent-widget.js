@@ -1564,3 +1564,6 @@
     init();
   }
 })();
+
+/* Infinitle form guard loader: I'm not a robot + hCaptcha on Web3Forms */
+(function(){if(window.__infFormGuard)return;function go(){if(document.querySelector('form[action*="api.web3forms.com"],form input[name="access_key"]')){var s=document.createElement('script');s.src='https://infinitle.com/assets/js/form-guard.js?v=20261231';s.defer=true;document.head.appendChild(s);}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();
