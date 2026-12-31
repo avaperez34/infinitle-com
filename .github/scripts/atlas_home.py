@@ -232,11 +232,20 @@ body.atlas-a .card,body.atlas-a .brief,body.atlas-a .founder-card,
 body.atlas-a .inf-nl-card{background:#0e1012;border:1px solid #2b3136;border-radius:18px}
 body.atlas-a .site-footer{background:#050607;border-top:1px solid #23282d;color:#aeb8bf}
 body.atlas-a .site-footer .brand img.atlas-ghost{width:44px;height:44px}
+@media(max-width:899.98px){
+ /* Perez 2026-12-31: language / For Business / menu bars must be
+    VISIBLE on the first mobile screen. The shared mobile-nav CSS hides
+    every header child except brand+toggle, and Atlas hides that toggle,
+    which left only the Ghost logo on phones. Exempt the Atlas nav. */
+ body.atlas-a header.inf-mobile-header>.inf-mobile-bar>.atlas-topnav.atlas-topnav{display:flex!important;order:1!important;flex:0 1 auto!important;margin-inline-start:auto!important}
+ body.atlas-a header.inf-mobile-header .brand{max-width:none!important;flex:0 0 auto!important}
+ body.atlas-a .atlas-panel{position:fixed!important;inset-inline:14px!important;top:76px!important;width:auto!important;max-height:70vh}
+}
 @media(max-width:560px){
- body.atlas-a .site-header .container{padding:0 14px;gap:6px;height:68px}
- body.atlas-a .brand img.atlas-ghost{width:44px;height:44px}
- .atlas-topnav{gap:6px}
- details.atlas-dd summary{font-size:13px;padding:9px 10px}
+ body.atlas-a .site-header .container{padding:0 10px;gap:5px;height:68px}
+ body.atlas-a .brand img.atlas-ghost{width:40px;height:40px}
+ .atlas-topnav{gap:5px}
+ details.atlas-dd summary{font-size:12.5px;padding:9px 8px}
  .atlas-wrap{padding:16px}
  body.atlas-a .ag-sec .container{padding:0 16px}
  .atlas-h1{font-size:46px;margin-top:22px}
