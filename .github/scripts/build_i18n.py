@@ -400,6 +400,28 @@ def ensure_hub_chrome(root):
                 if "inf-agent-footer-logo" not in h and "assets/img/logo.svg" not in footer_text and "assets/img/mark.svg" not in footer_text:
                     h = h.replace('<ul class="inf-net-list">', logo + '<ul class="inf-net-list">', 1)
 
+            # Published-pages footer line, refreshed from canonical stats
+            # (sync_network_stats.py ran before this script at deploy time).
+            _cov_templates = {
+                "en": "Published sitemap pages: {hub} \u00b7 Network: {network} sitemap pages \u00b7 {indexed} pages in agent search \u00b7 Measured {date}",
+                "ar": "\u0635\u0641\u062d\u0627\u062a \u062e\u0631\u064a\u0637\u0629 \u0627\u0644\u0645\u0648\u0642\u0639 \u0627\u0644\u0645\u0646\u0634\u0648\u0631\u0629: {hub} \u00b7 \u0627\u0644\u0634\u0628\u0643\u0629: {network} \u0635\u0641\u062d\u0629 \u0641\u064a \u062e\u0631\u0627\u0626\u0637 \u0627\u0644\u0645\u0648\u0627\u0642\u0639 \u00b7 {indexed} \u0635\u0641\u062d\u0629 \u0641\u064a \u0628\u062d\u062b \u0627\u0644\u0648\u0643\u064a\u0644 \u00b7 \u0642\u064a\u0627\u0633 {date}",
+                "fr": "Pages de sitemap publi\u00e9es : {hub} \u00b7 R\u00e9seau : {network} pages de sitemap \u00b7 {indexed} pages dans la recherche agent \u00b7 Mesur\u00e9 le {date}",
+                "tr": "Yay\u0131nlanan site haritas\u0131 sayfalar\u0131: {hub} \u00b7 A\u011f: {network} site haritas\u0131 sayfas\u0131 \u00b7 arac\u0131 aramas\u0131nda {indexed} sayfa \u00b7 \u00d6l\u00e7\u00fcm {date}",
+                "ckb": "\u067e\u06d5\u0695\u06d5 \u0628\u06b5\u0627\u0648\u06a9\u0631\u0627\u0648\u06d5\u06a9\u0627\u0646\u06cc \u0646\u06d5\u062e\u0634\u06d5\u06cc \u0633\u0627\u06cc\u062a: {hub} \u00b7 \u062a\u06c6\u0695: {network} \u067e\u06d5\u0695\u06d5\u06cc \u0646\u06d5\u062e\u0634\u06d5\u06cc \u0633\u0627\u06cc\u062a \u00b7 {indexed} \u067e\u06d5\u0695\u06d5 \u0644\u06d5 \u06af\u06d5\u0695\u0627\u0646\u06cc \u0628\u0631\u06cc\u06a9\u0627\u0631\u062f\u0627 \u00b7 \u067e\u06ce\u0648\u0627\u0646\u06d5 {date}",
+            }
+            _cov_text = _cov_templates.get(lang, _cov_templates["en"]).format(
+                hub="{:,}".format(stats["sitemap_pages"]["hub_infinitle"]["total"]),
+                network="{:,}".format(stats["sitemap_pages"]["all_20_domains"]["total"]),
+                indexed="{:,}".format(stats["search_index"]["total_pages_all_languages"]),
+                date=stats["measured_date"],
+            )
+            _cov = ('<div class="f-coverage" style="font-size:12px;color:var(--muted,#64748b);margin-top:8px">'
+                    + _cov_text + '</div>')
+            if "f-coverage" in h:
+                h = _re.sub(r'<div class="f-coverage"[^>]*>.*?</div>', _cov, h, count=1, flags=_re.S)
+            elif "</footer>" in h:
+                h = h.replace("</footer>", _cov + "</footer>", 1)
+
             if path.name in ("plan.html", "compare.html"):
                 h = h.replace('/assets/js/plan-engine.js?v=20261227-mk1', '/assets/js/plan-engine.js?v=20261227-r6')
                 if lang != "en" and "assets/js/tools-i18n.js" not in h:

@@ -259,6 +259,46 @@ def sync_entity_counts(html: str, stats: dict, ar: bool) -> str:
         )
     return html
 
+FOOTER_COVERAGE_TEMPLATES = {
+    "en": "Published sitemap pages: {hub} \u00b7 Network: {network} sitemap pages \u00b7 {indexed} pages in agent search \u00b7 Measured {date}",
+    "ar": "\u0635\u0641\u062d\u0627\u062a \u062e\u0631\u064a\u0637\u0629 \u0627\u0644\u0645\u0648\u0642\u0639 \u0627\u0644\u0645\u0646\u0634\u0648\u0631\u0629: {hub} \u00b7 \u0627\u0644\u0634\u0628\u0643\u0629: {network} \u0635\u0641\u062d\u0629 \u0641\u064a \u062e\u0631\u0627\u0626\u0637 \u0627\u0644\u0645\u0648\u0627\u0642\u0639 \u00b7 {indexed} \u0635\u0641\u062d\u0629 \u0641\u064a \u0628\u062d\u062b \u0627\u0644\u0648\u0643\u064a\u0644 \u00b7 \u0642\u064a\u0627\u0633 {date}",
+    "fr": "Pages de sitemap publi\u00e9es : {hub} \u00b7 R\u00e9seau : {network} pages de sitemap \u00b7 {indexed} pages dans la recherche agent \u00b7 Mesur\u00e9 le {date}",
+    "tr": "Yay\u0131nlanan site haritas\u0131 sayfalar\u0131: {hub} \u00b7 A\u011f: {network} site haritas\u0131 sayfas\u0131 \u00b7 arac\u0131 aramas\u0131nda {indexed} sayfa \u00b7 \u00d6l\u00e7\u00fcm {date}",
+    "ckb": "\u067e\u06d5\u0695\u06d5 \u0628\u06b5\u0627\u0648\u06a9\u0631\u0627\u0648\u06d5\u06a9\u0627\u0646\u06cc \u0646\u06d5\u062e\u0634\u06d5\u06cc \u0633\u0627\u06cc\u062a: {hub} \u00b7 \u062a\u06c6\u0695: {network} \u067e\u06d5\u0695\u06d5\u06cc \u0646\u06d5\u062e\u0634\u06d5\u06cc \u0633\u0627\u06cc\u062a \u00b7 {indexed} \u067e\u06d5\u0695\u06d5 \u0644\u06d5 \u06af\u06d5\u0695\u0627\u0646\u06cc \u0628\u0631\u06cc\u06a9\u0627\u0631\u062f\u0627 \u00b7 \u067e\u06ce\u0648\u0627\u0646\u06d5 {date}",
+}
+
+def footer_coverage_html(stats, lang):
+    text = FOOTER_COVERAGE_TEMPLATES.get(lang, FOOTER_COVERAGE_TEMPLATES["en"]).format(
+        hub=fmt(stats["sitemap_pages"]["hub_infinitle"]["total"]),
+        network=fmt(stats["sitemap_pages"]["all_20_domains"]["total"]),
+        indexed=fmt(stats["search_index"]["total_pages_all_languages"]),
+        date=stats["measured_date"],
+    )
+    return ('<div class="f-coverage" style="font-size:12px;color:var(--muted,#64748b);margin-top:8px">'
+            + text + '</div>')
+
+def apply_footer_coverage(root, stats):
+    """Insert/refresh the published-pages footer line on every hub page."""
+    for lang in ("en", "ar", "fr", "tr", "ckb"):
+        base = root if lang == "en" else os.path.join(root, lang)
+        if not os.path.isdir(base):
+            continue
+        cov = footer_coverage_html(stats, lang)
+        for name in sorted(os.listdir(base)):
+            if not name.endswith(".html") or name.startswith("google"):
+                continue
+            fp = os.path.join(base, name)
+            h = open(fp, encoding="utf-8", errors="replace").read()
+            if "f-coverage" in h:
+                nh = re.sub(r'<div class="f-coverage"[^>]*>.*?</div>', cov, h, count=1, flags=re.S)
+            elif "</footer>" in h:
+                nh = h.replace("</footer>", cov + "</footer>", 1)
+            else:
+                continue
+            if nh != h:
+                open(fp, "w", encoding="utf-8").write(nh)
+
+
 def update_index_en(stats: dict):
     path = os.path.join(ROOT, "index.html")
     with open(path, "r", encoding="utf-8") as f:
@@ -763,6 +803,7 @@ def main():
     from sync_media_kit import sync_media_kit
     sync_media_kit()
     render_all_index_figures(ROOT, stats)
+    apply_footer_coverage(ROOT, stats)
     update_network_json(stats)
     update_sitemap_xml(stats)
     print("Done syncing canonical stats across infinitle.com.")
