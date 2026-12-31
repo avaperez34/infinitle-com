@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ghost — private messaging</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="logo.svg"><link rel="apple-touch-icon" href="logo.svg"><link rel="stylesheet" href="styles.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https: http://localhost:*"><meta name="theme-color" content="#05070d"></head><body>
+<div class="shell">
+<header class="topbar"><img class="brandlogo" src="logo.svg" alt="Ghost logo"><div class="brand"><strong>Ghost</strong><span>Private by design</span></div><span id="me" class="me"></span></header>
+<p class="betabanner" role="note">⚠️ Private beta — unaudited crypto. Ghost has not had an independent security audit and is not claimed safer than Signal. Don't rely on it yet for high-risk communication.</p>
+<main>
+<section id="setup" class="setup card"><img class="herologo" src="logo.svg" alt="Ghost logo"><h2>Create your Ghost identity</h2>
+<p>Keys are generated on this device. No phone number, no account server.</p>
+<input id="name" placeholder="Display name"><input id="pass" type="password" placeholder="Passphrase (12+ characters, encrypts local data)">
+<button id="create" class="primary">Create identity</button>
+<details><summary>Restore backup</summary><textarea id="restoreBox" placeholder="Paste Ghost backup"></textarea>
+<input id="restorePass" type="password" placeholder="Backup passphrase"><button id="restore">Restore</button></details></section>
+
+<section id="app" hidden>
+<div class="layout">
+<aside class="panel chats-panel">
+<div class="panelhead"><h2>Chats</h2><span class="lockpill">🔒 E2E</span></div>
+<input id="search" class="search" placeholder="Search Ghost" aria-label="Search">
+<ul id="contacts" class="contacts"></ul>
+<details class="drawer"><summary>＋ New contact</summary><textarea id="contactBox" placeholder="Paste contact Ghost ID"></textarea>
+<input id="contactName" placeholder="Contact name"><button id="addContact" class="primary">Add contact</button></details>
+<details class="drawer" id="groupsDrawer"><summary>👥 Groups (prototype)</summary><p class="hint">Beta limit: group key-wrap prototype only — no usable group messaging yet.</p><input id="groupName" placeholder="Group name"><button id="createGroup">Create group with selected contact</button><ul id="groups"></ul></details>
+</aside>
+
+<section class="panel conversation">
+<div class="chathead"><div class="avatar" id="chatAvatar">G</div><div><h2 id="chatWith">Select a chat</h2><span class="sub" id="chatSub">End-to-end encrypted</span></div>
+<label class="ttl">⏱ <select id="ttl"><option value="0">Off</option><option value="60">1 min</option><option value="3600">1 hour</option><option value="86400">24 hours</option></select></label></div>
+<div id="msgs" class="msgs"><div class="empty"><img src="logo.svg" alt=""><p>Messages disappear, keys stay on your device.</p></div></div>
+<div class="composer"><textarea id="text" rows="1" placeholder="Ghost message…"></textarea><button id="send" class="send" aria-label="Encrypt and send">➤</button></div>
+<p class="hint">Ciphertext delivery via relay or encrypted envelope. Relay only sees ciphertext.</p>
+<div class="row"><button id="resetSessionBtn">↺ Reset / delete session with selected contact</button></div>
+<p class="hint">Reset deletes the local ratchet session (history stays); your next message starts a fresh signed-reset session. If messages fail after a reset, both sides reset and resend.</p>
+</section>
+</div>
+
+<details class="drawer wide"><summary>⚙️ Identity, relay & safety</summary>
+<div class="row"><button id="shareId">Copy my Ghost ID</button><button id="exportBtn">Export encrypted backup</button><button id="lock">Lock</button></div>
+<h3>Receive envelope</h3><textarea id="inbox" placeholder="Paste encrypted Ghost envelope"></textarea><button id="receive">Decrypt envelope</button>
+<h3>Relay</h3><input id="relayUrl" placeholder="Relay URL e.g. https://relay.ghost.infinitle.com (not hosted yet)">
+<div class="row"><button id="relayConnect">Connect relay</button><button id="relayPoll">Check inbox</button><button id="pushBtn">Enable push</button></div>
+<h3>Safety</h3><div class="row"><button id="blockBtn">Block selected</button><button id="unblockBtn">Unblock selected</button><button id="reportBtn">Report selected</button></div>
+<p class="hint">Blocked senders dropped on device and relay. Reports send no message content.</p>
+<p class="hint">Beta limit — prekey reuse: your Ghost ID contains ONE reusable signed prekey (not one-time prekeys). It is reused for every new/reset session until it expires (30 days) and is not rotated after use, so initial-session forward secrecy is weaker than Signal's. The ratchet heals after messages flow both ways.</p></details>
+</section></main>
+<nav class="bottomnav"><button class="active" data-nav="chats">💬<small>Chats</small></button><button data-nav="groups">👥<small>Groups</small></button><button data-nav="vault">🔒<small>Vault</small></button><button data-nav="settings">⚙️<small>Settings</small></button></nav>
+</div><script type="module" src="app.js"></script></body></html>
