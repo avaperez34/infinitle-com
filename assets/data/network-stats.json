@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "measured_date": "2026-12-28",
-  "measured_date_human": "28 December 2026",
-  "measured_at_utc": "2026-12-27T10:46:30Z",
+  "measured_date": "2027-01-01",
+  "measured_date_human": "1 January 2027",
+  "measured_at_utc": "2027-01-01T08:23:49Z",
   "counts": {
     "specialist_guides": 17,
     "regional_guides": 2,
@@ -30,47 +30,47 @@
   },
   "sitemap_pages": {
     "network_19": {
-      "total": 10709,
-      "en": 2444,
-      "ar": 2055,
+      "total": 11022,
+      "en": 2709,
+      "ar": 2067,
       "fr": 2082,
       "tr": 2082,
       "ckb": 2082
     },
     "specialist_17": {
-      "total": 9354,
+      "total": 9318,
       "en": 1861,
       "ar": 1853,
-      "fr": 1880,
-      "tr": 1880,
-      "ckb": 1880
+      "fr": 1868,
+      "tr": 1868,
+      "ckb": 1868
     },
     "all_20_domains": {
-      "total": 10790,
-      "en": 2461,
-      "ar": 2071,
-      "fr": 2098,
-      "tr": 2098,
-      "ckb": 2098
+      "total": 11107,
+      "en": 2727,
+      "ar": 2083,
+      "fr": 2099,
+      "tr": 2099,
+      "ckb": 2099
     },
     "hub_infinitle": {
-      "total": 81,
-      "en": 17,
+      "total": 85,
+      "en": 18,
       "ar": 16,
-      "fr": 16,
-      "tr": 16,
-      "ckb": 16
+      "fr": 17,
+      "tr": 17,
+      "ckb": 17
     }
   },
   "search_index": {
-    "built_at_utc": "2026-12-27T10:36:28Z",
-    "sites_indexed": 19,
-    "total_pages_all_languages": 10529,
-    "en": 2072,
-    "ar": 2064,
-    "fr": 2131,
-    "tr": 2131,
-    "ckb": 2131
+    "built_at_utc": "2026-12-31T07:45:00Z",
+    "sites_indexed": 20,
+    "total_pages_all_languages": 11091,
+    "en": 2586,
+    "ar": 2076,
+    "fr": 2143,
+    "tr": 2143,
+    "ckb": 2143
   },
   "hub": {
     "id": "infinitle",
@@ -80,12 +80,12 @@
     "url": "https://infinitle.com/",
     "sitemap": "https://infinitle.com/sitemap.xml",
     "sitemap_pages": {
-      "total": 81,
-      "en": 17,
+      "total": 85,
+      "en": 18,
       "ar": 16,
-      "fr": 16,
-      "tr": 16,
-      "ckb": 16
+      "fr": 17,
+      "tr": 17,
+      "ckb": 17
     },
     "indexed_pages": {
       "en": 9,
@@ -121,12 +121,12 @@
       "url": "https://internationalschools.ae/",
       "sitemap": "https://internationalschools.ae/sitemap.xml",
       "sitemap_pages": {
-        "total": 3309,
+        "total": 3303,
         "en": 660,
         "ar": 660,
-        "fr": 663,
-        "tr": 663,
-        "ckb": 663
+        "fr": 661,
+        "tr": 661,
+        "ckb": 661
       },
       "indexed_pages": {
         "en": 660,
@@ -162,12 +162,12 @@
       "url": "https://finedining.ae/",
       "sitemap": "https://finedining.ae/sitemap.xml",
       "sitemap_pages": {
-        "total": 1482,
+        "total": 1476,
         "en": 295,
         "ar": 293,
-        "fr": 298,
-        "tr": 298,
-        "ckb": 298
+        "fr": 296,
+        "tr": 296,
+        "ckb": 296
       },
       "indexed_pages": {
         "en": 295,
@@ -200,12 +200,12 @@
       "url": "https://antiaging.ae/",
       "sitemap": "https://antiaging.ae/sitemap.xml",
       "sitemap_pages": {
-        "total": 1097,
+        "total": 1091,
         "en": 218,
         "ar": 216,
-        "fr": 221,
-        "tr": 221,
-        "ckb": 221
+        "fr": 219,
+        "tr": 219,
+        "ckb": 219
       },
       "indexed_pages": {
         "en": 218,
@@ -238,12 +238,12 @@
       "url": "https://surgeons.ae/",
       "sitemap": "https://surgeons.ae/sitemap.xml",
       "sitemap_pages": {
-        "total": 1012,
+        "total": 1006,
         "en": 201,
         "ar": 199,
-        "fr": 204,
-        "tr": 204,
-        "ckb": 204
+        "fr": 202,
+        "tr": 202,
+        "ckb": 202
       },
       "indexed_pages": {
         "en": 201,
@@ -276,12 +276,12 @@
       "url": "https://gulfproperty.ae/",
       "sitemap": "https://gulfproperty.ae/sitemap.xml",
       "sitemap_pages": {
-        "total": 869,
+        "total": 863,
         "en": 172,
         "ar": 172,
-        "fr": 175,
-        "tr": 175,
-        "ckb": 175
+        "fr": 173,
+        "tr": 173,
+        "ckb": 173
       },
       "indexed_pages": {
         "en": 172,
@@ -316,12 +316,12 @@
       "url": "https://uaefz.ae/",
       "sitemap": "https://uaefz.ae/sitemap.xml",
       "sitemap_pages": {
-        "total": 324,
+        "total": 318,
         "en": 63,
         "ar": 63,
-        "fr": 66,
-        "tr": 66,
-        "ckb": 66
+        "fr": 64,
+        "tr": 64,
+        "ckb": 64
       },
       "indexed_pages": {
         "en": 63,
@@ -586,16 +586,16 @@
       "url": "https://middleeastagent.com/",
       "sitemap": "https://middleeastagent.com/sitemap.xml",
       "sitemap_pages": {
-        "total": 1010,
-        "en": 202,
-        "ar": 202,
-        "fr": 202,
-        "tr": 202,
-        "ckb": 202
+        "total": 1154,
+        "en": 298,
+        "ar": 214,
+        "fr": 214,
+        "tr": 214,
+        "ckb": 214
       },
       "indexed_pages": {
-        "en": 202,
-        "ar": 202
+        "en": 250,
+        "ar": 214
       }
     },
     {
@@ -606,17 +606,21 @@
       "url": "https://westasia.ai/",
       "sitemap": "https://westasia.ai/sitemap.xml",
       "sitemap_pages": {
-        "total": 381,
-        "en": 381,
+        "total": 550,
+        "en": 550,
         "ar": 0,
         "fr": 0,
         "tr": 0,
         "ckb": 0
+      },
+      "indexed_pages": {
+        "en": 466,
+        "ar": 0
       }
     }
   ],
   "notes": {
-    "index_vs_sitemap_gap": "10,529 indexed pages vs 10,427 sitemap pages across all 19 domains (+102); by language: EN +0, AR +0, FR +34, TR +34, CKB +34. Compared with 10,364 sitemap pages across the 18 network sites: +165."
+    "index_vs_sitemap_gap": "11,091 indexed pages vs 11,107 sitemap pages across all 20 domains (-16); by language: EN -141, AR -7, FR +44, TR +44, CKB +44. Compared with 11,022 sitemap pages across the 19 network sites: +69."
   },
   "entities": {
     "elites": {
@@ -773,11 +777,17 @@
     }
   },
   "index_vs_sitemap": {
-    "indexed_pages": 10529,
-    "sitemap_pages_19": 10709,
-    "sitemap_pages_20": 10790,
-    "difference_20": -261,
-    "difference_19": -180,
-    "note": "Agent index covers 19 domains; westasia.ai (381 sitemap URLs) not yet indexed."
+    "indexed_pages": 11091,
+    "sitemap_pages_19": 11022,
+    "sitemap_pages_20": 11107,
+    "difference_20": -16,
+    "difference_19": 69,
+    "by_language": {
+      "en": -141,
+      "ar": -7,
+      "fr": 44,
+      "tr": 44,
+      "ckb": 44
+    }
   }
 }

@@ -115,9 +115,13 @@ def metrics(records, as_of):
     trusted = official + entity
     fresh = sum(is_fresh(r, as_of) for r in records)
     both = sum(r.get("source_tier") in TRUSTED and is_fresh(r, as_of) for r in records)
-    specialists = {f"INF-{i:02d}": 0 for i in range(20)}
+    # Roster is INF-00..INF-18 only; legacy regional site-check receipts
+    # fold into INF-18 (regional / West Asia).
+    specialists = {f"INF-{i:02d}": 0 for i in range(19)}
     for r in records:
         a = r.get("agent", "unknown")
+        if a not in specialists:
+            a = "INF-18"
         specialists[a] = specialists.get(a, 0) + 1
     return {
         BASE_COLLECTOR: c[BASE_COLLECTOR],
@@ -378,6 +382,10 @@ def generate(vault_dir, as_of=None, output=None, extra_corrections=None):
             ordered.append(read_json(p).get("corrections", []))
     corrections = merge_corrections(*ordered, extra_corrections or [])
     result = build(vault_dir / "ledger", as_of=as_of, corrections=corrections)
+    try:
+        result["sources_registered"] = len(read_json(vault_dir / "sources.json").get("sources", []))
+    except Exception:
+        pass
     write_json(output, result)
     return result
 

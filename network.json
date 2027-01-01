@@ -1,14 +1,14 @@
 {
   "network": "Infinitle",
   "hub": "https://infinitle.com/",
-  "measured_date": "2026-12-27",
-  "measured_at_utc": "2026-12-27T10:46:30Z",
+  "measured_date": "2027-01-01",
+  "measured_at_utc": "2027-01-01T08:23:49Z",
   "counts": {
     "specialist_guides": 17,
-    "regional_guides": 1,
-    "network_sites": 18,
+    "regional_guides": 2,
+    "network_sites": 19,
     "hub_sites": 1,
-    "total_domains": 19,
+    "total_domains": 20,
     "languages": 5,
     "language_codes": [
       "en",
@@ -25,19 +25,20 @@
       "CKB"
     ],
     "middleeast_countries": 12,
-    "middleeast_topics_per_country": 17
+    "middleeast_topics_per_country": 17,
+    "westasia_countries": 21
   },
-  "sitemap_pages_total_18_sites": 10364,
-  "sitemap_pages_total_19_domains": 10427,
+  "sitemap_pages_total_19_network_sites": 11022,
+  "sitemap_pages_total_20_domains": 11107,
   "search_index": {
-    "built_at_utc": "2026-12-27T10:36:28Z",
-    "sites_indexed": 19,
-    "total_pages_all_languages": 10529,
-    "en": 2072,
-    "ar": 2064,
-    "fr": 2131,
-    "tr": 2131,
-    "ckb": 2131
+    "built_at_utc": "2026-12-31T07:45:00Z",
+    "sites_indexed": 20,
+    "total_pages_all_languages": 11091,
+    "en": 2586,
+    "ar": 2076,
+    "fr": 2143,
+    "tr": 2143,
+    "ckb": 2143
   },
   "sites": [
     {
@@ -77,14 +78,14 @@
         "ckb"
       ],
       "topic": "International schools",
-      "sitemap_pages": 3309,
+      "sitemap_pages": 3303,
       "sitemap_pages_by_lang": {
-        "total": 3309,
+        "total": 3303,
         "en": 660,
         "ar": 660,
-        "fr": 663,
-        "tr": 663,
-        "ckb": 663
+        "fr": 661,
+        "tr": 661,
+        "ckb": 661
       },
       "sitemap": "https://internationalschools.ae/sitemap.xml"
     },
@@ -101,14 +102,14 @@
         "ckb"
       ],
       "topic": "Fine dining",
-      "sitemap_pages": 1482,
+      "sitemap_pages": 1476,
       "sitemap_pages_by_lang": {
-        "total": 1482,
+        "total": 1476,
         "en": 295,
         "ar": 293,
-        "fr": 298,
-        "tr": 298,
-        "ckb": 298
+        "fr": 296,
+        "tr": 296,
+        "ckb": 296
       },
       "sitemap": "https://finedining.ae/sitemap.xml"
     },
@@ -125,14 +126,14 @@
         "ckb"
       ],
       "topic": "Longevity & clinics",
-      "sitemap_pages": 1097,
+      "sitemap_pages": 1091,
       "sitemap_pages_by_lang": {
-        "total": 1097,
+        "total": 1091,
         "en": 218,
         "ar": 216,
-        "fr": 221,
-        "tr": 221,
-        "ckb": 221
+        "fr": 219,
+        "tr": 219,
+        "ckb": 219
       },
       "sitemap": "https://antiaging.ae/sitemap.xml"
     },
@@ -149,14 +150,14 @@
         "ckb"
       ],
       "topic": "Specialist surgeons",
-      "sitemap_pages": 1012,
+      "sitemap_pages": 1006,
       "sitemap_pages_by_lang": {
-        "total": 1012,
+        "total": 1006,
         "en": 201,
         "ar": 199,
-        "fr": 204,
-        "tr": 204,
-        "ckb": 204
+        "fr": 202,
+        "tr": 202,
+        "ckb": 202
       },
       "sitemap": "https://surgeons.ae/sitemap.xml"
     },
@@ -173,14 +174,14 @@
         "ckb"
       ],
       "topic": "Gulf property",
-      "sitemap_pages": 869,
+      "sitemap_pages": 863,
       "sitemap_pages_by_lang": {
-        "total": 869,
+        "total": 863,
         "en": 172,
         "ar": 172,
-        "fr": 175,
-        "tr": 175,
-        "ckb": 175
+        "fr": 173,
+        "tr": 173,
+        "ckb": 173
       },
       "sitemap": "https://gulfproperty.ae/sitemap.xml"
     },
@@ -197,14 +198,14 @@
         "ckb"
       ],
       "topic": "UAE free zones",
-      "sitemap_pages": 324,
+      "sitemap_pages": 318,
       "sitemap_pages_by_lang": {
-        "total": 324,
+        "total": 318,
         "en": 63,
         "ar": 63,
-        "fr": 66,
-        "tr": 66,
-        "ckb": 66
+        "fr": 64,
+        "tr": 64,
+        "ckb": 64
       },
       "sitemap": "https://uaefz.ae/sitemap.xml"
     },
@@ -461,16 +462,36 @@
         "ckb"
       ],
       "topic": "12 Middle East country guides",
-      "sitemap_pages": 1010,
+      "sitemap_pages": 1154,
       "sitemap_pages_by_lang": {
-        "total": 1010,
-        "en": 202,
-        "ar": 202,
-        "fr": 202,
-        "tr": 202,
-        "ckb": 202
+        "total": 1154,
+        "en": 298,
+        "ar": 214,
+        "fr": 214,
+        "tr": 214,
+        "ckb": 214
       },
       "sitemap": "https://middleeastagent.com/sitemap.xml"
+    },
+    {
+      "id": "westasia",
+      "name": "westasia.ai",
+      "url": "https://westasia.ai/",
+      "arabic_url": "https://westasia.ai/",
+      "languages": [
+        "en"
+      ],
+      "topic": "21 West Asia and network country guides",
+      "sitemap_pages": 550,
+      "sitemap_pages_by_lang": {
+        "total": 550,
+        "en": 550,
+        "ar": 0,
+        "fr": 0,
+        "tr": 0,
+        "ckb": 0
+      },
+      "sitemap": "https://westasia.ai/sitemap.xml"
     }
   ]
 }

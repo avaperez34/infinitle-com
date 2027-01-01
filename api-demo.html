@@ -6,14 +6,14 @@
 <p><a href="/">← Infinitle</a> · <a href="agents.html#vault">Golden Vault</a></p>
 <section class="hero"><span class="eyebrow">🏦 INFINITLE VAULT API · DEMO</span>
 <h1>Verified West Asia data, with the receipt attached.</h1>
-<p class="lead">Query schools, clinics, property, jobs, prices and rules across 21 countries. Every answer carries its source link, checked date, source tier and confidence — so your agent never has to invent.</p>
+<p class="lead">Query schools, clinics, property, jobs, prices and rules across 22 countries in the Vault registry. Every answer carries its source link, checked date, source tier and confidence — so your agent never has to invent.</p>
 <p><a class="btn" href="#try">Try live sample queries</a> <a class="btn" href="#waitlist">Join waitlist / LOI</a></p></section>
 
-<div class="grid" id="stats"><div class="card"><div class="big" id="honest">18,064</div>honest verified receipts</div>
-<div class="card"><div class="big" id="stored">19,015</div>stored receipts</div>
-<div class="card"><div class="big" id="layers">4/90</div>history layers</div>
-<div class="card"><div class="big" id="official">72.25%</div>official + entity sources</div></div>
-<p class="muted" id="stats-note">Measured 2026-12-31. Confidence is Infinitle's own tiering, not a Google certification. Audit any receipt at its source link.</p>
+<div class="grid" id="stats"><div class="card"><div class="big" id="honest">19,540</div>honest verified receipts</div>
+<div class="card"><div class="big" id="stored">20,491</div>stored receipts</div>
+<div class="card"><div class="big" id="layers">5/90</div>history layers</div>
+<div class="card"><div class="big" id="official">74.05%</div>official + entity sources</div></div>
+<p class="muted" id="stats-note">Measured 2027-01-01 · 113 registered sources · 22 countries · fresh ≤7 days 97.94%. Confidence is Infinitle's own tiering, not a Google certification. Audit any receipt at its source link.</p>
 
 <section id="try"><h2>Live sample queries</h2>
 <p class="muted">Runs in your browser against the public Vault ledger (free static demo — no key, no sale). Pick a country and sector:</p>
@@ -70,9 +70,9 @@ fetch('vault/daily-count.json').then(r=>r.json()).then(d=>{
  if(d.combined_total)$('stored').textContent=d.combined_total.toLocaleString();
  if(d.layers)$('layers').textContent=d.layers+'/90';
  if(d.totals&&d.totals.official_source_pct)$('official').textContent=d.totals.official_source_pct+'%';
- if(d.date)ledgerDate=d.date;if(d.date)$('stats-note').textContent='Measured '+d.date+'. Confidence is Infinitle\u2019s own tiering, not a Google certification. Audit any receipt at its source link.';
+ if(d.date)ledgerDate=d.date;if(d.date)$('stats-note').textContent='Measured '+d.date+(d.sources_registered?' · '+d.sources_registered+' registered sources':'')+(Array.isArray(d.countries)?' · '+d.countries.length+' countries':'')+(d.totals&&d.totals.checked_within_7_days_pct?' · fresh \u22647 days '+d.totals.checked_within_7_days_pct+'%':'')+'. Confidence is Infinitle\u2019s own tiering, not a Google certification. Audit any receipt at its source link.';
 }).catch(()=>{});
-let ledger=null,ledgerDate='2026-12-31';
+let ledger=null,ledgerDate='2027-01-01';
 async function load(){if(ledger)return ledger;$('status').textContent='loading public ledger…';
  const r=await fetch('vault/ledger/'+ledgerDate+'.json');const d=await r.json();ledger=d.records||d;return ledger}
 $('run').onclick=async()=>{try{const rows=await load();const c=$('country').value,s=$('sector').value;

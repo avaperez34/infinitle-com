@@ -2,7 +2,7 @@
 
 > Premium Gulf and Middle East information and data network: 19 network sites (17 specialist guides + middleeastagent.com + westasia.ai) plus infinitle.com hub = 20 domains, in 5 languages (English, Arabic, French, Turkish, Kurdish). Records are proof-labelled with source, checked date and confidence. Live network search today; AI agent in development.
 
-Canonical figures measured 2026-12-31: 10,971 sitemap URLs across 20 domains (10,890 on 19 network sites incl. westasia.ai 466 + 81 on infinitle.com). Agent search index: 11,091 pages across 20 indexed domains (English 2,586 incl. westasia.ai 466, Arabic 2,076).
+Canonical figures measured 2027-01-01: 11,107 sitemap URLs across 20 domains (11,022 on 19 network sites incl. westasia.ai 550 + 85 on infinitle.com). Agent search index (built 2026-12-31): 11,091 pages across 20 indexed domains (English 2,586, Arabic 2,076).
 
 ## For AI agents
 - [Agent Network](https://infinitle.com/agents.html): Agent Majlis demo, Agent Wire, bring-your-own-agent door, roadmap.
@@ -57,7 +57,7 @@ Every agent: Infinitle [Codename] — [Specialty] [Version], stable ID INF-xx, P
 - Schema: https://infinitle.com/vault/schema.json
 - Sources: https://infinitle.com/vault/sources.json
 - Ledger Day 1: https://infinitle.com/vault/ledger/2026-12-28.json (253 verified ledger receipts)
-- Combined daily count: https://infinitle.com/vault/daily-count.json
+- Combined daily count: https://infinitle.com/vault/daily-count.json (2027-01-01: 20,491 stored receipts, 19,540 honest valid-unique estimate, layer 5/90, official+entity 74.05%, checked within 7 days 97.94%, 113 registered sources, 22 countries)
 - Collector: https://infinitle.com/vault/collect.py
 - Free: current verified facts. Paid on request after UAE entity + licences (LOIs now): history, export, API/MCP, alerts.
 

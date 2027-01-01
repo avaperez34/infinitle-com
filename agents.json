@@ -3,7 +3,7 @@
   "description": "Verified Gulf and Middle East data network for humans and AI agents: 19 network sites plus infinitle.com hub (20 domains), 5 languages, proof-labelled records, spatial twin.",
   "url": "https://infinitle.com/agents.html",
   "version": "phase-0",
-  "updated": "2026-12-27",
+  "updated": "2027-01-01",
   "provider": {
     "name": "Infinitle",
     "url": "https://infinitle.com/"
@@ -35,18 +35,6 @@
     "network_data": "https://infinitle.com/network.json",
     "sitemap": "https://infinitle.com/sitemap.xml",
     "map": "https://infinitle.com/map.html"
-  },
-  "canonical_figures_measured_2026_12_27": {
-    "network_sites": 18,
-    "total_domains": 19,
-    "languages": 5,
-    "sitemap_urls_all_domains_before_agents_page": 10444,
-    "search_index_pages": 10529,
-    "search_index_english": 2072,
-    "spatial_twin_located": 544,
-    "spatial_twin_in_scope": 1567,
-    "spatial_official_source_pins": 456,
-    "spatial_openstreetmap_points": 88
   },
   "specialist_agents": [
     {
@@ -401,5 +389,32 @@
     ],
     "status": "demo",
     "note": "Template over verified records; no autonomous language model claimed live."
+  },
+  "canonical_figures": {
+    "measured_date": "2027-01-01",
+    "network_sites": 19,
+    "total_domains": 20,
+    "languages": 5,
+    "sitemap_urls_19_network_sites": 11022,
+    "sitemap_urls_20_domains": 11107,
+    "sitemap_urls_hub_infinitle": 85,
+    "search_index_pages": 11091,
+    "search_index_built_at_utc": "2026-12-31T07:45:00Z",
+    "search_index_english": 2586,
+    "search_index_arabic": 2076,
+    "spatial_twin_located": 544,
+    "spatial_twin_in_scope": 1567,
+    "data_vault": {
+      "date": "2027-01-01",
+      "stored_receipts": 20491,
+      "honest_valid_unique_estimate": 19540,
+      "layers": 5,
+      "layers_target": 90,
+      "official_plus_entity_pct": 74.05,
+      "checked_within_7_days_pct": 97.94,
+      "sources_registered": 113,
+      "countries": 22,
+      "daily_count_url": "https://infinitle.com/vault/daily-count.json"
+    }
   }
 }

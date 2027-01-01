@@ -701,8 +701,8 @@ def update_network_json(stats: dict):
         "measured_date": stats["measured_date"],
         "measured_at_utc": stats["measured_at_utc"],
         "counts": stats["counts"],
-        "sitemap_pages_total_18_sites": stats["sitemap_pages"]["network_19"]["total"],
-        "sitemap_pages_total_19_domains": stats["sitemap_pages"]["all_20_domains"]["total"],
+        "sitemap_pages_total_19_network_sites": stats["sitemap_pages"]["network_19"]["total"],
+        "sitemap_pages_total_20_domains": stats["sitemap_pages"]["all_20_domains"]["total"],
         "search_index": stats["search_index"],
         "sites": [
             {

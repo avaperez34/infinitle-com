@@ -31,11 +31,12 @@
       "INF-15": 34,
       "INF-16": 34,
       "INF-17": 34,
-      "INF-18": 8081,
-      "INF-19": 15
+      "INF-18": 8096
     }
   },
   "combined_total": 20491,
+  "honest_total": 19540,
+  "sources_registered": 113,
   "layers": 5,
   "countries": [
     "AE",
@@ -181,7 +182,7 @@
   },
   "core_sector_quality_target_pct": 70,
   "core_sector_quality_met": false,
-  "sellable_score": 74303.8,
+  "sellable_score": 70856.5,
   "current_threshold": {
     "level": "Demo",
     "receipts": 26,
@@ -256,8 +257,7 @@
         "INF-15": 11,
         "INF-16": 11,
         "INF-17": 11,
-        "INF-18": 1044,
-        "INF-19": 8
+        "INF-18": 1052
       },
       "added_today": {
         "combined": 1454
@@ -293,8 +293,7 @@
         "INF-15": 10,
         "INF-16": 10,
         "INF-17": 10,
-        "INF-18": 1037,
-        "INF-19": 7
+        "INF-18": 1044
       },
       "added_today": {
         "combined": 1428
@@ -377,14 +376,17 @@
       "layers": 5
     }
   },
-  "duplicate_records_excluded": 0,
+  "duplicate_records_excluded": 951,
   "definitions": {
     "combined": "All receipts across daily layers. Exact duplicate records within the same day are counted once; the same metric on different days is a separate dated receipt.",
     "added_today": "Receipts recorded in that day's ledger.",
     "official_source_pct": "Share of records with source_tier official, entity or entity-confirmed. official_only_pct shows official alone.",
     "freshness": "checked_at is between 0 and 7 days before the reference date. Daily rows use their own date; totals use the report date.",
     "sellable_score": "receipts × layers × official/entity fraction × freshness fraction.",
-    "thresholds": "Sectors exclude the generic network sector. Countries count only explicit two-letter country codes; AE/region is not counted as a specific country. Sellable v1 and above also require at least 70% official or entity records checked within 7 days in every core sector."
+    "thresholds": "Sectors exclude the generic network sector. Countries count only explicit two-letter country codes; AE/region is not counted as a specific country. Sellable v1 and above also require at least 70% official or entity records checked within 7 days in every core sector.",
+    "honest_total": "Stored receipts minus 951 repeated/malformed listings excluded from the honest valid-unique estimate (20,491 stored - 951 = 19,540 on 2027-01-01).",
+    "sources_registered": "Entries in vault/sources.json registry (113 on 2027-01-01).",
+    "records_per_specialist": "Roster INF-00..INF-18 only; regional / West Asia receipts are counted under INF-18."
   },
   "corrections": [
     {
