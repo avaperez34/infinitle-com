@@ -148,7 +148,7 @@ footer.site-ftr{background:#fff;border-top:1px solid var(--line);padding:26px 0;
 <p class="lead">Infinitle is not one agent. It is 18 specialist agents over verified records — schools, property, free zones, clinics, dining, neighbourhoods and 12 Middle East countries — plus a public feed of verified changes and a door for external AI agents.</p>
 <p style="margin:14px 0"><a href="#vault" style="display:inline-block;padding:14px 22px;border-radius:12px;text-decoration:none;font-size:18px;background:linear-gradient(135deg,#f6d365,#d4af37 55%,#b8860b);color:#231a00!important;border:2px solid #8a6508;font-weight:800;box-shadow:0 4px 18px rgba(212,175,55,.45)">🏦 GOLDEN VAULT — Verified Gulf Ledger ↓</a></p>
 <span class="notice">Live today: this page, Agent Wire, llms.txt, agent cards</span><span class="notice road">Roadmap: MCP/API, claim submissions, RFQ marketplace</span>
-<p class="p-sub">Measured 31 December 2026: 19 network sites + infinitle.com hub (20 domains), 5 languages, 11,091 indexed search pages (2,586 English), spatial twin 544 of 1,567 in-scope places located. This page is English first; other languages are on the roadmap, not machine-faked.</p>
+<p class="p-sub">Sitemaps measured 1 January 2027: 19 network sites + infinitle.com hub (20 domains), 11,107 sitemap URLs; agent search index built 31 December 2026: 11,091 indexed pages (2,586 English), 5 languages, spatial twin 544 of 1,567 in-scope places located. This page is English first; other languages are on the roadmap, not machine-faked.</p>
 </div></section>
 <main><div class="wrap">
 
@@ -251,8 +251,8 @@ footer.site-ftr{background:#fff;border-top:1px solid var(--line);padding:26px 0;
 <div class="vault-door" role="img" aria-label="Golden vault door of the Infinitle Data Vault"><div class="vault-ring"><div class="vault-hub">INF</div></div></div>
 <p>A simple prompt can scrape today's web. Nobody can prompt their way to <strong>dated, sourced, change-tracked history</strong>. Every day the Vault adds a layer; time is the moat.</p>
 <div class="vault-grid">
-<div class="vault-card"><b id="vault-combined-count">15,088</b><span id="vault-combined-label">valid verified ledger receipts · official+entity 67.8% · 21 countries incl. WestAsia.ai · Moat 100,000 by 2027-03-28 (Day 90) · 15.1% there · 1,112 checks/day</span></div>
-<div class="vault-card"><b>93</b>registered sources, tiers labelled</div>
+<div class="vault-card"><b id="vault-combined-count">19,540</b><span id="vault-combined-label">honest valid-unique receipts (20,491 stored) · layer 5/90 · official+entity 74.05% · fresh ≤7 days 97.94% · 22 countries · measured 2027-01-01 · Moat 100,000 by 2027-03-28 (Day 90) · 19.5% there</span></div>
+<div class="vault-card"><b id="vault-sources-count">113</b>registered sources, tiers labelled</div>
 <div class="vault-card"><b>11,091</b>indexed pages baseline</div>
 <div class="vault-card"><b>544 / 1,567</b>spatial places, 1,023 unverified omitted</div>
 <div class="vault-card"><b>Daily</b>collector + diff vs previous day</div>
@@ -268,12 +268,15 @@ footer.site-ftr{background:#fff;border-top:1px solid var(--line);padding:26px 0;
     .then(function (r) { if (!r.ok) throw new Error("count unavailable"); return r.json(); })
     .then(function (d) {
       var t = d && d.totals;
-      var valid = d && Number.isInteger(d.honest_total) ? d.honest_total : (t && t.combined);
-      if (!Number.isInteger(valid)) return;
+      var valid = d && Number.isInteger(d.honest_total) ? d.honest_total : null;
+      var stored = d && Number.isInteger(d.combined_total) ? d.combined_total : (t && t.combined);
+      if (!Number.isInteger(valid) && !Number.isInteger(stored)) return;
       var n = document.getElementById("vault-combined-count");
       var l = document.getElementById("vault-combined-label");
-      if (n) n.textContent = valid.toLocaleString("en-US");
-      if (l) l.textContent = "valid verified ledger receipts" + (t && t.official_source_pct ? " · official+entity " + t.official_source_pct + "%" : "") + " · 21 countries incl. WestAsia.ai · Moat 100,000 by 2027-03-28 (Day 90) · " + (100*valid/100000).toFixed(1) + "% there · 1,112 checks/day";
+      var src = document.getElementById("vault-sources-count");
+      if (n) n.textContent = (Number.isInteger(valid) ? valid : stored).toLocaleString("en-US");
+      if (src && Number.isInteger(d.sources_registered)) src.textContent = d.sources_registered.toLocaleString("en-US");
+      if (l) l.textContent = (Number.isInteger(valid) ? "honest valid-unique receipts" : "stored receipts") + (Number.isInteger(valid) && Number.isInteger(stored) ? " (" + stored.toLocaleString("en-US") + " stored)" : "") + (d.layers ? " · layer " + d.layers + "/90" : "") + (t && t.official_source_pct ? " · official+entity " + t.official_source_pct + "%" : "") + (t && t.checked_within_7_days_pct ? " · fresh \u22647 days " + t.checked_within_7_days_pct + "%" : "") + (Array.isArray(d.countries) ? " · " + d.countries.length + " countries" : "") + (d.date ? " · measured " + d.date : "") + " · Moat 100,000 by 2027-03-28 (Day 90)" + (Number.isInteger(valid) ? " · " + (100*valid/100000).toFixed(1) + "% there" : "");
     })
     .catch(function () {});
 })();
@@ -298,7 +301,7 @@ footer.site-ftr{background:#fff;border-top:1px solid var(--line);padding:26px 0;
 <div><strong>Infinitle</strong> — Live network search today; AI agent in development. Agent Network Phase 0 published 27 December 2026, English first.</div>
 <a class="inf-agent-footer-logo" href="/#agent" translate="no" style="display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;color:inherit;text-decoration:none;font-weight:600"><img src="/assets/img/mark.svg" alt="Infinitle Agent" width="36" height="29"><span>Infinitle Agent</span></a><ul class="inf-net-list"><li><span class="inf-net-current">infinitle.com</span></li><li><a href="https://dubaiite.com/" dir="ltr">dubaiite.com</a></li><li><a href="https://internationalschools.ae/" dir="ltr">internationalschools.ae</a></li><li><a href="https://gulfproperty.ae/" dir="ltr">gulfproperty.ae</a></li><li><a href="https://finedining.ae/" dir="ltr">finedining.ae</a></li><li><a href="https://uaefz.ae/" dir="ltr">uaefz.ae</a></li><li><a href="https://antiaging.ae/" dir="ltr">antiaging.ae</a></li><li><a href="https://surgeons.ae/" dir="ltr">surgeons.ae</a></li><li><a href="https://elites.ae/" dir="ltr">elites.ae</a></li><li><a href="https://oldmoney.ae/" dir="ltr">oldmoney.ae</a></li><li><a href="https://dubaimesh.com/" dir="ltr">dubaimesh.com</a></li><li><a href="https://dubaiboutiques.com/" dir="ltr">dubaiboutiques.com</a></li><li><a href="https://dubaiguidelines.com/" dir="ltr">dubaiguidelines.com</a></li><li><a href="https://robos.ae/" dir="ltr">robos.ae</a></li><li><a href="https://embodied.ae/" dir="ltr">embodied.ae</a></li><li><a href="https://synth.ae/" dir="ltr">synth.ae</a></li><li><a href="https://ai1.ae/" dir="ltr">ai1.ae</a></li><li><a href="https://arabcamelracing.com/" dir="ltr">arabcamelracing.com</a></li><li><a href="https://middleeastagent.com/" dir="ltr">middleeastagent.com</a></li></ul>
 <nav class="foot-links" aria-label="Footer"><a href="agents.html">Agent Network</a><a href="map.html">Neighbourhood map</a><a href="advertise.html">Media kit</a><a href="partners.html">Partners</a><a href="editorial-policy.html">Editorial policy</a><a href="corrections.html">Corrections</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a><a href="sitemap.html">Sitemap</a></nav>
-</div><p style="padding:0 20px 12px"><a href="/map.html" data-spatial-footer="1" translate="no">Neighbourhood map</a></p><div class="f-coverage" style="font-size:12px;color:var(--muted,#64748b);margin-top:8px">Published sitemap pages: 81 · Network: 10,971 sitemap pages · 11,091 pages in agent search · Measured 2026-12-31</div></footer>
+</div><p style="padding:0 20px 12px"><a href="/map.html" data-spatial-footer="1" translate="no">Neighbourhood map</a></p><div class="f-coverage" style="font-size:12px;color:var(--muted,#64748b);margin-top:8px">Published sitemap pages: 85 · Network: 11,107 sitemap pages · 11,091 pages in agent search · Measured 2027-01-01</div></footer>
 <script>
 (function(){var turns=[].slice.call(document.querySelectorAll('#majlis-turns .turn'));var i=0;var next=document.getElementById('majlis-next');var reset=document.getElementById('majlis-reset');
 function show(){if(i<turns.length){turns[i].hidden=false;i++;}if(i>=turns.length){next.textContent='Majlis complete';next.disabled=true;}}
