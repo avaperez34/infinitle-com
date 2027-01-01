@@ -308,19 +308,19 @@ INF_STATS_JS = r"""<script>
     if(m<0||m>11||isNaN(day))return iso;
     return day+' '+ms[m]+' '+y;
   }
-  function buildText(pv,vs,upd,l){
-    var p=fmtNum(pv,l),v=fmtNum(vs,l),dt=fmtDate(upd,l);
-    if(l==='ar')return 'شبكة Infinitle · <strong>'+p+'</strong> مشاهدة صفحة · <strong>'+v+'</strong> زيارة · تحديث '+dt;
-    if(l==='fr')return 'Réseau Infinitle · <strong>'+p+'</strong> pages vues · <strong>'+v+'</strong> visites · mis à jour le '+dt;
-    if(l==='tr')return 'Infinitle ağı · <strong>'+p+'</strong> sayfa görüntüleme · <strong>'+v+'</strong> ziyaret · güncelleme '+dt;
-    if(l==='ckb')return 'تۆڕی Infinitle · <strong>'+p+'</strong> بینینی پەڕە · <strong>'+v+'</strong> سەردان · نوێکراوە '+dt;
-    return 'Infinitle network · <strong>'+p+'</strong> page views · <strong>'+v+'</strong> visits · updated '+dt;
+  function buildText(pv,vs,upd,l,through){
+    var p=fmtNum(pv,l),v=fmtNum(vs,l),dt=fmtDate(upd,l),th=(through&&through!==upd)?' · '+({ar:'البيانات حتى ',fr:"données jusqu'au ",tr:'veri bitişi ',ckb:'داتا تا '}[l]||'data through ')+fmtDate(through,l):'';
+    if(l==='ar')return 'شبكة Infinitle · <strong>'+p+'</strong> مشاهدة صفحة · <strong>'+v+'</strong> زيارة · تحديث '+dt+th;
+    if(l==='fr')return 'Réseau Infinitle · <strong>'+p+'</strong> pages vues · <strong>'+v+'</strong> visites · mis à jour le '+dt+th;
+    if(l==='tr')return 'Infinitle ağı · <strong>'+p+'</strong> sayfa görüntüleme · <strong>'+v+'</strong> ziyaret · güncelleme '+dt+th;
+    if(l==='ckb')return 'تۆڕی Infinitle · <strong>'+p+'</strong> بینینی پەڕە · <strong>'+v+'</strong> سەردان · نوێکراوە '+dt+th;
+    return 'Infinitle network · <strong>'+p+'</strong> page views · <strong>'+v+'</strong> visits · updated '+dt+th;
   }
   fetch('https://infinitle.com/assets/network-stats.json?d='+encodeURIComponent(d))
     .then(function(r){if(!r.ok)throw 0;return r.json();})
     .then(function(data){
       if(!data||!data.total||typeof data.total.pageviews!=='number'||typeof data.total.visits!=='number')return;
-      var h='<span class="f-stats-dot" aria-hidden="true"></span><span>'+buildText(data.total.pageviews,data.total.visits,data.updated,lang)+'</span>';
+      var h='<span class="f-stats-dot" aria-hidden="true"></span><span>'+buildText(data.total.pageviews,data.total.visits,data.updated,lang,data.data_through)+'</span>';
       var rtl=(lang==='ar'||lang==='ckb');
       els.forEach(function(el){
         el.setAttribute('dir',rtl?'rtl':'ltr');
