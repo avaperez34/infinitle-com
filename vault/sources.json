@@ -1438,6 +1438,160 @@
       "status": "verified-200-2026-12-31",
       "cadence": "daily",
       "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "fr-acpr",
+      "name": "ACPR Banque de France",
+      "url": "https://acpr.banque-france.fr",
+      "tier": "official",
+      "agents": [
+        "INF-00"
+      ],
+      "country": "FR",
+      "sector": "finance",
+      "status": "verified-200-2027-01-01",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "fr-inpi",
+      "name": "INPI France",
+      "url": "https://www.inpi.fr",
+      "tier": "official",
+      "agents": [
+        "INF-00"
+      ],
+      "country": "FR",
+      "sector": "government",
+      "status": "verified-200-2027-01-01",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "fr-euronext-paris",
+      "name": "Euronext Paris",
+      "url": "https://www.euronext.com/en/markets/paris",
+      "tier": "official",
+      "agents": [
+        "INF-00"
+      ],
+      "country": "FR",
+      "sector": "finance",
+      "status": "verified-200-2027-01-01",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "fr-cnil",
+      "name": "CNIL",
+      "url": "https://www.cnil.fr",
+      "tier": "official",
+      "agents": [
+        "INF-00"
+      ],
+      "country": "FR",
+      "sector": "government",
+      "status": "verified-200-2027-01-01",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "fr-anr",
+      "name": "Agence nationale de la recherche",
+      "url": "https://anr.fr",
+      "tier": "official",
+      "agents": [
+        "INF-00"
+      ],
+      "country": "FR",
+      "sector": "government",
+      "status": "verified-200-2027-01-01",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "tr-spk",
+      "name": "Capital Markets Board of Turkiye (SPK)",
+      "url": "https://www.spk.gov.tr",
+      "tier": "official",
+      "agents": [
+        "INF-00"
+      ],
+      "country": "TR",
+      "sector": "finance",
+      "status": "verified-200-2027-01-01",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "tr-epdk",
+      "name": "Energy Market Regulatory Authority Turkiye (EPDK)",
+      "url": "https://www.epdk.gov.tr",
+      "tier": "official",
+      "agents": [
+        "INF-00"
+      ],
+      "country": "TR",
+      "sector": "government",
+      "status": "verified-200-2027-01-01",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "tr-ytb",
+      "name": "Presidency for Turks Abroad (YTB)",
+      "url": "https://www.ytb.gov.tr",
+      "tier": "official",
+      "agents": [
+        "INF-00"
+      ],
+      "country": "TR",
+      "sector": "government",
+      "status": "verified-200-2027-01-01",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "tr-kosgeb",
+      "name": "KOSGEB Turkiye",
+      "url": "https://www.kosgeb.gov.tr",
+      "tier": "official",
+      "agents": [
+        "INF-00"
+      ],
+      "country": "TR",
+      "sector": "government",
+      "status": "verified-200-2027-01-01",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "tr-tubitak",
+      "name": "TUBITAK",
+      "url": "https://www.tubitak.gov.tr",
+      "tier": "official",
+      "agents": [
+        "INF-00"
+      ],
+      "country": "TR",
+      "sector": "government",
+      "status": "verified-200-2027-01-01",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "tr-ticaret-istanbul",
+      "name": "Istanbul Chamber of Commerce",
+      "url": "https://www.ito.org.tr",
+      "tier": "official",
+      "agents": [
+        "INF-00"
+      ],
+      "country": "TR",
+      "sector": "government",
+      "status": "verified-200-2027-01-01",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
     }
   ]
 }

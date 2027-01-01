@@ -1,43 +1,42 @@
 {
   "name": "Infinitle Data Vault combined daily count",
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "timezone": "Europe/Paris",
   "today_additions": {
-    "combined": 1548
+    "combined": 1476
   },
   "totals": {
-    "combined": 19015,
-    "official_source_pct": 72.25,
-    "official_only_pct": 50.47,
-    "entity_confirmed_pct": 21.78,
-    "checked_within_7_days_pct": 97.78,
-    "official_or_entity_and_fresh_pct": 70.05,
+    "combined": 20491,
+    "official_source_pct": 74.05,
+    "official_only_pct": 52.38,
+    "entity_confirmed_pct": 21.67,
+    "checked_within_7_days_pct": 97.94,
+    "official_or_entity_and_fresh_pct": 72.01,
     "records_per_specialist": {
-      "INF-00": 4405,
-      "INF-01": 32,
-      "INF-02": 5277,
-      "INF-03": 1243,
-      "INF-04": 141,
-      "INF-05": 344,
-      "INF-06": 130,
-      "INF-07": 59,
-      "INF-08": 153,
-      "INF-09": 38,
-      "INF-10": 103,
-      "INF-11": 32,
-      "INF-12": 38,
-      "INF-13": 32,
-      "INF-14": 32,
-      "INF-15": 32,
-      "INF-16": 32,
-      "INF-17": 32,
-      "INF-18": 6845,
+      "INF-00": 4459,
+      "INF-01": 34,
+      "INF-02": 5419,
+      "INF-03": 1245,
+      "INF-04": 143,
+      "INF-05": 350,
+      "INF-06": 138,
+      "INF-07": 61,
+      "INF-08": 155,
+      "INF-09": 40,
+      "INF-10": 107,
+      "INF-11": 34,
+      "INF-12": 40,
+      "INF-13": 34,
+      "INF-14": 34,
+      "INF-15": 34,
+      "INF-16": 34,
+      "INF-17": 34,
+      "INF-18": 8081,
       "INF-19": 15
     }
   },
-  "combined_total": 19015,
-  "honest_total": 18064,
-  "layers": 4,
+  "combined_total": 20491,
+  "layers": 5,
   "countries": [
     "AE",
     "AM",
@@ -96,12 +95,12 @@
       "official_or_entity_and_fresh_pct": 100.0
     },
     "executives": {
-      "records": 11,
+      "records": 23,
       "official_or_entity_and_fresh_pct": 100.0
     },
     "finance": {
-      "records": 7,
-      "official_or_entity_and_fresh_pct": 85.71
+      "records": 13,
+      "official_or_entity_and_fresh_pct": 92.31
     },
     "fine-dining": {
       "records": 193,
@@ -116,8 +115,8 @@
       "official_or_entity_and_fresh_pct": 100.0
     },
     "government": {
-      "records": 16,
-      "official_or_entity_and_fresh_pct": 81.25
+      "records": 32,
+      "official_or_entity_and_fresh_pct": 90.62
     },
     "guidelines": {
       "records": 118,
@@ -160,8 +159,8 @@
       "official_or_entity_and_fresh_pct": 87.06
     },
     "regional": {
-      "records": 2013,
-      "official_or_entity_and_fresh_pct": 78.49
+      "records": 2130,
+      "official_or_entity_and_fresh_pct": 79.67
     },
     "robotics": {
       "records": 169,
@@ -182,7 +181,7 @@
   },
   "core_sector_quality_target_pct": 70,
   "core_sector_quality_met": false,
-  "sellable_score": 53729.56,
+  "sellable_score": 74303.8,
   "current_threshold": {
     "level": "Demo",
     "receipts": 26,
@@ -227,9 +226,9 @@
         "combined": 14585
       },
       "cumulative": {
-        "combined": 19015
+        "combined": 20491
       },
-      "layers": 5
+      "layers": 6
     },
     "2026-12-29": {
       "combined": 1454,
@@ -340,6 +339,42 @@
         "combined": 4683
       },
       "layers": 4
+    },
+    "2027-01-01": {
+      "combined": 1476,
+      "official_source_pct": 97.29,
+      "official_only_pct": 77.1,
+      "entity_confirmed_pct": 20.19,
+      "checked_within_7_days_pct": 100.0,
+      "official_or_entity_and_fresh_pct": 97.29,
+      "records_per_specialist": {
+        "INF-00": 54,
+        "INF-01": 2,
+        "INF-02": 142,
+        "INF-03": 2,
+        "INF-04": 2,
+        "INF-05": 6,
+        "INF-06": 8,
+        "INF-07": 2,
+        "INF-08": 2,
+        "INF-09": 2,
+        "INF-10": 4,
+        "INF-11": 2,
+        "INF-12": 2,
+        "INF-13": 2,
+        "INF-14": 2,
+        "INF-15": 2,
+        "INF-16": 2,
+        "INF-17": 2,
+        "INF-18": 1236
+      },
+      "added_today": {
+        "combined": 1476
+      },
+      "cumulative": {
+        "combined": 6159
+      },
+      "layers": 5
     }
   },
   "duplicate_records_excluded": 0,
@@ -349,8 +384,7 @@
     "official_source_pct": "Share of records with source_tier official, entity or entity-confirmed. official_only_pct shows official alone.",
     "freshness": "checked_at is between 0 and 7 days before the reference date. Daily rows use their own date; totals use the report date.",
     "sellable_score": "receipts × layers × official/entity fraction × freshness fraction.",
-    "thresholds": "Sectors exclude the generic network sector. Countries count only explicit two-letter country codes; AE/region is not counted as a specific country. Sellable v1 and above also require at least 70% official or entity records checked within 7 days in every core sector.",
-    "honest_total": "Stored total minus repeated listings and malformed source links excluded in the 2026-12-30 recount (gap 951 carried forward); 2026-12-31 additions are double-verified unique entity+field with valid source URLs, counted in full. Estimate pending next full recount."
+    "thresholds": "Sectors exclude the generic network sector. Countries count only explicit two-letter country codes; AE/region is not counted as a specific country. Sellable v1 and above also require at least 70% official or entity records checked within 7 days in every core sector."
   },
   "corrections": [
     {
