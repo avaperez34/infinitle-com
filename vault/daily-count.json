@@ -3,40 +3,39 @@
   "date": "2027-01-02",
   "timezone": "Europe/Paris",
   "today_additions": {
-    "combined": 1829
+    "combined": 2183
   },
   "totals": {
-    "combined": 22320,
-    "official_source_pct": 76.0,
-    "official_only_pct": 56.06,
-    "entity_confirmed_pct": 19.94,
-    "checked_within_7_days_pct": 98.1,
-    "official_or_entity_and_fresh_pct": 74.13,
+    "combined": 22674,
+    "official_source_pct": 76.22,
+    "official_only_pct": 55.8,
+    "entity_confirmed_pct": 20.42,
+    "checked_within_7_days_pct": 98.13,
+    "official_or_entity_and_fresh_pct": 74.37,
     "records_per_specialist": {
-      "INF-00": 4520,
-      "INF-01": 36,
-      "INF-02": 5561,
-      "INF-03": 1247,
-      "INF-04": 145,
-      "INF-05": 356,
-      "INF-06": 146,
-      "INF-07": 63,
-      "INF-08": 159,
-      "INF-09": 42,
-      "INF-10": 111,
-      "INF-11": 36,
-      "INF-12": 42,
-      "INF-13": 36,
-      "INF-14": 36,
-      "INF-15": 36,
-      "INF-16": 36,
-      "INF-17": 36,
-      "INF-18": 9676
+      "INF-00": 4577,
+      "INF-01": 44,
+      "INF-02": 5575,
+      "INF-03": 1258,
+      "INF-04": 155,
+      "INF-05": 373,
+      "INF-06": 162,
+      "INF-07": 79,
+      "INF-08": 173,
+      "INF-09": 52,
+      "INF-10": 121,
+      "INF-11": 44,
+      "INF-12": 51,
+      "INF-13": 44,
+      "INF-14": 44,
+      "INF-15": 44,
+      "INF-16": 44,
+      "INF-17": 44,
+      "INF-18": 9790
     }
   },
-  "combined_total": 22320,
-  "honest_total": 21369,
-  "sources_registered": 117,
+  "combined_total": 22674,
+  "honest_total": 21723,
   "layers": 6,
   "countries": [
     "AE",
@@ -100,8 +99,8 @@
       "official_or_entity_and_fresh_pct": 100.0
     },
     "finance": {
-      "records": 13,
-      "official_or_entity_and_fresh_pct": 92.31
+      "records": 25,
+      "official_or_entity_and_fresh_pct": 96.0
     },
     "fine-dining": {
       "records": 193,
@@ -116,8 +115,8 @@
       "official_or_entity_and_fresh_pct": 100.0
     },
     "government": {
-      "records": 40,
-      "official_or_entity_and_fresh_pct": 92.5
+      "records": 72,
+      "official_or_entity_and_fresh_pct": 95.83
     },
     "guidelines": {
       "records": 118,
@@ -125,7 +124,7 @@
     },
     "health": {
       "records": 210,
-      "official_or_entity_and_fresh_pct": 73.81
+      "official_or_entity_and_fresh_pct": 72.86
     },
     "indices": {
       "records": 15,
@@ -160,7 +159,7 @@
       "official_or_entity_and_fresh_pct": 87.06
     },
     "regional": {
-      "records": 2590,
+      "records": 2595,
       "official_or_entity_and_fresh_pct": 83.28
     },
     "robotics": {
@@ -182,7 +181,7 @@
   },
   "core_sector_quality_target_pct": 70,
   "core_sector_quality_met": false,
-  "sellable_score": 99849.14,
+  "sellable_score": 97483.96,
   "current_threshold": {
     "level": "Demo",
     "receipts": 26,
@@ -227,9 +226,9 @@
         "combined": 14585
       },
       "cumulative": {
-        "combined": 22320
+        "combined": 14585
       },
-      "layers": 7
+      "layers": 1
     },
     "2026-12-29": {
       "combined": 1454,
@@ -257,14 +256,13 @@
         "INF-15": 11,
         "INF-16": 11,
         "INF-17": 11,
-        "INF-18": 1044,
-        "INF-19": 8
+        "INF-18": 1052
       },
       "added_today": {
         "combined": 1454
       },
       "cumulative": {
-        "combined": 1707
+        "combined": 16039
       },
       "layers": 2
     },
@@ -294,14 +292,13 @@
         "INF-15": 10,
         "INF-16": 10,
         "INF-17": 10,
-        "INF-18": 1037,
-        "INF-19": 7
+        "INF-18": 1044
       },
       "added_today": {
         "combined": 1428
       },
       "cumulative": {
-        "combined": 3135
+        "combined": 17467
       },
       "layers": 3
     },
@@ -337,7 +334,7 @@
         "combined": 1548
       },
       "cumulative": {
-        "combined": 4683
+        "combined": 19015
       },
       "layers": 4
     },
@@ -373,58 +370,111 @@
         "combined": 1476
       },
       "cumulative": {
-        "combined": 6159
+        "combined": 20491
       },
       "layers": 5
     },
     "2027-01-02": {
-      "combined": 1829,
-      "official_source_pct": 97.81,
-      "official_only_pct": 97.21,
-      "entity_confirmed_pct": 0.6,
+      "combined": 2183,
+      "official_source_pct": 96.52,
+      "official_only_pct": 87.86,
+      "entity_confirmed_pct": 8.66,
       "checked_within_7_days_pct": 100.0,
-      "official_or_entity_and_fresh_pct": 97.81,
+      "official_or_entity_and_fresh_pct": 96.52,
       "records_per_specialist": {
-        "INF-00": 61,
-        "INF-01": 2,
-        "INF-02": 142,
-        "INF-03": 2,
-        "INF-04": 2,
-        "INF-05": 6,
-        "INF-06": 8,
-        "INF-07": 2,
-        "INF-08": 4,
-        "INF-09": 2,
-        "INF-10": 4,
-        "INF-11": 2,
-        "INF-12": 2,
-        "INF-13": 2,
-        "INF-14": 2,
-        "INF-15": 2,
-        "INF-16": 2,
-        "INF-17": 2,
-        "INF-18": 1580
+        "INF-00": 118,
+        "INF-01": 10,
+        "INF-02": 156,
+        "INF-03": 13,
+        "INF-04": 12,
+        "INF-05": 23,
+        "INF-06": 24,
+        "INF-07": 18,
+        "INF-08": 18,
+        "INF-09": 12,
+        "INF-10": 14,
+        "INF-11": 10,
+        "INF-12": 11,
+        "INF-13": 10,
+        "INF-14": 10,
+        "INF-15": 10,
+        "INF-16": 10,
+        "INF-17": 10,
+        "INF-18": 1694
       },
       "added_today": {
-        "combined": 1829
+        "combined": 2183
       },
       "cumulative": {
-        "combined": 7988
+        "combined": 22674
       },
       "layers": 6
     }
   },
-  "duplicate_records_excluded": 951,
+  "duplicate_records_excluded": 945,
+  "backfill": {
+    "bulk_shard_receipts": 14332,
+    "bulk_convert_receipts": 11324,
+    "westasia_shard_receipts": 3008,
+    "live_daily_ledger_receipts": 8342,
+    "note": "Bulk shards are dated 2026-12-28 and count as receipts in that one layer. They do not add layers. Only dated daily ledger days add layers."
+  },
+  "moat_audit": {
+    "as_of": "2027-01-02",
+    "target_date": "2027-03-28",
+    "target_receipts": 100000,
+    "target_layers": 90,
+    "ledger_receipts": 22674,
+    "exact_duplicates": 0,
+    "near_padding_repeated_entity_listings": 945,
+    "malformed_source_url": 82,
+    "malformed_source_url_not_already_in_repeated_listings": 46,
+    "spam_or_parked_source": 10,
+    "spam_or_parked_source_not_already_in_repeated_listings": 6,
+    "spam_or_parked_source_by_domain": {
+      "astghikmc.am": {
+        "receipts": 1,
+        "evidence": "hijacked: serves a Vavada casino mirror page"
+      },
+      "astoriabaku.com": {
+        "receipts": 1,
+        "evidence": "parked: HTTP 302 to hugedomains.com domain_profile (domain for sale)"
+      },
+      "cairokitchen.com": {
+        "receipts": 1,
+        "evidence": "parked: HTTP 302 to hugedomains.com domain_profile (domain for sale)"
+      },
+      "crownhotelbaku.com": {
+        "receipts": 2,
+        "evidence": "hijacked: HTTP redirect to kastexpo.org, a Mostbet casino/betting site"
+      },
+      "gdolphin.com": {
+        "receipts": 3,
+        "evidence": "parked: HTTP 302 to hugedomains.com domain_profile (domain for sale)"
+      },
+      "theemptyquarter.com": {
+        "receipts": 2,
+        "evidence": "hijacked: redirects to a slot-gambling spam site (Maxwin77)"
+      }
+    },
+    "spam_or_parked_source_exclusion": "spam_or_parked_source: receipts whose source_url domain is parked or hijacked (listed by domain) are excluded from honest_receipts_excluding_duplicates_and_repeated_listings unless already excluded as repeated listings.",
+    "honest_receipts_excluding_duplicates_and_repeated_listings": 21723,
+    "honest_receipts_also_excluding_remaining_malformed_sources": 21677,
+    "layers": 6,
+    "official_or_entity_pct": 76.22,
+    "official_target_pct": 70,
+    "checked_within_7_days_pct": 98.13,
+    "receipts_per_day_needed_after_today": 920.9,
+    "days_remaining_after_today_through_target": 85,
+    "pace": "on pace"
+  },
   "definitions": {
-    "combined": "All receipts across daily layers. Exact duplicate records within the same day are counted once; the same metric on different days is a separate dated receipt.",
+    "combined": "All stored receipts across dated layers and bulk shards. Exact duplicates within the same day are counted once; repeated entity listings and receipts citing spam_or_parked_source domains are excluded from honest_total and moat_audit.",
     "added_today": "Receipts recorded in that day's ledger.",
     "official_source_pct": "Share of records with source_tier official, entity or entity-confirmed. official_only_pct shows official alone.",
     "freshness": "checked_at is between 0 and 7 days before the reference date. Daily rows use their own date; totals use the report date.",
-    "sellable_score": "receipts × layers × official/entity fraction × freshness fraction.",
-    "thresholds": "Sectors exclude the generic network sector. Countries count only explicit two-letter country codes; AE/region is not counted as a specific country. Sellable v1 and above also require at least 70% official or entity records checked within 7 days in every core sector.",
-    "honest_total": "Stored receipts minus 951 repeated/malformed listings excluded from the honest valid-unique estimate (22,320 stored - 951 = 21,369 on 2027-01-02).",
-    "sources_registered": "Entries in vault/sources.json registry (117 on 2027-01-02).",
-    "records_per_specialist": "Roster INF-00..INF-18 only; regional / West Asia receipts are counted under INF-18."
+    "sellable_score": "honest_total × layers × official/entity fraction × freshness fraction.",
+    "thresholds": "Sectors exclude the generic network sector. Countries count only explicit two-letter country codes; AE/region is not counted as a specific country. Sellable v1 and above also require at least 70% official or entity records checked within 7 days in every core sector."
   },
   "corrections": [
     {
@@ -795,5 +845,6 @@
         "note": "The API itself still works; only the bare /v2 root returns 404, so the URL was corrected and the verified status kept."
       }
     }
-  ]
+  ],
+  "sources_registered": 117
 }
