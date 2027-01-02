@@ -31,7 +31,7 @@ window.addEventListener('resize',function(){if(pins.length)draw()});
   var lang=(document.documentElement.lang||'en').toLowerCase().split('-')[0];
   var L={en:{t:'Top jobs — West Asia',a:'Apply',c:'closes',v:'verified sources'},ar:{t:'أفضل الوظائف — غرب آسيا',a:'قدّم الآن',c:'يُغلق',v:'مصادر موثّقة'},fr:{t:'Top emplois — Asie de l’Ouest',a:'Postuler',c:'clôture',v:'sources vérifiées'},tr:{t:'Öne çıkan işler — Batı Asya',a:'Başvur',c:'son tarih',v:'doğrulanmış kaynaklar'},ckb:{t:'باشترین کارەکان — ڕۆژئاوای ئاسیا',a:'داواکاری',c:'داخستن',v:'سەرچاوەی پشتڕاستکراو'}}[lang]||null;
   if(!L)L={t:'Top jobs — West Asia',a:'Apply',c:'closes',v:'verified sources'};
-  fetch('https://infinitle.com/assets/jobs.json').then(function(r){return r.json();}).then(function(d){
+  fetch('https://infinitle.com/assets/jobs.json?d='+new Date().toISOString().slice(0,10)).then(function(r){return r.json();}).then(function(d){
     if(!d||!d.jobs||!d.jobs.length)return;
     var today=new Date().toISOString().slice(0,10);
     var jobs=d.jobs.filter(function(j){return j.closes==='rolling'||j.closes>=today;});
