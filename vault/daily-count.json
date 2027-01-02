@@ -31,11 +31,12 @@
       "INF-15": 36,
       "INF-16": 36,
       "INF-17": 36,
-      "INF-18": 9661,
-      "INF-19": 15
+      "INF-18": 9676
     }
   },
   "combined_total": 22320,
+  "honest_total": 21369,
+  "sources_registered": 117,
   "layers": 6,
   "countries": [
     "AE",
@@ -413,14 +414,17 @@
       "layers": 6
     }
   },
-  "duplicate_records_excluded": 0,
+  "duplicate_records_excluded": 951,
   "definitions": {
     "combined": "All receipts across daily layers. Exact duplicate records within the same day are counted once; the same metric on different days is a separate dated receipt.",
     "added_today": "Receipts recorded in that day's ledger.",
     "official_source_pct": "Share of records with source_tier official, entity or entity-confirmed. official_only_pct shows official alone.",
     "freshness": "checked_at is between 0 and 7 days before the reference date. Daily rows use their own date; totals use the report date.",
     "sellable_score": "receipts × layers × official/entity fraction × freshness fraction.",
-    "thresholds": "Sectors exclude the generic network sector. Countries count only explicit two-letter country codes; AE/region is not counted as a specific country. Sellable v1 and above also require at least 70% official or entity records checked within 7 days in every core sector."
+    "thresholds": "Sectors exclude the generic network sector. Countries count only explicit two-letter country codes; AE/region is not counted as a specific country. Sellable v1 and above also require at least 70% official or entity records checked within 7 days in every core sector.",
+    "honest_total": "Stored receipts minus 951 repeated/malformed listings excluded from the honest valid-unique estimate (22,320 stored - 951 = 21,369 on 2027-01-02).",
+    "sources_registered": "Entries in vault/sources.json registry (117 on 2027-01-02).",
+    "records_per_specialist": "Roster INF-00..INF-18 only; regional / West Asia receipts are counted under INF-18."
   },
   "corrections": [
     {
