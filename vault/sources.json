@@ -1,7 +1,7 @@
 {
   "name": "Infinitle Data Vault source registry",
   "version": "1.0",
-  "updated": "2027-01-01",
+  "updated": "2026-12-28",
   "rule": "Only sources evidenced on live network or verified 200 are active; others are candidate-unchecked and must be verified before collection. No invented URLs.",
   "sources": [
     {
@@ -1590,6 +1590,62 @@
       "country": "TR",
       "sector": "government",
       "status": "verified-200-2027-01-01",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "fr-anses",
+      "name": "ANSES",
+      "url": "https://www.anses.fr",
+      "tier": "official",
+      "agents": [
+        "INF-00"
+      ],
+      "country": "FR",
+      "sector": "government",
+      "status": "verified-200-2027-01-02",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "tr-saglik",
+      "name": "Ministry of Health Turkiye",
+      "url": "https://www.saglik.gov.tr",
+      "tier": "official",
+      "agents": [
+        "INF-00"
+      ],
+      "country": "TR",
+      "sector": "government",
+      "status": "verified-200-2027-01-02",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "tr-uab",
+      "name": "Ministry of Transport and Infrastructure Turkiye",
+      "url": "https://www.uab.gov.tr",
+      "tier": "official",
+      "agents": [
+        "INF-00"
+      ],
+      "country": "TR",
+      "sector": "government",
+      "status": "verified-200-2027-01-02",
+      "cadence": "daily",
+      "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
+    },
+    {
+      "id": "tr-musiad",
+      "name": "MUSIAD",
+      "url": "https://www.musiad.org.tr",
+      "tier": "official",
+      "agents": [
+        "INF-00"
+      ],
+      "country": "TR",
+      "sector": "government",
+      "status": "verified-200-2027-01-02",
       "cadence": "daily",
       "robots_terms": "Respect robots.txt and site terms; official public pages only; no login/paywall bypass; rate-limit politely."
     }
