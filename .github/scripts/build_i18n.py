@@ -332,7 +332,7 @@ NETWORK_DOMAINS = (
 SKIP_TAGS = {"script", "style", "svg", "noscript", "code", "pre"}
 VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
 TRANS_ATTRS = {"title", "alt", "placeholder", "aria-label"}
-ASSET_PREFIXES = ("assets/", "favicon", "network.json")
+ASSET_PREFIXES = ("assets/", "favicon", "network.json", "ghost/", "vault/")
 
 FOUNDER_COPY = {
     "fr": {
@@ -753,6 +753,34 @@ def ensure_hub_chrome(root):
                 path.write_text(h, encoding="utf-8")
 
 
+def fix_root_only_paths(root):
+    # Pages in a language folder that link to root-only folders (ghost/, vault/)
+    # with a relative path resolve to /<lang>/ghost/... which does not exist.
+    # Point them one level up instead. Runs last so later sweeps cannot undo it.
+    import os as _os
+    changed = []
+    for lang in ("ar", "fr", "tr", "ckb"):
+        d = _os.path.join(root, lang)
+        if not _os.path.isdir(d):
+            continue
+        for name in sorted(_os.listdir(d)):
+            if not name.endswith(".html"):
+                continue
+            fp = _os.path.join(d, name)
+            h = open(fp, encoding="utf-8", errors="replace").read()
+            nh = h
+            for folder in ("ghost/", "vault/"):
+                nh = nh.replace('href="' + folder, 'href="../' + folder)
+                nh = nh.replace("fetch('" + folder, "fetch('../" + folder)
+                nh = nh.replace('fetch("' + folder, 'fetch("../' + folder)
+            if nh != h:
+                open(fp, "w", encoding="utf-8").write(nh)
+                changed.append(lang + "/" + name)
+    if changed:
+        print("infinitle.com: root-only relative paths fixed in", ", ".join(changed))
+    return changed
+
+
 def main():
     i18n_dir = os.path.join(ROOT, ".github", "scripts", "i18n")
     # EN-only pages (no machine-faked translations): excluded from FR/TR/CKB mirroring,
@@ -849,6 +877,7 @@ def main():
     from atlas_home import apply_atlas_home
     apply_atlas_home(ROOT)
     apply_ghost_black_sweep(ROOT)
+    fix_root_only_paths(ROOT)
     print(f"infinitle.com: processed {total} pages across 5 languages.")
 
 if __name__ == "__main__":
