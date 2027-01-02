@@ -730,14 +730,14 @@ def ensure_hub_chrome(root):
                 h = h.replace("</footer>", _cov + "</footer>", 1)
 
             # Ghost preview: generator-surviving hero (homepage) + footer link (every hub page)
-            _ghost_labels = {"en": "Ghost preview \u2014 coming soon (Phase 2, up to 2 years)", "ar": "Ghost \u2014 \u0645\u0639\u0627\u064a\u0646\u0629 \u0642\u0631\u064a\u0628\u0627\u064b (\u0627\u0644\u0645\u0631\u062d\u0644\u0629 2\u060c \u062d\u062a\u0649 \u0633\u0646\u062a\u064a\u0646)", "fr": "Ghost \u2014 aper\u00e7u, bient\u00f4t (Phase 2, jusqu\u2019\u00e0 2 ans)", "tr": "Ghost \u00f6nizleme \u2014 yak\u0131nda (Faz 2, 2 y\u0131la kadar)", "ckb": "Ghost \u2014 \u067e\u06ce\u0634\u0628\u06cc\u0646\u06cc\u0646\u060c \u0628\u06d5\u0645 \u0632\u0648\u0648\u0627\u0646\u06d5 (\u0642\u06c6\u0646\u0627\u063a\u06cc 2\u060c \u062a\u0627 2 \u0633\u0627\u06b5)"}
+            _ghost_labels = {"en": "Ghost (private beta)", "ar": "Ghost (\u0646\u0633\u062e\u0629 \u062a\u062c\u0631\u064a\u0628\u064a\u0629 \u062e\u0627\u0635\u0629)", "fr": "Ghost (b\u00eata priv\u00e9e)", "tr": "Ghost (\u00f6zel beta)", "ckb": "Ghost (\u0648\u06d5\u0634\u0627\u0646\u06cc \u062a\u0627\u0642\u06cc\u06a9\u0631\u062f\u0646\u06d5\u0648\u06d5\u06cc \u062a\u0627\u06cc\u0628\u06d5\u062a)"}
             _gl = _ghost_labels.get(lang, _ghost_labels["en"])
             if "ghost.infinitle.com/preview.html" not in h and "ghost/preview.html" not in h.split("</footer>")[0].split("<footer")[-1]:
                 _glink = '<p style="padding:0 20px 12px"><a href="https://ghost.infinitle.com/preview.html" style="font-weight:800"><img src="/assets/img/ghost-logo.svg?v=20261231" alt="" width="20" height="20" style="vertical-align:-4px;border-radius:5px;background:#000"> ' + _gl + '</a></p>'
                 if "</footer>" in h:
                     h = h.replace("</footer>", _glink + "</footer>", 1)
-            if path.name == "index.html" and "Ghost \u2014 coming soon" not in h and "Ghost" not in h.split('class="cta-row"')[1].split("</div>")[0] if 'class="cta-row"' in h else False:
-                _gbtn = '<a class="btn" style="background:#05070d;color:#e8eefc!important;border:2px solid #7dd3fc;font-weight:800" href="https://ghost.infinitle.com/preview.html"><img src="/assets/img/ghost-logo.svg?v=20261231" alt="" width="20" height="20" style="vertical-align:-4px;border-radius:5px;background:#000"> Ghost \u2014 coming soon</a>'
+            if path.name == "index.html" and "Ghost (private beta)" not in h and "Ghost" not in h.split('class="cta-row"')[1].split("</div>")[0] if 'class="cta-row"' in h else False:
+                _gbtn = '<a class="btn" style="background:#05070d;color:#e8eefc!important;border:2px solid #7dd3fc;font-weight:800" href="https://ghost.infinitle.com/preview.html"><img src="/assets/img/ghost-logo.svg?v=20261231" alt="" width="20" height="20" style="vertical-align:-4px;border-radius:5px;background:#000"> Ghost (private beta)</a>'
                 h = h.replace('<div class="cta-row">', '<div class="cta-row">' + _gbtn, 1)
             if path.name in ("plan.html", "compare.html"):
                 h = h.replace('/assets/js/plan-engine.js?v=20261227-mk1', '/assets/js/plan-engine.js?v=20261227-r6')
@@ -876,6 +876,26 @@ def main():
         _atlas_sys.path.insert(0, _atlas_dir)
     from atlas_home import apply_atlas_home
     apply_atlas_home(ROOT)
+    # Normalize Ghost labels to the private beta wording.
+    _ghost_old_labels = {'Ghost preview — coming soon (Phase 2, up to 2 years)': 'Ghost (private beta)', 'Ghost — معاينة قريباً (المرحلة 2، حتى سنتين)': 'Ghost (نسخة تجريبية خاصة)', 'Ghost — aperçu, bientôt (Phase 2, jusqu’à 2 ans)': 'Ghost (bêta privée)', 'Ghost önizleme — yakında (Faz 2, 2 yıla kadar)': 'Ghost (özel beta)', 'Ghost — پێشبینین، بەم زووانە (قۆناغی 2، تا 2 ساڵ)': 'Ghost (وەشانی تاقیکردنەوەی تایبەت)', 'Ghost — coming soon': 'Ghost (private beta)', 'Ghost — قريباً': 'Ghost (نسخة تجريبية خاصة)', 'Ghost — bientôt': 'Ghost (bêta privée)', 'Ghost — yakında': 'Ghost (özel beta)', 'Ghost — بەم زووانە': 'Ghost (وەشانی تاقیکردنەوەی تایبەت)'}
+    _ghost_kickers = {'en': 'Private friends beta', 'ar': 'نسخة تجريبية خاصة للأصدقاء', 'fr': 'Bêta privée pour les amis', 'tr': 'Arkadaşlara özel beta', 'ckb': 'وەشانی تاقیکردنەوەی تایبەت بۆ هاوڕێیان'}
+    for _gb, _gd, _gf in os.walk(str(ROOT)):
+        _gd[:] = [d for d in _gd if d not in (".git", ".github", "notrack", "node_modules", "ghost")]
+        for _gn in _gf:
+            if not _gn.endswith(".html") or _gn.startswith("google"):
+                continue
+            _gp = os.path.join(_gb, _gn)
+            with open(_gp, encoding="utf-8", errors="replace") as _gfh:
+                _gh = _gfh.read()
+            _gn2 = _gh
+            for _go, _gnew in _ghost_old_labels.items():
+                _gn2 = _gn2.replace(_go, _gnew)
+            _glm = re.search(r'<html[^>]*lang="([a-z]+)"', _gn2)
+            _glang = _glm.group(1) if _glm else "en"
+            _gn2 = _gn2.replace(">Coming soon · Phase 2 · up to 2 years<", ">" + _ghost_kickers.get(_glang, _ghost_kickers["en"]) + "<")
+            if _gn2 != _gh:
+                with open(_gp, "w", encoding="utf-8") as _gfh:
+                    _gfh.write(_gn2)
     apply_ghost_black_sweep(ROOT)
     fix_root_only_paths(ROOT)
     print(f"infinitle.com: processed {total} pages across 5 languages.")
