@@ -1,14 +1,14 @@
 {
-  "updated": "2027-01-01",
-  "data_through": "2026-12-31",
+  "updated": "2027-01-02",
+  "data_through": "2027-01-01",
   "since": "2026-12-06",
   "total": {
-    "pageviews": 3034,
-    "visits": 2105
+    "pageviews": 3256,
+    "visits": 2290
   },
   "last30": {
-    "pageviews": 3034,
-    "visits": 2105
+    "pageviews": 3256,
+    "visits": 2290
   },
-  "sites_tracked": 19
+  "sites_tracked": 20
 }
