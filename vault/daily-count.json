@@ -1,43 +1,42 @@
 {
   "name": "Infinitle Data Vault combined daily count",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "timezone": "Europe/Paris",
   "today_additions": {
-    "combined": 1476
+    "combined": 1829
   },
   "totals": {
-    "combined": 20491,
-    "official_source_pct": 74.05,
-    "official_only_pct": 52.38,
-    "entity_confirmed_pct": 21.67,
-    "checked_within_7_days_pct": 97.94,
-    "official_or_entity_and_fresh_pct": 72.01,
+    "combined": 22320,
+    "official_source_pct": 76.0,
+    "official_only_pct": 56.06,
+    "entity_confirmed_pct": 19.94,
+    "checked_within_7_days_pct": 98.1,
+    "official_or_entity_and_fresh_pct": 74.13,
     "records_per_specialist": {
-      "INF-00": 4459,
-      "INF-01": 34,
-      "INF-02": 5419,
-      "INF-03": 1245,
-      "INF-04": 143,
-      "INF-05": 350,
-      "INF-06": 138,
-      "INF-07": 61,
-      "INF-08": 155,
-      "INF-09": 40,
-      "INF-10": 107,
-      "INF-11": 34,
-      "INF-12": 40,
-      "INF-13": 34,
-      "INF-14": 34,
-      "INF-15": 34,
-      "INF-16": 34,
-      "INF-17": 34,
-      "INF-18": 8096
+      "INF-00": 4520,
+      "INF-01": 36,
+      "INF-02": 5561,
+      "INF-03": 1247,
+      "INF-04": 145,
+      "INF-05": 356,
+      "INF-06": 146,
+      "INF-07": 63,
+      "INF-08": 159,
+      "INF-09": 42,
+      "INF-10": 111,
+      "INF-11": 36,
+      "INF-12": 42,
+      "INF-13": 36,
+      "INF-14": 36,
+      "INF-15": 36,
+      "INF-16": 36,
+      "INF-17": 36,
+      "INF-18": 9661,
+      "INF-19": 15
     }
   },
-  "combined_total": 20491,
-  "honest_total": 19540,
-  "sources_registered": 113,
-  "layers": 5,
+  "combined_total": 22320,
+  "layers": 6,
   "countries": [
     "AE",
     "AM",
@@ -96,7 +95,7 @@
       "official_or_entity_and_fresh_pct": 100.0
     },
     "executives": {
-      "records": 23,
+      "records": 34,
       "official_or_entity_and_fresh_pct": 100.0
     },
     "finance": {
@@ -116,8 +115,8 @@
       "official_or_entity_and_fresh_pct": 100.0
     },
     "government": {
-      "records": 32,
-      "official_or_entity_and_fresh_pct": 90.62
+      "records": 40,
+      "official_or_entity_and_fresh_pct": 92.5
     },
     "guidelines": {
       "records": 118,
@@ -160,8 +159,8 @@
       "official_or_entity_and_fresh_pct": 87.06
     },
     "regional": {
-      "records": 2130,
-      "official_or_entity_and_fresh_pct": 79.67
+      "records": 2590,
+      "official_or_entity_and_fresh_pct": 83.28
     },
     "robotics": {
       "records": 169,
@@ -182,7 +181,7 @@
   },
   "core_sector_quality_target_pct": 70,
   "core_sector_quality_met": false,
-  "sellable_score": 70856.5,
+  "sellable_score": 99849.14,
   "current_threshold": {
     "level": "Demo",
     "receipts": 26,
@@ -227,9 +226,9 @@
         "combined": 14585
       },
       "cumulative": {
-        "combined": 20491
+        "combined": 22320
       },
-      "layers": 6
+      "layers": 7
     },
     "2026-12-29": {
       "combined": 1454,
@@ -257,7 +256,8 @@
         "INF-15": 11,
         "INF-16": 11,
         "INF-17": 11,
-        "INF-18": 1052
+        "INF-18": 1044,
+        "INF-19": 8
       },
       "added_today": {
         "combined": 1454
@@ -293,7 +293,8 @@
         "INF-15": 10,
         "INF-16": 10,
         "INF-17": 10,
-        "INF-18": 1044
+        "INF-18": 1037,
+        "INF-19": 7
       },
       "added_today": {
         "combined": 1428
@@ -374,19 +375,52 @@
         "combined": 6159
       },
       "layers": 5
+    },
+    "2027-01-02": {
+      "combined": 1829,
+      "official_source_pct": 97.81,
+      "official_only_pct": 97.21,
+      "entity_confirmed_pct": 0.6,
+      "checked_within_7_days_pct": 100.0,
+      "official_or_entity_and_fresh_pct": 97.81,
+      "records_per_specialist": {
+        "INF-00": 61,
+        "INF-01": 2,
+        "INF-02": 142,
+        "INF-03": 2,
+        "INF-04": 2,
+        "INF-05": 6,
+        "INF-06": 8,
+        "INF-07": 2,
+        "INF-08": 4,
+        "INF-09": 2,
+        "INF-10": 4,
+        "INF-11": 2,
+        "INF-12": 2,
+        "INF-13": 2,
+        "INF-14": 2,
+        "INF-15": 2,
+        "INF-16": 2,
+        "INF-17": 2,
+        "INF-18": 1580
+      },
+      "added_today": {
+        "combined": 1829
+      },
+      "cumulative": {
+        "combined": 7988
+      },
+      "layers": 6
     }
   },
-  "duplicate_records_excluded": 951,
+  "duplicate_records_excluded": 0,
   "definitions": {
     "combined": "All receipts across daily layers. Exact duplicate records within the same day are counted once; the same metric on different days is a separate dated receipt.",
     "added_today": "Receipts recorded in that day's ledger.",
     "official_source_pct": "Share of records with source_tier official, entity or entity-confirmed. official_only_pct shows official alone.",
     "freshness": "checked_at is between 0 and 7 days before the reference date. Daily rows use their own date; totals use the report date.",
     "sellable_score": "receipts × layers × official/entity fraction × freshness fraction.",
-    "thresholds": "Sectors exclude the generic network sector. Countries count only explicit two-letter country codes; AE/region is not counted as a specific country. Sellable v1 and above also require at least 70% official or entity records checked within 7 days in every core sector.",
-    "honest_total": "Stored receipts minus 951 repeated/malformed listings excluded from the honest valid-unique estimate (20,491 stored - 951 = 19,540 on 2027-01-01).",
-    "sources_registered": "Entries in vault/sources.json registry (113 on 2027-01-01).",
-    "records_per_specialist": "Roster INF-00..INF-18 only; regional / West Asia receipts are counted under INF-18."
+    "thresholds": "Sectors exclude the generic network sector. Countries count only explicit two-letter country codes; AE/region is not counted as a specific country. Sellable v1 and above also require at least 70% official or entity records checked within 7 days in every core sector."
   },
   "corrections": [
     {
